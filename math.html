@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFF9F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17141D" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>시현이 수학 공식 노트</title>
+<style>
+:root{
+  --paper:#FFF9F2;
+  --paper-2:#FFF3E8;
+  --card:#FFFDF8;
+  --card-2:#FFF8EE;
+  --ink:#4A4255;
+  --ink-2:#7C7389;
+  --ink-3:#B3AABE;
+  --line:#F0E2D3;
+  --line-2:#F7EDE2;
+  --lav:#CDBBF2;
+  --lav-soft:#F1EAFE;
+  --lav-ink:#6B54A8;
+  --peach:#F8C3A5;
+  --peach-soft:#FFEBDD;
+  --peach-ink:#B5643E;
+  --mint:#A9DCC6;
+  --mint-soft:#E7F8F0;
+  --mint-ink:#3D8269;
+  --pink:#F4B9CE;
+  --pink-soft:#FFE8F0;
+  --pink-ink:#A84E6F;
+  --good:#3E9C77;
+  --good-soft:#E4F6EC;
+  --bad:#D16A82;
+  --bad-soft:#FDE8ED;
+  --shadow:0 2px 4px rgba(120,95,70,.04), 0 16px 30px -24px rgba(100,75,120,.45);
+  --shadow-lift:0 4px 8px rgba(120,95,70,.06), 0 22px 38px -26px rgba(100,75,120,.55);
+  --r:20px;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  font-size:15px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(196,170,140,.18) 1px, transparent 0),
+    radial-gradient(circle at 8% -8%, var(--lav-soft), transparent 42%),
+    radial-gradient(circle at 98% 4%, var(--peach-soft), transparent 38%),
+    radial-gradient(circle at 50% 110%, var(--mint-soft), transparent 46%);
+  background-size:20px 20px, auto, auto, auto;
+  background-attachment:fixed;
+}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4,p{margin:0}
+ol,ul{margin:0;padding:0}
+:focus-visible{outline:3px solid var(--lav-ink);outline-offset:3px;border-radius:8px}
+
+.app{
+  width:100%;
+  max-width:1080px;
+  margin:0 auto;
+  padding:0 14px calc(46px + env(safe-area-inset-bottom));
+  min-width:0;
+}
+
+/* ---------------- 표지 ---------------- */
+.masthead{
+  position:relative;
+  margin-top:14px;
+  padding:24px 18px 20px;
+  border:1.5px solid var(--line);
+  border-radius:28px;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.7), transparent 45%),
+    linear-gradient(140deg, var(--card) 0%, var(--lav-soft) 52%, var(--peach-soft) 100%);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.masthead::before{
+  content:"";
+  z-index:0;
+  position:absolute;
+  inset:0;
+  background-image:radial-gradient(circle at 1px 1px, rgba(150,120,170,.16) 1px, transparent 0);
+  background-size:16px 16px;
+  opacity:.6;
+  pointer-events:none;
+}
+.masthead::after{
+  content:"";
+  z-index:0;
+  position:absolute;
+  left:-30px;right:-30px;bottom:-46px;height:86px;
+  background:radial-gradient(ellipse at center, rgba(255,255,255,.85), transparent 70%);
+  pointer-events:none;
+}
+.tape{
+  z-index:3;
+  position:absolute;
+  top:-13px;left:26px;
+  width:108px;height:28px;
+  background:repeating-linear-gradient(45deg, rgba(244,185,206,.9) 0 9px, rgba(255,232,240,.95) 9px 18px);
+  transform:rotate(-4deg);
+  border-radius:3px;
+  box-shadow:0 2px 4px rgba(120,80,100,.12);
+}
+.tape-b{
+  left:auto;right:34px;top:-10px;
+  width:84px;
+  transform:rotate(6deg);
+  background:repeating-linear-gradient(45deg, rgba(169,220,198,.9) 0 9px, rgba(231,248,240,.95) 9px 18px);
+}
+.tape-c{
+  left:50%;top:auto;bottom:-9px;
+  width:74px;height:22px;
+  transform:translateX(-50%) rotate(-2deg);
+  background:repeating-linear-gradient(45deg, rgba(205,187,242,.8) 0 8px, rgba(241,234,254,.95) 8px 16px);
+}
+.masthead-top{position:relative;z-index:2;display:flex;align-items:flex-start;gap:12px}
+.masthead-copy{min-width:0;flex:1}
+.eyebrow{
+  font-family:"Barlow Condensed","Pretendard",sans-serif;
+  font-size:11.5px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  font-weight:600;
+  color:var(--lav-ink);
+}
+h1{
+  font-family:"Jua","Pretendard",sans-serif;
+  font-weight:400;
+  font-size:clamp(27px,7.6vw,38px);
+  line-height:1.16;
+  letter-spacing:-.01em;
+  margin:5px 0 3px;
+  color:var(--ink);
+  text-shadow:0 1px 0 rgba(255,255,255,.7);
+}
+.sub{font-size:13px;color:var(--ink-2)}
+.sub b{color:var(--ink);font-weight:700}
+.doodle{flex:0 0 86px;margin-top:2px}
+.doodle svg{display:block;width:86px;height:86px}
+
+/* 진도 */
+.prog{position:relative;z-index:2;margin-top:18px}
+.prog-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.prog-num{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+.prog-num b{
+  font-family:"Jua","Pretendard",sans-serif;
+  font-size:36px;line-height:1;font-weight:400;color:var(--lav-ink);
+}
+.prog-num span{font-size:15px;font-weight:700;color:var(--ink-2)}
+.prog-num small{font-size:12px;color:var(--ink-3);margin-left:3px}
+.today{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 10px;border-radius:999px;
+  background:rgba(255,255,255,.66);
+  border:1px dashed var(--pink);
+  font-size:12.5px;color:var(--pink-ink);font-weight:600;
+  white-space:nowrap;
+}
+.today b{font-size:15px}
+.bar{
+  position:relative;height:15px;margin-top:9px;border-radius:999px;
+  background:rgba(255,255,255,.7);
+  border:1px solid var(--line);
+  overflow:hidden;
+}
+.bar i{
+  display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,var(--lav),var(--pink),var(--peach));
+  transition:width .45s cubic-bezier(.22,.7,.3,1);
+  box-shadow:inset 0 -2px 0 rgba(255,255,255,.35);
+}
+.prog-cap{margin-top:7px;font-size:12px;color:var(--ink-2);letter-spacing:.01em}
+
+/* ---------------- 탭 ---------------- */
+.tabs{
+  position:sticky;top:0;z-index:30;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
+  margin:14px 0 0;padding:5px;
+  background:rgba(255,249,242,.93);
+  border:1.5px solid var(--line);
+  border-radius:19px;
+  box-shadow:0 8px 20px -18px rgba(100,75,120,.55);
+  backdrop-filter:blur(10px);
+}
+.tab{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  min-height:44px;padding:8px 4px;
+  border:0;border-radius:14px;background:transparent;
+  color:var(--ink-2);font-weight:700;font-size:13.5px;
+  transition:background .2s,color .2s,transform .2s;
+  min-width:0;
+}
+.tab .n{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:21px;height:21px;border-radius:50%;
+  background:var(--line-2);color:var(--ink-2);
+  font-family:"Jua","Pretendard",sans-serif;font-size:12px;line-height:1;
+  flex:0 0 auto;
+}
+.tab .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab.active{
+  background:linear-gradient(135deg,var(--lav-soft),var(--pink-soft));
+  color:var(--lav-ink);
+  box-shadow:inset 0 0 0 1px rgba(205,187,242,.7);
+}
+.tab.active .n{background:var(--lav-ink);color:#fff}
+.tab .badge{
+  min-width:19px;height:19px;padding:0 5px;border-radius:999px;
+  background:var(--bad);color:#fff;font-size:11px;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+
+/* ---------------- 공통 패널 ---------------- */
+.view{margin-top:14px;animation:fadein .28s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.panel{
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:var(--r);
+  padding:15px;
+  box-shadow:var(--shadow);
+  min-width:0;
+}
+.seg{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+  padding:4px;border-radius:15px;background:var(--card-2);
+  border:1px solid var(--line-2);
+}
+.seg button{
+  border:0;background:transparent;border-radius:11px;
+  min-height:38px;padding:6px 4px;
+  color:var(--ink-2);font-weight:700;font-size:13px;
+  transition:background .2s,color .2s;
+}
+.seg button.on{
+  background:var(--card);color:var(--lav-ink);
+  box-shadow:0 2px 7px rgba(120,95,70,.10), inset 0 0 0 1px var(--lav);
+}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chips.subchips{margin-top:8px}
+.chip{
+  border:1.2px solid var(--line);
+  background:var(--card-2);
+  color:var(--ink-2);
+  border-radius:999px;
+  min-height:33px;padding:4px 11px;
+  font-size:12.5px;font-weight:600;
+  display:inline-flex;align-items:center;gap:5px;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.chip b{font-size:11px;font-weight:700;color:var(--ink-3)}
+.chip.on{
+  background:var(--lav-ink);border-color:var(--lav-ink);color:#fff;
+}
+.chip.on b{color:rgba(255,255,255,.7)}
+.chip.lv.on{background:var(--peach-ink);border-color:var(--peach-ink)}
+.listmeta{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:13px;font-size:12.5px;color:var(--ink-2);
+}
+.listmeta b{color:var(--ink)}
+.ghost{
+  border:1.2px dashed var(--lav);background:transparent;color:var(--lav-ink);
+  border-radius:999px;min-height:33px;padding:4px 11px;
+  font-size:12px;font-weight:700;white-space:nowrap;
+}
+.ghost.on{background:var(--lav-soft);border-style:solid}
+
+/* ---------------- 카드 ---------------- */
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;margin-top:12px}
+.card{
+  --u:var(--lav);--u-soft:var(--lav-soft);--u-ink:var(--lav-ink);
+  position:relative;
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:22px;
+  padding:15px 15px 13px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  min-width:0;
+  transition:box-shadow .2s,border-color .2s,background .2s;
+}
+.card::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:5px;
+  background:linear-gradient(90deg,var(--u),var(--u-soft));
+  opacity:.9;
+}
+.card::after{
+  content:"✿";
+  z-index:0;
+  position:absolute;right:13px;bottom:9px;
+  font-size:19px;color:var(--u);opacity:.22;
+  pointer-events:none;
+}
+.card.done{
+  border-color:var(--u);
+  background:linear-gradient(180deg,var(--u-soft),var(--card) 78%);
+}
+.card.done::before{background:linear-gradient(90deg,var(--u-ink),var(--u))}
+.card-top{position:relative;z-index:1;display:flex;align-items:flex-start;gap:9px;min-width:0}
+.idx{
+  flex:0 0 auto;
+  font-family:"Barlow Condensed","Pretendard",sans-serif;
+  font-size:19px;line-height:1;font-weight:600;
+  color:var(--u-ink);opacity:.72;
+  padding-top:3px;letter-spacing:.02em;
+}
+.card-title{flex:1 1 auto;min-width:0}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:3px}
+.tag{
+  display:inline-flex;align-items:center;
+  padding:2px 8px;border-radius:999px;
+  font-size:10.5px;font-weight:700;letter-spacing:.01em;
+  background:var(--card-2);color:var(--ink-2);
+  border:1px solid var(--line-2);
+  white-space:nowrap;
+}
+.tag.unit{background:var(--u-soft);color:var(--u-ink);border-color:transparent}
+.tag.lv-base{background:var(--mint-soft);color:var(--mint-ink);border-color:transparent}
+.tag.lv-mid{background:var(--lav-soft);color:var(--lav-ink);border-color:transparent}
+.tag.lv-deep{background:var(--peach-soft);color:var(--peach-ink);border-color:transparent}
+.tag.wrongtag{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.card h3{
+  font-family:"Jua","Pretendard",sans-serif;
+  font-weight:400;font-size:19.5px;line-height:1.3;
+  color:var(--ink);letter-spacing:-.005em;
+  word-break:keep-all;
+}
+.stamp{
+  flex:0 0 auto;
+  border:1.4px dashed var(--u-ink);
+  background:rgba(255,255,255,.45);
+  color:var(--u-ink);
+  border-radius:999px;
+  min-height:36px;padding:5px 10px;
+  font-size:11.5px;font-weight:800;
+  transition:transform .2s,background .2s,color .2s;
+  white-space:nowrap;
+}
+.stamp.on{
+  background:var(--u-ink);color:#fff;border-style:solid;
+  transform:rotate(-2deg);
+  box-shadow:0 3px 8px -5px rgba(0,0,0,.5);
+}
+.stamp.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.82) rotate(-2deg)}60%{transform:scale(1.1) rotate(-3deg)}100%{transform:scale(1) rotate(-2deg)}}
+
+.formula{
+  position:relative;
+  z-index:1;
+  margin-top:10px;
+  padding:11px 12px 10px;
+  border-radius:14px;
+  background:var(--u-soft);
+  border:1px dashed var(--u);
+  overflow:hidden;
+  min-width:0;
+}
+.formula::before{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg, transparent 0 24px, rgba(255,255,255,.5) 24px 25px);
+  opacity:.65;pointer-events:none;
+}
+.f-label{
+  position:relative;
+  display:inline-block;
+  font-family:"Gaegu","Pretendard",cursive;
+  font-size:13px;font-weight:700;
+  color:var(--u-ink);opacity:.85;
+  margin-bottom:1px;
+}
+.fbody{
+  position:relative;
+  font-size:17px;line-height:1.75;font-weight:600;
+  color:var(--ink);
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+.fbody sup{font-size:.66em;line-height:0}
+.fbody sub{font-size:.66em;line-height:0}
+.frac{
+  display:inline-flex;flex-direction:column;vertical-align:middle;
+  text-align:center;line-height:1.18;margin:0 .18em;
+  font-size:.94em;
+}
+.frac .fn{border-bottom:1.6px solid currentColor;padding:0 .2em}
+.frac .fd{padding:0 .2em}
+.peek{display:none;position:relative;font-size:11.5px;color:var(--u-ink);opacity:.85;margin-top:2px}
+.cards.conceal .formula{cursor:pointer}
+.cards.conceal .formula .fbody{filter:blur(7px);opacity:.45;user-select:none}
+.cards.conceal .formula .peek{display:block}
+.cards.conceal .formula.revealed .fbody{filter:none;opacity:1;user-select:auto}
+.cards.conceal .formula.revealed .peek{display:none}
+
+.detail-toggle{
+  position:relative;z-index:1;
+  display:block;width:100%;
+  margin-top:10px;padding:8px 4px;
+  border:0;border-radius:10px;
+  background:transparent;color:var(--u-ink);
+  font-size:12.5px;font-weight:700;text-align:left;
+}
+.detail-toggle:hover{background:var(--u-soft)}
+.detail-wrap{position:relative;z-index:1;margin-top:2px}
+.detail{
+  border-top:1px dashed var(--line);
+  margin-top:6px;padding-top:10px;
+}
+.detail h4{
+  font-family:"Gaegu","Pretendard",cursive;
+  font-size:17px;line-height:1.3;font-weight:700;
+  color:var(--u-ink);
+  margin-bottom:3px;
+}
+.principle p{font-size:13.5px;color:var(--ink);line-height:1.72}
+.example{margin-top:12px;padding:11px 12px;border-radius:14px;background:var(--card-2);border:1px solid var(--line-2)}
+.ex-problem{font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.steps{list-style:none;counter-reset:step}
+.steps li{
+  counter-increment:step;
+  position:relative;
+  padding-left:25px;
+  font-size:13.5px;line-height:1.65;
+  color:var(--ink);
+  margin:3px 0;
+  overflow-wrap:anywhere;
+}
+.steps li::before{
+  content:counter(step);
+  position:absolute;left:0;top:2px;
+  width:18px;height:18px;border-radius:50%;
+  background:var(--u-soft);color:var(--u-ink);
+  border:1px solid var(--u);
+  font-size:10.5px;font-weight:800;line-height:16px;text-align:center;
+}
+.ex-answer{
+  margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);
+  font-size:14px;font-weight:700;color:var(--u-ink);
+  overflow-wrap:anywhere;
+}
+.ex-answer span{
+  display:inline-block;padding:1px 7px;margin-right:5px;border-radius:999px;
+  background:var(--u);color:#fff;font-size:10.5px;letter-spacing:.04em;
+}
+.footnote{margin:16px 4px 0;text-align:center;font-size:11.5px;color:var(--ink-3);line-height:1.7}
+
+/* ---------------- 퀴즈 ---------------- */
+.quizhome h2,.notehead h2{
+  font-family:"Jua","Pretendard",sans-serif;
+  font-weight:400;font-size:23px;color:var(--ink);
+}
+.quizhome .desc{font-size:13px;color:var(--ink-2);margin-top:4px;line-height:1.7}
+.nudge{
+  margin-top:12px;padding:11px 12px;border-radius:14px;
+  background:var(--peach-soft);border:1px dashed var(--peach);
+}
+.nudge p{font-size:12.5px;line-height:1.65;color:var(--peach-ink);margin-bottom:8px}
+.nudge .btn{min-height:40px;font-size:12.5px;width:100%}
+.modes{display:grid;grid-template-columns:1fr;gap:9px;margin-top:14px}
+.modebtn{
+  display:flex;align-items:center;gap:11px;
+  width:100%;padding:12px 13px;
+  border:1.5px solid var(--line);border-radius:16px;
+  background:var(--card-2);text-align:left;
+  transition:transform .15s,box-shadow .15s,border-color .15s;
+}
+.modebtn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.modebtn .modeic{
+  flex:0 0 42px;width:42px;height:42px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--lav-soft);color:var(--lav-ink);
+  font-family:"Jua","Pretendard",sans-serif;font-size:18px;
+}
+.modebtn:nth-child(2) .modeic{background:var(--peach-soft);color:var(--peach-ink)}
+.modebtn:nth-child(3) .modeic{background:var(--mint-soft);color:var(--mint-ink)}
+.modebtn b{display:block;font-size:14.5px;color:var(--ink)}
+.modebtn small{display:block;font-size:11.5px;color:var(--ink-2);margin-top:1px}
+.unitpick{margin-top:16px}
+.unitpick h3,.wrongpick h3{
+  font-size:12px;font-weight:800;letter-spacing:.05em;
+  color:var(--ink-3);text-transform:uppercase;
+  margin-bottom:8px;
+}
+.ugrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ubtn{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:9px 10px;min-height:42px;
+  border:1.2px solid var(--line);border-radius:12px;
+  background:var(--card);text-align:left;
+  font-size:12px;font-weight:700;color:var(--ink);
+  min-width:0;
+}
+.ubtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ubtn b{font-size:10.5px;color:var(--ink-3);font-weight:700;flex:0 0 auto}
+.ubtn:hover{border-color:var(--lav);background:var(--lav-soft)}
+.wrongpick{margin-top:16px;padding:12px;border-radius:15px;background:var(--bad-soft);border:1px dashed var(--pink)}
+.wrongpick p{font-size:12.5px;color:var(--pink-ink);margin-bottom:8px}
+.wrongpick h3{color:var(--pink-ink)}
+
+.qpanel{padding:16px 15px}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.qcount{font-family:"Barlow Condensed","Pretendard",sans-serif;font-size:15px;font-weight:600;letter-spacing:.06em;color:var(--ink-2)}
+.qtype{
+  font-size:10.5px;font-weight:800;letter-spacing:.04em;
+  padding:3px 9px;border-radius:999px;
+  background:var(--lav-soft);color:var(--lav-ink);
+}
+.qbar{height:7px;border-radius:999px;background:var(--line-2);margin-top:9px;overflow:hidden}
+.qbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--lav),var(--pink));transition:width .3s}
+.qmeta{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.qtext{
+  margin-top:9px;
+  font-size:17.5px;line-height:1.6;font-weight:700;color:var(--ink);
+  word-break:keep-all;overflow-wrap:anywhere;
+}
+.qtext sup,.qtext sub{font-size:.66em;line-height:0}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opt{
+  display:flex;align-items:center;gap:10px;
+  width:100%;padding:11px 12px;min-height:50px;
+  border:1.4px solid var(--line);border-radius:14px;
+  background:var(--card);text-align:left;
+  font-size:14px;line-height:1.5;color:var(--ink);
+  transition:border-color .15s,background .15s,transform .15s;
+}
+.opt:hover:not(:disabled){border-color:var(--lav);background:var(--lav-soft);transform:translateY(-1px)}
+.opt .key{
+  flex:0 0 25px;width:25px;height:25px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--card-2);border:1px solid var(--line);
+  font-family:"Barlow Condensed","Pretendard",sans-serif;
+  font-size:13px;font-weight:700;color:var(--ink-2);
+}
+.opt .otxt{min-width:0;overflow-wrap:anywhere}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.correct .key{background:var(--good);border-color:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .key{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+
+.blankbox{margin-top:14px}
+.blankbox label{display:block;font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
+.answer-input{
+  width:100%;min-height:52px;padding:11px 13px;
+  border:1.6px solid var(--line);border-radius:14px;
+  background:var(--card);
+  font-family:inherit;font-size:16px;color:var(--ink);
+  transition:border-color .15s,box-shadow .15s;
+}
+.answer-input:focus{outline:none;border-color:var(--lav-ink);box-shadow:0 0 0 3px var(--lav-soft)}
+.answer-input:disabled{background:var(--card-2);color:var(--ink-2)}
+.blank-actions{display:flex;gap:8px;margin-top:9px}
+.blank-actions .btn{flex:1}
+.blank-hint{font-size:11px;color:var(--ink-3);margin-top:6px}
+
+.explain{
+  margin-top:14px;padding:13px;
+  border-radius:15px;border:1.4px solid var(--good);
+  background:var(--good-soft);
+  animation:fadein .25s ease;
+}
+.explain.bad{border-color:var(--bad);background:var(--bad-soft)}
+.verdict{font-size:14px;font-weight:800;color:var(--good);margin-bottom:5px}
+.explain.bad .verdict{color:var(--bad)}
+.correct-answer{
+  margin:4px 0 7px;padding:8px 10px;border-radius:10px;
+  background:rgba(255,255,255,.6);
+  font-size:14.5px;font-weight:700;color:var(--ink);
+  overflow-wrap:anywhere;
+}
+.correct-answer sup,.correct-answer sub{font-size:.66em;line-height:0}
+.explain p{font-size:12.8px;line-height:1.7;color:var(--ink)}
+.explain .enote{font-size:11px;color:var(--ink-2);margin-top:7px}
+.actions{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.btn{
+  border:0;border-radius:13px;
+  min-height:46px;padding:10px 16px;
+  background:linear-gradient(135deg,var(--lav-ink),#8A72C4);
+  color:#fff;font-size:14px;font-weight:800;
+  box-shadow:0 8px 16px -12px rgba(90,65,140,.8);
+  transition:transform .15s,box-shadow .15s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.alt{background:var(--card-2);color:var(--ink);box-shadow:none;border:1.4px solid var(--line)}
+.btn.soft{background:var(--lav-soft);color:var(--lav-ink);box-shadow:none;border:1.2px solid var(--lav)}
+.btn:disabled{opacity:.55;transform:none;cursor:default}
+
+.score-wrap{text-align:center;padding:10px 0 4px}
+.score-ring{
+  width:118px;height:118px;margin:2px auto 10px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(circle at 50% 38%, #fff 0 38%, transparent 39%),
+    conic-gradient(var(--lav) 0 70%, var(--pink) 70% 100%);
+  border:4px solid var(--card);
+  box-shadow:0 0 0 2px var(--lav-soft), var(--shadow);
+  font-family:"Jua","Pretendard",sans-serif;
+  font-size:26px;color:var(--lav-ink);
+}
+.score-cap{font-family:"Gaegu","Pretendard",cursive;font-size:20px;color:var(--ink)}
+.score-sub{font-size:11.5px;color:var(--ink-2);margin-top:3px}
+.wrongbox{
+  margin-top:14px;padding:12px;border-radius:15px;
+  background:var(--card-2);border:1px solid var(--line);
+}
+.wrongbox h4{font-size:12px;color:var(--ink-3);margin-bottom:6px;letter-spacing:.04em}
+.wrow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12.5px;border-bottom:1px dashed var(--line-2)}
+.wrow:last-child{border-bottom:0}
+.wrow .w{font-weight:700;color:var(--ink);min-width:0}
+.wrow .t{margin-left:auto;color:var(--bad);font-weight:700;font-size:11.5px;white-space:nowrap}
+
+/* ---------------- 오답노트 ---------------- */
+.notehead{display:flex;align-items:center;gap:8px}
+.notehead h2{flex:1}
+.notehead .cnt{
+  min-width:27px;height:27px;padding:0 8px;border-radius:999px;
+  background:var(--bad-soft);color:var(--bad);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;
+}
+.hint{font-size:12.5px;color:var(--ink-2);margin-top:4px}
+.notelist{display:grid;gap:12px;margin-top:13px}
+.note-card{
+  --u:var(--lav);--u-soft:var(--lav-soft);--u-ink:var(--lav-ink);
+  background:var(--card);border:1.5px solid var(--line);
+  border-radius:20px;padding:14px;box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.note-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--u)}
+.note-top{display:flex;align-items:center;gap:7px;margin-bottom:4px}
+.wnum{margin-left:auto;font-size:11px;font-weight:800;color:var(--bad);background:var(--bad-soft);padding:2px 8px;border-radius:999px}
+.note-card h3{font-family:"Jua","Pretendard",sans-serif;font-weight:400;font-size:19px;margin-bottom:2px}
+.note-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+.note-actions .btn{min-height:44px;font-size:12.5px;padding:8px 8px}
+
+.empty{text-align:center;padding:26px 12px 20px}
+.empty .big{
+  width:64px;height:64px;margin:0 auto 10px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--mint-soft);color:var(--mint-ink);
+  font-family:"Jua","Pretendard",sans-serif;font-size:30px;
+  border:1.5px dashed var(--mint);
+}
+.empty h3{font-family:"Jua","Pretendard",sans-serif;font-weight:400;font-size:19px;margin-bottom:4px}
+.empty p{font-size:12.5px;color:var(--ink-2);line-height:1.7}
+.empty .actions{max-width:320px;margin:15px auto 0}
+
+/* ---------------- 토스트 ---------------- */
+#toast{
+  position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));
+  transform:translate(-50%,20px);
+  z-index:80;
+  max-width:calc(100vw - 32px);
+  padding:10px 16px;border-radius:999px;
+  background:rgba(74,66,85,.94);color:#fff;
+  font-size:12.5px;font-weight:600;text-align:center;
+  opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .2s;
+  box-shadow:0 10px 24px -14px rgba(0,0,0,.6);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------------- 단원 색 ---------------- */
+.u1{--u:#CDBBF2;--u-soft:#F1EAFE;--u-ink:#6B54A8}
+.u2{--u:#F8C3A5;--u-soft:#FFEBDD;--u-ink:#B5643E}
+.u3{--u:#A9DCC6;--u-soft:#E7F8F0;--u-ink:#3D8269}
+.u4{--u:#F4B9CE;--u-soft:#FFE8F0;--u-ink:#A84E6F}
+.u5{--u:#AFD8EC;--u-soft:#E8F6FC;--u-ink:#3E7C9B}
+.u6{--u:#EFD88F;--u-soft:#FFF6D9;--u-ink:#8A6D14}
+.u7{--u:#C9B3E6;--u-soft:#F3ECFC;--u-ink:#74519B}
+.u8{--u:#F3B5AC;--u-soft:#FFE9E5;--u-ink:#A95548}
+.u9{--u:#A8DCD8;--u-soft:#E6F7F5;--u-ink:#377C77}
+
+/* ---------------- 넓은 화면 ---------------- */
+@media (max-width:370px){
+  .tab{font-size:12px;gap:3px;padding:8px 2px}
+  .tab .n{width:18px;height:18px;font-size:10.5px}
+  .prog-num b{font-size:31px}
+  .today{font-size:11.5px;padding:4px 8px}
+}
+
+@media (min-width:760px){
+  .app{padding-left:22px;padding-right:22px}
+  .masthead{padding:28px 26px 24px}
+  .cards{grid-template-columns:1fr 1fr}
+  .modes{grid-template-columns:1fr 1fr 1fr}
+  .ugrid{grid-template-columns:repeat(3,1fr)}
+  .actions{flex-direction:row;flex-wrap:wrap}
+  .actions .btn{flex:1 1 160px}
+  .qtext{font-size:19px}
+  .opts{grid-template-columns:1fr 1fr}
+}
+@media (min-width:980px){
+  .masthead-top{gap:20px}
+  .doodle{flex-basis:110px}
+  .doodle svg{width:110px;height:110px}
+  h1{font-size:40px}
+  .prog-top{max-width:640px}
+}
+
+/* ---------------- 다크 모드 ---------------- */
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#17141D;
+    --paper-2:#1C1823;
+    --card:#211D29;
+    --card-2:#282331;
+    --ink:#F2EDF8;
+    --ink-2:#B2A9BF;
+    --ink-3:#7F758C;
+    --line:#383143;
+    --line-2:#2E2838;
+    --lav:#8E77CE;
+    --lav-soft:#2E2642;
+    --lav-ink:#C3B0F5;
+    --peach:#C98F6B;
+    --peach-soft:#3A2A22;
+    --peach-ink:#F2B995;
+    --mint:#4E9A7E;
+    --mint-soft:#1D3029;
+    --mint-ink:#9CE0C5;
+    --pink:#C77E97;
+    --pink-soft:#382430;
+    --pink-ink:#F2AFC7;
+    --good:#6BC9A2;
+    --good-soft:#1C332A;
+    --bad:#E58BA0;
+    --bad-soft:#3A222B;
+    --shadow:0 2px 4px rgba(0,0,0,.3), 0 16px 30px -24px rgba(0,0,0,.8);
+    --shadow-lift:0 4px 8px rgba(0,0,0,.3), 0 22px 38px -26px rgba(0,0,0,.9);
+  }
+  body{
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(180,160,210,.10) 1px, transparent 0),
+      radial-gradient(circle at 8% -8%, #241E33, transparent 42%),
+      radial-gradient(circle at 98% 4%, #2B211C, transparent 38%),
+      radial-gradient(circle at 50% 110%, #182A24, transparent 46%);
+  }
+  .masthead{
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.035), transparent 45%),
+      linear-gradient(140deg, var(--card) 0%, #271F37 52%, #30221C 100%);
+  }
+  .masthead::after{opacity:.25}
+  h1{text-shadow:none}
+  .tabs{background:rgba(23,20,29,.9)}
+  .chip.on{color:#17141D}
+  .seg button.on{background:var(--card-2);color:var(--lav-ink)}
+  .stamp{background:rgba(255,255,255,.04)}
+  .opt .key{background:var(--card-2)}
+  .score-ring{background:radial-gradient(circle at 50% 38%, var(--card) 0 38%, transparent 39%), conic-gradient(var(--lav) 0 70%, var(--pink) 70% 100%)}
+  .today{background:rgba(255,255,255,.06)}
+  .bar{background:rgba(255,255,255,.08)}
+  .formula::before{opacity:.12}
+  .doodle svg circle[fill="#F1EAFE"]{fill:#2E2642}
+  .doodle svg circle[fill="#FFE8F0"]{fill:#382430}
+  .doodle svg circle[fill="#E7F8F0"]{fill:#1D3029}
+  .doodle svg path[fill="#FFFDF8"]{fill:#211D29}
+  .doodle svg path[stroke="#6B54A8"]{stroke:#C3B0F5}
+  .doodle svg path[stroke="#CDBBF2"]{stroke:#8E77CE}
+  .doodle svg path[fill="#F4B9CE"]{fill:#C77E97}
+  .doodle svg path[stroke="#A84E6F"]{stroke:#F2AFC7}
+  .doodle svg path[fill="#EFD88F"]{fill:#B39A45}
+  .doodle svg path[fill="#A9DCC6"]{fill:#4E9A7E}
+  .btn{color:#17141D;background:linear-gradient(135deg,#C3B0F5,#9C86D8)}
+  .btn.alt{color:var(--ink);background:var(--card-2)}
+  .btn.soft{color:var(--lav-ink);background:var(--lav-soft)}
+  .stamp.on{color:#17141D}
+  .tab.active .n{color:#17141D}
+  .ex-answer span{color:#17141D}
+  .correct-answer{background:rgba(0,0,0,.18)}
+  .u1{--u:#8E77CE;--u-soft:#2E2642;--u-ink:#C3B0F5}
+  .u2{--u:#C98F6B;--u-soft:#3A2A22;--u-ink:#F2B995}
+  .u3{--u:#4E9A7E;--u-soft:#1D3029;--u-ink:#9CE0C5}
+  .u4{--u:#C77E97;--u-soft:#382430;--u-ink:#F2AFC7}
+  .u5{--u:#5F94B2;--u-soft:#1C2C36;--u-ink:#A8D4EC}
+  .u6{--u:#B39A45;--u-soft:#332C17;--u-ink:#EBD98F}
+  .u7{--u:#9B7CC4;--u-soft:#2C2340;--u-ink:#D5BEEC}
+  .u8{--u:#C08073;--u-soft:#392521;--u-ink:#F0B5A9}
+  .u9{--u:#5F9B96;--u-soft:#1B2F2D;--u-ink:#A7DDD8}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+
+</style>
+
+<style>
+/* ── 홈으로 가는 작은 버튼 (통합) ── */
+.sh-home{display:inline-flex;align-items:center;gap:2px;padding:5px 11px 5px 8px;border-radius:999px;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:-.01em;line-height:1.15;white-space:nowrap;text-decoration:none;color:var(--ink-2,#7a6470);background:rgba(255,255,255,.70);border:1px solid rgba(150,120,135,.24);-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .2s ease}
+.sh-home:active{transform:scale(.95)}
+.sh-home .sh-home-ar{font-size:14px;line-height:1;margin-top:-1.5px;opacity:.75}
+.sh-home-row{display:flex;margin:0 0 9px}
+.sh-home-bar{display:flex;justify-content:flex-start;max-width:720px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 16px 0}
+html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18);color:#E9DAE5}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .sh-home{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18);color:#E9DAE5}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="masthead">
+    <span class="tape" aria-hidden="true"></span>
+    <span class="tape tape-b" aria-hidden="true"></span>
+    <span class="tape tape-c" aria-hidden="true"></span>
+    <div class="masthead-top">
+      <div class="masthead-copy">
+        <div class="sh-home-row"><a class="sh-home" href="index.html" aria-label="스터디 메이트 홈으로"><span class="sh-home-ar" aria-hidden="true">‹</span>홈으로</a></div>
+        <p class="eyebrow">Sihyun’s Math Note · 중3 → 예비 고1</p>
+        <h1>시현이 수학 공식 노트</h1>
+        <p class="sub">공식 <b id="subTotal">54</b>개 · 읽고 → 풀고 → 다시 보기</p>
+      </div>
+      <div class="doodle" aria-hidden="true">
+        <svg viewBox="0 0 110 110" fill="none" role="img" aria-label="공책과 연필 그림">
+          <circle cx="55" cy="55" r="48" fill="#F1EAFE"/>
+          <circle cx="86" cy="26" r="10" fill="#FFE8F0"/>
+          <circle cx="22" cy="82" r="8" fill="#E7F8F0"/>
+          <path d="M30 38c0-4 3-7 7-7h30c4 0 7 3 7 7v38c0 4-3 7-7 7H37c-4 0-7-3-7-7V38z" fill="#FFFDF8" stroke="#6B54A8" stroke-width="2"/>
+          <path d="M39 38v38" stroke="#CDBBF2" stroke-width="2"/>
+          <path d="M47 46h20M47 54h20M47 62h13" stroke="#CDBBF2" stroke-width="2" stroke-linecap="round"/>
+          <path d="M74 24l10 10-27 27-11 3 3-11 25-29z" fill="#F4B9CE" stroke="#A84E6F" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M71 30l9 9" stroke="#FFF8EE" stroke-width="2"/>
+          <path d="M18 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z" fill="#EFD88F"/>
+          <path d="M92 70l1.6 4.2L98 76l-4.4 1.8L92 82l-1.6-4.2L86 76l4.4-1.8L92 70z" fill="#A9DCC6"/>
+        </svg>
+      </div>
+    </div>
+    <div class="prog">
+      <div class="prog-top">
+        <div class="prog-num"><b id="knownCount">0</b><span id="totalCount">/ 54</span><small>익힌 공식</small></div>
+        <div class="today"><span aria-hidden="true">✿</span> 오늘 <b id="todayCount">0</b>개</div>
+      </div>
+      <div class="bar" id="progBar" role="progressbar" aria-label="전체 학습 진도" aria-valuemin="0" aria-valuemax="54" aria-valuenow="0">
+        <i id="progFill"></i>
+      </div>
+      <p class="prog-cap" id="progCap">중3 0/30 · 예비 고1 0/24</p>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="학습 단계">
+    <button type="button" class="tab active" role="tab" aria-selected="true" data-view="study"><span class="n">1</span><span class="t">공식 익히기</span></button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-view="quiz"><span class="n">2</span><span class="t">확인 퀴즈</span></button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-view="note"><span class="n">3</span><span class="t">오답노트</span> <span class="badge" id="noteBadge" hidden>0</span></button>
+  </nav>
+
+  <main>
+    <section class="view" id="view-study" role="tabpanel" aria-label="공식 익히기">
+      <div class="panel">
+        <div class="seg" role="group" aria-label="과정 선택">
+          <button type="button" class="on" data-group="전체" aria-pressed="true">전체</button>
+          <button type="button" data-group="중3" aria-pressed="false">중3 마무리</button>
+          <button type="button" data-group="예비 고1" aria-pressed="false">예비 고1</button>
+        </div>
+        <div class="chips" id="unitChips" aria-label="단원 필터"></div>
+        <div class="chips subchips" id="levelChips" aria-label="난이도 필터"></div>
+        <div class="listmeta">
+          <span id="listMeta">54개</span>
+          <button type="button" class="ghost" id="concealBtn" aria-pressed="false">공식 가리기</button>
+        </div>
+      </div>
+      <div class="cards" id="cardList"></div>
+      <p class="footnote">공식 → 원리 → 예제 순서로 읽고 ‘익혔어요’를 눌러 보세요.<br>카드의 공식을 누르면 가린 공식을 다시 볼 수 있어요.</p>
+    </section>
+
+    <section class="view" id="view-quiz" role="tabpanel" aria-label="확인 퀴즈" hidden></section>
+    <section class="view" id="view-note" role="tabpanel" aria-label="오답노트" hidden></section>
+  </main>
+
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+window.__MATH__ = [{"id":"m01","unitId":"u1","level":"기초","title":"합의 제곱","formula":"(a+b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup>","principle":"(a+b)<sup>2</sup>은 (a+b)(a+b)를 뜻해요. 네 번 곱해서 나온 항을 모두 더하면 a<sup>2</sup>, ab, ab, b<sup>2</sup>이에요. 가운데 ab가 두 번 나오니까 2ab로 묶이는 거예요.","example":{"problem":"(x+3)<sup>2</sup>을 전개하세요.","steps":["(x+3)<sup>2</sup> = x<sup>2</sup> + 2·x·3 + 3<sup>2</sup>","= x<sup>2</sup> + 6x + 9"],"answer":"x<sup>2</sup> + 6x + 9"},"quiz":{"type":"choice","q":"(2x+5)<sup>2</sup>을 전개한 것은?","options":["4x<sup>2</sup>+20x+25","4x<sup>2</sup>+10x+25","2x<sup>2</sup>+20x+25","4x<sup>2</sup>+25"],"answer":0,"explanation":"(2x)<sup>2</sup>=4x<sup>2</sup>, 2·2x·5=20x, 5<sup>2</sup>=25예요. 그래서 4x<sup>2</sup>+20x+25가 됩니다."},"unit":"곱셈공식·인수분해","unitShort":"곱셈공식","group":"중3","no":1},{"id":"m02","unitId":"u1","level":"기초","title":"차의 제곱","formula":"(a−b)<sup>2</sup> = a<sup>2</sup> − 2ab + b<sup>2</sup>","principle":"합의 제곱에서 가운데 부호만 바뀐 공식이에요. (a−b)(a−b)를 전개하면 ab가 두 번 나오는데, 둘 다 빼야 하므로 −2ab가 돼요.","example":{"problem":"(3x−2)<sup>2</sup>을 전개하세요.","steps":["(3x)<sup>2</sup> − 2·3x·2 + 2<sup>2</sup>","= 9x<sup>2</sup> − 12x + 4"],"answer":"9x<sup>2</sup> − 12x + 4"},"quiz":{"type":"choice","q":"(x−4)<sup>2</sup>을 전개한 것은?","options":["x<sup>2</sup>−8x+16","x<sup>2</sup>+8x+16","x<sup>2</sup>−16","x<sup>2</sup>−4x+16"],"answer":0,"explanation":"x<sup>2</sup>−2·x·4+4<sup>2</sup> = x<sup>2</sup>−8x+16이에요. 가운데 항의 부호를 놓치지 마세요."},"unit":"곱셈공식·인수분해","unitShort":"곱셈공식","group":"중3","no":2},{"id":"m03","unitId":"u1","level":"기초","title":"합과 차의 곱","formula":"(a+b)(a−b) = a<sup>2</sup> − b<sup>2</sup>","principle":"같은 두 수를 하나는 더하고 하나는 빼서 곱하면, 가운데 항 +ab와 −ab가 서로 지워져요. 그래서 제곱의 차만 남습니다.","example":{"problem":"(x+7)(x−7)을 전개하세요.","steps":["(x+7)(x−7) = x<sup>2</sup> − 7<sup>2</sup>","= x<sup>2</sup> − 49"],"answer":"x<sup>2</sup> − 49"},"quiz":{"type":"choice","q":"(2a+3b)(2a−3b)를 전개한 것은?","options":["4a<sup>2</sup>−9b<sup>2</sup>","4a<sup>2</sup>+9b<sup>2</sup>","4a<sup>2</sup>−6ab−9b<sup>2</sup>","2a<sup>2</sup>−3b<sup>2</sup>"],"answer":0,"explanation":"(2a)<sup>2</sup>−(3b)<sup>2</sup> = 4a<sup>2</sup>−9b<sup>2</sup>이에요. 앞과 뒤를 각각 제곱해서 빼면 됩니다."},"unit":"곱셈공식·인수분해","unitShort":"곱셈공식","group":"중3","no":3},{"id":"m04","unitId":"u1","level":"표준","title":"합과 곱으로 인수분해","formula":"x<sup>2</sup> + (a+b)x + ab = (x+a)(x+b)","principle":"상수항의 곱이 ab, 일차항의 계수가 a+b인 두 수를 찾으면 돼요. 두 수의 합이 가운데 계수, 곱이 맨 뒤 상수인지 확인하세요.","example":{"problem":"x<sup>2</sup>+5x+6을 인수분해하세요.","steps":["합이 5, 곱이 6인 두 수: 2와 3","(x+2)(x+3)"],"answer":"(x+2)(x+3)"},"quiz":{"type":"choice","q":"x<sup>2</sup>−7x+12를 인수분해한 것은?","options":["(x−3)(x−4)","(x+3)(x+4)","(x−2)(x−6)","(x−1)(x−12)"],"answer":0,"explanation":"합이 −7, 곱이 12인 두 수는 −3과 −4예요. 그래서 (x−3)(x−4)가 됩니다."},"unit":"곱셈공식·인수분해","unitShort":"곱셈공식","group":"중3","no":4},{"id":"m05","unitId":"u1","level":"표준","title":"인수분해 순서","formula":"공통인수로 묶기 → 곱셈공식 적용","principle":"인수분해는 ① 모든 항의 공통인수를 먼저 묶고 ② 남은 식이 곱셈공식 꼴인지 확인해요. 공통인수를 나중에 묶으면 끝까지 인수분해되지 않아요.","example":{"problem":"3x<sup>2</sup>−12x+12를 인수분해하세요.","steps":["공통인수 3으로 묶기: 3(x<sup>2</sup>−4x+4)","괄호 안이 완전제곱식: 3(x−2)<sup>2</sup>"],"answer":"3(x−2)<sup>2</sup>"},"quiz":{"type":"blank","q":"2x<sup>2</sup>−8을 인수분해하세요.","answers":["2(x+2)(x-2)","2(x-2)(x+2)"],"displayAnswer":"2(x+2)(x−2)","explanation":"공통인수 2를 먼저 묶으면 2(x<sup>2</sup>−4)이고, 합차공식으로 2(x+2)(x−2)가 돼요."},"unit":"곱셈공식·인수분해","unitShort":"곱셈공식","group":"중3","no":5},{"id":"m06","unitId":"u1","level":"심화","title":"세 문자의 제곱","formula":"(a+b+c)<sup>2</sup> = a<sup>2</sup>+b<sup>2</sup>+c<sup>2</sup>+2ab+2bc+2ca","principle":"세 문자를 각각 제곱한 항과, 서로 다른 두 문자를 곱한 항이 두 번씩 나와요. 항이 모두 6개라는 점을 기억하세요.","example":{"problem":"(x+2y−1)<sup>2</sup>을 전개하세요.","steps":["x<sup>2</sup>+(2y)<sup>2</sup>+(−1)<sup>2</sup> = x<sup>2</sup>+4y<sup>2</sup>+1","2·x·2y=4xy, 2·2y·(−1)=−4y, 2·(−1)·x=−2x","x<sup>2</sup>+4y<sup>2</sup>+1+4xy−4y−2x"],"answer":"x<sup>2</sup>+4y<sup>2</sup>+1+4xy−4y−2x"},"quiz":{"type":"choice","q":"(x+y+2)<sup>2</sup>을 전개한 것은?","options":["x<sup>2</sup>+y<sup>2</sup>+4+2xy+4x+4y","x<sup>2</sup>+y<sup>2</sup>+4+xy+2x+2y","x<sup>2</sup>+y<sup>2</sup>+2+2xy+4x+4y","x<sup>2</sup>+y<sup>2</sup>+4+2xy+2x+2y"],"answer":0,"explanation":"2ab=2xy, 2bc=2·y·2=4y, 2ca=2·2·x=4x예요. 상수 2<sup>2</sup>=4까지 더하면 x<sup>2</sup>+y<sup>2</sup>+4+2xy+4x+4y가 됩니다."},"unit":"곱셈공식·인수분해","unitShort":"곱셈공식","group":"중3","no":6},{"id":"m07","unitId":"u2","level":"기초","title":"이차방정식의 뜻","formula":"ax<sup>2</sup> + bx + c = 0 (a ≠ 0)","principle":"좌변을 정리했을 때 x<sup>2</sup>항이 남아 있는 방정식이에요. 정리하면서 x<sup>2</sup>항이 사라지면 이차방정식이 아니라 일차방정식이 됩니다.","example":{"problem":"3x<sup>2</sup> = 5x−2를 ax<sup>2</sup>+bx+c=0 꼴로 정리하세요.","steps":["모든 항을 왼쪽으로 옮기기","3x<sup>2</sup>−5x+2 = 0"],"answer":"3x<sup>2</sup>−5x+2 = 0"},"quiz":{"type":"choice","q":"다음 중 이차방정식인 것은?","options":["x<sup>2</sup>−3x=0","2x−1=0","x<sup>3</sup>=8","x+1/x=2"],"answer":0,"explanation":"x<sup>2</sup>−3x=0은 x<sup>2</sup>항이 남아 있는 이차방정식이에요. 나머지는 각각 일차, 삼차, 분수방정식입니다."},"unit":"이차방정식","unitShort":"이차방정식","group":"중3","no":7},{"id":"m08","unitId":"u2","level":"기초","title":"인수분해로 풀기","formula":"AB = 0 ⇔ A = 0 또는 B = 0","principle":"두 식의 곱이 0이려면 둘 중 적어도 하나가 0이어야 해요. 그래서 좌변을 인수분해한 뒤 각 괄호를 0으로 놓고 풀어요.","example":{"problem":"x<sup>2</sup>−5x+6=0을 푸세요.","steps":["(x−2)(x−3)=0","x−2=0 또는 x−3=0","x=2 또는 x=3"],"answer":"x = 2 또는 x = 3"},"quiz":{"type":"choice","q":"x<sup>2</sup>+x−6=0의 해는?","options":["x=2 또는 x=−3","x=−2 또는 x=3","x=1 또는 x=−6","x=−1 또는 x=6"],"answer":0,"explanation":"x<sup>2</sup>+x−6=(x+3)(x−2)예요. x+3=0 또는 x−2=0이므로 x=−3 또는 x=2입니다."},"unit":"이차방정식","unitShort":"이차방정식","group":"중3","no":8},{"id":"m09","unitId":"u2","level":"표준","title":"근의 공식","formula":"x = <span class=\"frac\"><span class=\"fn\">−b ± √(b<sup>2</sup>−4ac)</span><span class=\"fd\">2a</span></span>","principle":"인수분해가 잘 되지 않을 때 어떤 이차방정식이든 풀 수 있는 공식이에요. a는 x<sup>2</sup>의 계수, b는 x의 계수, c는 상수항입니다. 부호를 그대로 넣는 것이 중요해요.","example":{"problem":"2x<sup>2</sup>−7x+3=0을 근의 공식으로 푸세요.","steps":["a=2, b=−7, c=3","b<sup>2</sup>−4ac = 49−24 = 25","x = (7±5)/4","x=3 또는 x=1/2"],"answer":"x = 3 또는 x = 1/2"},"quiz":{"type":"blank","q":"x<sup>2</sup>−4x−1=0의 해를 근의 공식으로 구하세요.","answers":["2±sqrt5","2+sqrt5, 2-sqrt5","2-sqrt5, 2+sqrt5","2+sqrt5","2-sqrt5","2±√5","2+√5, 2−√5","2+√5","2−√5"],"displayAnswer":"x = 2 ± √5","explanation":"a=1, b=−4, c=−1이므로 b<sup>2</sup>−4ac=16+4=20이에요. √20=2√5라서 x=(4±2√5)/2=2±√5가 됩니다."},"unit":"이차방정식","unitShort":"이차방정식","group":"중3","no":9},{"id":"m10","unitId":"u2","level":"표준","title":"판별식","formula":"D = b<sup>2</sup> − 4ac","principle":"근의 공식 안쪽 b<sup>2</sup>−4ac의 부호가 근의 개수를 정해요. D&gt;0이면 서로 다른 두 실근, D=0이면 중근, D&lt;0이면 실근이 없어요.","example":{"problem":"x<sup>2</sup>−2x+3=0의 실근의 개수를 구하세요.","steps":["D = (−2)<sup>2</sup>−4·1·3","D = 4−12 = −8","D&lt;0이므로 실근이 없어요."],"answer":"실근이 없다"},"quiz":{"type":"choice","q":"x<sup>2</sup>+4x+4=0의 판별식 D와 근의 개수는?","options":["D=0, 중근 1개","D=16, 서로 다른 두 근","D=0, 서로 다른 두 근","D=−16, 실근 없음"],"answer":0,"explanation":"D=4<sup>2</sup>−4·1·4=16−16=0이에요. D=0이면 중근 한 개를 가집니다. 실제로 (x+2)<sup>2</sup>=0입니다."},"unit":"이차방정식","unitShort":"이차방정식","group":"중3","no":10},{"id":"m11","unitId":"u2","level":"표준","title":"근과 계수의 관계","formula":"α+β = −b/a, αβ = c/a","principle":"이차방정식의 두 근을 α, β라고 할 때, 두 근의 합은 −b/a, 곱은 c/a예요. 근을 직접 구하지 않아도 합과 곱을 알 수 있습니다.","example":{"problem":"3x<sup>2</sup>−6x+2=0의 두 근의 합과 곱을 구하세요.","steps":["합 = −(−6)/3 = 2","곱 = 2/3"],"answer":"합 2, 곱 2/3"},"quiz":{"type":"choice","q":"x<sup>2</sup>−5x+6=0의 두 근의 합과 곱은?","options":["합 5, 곱 6","합 −5, 곱 6","합 5, 곱 −6","합 6, 곱 5"],"answer":0,"explanation":"a=1, b=−5, c=6이므로 합은 −(−5)=5, 곱은 6이에요. 실제 근 2와 3을 더하고 곱해도 같습니다."},"unit":"이차방정식","unitShort":"이차방정식","group":"중3","no":11},{"id":"m12","unitId":"u2","level":"심화","title":"완전제곱식으로 풀기","formula":"x<sup>2</sup>+bx → (x+b/2)<sup>2</sup> − (b/2)<sup>2</sup>","principle":"x의 계수의 절반을 제곱한 수를 양변에 더하면 왼쪽이 완전제곱식이 돼요. 인수분해가 안 될 때 근의 공식 대신 쓸 수 있는 방법입니다.","example":{"problem":"x<sup>2</sup>+6x−7=0을 푸세요.","steps":["x<sup>2</sup>+6x = 7","양변에 3<sup>2</sup>=9를 더하기: x<sup>2</sup>+6x+9 = 16","(x+3)<sup>2</sup> = 16","x+3 = ±4 → x=1 또는 x=−7"],"answer":"x = 1 또는 x = −7"},"quiz":{"type":"blank","q":"x<sup>2</sup>−8x+3=0을 (x−4)<sup>2</sup>=k 꼴로 고칠 때 k의 값은?","answers":["13"],"displayAnswer":"k = 13","explanation":"x<sup>2</sup>−8x=−3에서 양변에 16을 더하면 (x−4)<sup>2</sup>=13이에요. x의 계수 −8의 절반인 −4를 제곱한 16을 더한 것입니다."},"unit":"이차방정식","unitShort":"이차방정식","group":"중3","no":12},{"id":"m13","unitId":"u3","level":"기초","title":"y=ax²의 그래프","formula":"y = ax<sup>2</sup> (a ≠ 0) · 꼭짓점 (0,0), 축 x=0","principle":"a&gt;0이면 아래로 볼록한 U자, a&lt;0이면 위로 볼록한 ∩자예요. |a|가 클수록 그래프의 폭이 좁아집니다.","example":{"problem":"y=−2x<sup>2</sup>의 그래프의 모양을 설명하세요.","steps":["a=−2&lt;0이므로 위로 볼록","|−2|&gt;1이므로 y=−x<sup>2</sup>보다 폭이 좁아요.","꼭짓점은 (0,0), 축은 x=0"],"answer":"위로 볼록하고 폭이 좁은 포물선, 꼭짓점 (0,0)"},"quiz":{"type":"choice","q":"y=3x<sup>2</sup>과 y=(1/3)x<sup>2</sup>의 그래프를 비교한 것으로 옳은 것은?","options":["y=3x<sup>2</sup>이 폭이 더 좁다","y=(1/3)x<sup>2</sup>이 폭이 더 좁다","두 그래프의 폭이 같다","y=3x<sup>2</sup>은 위로 볼록하다"],"answer":0,"explanation":"|a|가 클수록 폭이 좁아요. 3&gt;1/3이므로 y=3x<sup>2</sup>의 폭이 더 좁습니다. 둘 다 a&gt;0이라 아래로 볼록해요."},"unit":"이차함수","unitShort":"이차함수","group":"중3","no":13},{"id":"m14","unitId":"u3","level":"기초","title":"표준형과 꼭짓점","formula":"y = a(x−p)<sup>2</sup> + q · 꼭짓점 (p, q), 축 x=p","principle":"표준형에서는 괄호 안이 0이 되는 x=p에서 꼭짓점이 생겨요. 식의 모양만 보고 꼭짓점과 축을 바로 읽을 수 있습니다.","example":{"problem":"y=2(x−3)<sup>2</sup>+1의 꼭짓점과 축을 구하세요.","steps":["p=3, q=1","꼭짓점 (3, 1)","축은 x=3"],"answer":"꼭짓점 (3, 1), 축 x=3"},"quiz":{"type":"choice","q":"y=−(x+2)<sup>2</sup>+5의 꼭짓점은?","options":["(−2, 5)","(2, 5)","(−2, −5)","(2, −5)"],"answer":0,"explanation":"y=a(x−p)<sup>2</sup>+q에서 x+2=x−(−2)이므로 p=−2, q=5예요. 꼭짓점은 (−2, 5)입니다."},"unit":"이차함수","unitShort":"이차함수","group":"중3","no":14},{"id":"m15","unitId":"u3","level":"표준","title":"일반형을 표준형으로","formula":"y = ax<sup>2</sup>+bx+c = a(x + b/2a)<sup>2</sup> + c − b<sup>2</sup>/4a","principle":"일반형에서도 x<sup>2</sup>과 x 항만 묶어 완전제곱식으로 고치면 꼭짓점을 알 수 있어요. a로 묶은 뒤 x 계수의 절반을 제곱해 더하고 빼는 방식입니다.","example":{"problem":"y=x<sup>2</sup>−4x+7을 표준형으로 고치세요.","steps":["y=(x<sup>2</sup>−4x)+7","y=(x−2)<sup>2</sup>−4+7","y=(x−2)<sup>2</sup>+3"],"answer":"y = (x−2)<sup>2</sup> + 3"},"quiz":{"type":"choice","q":"y=x<sup>2</sup>+6x+5의 꼭짓점은?","options":["(−3, −4)","(3, −4)","(−3, 4)","(3, 4)"],"answer":0,"explanation":"y=(x+3)<sup>2</sup>−9+5=(x+3)<sup>2</sup>−4예요. 따라서 꼭짓점은 (−3, −4)입니다."},"unit":"이차함수","unitShort":"이차함수","group":"중3","no":15},{"id":"m16","unitId":"u3","level":"표준","title":"최댓값과 최솟값","formula":"a&gt;0: 최솟값 q (x=p) · a&lt;0: 최댓값 q (x=p)","principle":"표준형 y=a(x−p)<sup>2</sup>+q에서 (x−p)<sup>2</sup>은 항상 0 이상이에요. a&gt;0이면 q가 가장 작은 값, a&lt;0이면 q가 가장 큰 값이 됩니다.","example":{"problem":"y=−2(x−1)<sup>2</sup>+8의 최댓값을 구하세요.","steps":["a=−2&lt;0이므로 위로 볼록","x=1일 때 꼭짓점의 y값 8이 최대","최댓값 8 (최솟값은 없어요)"],"answer":"최댓값 8 (x=1)"},"quiz":{"type":"choice","q":"y=(x+1)<sup>2</sup>−3의 최솟값은?","options":["−3","3","−1","1"],"answer":0,"explanation":"a=1&gt;0이라 아래로 볼록하고, 꼭짓점 (−1, −3)에서 최솟값 −3을 가져요. (x+1)<sup>2</sup>≥0이므로 (x+1)<sup>2</sup>−3≥−3입니다."},"unit":"이차함수","unitShort":"이차함수","group":"중3","no":16},{"id":"m17","unitId":"u3","level":"심화","title":"그래프와 x축의 교점","formula":"y=ax<sup>2</sup>+bx+c에서 y=0 → ax<sup>2</sup>+bx+c=0","principle":"x축은 y=0인 직선이에요. 그래프와 x축이 만나는 점의 x좌표는 이차방정식 ax<sup>2</sup>+bx+c=0의 근과 같고, 교점의 개수는 판별식의 부호로 알 수 있어요.","example":{"problem":"y=x<sup>2</sup>−2x−3의 그래프와 x축의 교점을 구하세요.","steps":["x<sup>2</sup>−2x−3=0","(x−3)(x+1)=0","x=3 또는 x=−1"],"answer":"(3, 0), (−1, 0)"},"quiz":{"type":"choice","q":"y=x<sup>2</sup>+2x+1의 그래프와 x축의 교점 개수는?","options":["1개","0개","2개","3개"],"answer":0,"explanation":"x<sup>2</sup>+2x+1=(x+1)<sup>2</sup>=0이라 중근 x=−1을 가져요. 그래서 x축과 한 점 (−1, 0)에서 만납니다."},"unit":"이차함수","unitShort":"이차함수","group":"중3","no":17},{"id":"m18","unitId":"u3","level":"심화","title":"이차함수 식 구하기","formula":"꼭짓점 (p, q)와 한 점 → y = a(x−p)<sup>2</sup> + q","principle":"꼭짓점을 알면 표준형에 p, q를 바로 넣을 수 있어요. 지나는 점 하나를 대입해 a만 구하면 식이 완성됩니다.","example":{"problem":"꼭짓점이 (1, 2)이고 점 (0, 5)를 지나는 이차함수를 구하세요.","steps":["y=a(x−1)<sup>2</sup>+2","(0, 5) 대입: 5=a(0−1)<sup>2</sup>+2","5=a+2 → a=3","y=3(x−1)<sup>2</sup>+2"],"answer":"y = 3(x−1)<sup>2</sup> + 2"},"quiz":{"type":"blank","q":"꼭짓점이 (2, −1)이고 점 (0, 3)을 지나는 이차함수 y=a(x−2)<sup>2</sup>−1에서 a의 값은?","answers":["1"],"displayAnswer":"a = 1","explanation":"(0, 3)을 대입하면 3=a(0−2)<sup>2</sup>−1=4a−1이에요. 4a=4이므로 a=1입니다."},"unit":"이차함수","unitShort":"이차함수","group":"중3","no":18},{"id":"m19","unitId":"u4","level":"기초","title":"삼각비의 정의","formula":"sin A = 높이/빗변 · cos A = 밑변/빗변 · tan A = 높이/밑변","principle":"직각삼각형에서 기준각 A를 정하고, A와 마주 보는 변이 높이(대변), 직각을 낀 다른 변이 밑변(인접변), 가장 긴 변이 빗변이에요. 세 비율을 각각 사인, 코사인, 탄젠트라고 합니다.","example":{"problem":"A의 대변이 3, 밑변이 4, 빗변이 5인 직각삼각형에서 sin A, cos A, tan A를 구하세요.","steps":["sin A = 3/5","cos A = 4/5","tan A = 3/4"],"answer":"sin A=3/5, cos A=4/5, tan A=3/4"},"quiz":{"type":"choice","q":"A의 대변이 5, 밑변이 12, 빗변이 13인 직각삼각형에서 sin A는?","options":["5/13","12/13","5/12","13/5"],"answer":0,"explanation":"sin A는 (대변)/(빗변)이에요. 대변이 5, 빗변이 13이므로 5/13입니다."},"unit":"삼각비","unitShort":"삼각비","group":"중3","no":19},{"id":"m20","unitId":"u4","level":"기초","title":"특수각의 삼각비","formula":"30°: 1/2, √3/2, √3/3 · 45°: √2/2, √2/2, 1 · 60°: √3/2, 1/2, √3","principle":"30°·45°·60°는 정삼각형과 직각이등변삼각형에서 길이 비가 정해져 있어요. 표를 외우기보다 두 삼각형을 그려서 비율을 떠올리면 오래 기억됩니다.","example":{"problem":"sin 60° + cos 30°의 값을 구하세요.","steps":["sin 60° = √3/2","cos 30° = √3/2","√3/2 + √3/2 = √3"],"answer":"√3"},"quiz":{"type":"blank","q":"tan 45°의 값은?","answers":["1"],"displayAnswer":"1","explanation":"45° 직각이등변삼각형에서는 높이와 밑변이 같아요. tan 45° = 높이/밑변 = 1입니다."},"unit":"삼각비","unitShort":"삼각비","group":"중3","no":20},{"id":"m21","unitId":"u4","level":"표준","title":"sin²θ+cos²θ=1","formula":"sin<sup>2</sup>θ + cos<sup>2</sup>θ = 1","principle":"빗변을 1로 두면 높이는 sinθ, 밑변은 cosθ가 돼요. 피타고라스 정리에 의해 sin<sup>2</sup>θ+cos<sup>2</sup>θ=1이 항상 성립합니다.","example":{"problem":"예각 θ에 대해 sinθ=3/5일 때 cosθ와 tanθ를 구하세요.","steps":["cos<sup>2</sup>θ = 1−(3/5)<sup>2</sup> = 16/25","cosθ = 4/5 (예각이므로 양수)","tanθ = (3/5)/(4/5) = 3/4"],"answer":"cosθ=4/5, tanθ=3/4"},"quiz":{"type":"choice","q":"sinθ=1/2일 때 cos<sup>2</sup>θ의 값은?","options":["3/4","1/4","1/2","1"],"answer":0,"explanation":"cos<sup>2</sup>θ = 1−sin<sup>2</sup>θ = 1−1/4 = 3/4이에요. 예각이면 cosθ=√3/2입니다."},"unit":"삼각비","unitShort":"삼각비","group":"중3","no":21},{"id":"m22","unitId":"u4","level":"표준","title":"tanθ와 sin, cos","formula":"tanθ = sinθ / cosθ","principle":"tan는 높이/밑변이고, sin는 높이/빗변, cos는 밑변/빗변이에요. sin를 cos로 나누면 빗변이 약분되어 높이/밑변만 남습니다.","example":{"problem":"cosθ=1/2, sinθ=√3/2일 때 tanθ를 구하세요.","steps":["tanθ = (√3/2)/(1/2)","= √3"],"answer":"tanθ = √3"},"quiz":{"type":"choice","q":"sinθ=3/5, cosθ=4/5일 때 tanθ는?","options":["3/4","4/3","3/5","5/3"],"answer":0,"explanation":"tanθ=(3/5)/(4/5)=3/4이에요. 분모와 분자의 5가 약분됩니다."},"unit":"삼각비","unitShort":"삼각비","group":"중3","no":22},{"id":"m23","unitId":"u4","level":"표준","title":"삼각비로 길이 구하기","formula":"높이 = 빗변 × sinθ · 밑변 = 빗변 × cosθ","principle":"빗변의 길이를 알면 sin와 cos의 정의를 거꾸로 이용해 높이와 밑변을 구할 수 있어요. 구하려는 변이 기준각의 어느 쪽인지 먼저 확인하세요.","example":{"problem":"빗변이 10이고 한 예각이 30°인 직각삼각형에서 그 각의 대변과 인접변의 길이를 구하세요.","steps":["대변 = 10 × sin 30° = 10 × 1/2 = 5","인접변 = 10 × cos 30° = 10 × √3/2 = 5√3"],"answer":"대변 5, 인접변 5√3"},"quiz":{"type":"blank","q":"빗변이 8이고 한 예각이 45°인 직각삼각형에서 그 각의 대변의 길이는?","answers":["4sqrt2","4√2"],"displayAnswer":"4√2","explanation":"대변 = 빗변 × sin 45° = 8 × √2/2 = 4√2예요."},"unit":"삼각비","unitShort":"삼각비","group":"중3","no":23},{"id":"m24","unitId":"u4","level":"심화","title":"삼각비의 대소","formula":"0°&lt;θ&lt;90°에서 θ↑ → sinθ↑, tanθ↑, cosθ↓","principle":"예각에서는 각이 커질수록 높이/빗변인 sin은 커지고, 밑변/빗변인 cos은 작아져요. tan는 높이/밑변이므로 각이 커지면 계속 커집니다.","example":{"problem":"sin 30°, sin 45°, sin 60°를 작은 것부터 나열하세요.","steps":["sin 30°=1/2, sin 45°=√2/2, sin 60°=√3/2","1/2 &lt; √2/2 &lt; √3/2","sin 30° &lt; sin 45° &lt; sin 60°"],"answer":"sin 30° &lt; sin 45° &lt; sin 60°"},"quiz":{"type":"choice","q":"예각 θ가 커질 때 옳은 것은?","options":["sinθ는 커지고 cosθ는 작아진다","sinθ와 cosθ가 모두 커진다","sinθ는 작아지고 cosθ는 커진다","sinθ와 cosθ가 모두 작아진다"],"answer":0,"explanation":"예각에서 각이 커지면 높이가 커지고 밑변은 작아져요. 그래서 sinθ는 커지고 cosθ는 작아집니다."},"unit":"삼각비","unitShort":"삼각비","group":"중3","no":24},{"id":"m25","unitId":"u5","level":"기초","title":"중심각과 호","formula":"호의 길이 = 2πr × (중심각/360°)","principle":"한 원에서 중심각의 크기와 호의 길이는 비례해요. 중심각이 같으면 호의 길이도, 현의 길이도 같습니다.","example":{"problem":"반지름이 6인 원에서 중심각이 60°인 호의 길이를 구하세요.","steps":["원 전체 둘레 = 2π×6 = 12π","60°는 360°의 1/6","12π × 1/6 = 2π"],"answer":"2π"},"quiz":{"type":"choice","q":"반지름이 6인 원에서 중심각이 60°인 호의 길이는?","options":["2π","π","4π","6π"],"answer":0,"explanation":"2πr×(60/360)=12π×1/6=2π예요. 원 전체 둘레의 6분의 1입니다."},"unit":"원의 성질","unitShort":"원의 성질","group":"중3","no":25},{"id":"m26","unitId":"u5","level":"기초","title":"원주각과 중심각","formula":"원주각 = (1/2) × 중심각","principle":"같은 호에 대해 원 위의 한 점에서 만든 각이 원주각, 원의 중심에서 만든 각이 중심각이에요. 원주각은 중심각의 절반입니다.","example":{"problem":"한 호에 대한 중심각이 100°일 때 그 호에 대한 원주각을 구하세요.","steps":["원주각 = 100° ÷ 2","= 50°"],"answer":"50°"},"quiz":{"type":"blank","q":"한 호에 대한 중심각이 140°일 때 그 호에 대한 원주각은?","answers":["70","70도"],"displayAnswer":"70°","explanation":"원주각은 중심각의 절반이에요. 140°÷2=70°입니다."},"unit":"원의 성질","unitShort":"원의 성질","group":"중3","no":26},{"id":"m27","unitId":"u5","level":"표준","title":"반원에 대한 원주각","formula":"지름 AB, 원 위의 점 P → ∠APB = 90°","principle":"지름이 만드는 중심각은 180°예요. 그 호에 대한 원주각은 중심각의 절반이므로 항상 90°가 됩니다. 피타고라스 정리와 자주 함께 쓰여요.","example":{"problem":"지름 AB=10인 원 위의 점 P에 대해 PA=6일 때 PB를 구하세요.","steps":["∠APB=90°이므로 직각삼각형","PB<sup>2</sup> = 10<sup>2</sup>−6<sup>2</sup> = 64","PB = 8"],"answer":"PB = 8"},"quiz":{"type":"choice","q":"지름 AB=13이고 PA=5일 때 PB의 길이는?","options":["12","8","18","√194"],"answer":0,"explanation":"∠APB=90°라서 PB<sup>2</sup>=13<sup>2</sup>−5<sup>2</sup>=169−25=144예요. PB=12입니다."},"unit":"원의 성질","unitShort":"원의 성질","group":"중3","no":27},{"id":"m28","unitId":"u5","level":"표준","title":"같은 호의 원주각","formula":"같은 호 AB에 대한 원주각은 모두 같다","principle":"한 호에 대한 중심각은 하나로 정해져 있어요. 그 호를 보는 점이 원 위 어디에 있든 원주각은 중심각의 절반으로 같습니다.","example":{"problem":"호 AB에 대한 원주각 ∠APB=35°일 때, 같은 호에 대한 원주각 ∠AQB를 구하세요.","steps":["같은 호에 대한 원주각은 크기가 같아요.","∠AQB = 35°"],"answer":"35°"},"quiz":{"type":"blank","q":"한 호 AB에 대한 원주각 ∠APB=40°일 때, 같은 호에 대한 원주각 ∠AQB는?","answers":["40","40도"],"displayAnswer":"40°","explanation":"같은 호를 보는 원주각은 모두 같으므로 ∠AQB도 40°예요."},"unit":"원의 성질","unitShort":"원의 성질","group":"중3","no":28},{"id":"m29","unitId":"u5","level":"표준","title":"원에 내접하는 사각형","formula":"원에 내접하는 사각형: ∠A+∠C=180°, ∠B+∠D=180°","principle":"원에 내접하는 사각형에서는 마주 보는 두 각의 합이 180°예요. 한 각을 알면 마주 보는 각을 바로 구할 수 있습니다.","example":{"problem":"원에 내접하는 사각형 ABCD에서 ∠A=70°일 때 ∠C를 구하세요.","steps":["∠A+∠C=180°","∠C = 180°−70°","= 110°"],"answer":"110°"},"quiz":{"type":"blank","q":"원에 내접하는 사각형 ABCD에서 ∠A=75°일 때 ∠C는?","answers":["105","105도"],"displayAnswer":"105°","explanation":"마주 보는 각의 합이 180°이므로 ∠C=180°−75°=105°입니다."},"unit":"원의 성질","unitShort":"원의 성질","group":"중3","no":29},{"id":"m30","unitId":"u5","level":"심화","title":"접선의 성질","formula":"접선 ⊥ 반지름 · 원 밖 한 점에서 그은 두 접선의 길이는 같다","principle":"접선은 접점을 지나는 반지름과 수직이에요. 그래서 원의 중심, 접점, 원 밖의 점을 잇면 직각삼각형이 만들어져 피타고라스 정리를 쓸 수 있습니다.","example":{"problem":"반지름이 5인 원의 중심 O에서 거리가 13인 점 P에서 접선을 그을 때 접선의 길이를 구하세요.","steps":["접점을 T라 하면 ∠OTP=90°","PT<sup>2</sup> = 13<sup>2</sup>−5<sup>2</sup> = 144","PT = 12"],"answer":"12"},"quiz":{"type":"choice","q":"반지름이 3인 원의 중심에서 거리가 5인 점 P에서 그은 접선의 길이는?","options":["4","2","√34","8"],"answer":0,"explanation":"접선과 반지름이 수직이라 직각삼각형이 만들어져요. 접선의 길이는 √(5<sup>2</sup>−3<sup>2</sup>)=√16=4입니다."},"unit":"원의 성질","unitShort":"원의 성질","group":"중3","no":30},{"id":"m31","unitId":"u6","level":"기초","title":"동류항 정리","formula":"같은 문자·같은 차수의 항끼리 계수를 더한다","principle":"다항식의 덧셈·뺄셈은 동류항끼리 모아서 정리해요. 뺄셈은 빼는 식의 모든 항의 부호를 바꾼 뒤 더한다고 생각하면 실수가 줄어요.","example":{"problem":"(3x<sup>2</sup>−2x+1)+(x<sup>2</sup>+4x−5)를 계산하세요.","steps":["x<sup>2</sup>항: 3x<sup>2</sup>+x<sup>2</sup>=4x<sup>2</sup>","x항: −2x+4x=2x","상수항: 1−5=−4","4x<sup>2</sup>+2x−4"],"answer":"4x<sup>2</sup>+2x−4"},"quiz":{"type":"choice","q":"(2x<sup>2</sup>−3x)+(5x<sup>2</sup>+x)를 계산한 것은?","options":["7x<sup>2</sup>−2x","7x<sup>2</sup>−4x","3x<sup>2</sup>−2x","7x<sup>2</sup>+2x"],"answer":0,"explanation":"x<sup>2</sup>항은 2+5=7, x항은 −3+1=−2예요. 그래서 7x<sup>2</sup>−2x입니다."},"unit":"다항식 연산","unitShort":"다항식","group":"예비 고1","no":31},{"id":"m32","unitId":"u6","level":"기초","title":"다항식의 곱셈","formula":"(a+b)(c+d) = ac+ad+bc+bd","principle":"앞의 다항식의 각 항을 뒤의 다항식의 모든 항에 한 번씩 곱해서 더해요. 항이 여러 개면 빠뜨린 항이 없는지 확인하는 습관이 중요합니다.","example":{"problem":"(x+2)(x<sup>2</sup>−3x+1)을 전개하세요.","steps":["x(x<sup>2</sup>−3x+1) = x<sup>3</sup>−3x<sup>2</sup>+x","2(x<sup>2</sup>−3x+1) = 2x<sup>2</sup>−6x+2","x<sup>3</sup>−x<sup>2</sup>−5x+2"],"answer":"x<sup>3</sup>−x<sup>2</sup>−5x+2"},"quiz":{"type":"choice","q":"(x−1)(x<sup>2</sup>+x+1)을 전개한 것은?","options":["x<sup>3</sup>−1","x<sup>3</sup>+1","x<sup>3</sup>−x<sup>2</sup>−1","x<sup>3</sup>−3x−1"],"answer":0,"explanation":"x(x<sup>2</sup>+x+1)=x<sup>3</sup>+x<sup>2</sup>+x, −1(x<sup>2</sup>+x+1)=−x<sup>2</sup>−x−1이에요. 더하면 x<sup>3</sup>−1만 남습니다."},"unit":"다항식 연산","unitShort":"다항식","group":"예비 고1","no":32},{"id":"m33","unitId":"u6","level":"표준","title":"곱셈공식 변형","formula":"a<sup>2</sup>+b<sup>2</sup>=(a+b)<sup>2</sup>−2ab · (a−b)<sup>2</sup>=(a+b)<sup>2</sup>−4ab","principle":"합과 곱, 또는 차와 곱만 주어졌을 때 제곱의 합이나 차의 제곱을 구하는 공식이에요. (a+b)<sup>2</sup>을 전개한 뒤 2ab를 더하거나 빼서 만들어요.","example":{"problem":"a+b=5, ab=3일 때 a<sup>2</sup>+b<sup>2</sup>을 구하세요.","steps":["a<sup>2</sup>+b<sup>2</sup> = (a+b)<sup>2</sup>−2ab","= 25−6","= 19"],"answer":"19"},"quiz":{"type":"blank","q":"a+b=7, ab=10일 때 a<sup>2</sup>+b<sup>2</sup>의 값은?","answers":["29"],"displayAnswer":"29","explanation":"(a+b)<sup>2</sup>−2ab = 49−20 = 29예요. 실제 a, b가 5와 2일 때도 25+4=29입니다."},"unit":"다항식 연산","unitShort":"다항식","group":"예비 고1","no":33},{"id":"m34","unitId":"u6","level":"표준","title":"세제곱 곱셈공식","formula":"a<sup>3</sup>+b<sup>3</sup>=(a+b)(a<sup>2</sup>−ab+b<sup>2</sup>) · a<sup>3</sup>−b<sup>3</sup>=(a−b)(a<sup>2</sup>+ab+b<sup>2</sup>)","principle":"세제곱의 합과 차는 각각 일차식과 이차식의 곱으로 인수분해돼요. 가운데 부호가 반대라는 점이 헷갈리기 쉬우니 주의하세요.","example":{"problem":"x<sup>3</sup>+8을 인수분해하세요.","steps":["8=2<sup>3</sup>이므로 a=x, b=2","x<sup>3</sup>+2<sup>3</sup> = (x+2)(x<sup>2</sup>−2x+4)"],"answer":"(x+2)(x<sup>2</sup>−2x+4)"},"quiz":{"type":"choice","q":"a<sup>3</sup>−b<sup>3</sup>을 인수분해한 것은?","options":["(a−b)(a<sup>2</sup>+ab+b<sup>2</sup>)","(a−b)(a<sup>2</sup>−ab+b<sup>2</sup>)","(a+b)(a<sup>2</sup>+ab+b<sup>2</sup>)","(a−b)<sup>3</sup>"],"answer":0,"explanation":"세제곱의 차는 (a−b)(a<sup>2</sup>+ab+b<sup>2</sup>)예요. 뒤 괄호 가운데 부호가 +인 것을 기억하세요."},"unit":"다항식 연산","unitShort":"다항식","group":"예비 고1","no":34},{"id":"m35","unitId":"u6","level":"표준","title":"다항식의 나눗셈","formula":"A = BQ + R (R은 B보다 차수가 낮은 다항식)","principle":"다항식 A를 B로 나누면 몫 Q와 나머지 R이 생겨요. 나머지의 차수는 나누는 식 B의 차수보다 항상 낮습니다.","example":{"problem":"x<sup>3</sup>−2x<sup>2</sup>+3x−4를 x−1로 나눈 몫과 나머지를 구하세요.","steps":["몫: x<sup>2</sup>−x+2","(x−1)(x<sup>2</sup>−x+2) = x<sup>3</sup>−2x<sup>2</sup>+3x−2","나머지: −2"],"answer":"몫 x<sup>2</sup>−x+2, 나머지 −2"},"quiz":{"type":"choice","q":"x<sup>2</sup>+3x+5를 x+1로 나눈 나머지는?","options":["3","−3","5","1"],"answer":0,"explanation":"x=−1을 대입하면 (−1)<sup>2</sup>+3(−1)+5 = 1−3+5 = 3이에요. 나머지정리로 구한 값과 같습니다."},"unit":"다항식 연산","unitShort":"다항식","group":"예비 고1","no":35},{"id":"m36","unitId":"u6","level":"심화","title":"세 문자의 제곱합","formula":"a<sup>2</sup>+b<sup>2</sup>+c<sup>2</sup> = (a+b+c)<sup>2</sup> − 2(ab+bc+ca)","principle":"(a+b+c)<sup>2</sup>을 전개하면 각각의 제곱과 두 문자씩 곱한 항이 두 번 나와요. 그래서 두 문자씩 곱한 합의 2배를 빼면 제곱합만 남습니다.","example":{"problem":"a+b+c=4, ab+bc+ca=1일 때 a<sup>2</sup>+b<sup>2</sup>+c<sup>2</sup>을 구하세요.","steps":["(a+b+c)<sup>2</sup> = 16","2(ab+bc+ca) = 2","16−2 = 14"],"answer":"14"},"quiz":{"type":"blank","q":"a+b+c=5, ab+bc+ca=5일 때 a<sup>2</sup>+b<sup>2</sup>+c<sup>2</sup>의 값은?","answers":["15"],"displayAnswer":"15","explanation":"(a+b+c)<sup>2</sup>−2(ab+bc+ca)=25−10=15예요."},"unit":"다항식 연산","unitShort":"다항식","group":"예비 고1","no":36},{"id":"m37","unitId":"u7","level":"기초","title":"나머지정리","formula":"P(x)를 (x−a)로 나눈 나머지 = P(a)","principle":"P(x)=(x−a)Q(x)+R에서 x=a를 대입하면 (a−a)Q(a)=0이 되어 R만 남아요. 그래서 나머지는 P(a)와 같습니다.","example":{"problem":"P(x)=x<sup>3</sup>−2x+1을 x−2로 나눈 나머지를 구하세요.","steps":["P(2) = 2<sup>3</sup>−2·2+1","= 8−4+1","= 5"],"answer":"5"},"quiz":{"type":"choice","q":"P(x)=x<sup>2</sup>+3x−1을 x−2로 나눈 나머지는?","options":["9","3","−9","7"],"answer":0,"explanation":"P(2)=2<sup>2</sup>+3·2−1=4+6−1=9예요."},"unit":"나머지정리","unitShort":"나머지정리","group":"예비 고1","no":37},{"id":"m38","unitId":"u7","level":"기초","title":"인수정리","formula":"P(a)=0 ⇔ P(x)는 (x−a)를 인수로 가진다","principle":"나머지정리에서 나머지가 0이면 나누어떨어져요. 즉 P(a)=0이면 (x−a)가 인수이고, 반대로 (x−a)가 인수이면 P(a)=0입니다.","example":{"problem":"P(x)=x<sup>3</sup>−3x<sup>2</sup>+4를 인수분해하세요.","steps":["P(2)=8−12+4=0이므로 (x−2)가 인수","P(x)=(x−2)(x<sup>2</sup>−x−2)","=(x−2)(x−2)(x+1)","=(x−2)<sup>2</sup>(x+1)"],"answer":"(x−2)<sup>2</sup>(x+1)"},"quiz":{"type":"choice","q":"x<sup>3</sup>−4x<sup>2</sup>+x+6을 x−2로 나눈 나머지는?","options":["0","2","6","−4"],"answer":0,"explanation":"P(2)=8−16+2+6=0이에요. 나머지가 0이라 x−2로 나누어떨어지고, (x−2)가 인수입니다."},"unit":"나머지정리","unitShort":"나머지정리","group":"예비 고1","no":38},{"id":"m39","unitId":"u7","level":"표준","title":"(ax−b)로 나눈 나머지","formula":"P(x)를 (ax−b)로 나눈 나머지 = P(b/a)","principle":"ax−b=0이 되는 x=b/a를 대입하면 나머지만 남아요. x−a 꼴이 아니어도 같은 원리로 나머지를 구할 수 있습니다.","example":{"problem":"P(x)=2x<sup>3</sup>−3x+1을 2x−1로 나눈 나머지를 구하세요.","steps":["2x−1=0 → x=1/2","P(1/2) = 2(1/8)−3(1/2)+1","= 1/4−3/2+1","= −1/4"],"answer":"−1/4"},"quiz":{"type":"choice","q":"2x<sup>3</sup>−3x+1을 2x−1로 나눈 나머지는?","options":["−1/4","1/4","0","1/2"],"answer":0,"explanation":"x=1/2를 대입하면 2·1/8−3·1/2+1=1/4−3/2+1=−1/4이에요."},"unit":"나머지정리","unitShort":"나머지정리","group":"예비 고1","no":39},{"id":"m40","unitId":"u7","level":"표준","title":"항등식의 원리","formula":"항등식은 계수 비교 또는 수치 대입으로 미지수를 정한다","principle":"모든 x에 대해 성립하는 등식이 항등식이에요. 양변을 전개한 뒤 같은 차수의 계수를 비교하거나, 편한 값을 대입해 미지수를 구합니다.","example":{"problem":"x<sup>2</sup>+ax+b=(x−1)(x+2)일 때 a, b를 구하세요.","steps":["우변을 전개: (x−1)(x+2)=x<sup>2</sup>+x−2","계수 비교: a=1, b=−2"],"answer":"a=1, b=−2"},"quiz":{"type":"blank","q":"x<sup>2</sup>+ax+b=(x−2)(x+3)일 때 a+b의 값은?","answers":["-5","−5"],"displayAnswer":"−5","explanation":"(x−2)(x+3)=x<sup>2</sup>+x−6이므로 a=1, b=−6이에요. a+b=−5입니다."},"unit":"나머지정리","unitShort":"나머지정리","group":"예비 고1","no":40},{"id":"m41","unitId":"u7","level":"심화","title":"이차식으로 나눈 나머지","formula":"P(x) = (x−α)(x−β)Q(x) + ax+b","principle":"이차식으로 나누면 나머지는 일차식 ax+b예요. 나누는 식의 근 α, β를 대입해 P(α), P(β)를 구하면 a, b에 대한 연립방정식을 세울 수 있습니다.","example":{"problem":"P(x)=x<sup>3</sup>−3x+2를 (x−1)(x−2)로 나눈 나머지를 구하세요.","steps":["나머지를 ax+b라 두기","P(1)=0 → a+b=0","P(2)=4 → 2a+b=4","a=4, b=−4 → 4x−4"],"answer":"4x−4"},"quiz":{"type":"choice","q":"x<sup>3</sup>−3x+2를 (x−1)(x−2)로 나눈 나머지는?","options":["4x−4","4x+4","2x−2","x−1"],"answer":0,"explanation":"P(1)=0, P(2)=4예요. 나머지 ax+b에 대입하면 a+b=0, 2a+b=4이므로 a=4, b=−4입니다."},"unit":"나머지정리","unitShort":"나머지정리","group":"예비 고1","no":41},{"id":"m42","unitId":"u7","level":"심화","title":"나머지정리 활용","formula":"조건을 P(a)에 대한 식으로 바꿔 연립한다","principle":"‘나누어떨어진다’는 P(a)=0, ‘나머지가 k’라는 P(a)=k로 바꿔요. 조건이 두 개면 미지수 두 개를 연립방정식으로 구할 수 있습니다.","example":{"problem":"P(x)=x<sup>3</sup>+ax<sup>2</sup>−3x+b가 x−1로 나누어떨어지고, x+2로 나눈 나머지가 6일 때 a, b를 구하세요.","steps":["P(1)=0: 1+a−3+b=0 → a+b=2","P(−2)=6: −8+4a+6+b=6 → 4a+b=8","연립하면 a=2, b=0"],"answer":"a=2, b=0"},"quiz":{"type":"blank","q":"P(x)=x<sup>3</sup>+ax<sup>2</sup>−3x+b가 x−1로 나누어떨어지고, x+2로 나눈 나머지가 6일 때 a의 값은?","answers":["2"],"displayAnswer":"a = 2","explanation":"P(1)=0에서 a+b=2, P(−2)=6에서 4a+b=8이에요. 두 식을 빼면 3a=6이므로 a=2, b=0입니다."},"unit":"나머지정리","unitShort":"나머지정리","group":"예비 고1","no":42},{"id":"m43","unitId":"u8","level":"기초","title":"허수 단위 i","formula":"i<sup>2</sup> = −1 · √(−a) = √a·i (a&gt;0)","principle":"제곱해서 −1이 되는 수를 i라고 정했어요. 음수의 제곱근은 √(−a)=√a·i로 나타내고, i<sup>2</sup>은 −1로 바꿔 계산합니다.","example":{"problem":"√(−4)·√(−9)를 계산하세요.","steps":["√(−4)=2i, √(−9)=3i","2i·3i = 6i<sup>2</sup>","i<sup>2</sup>=−1이므로 −6"],"answer":"−6"},"quiz":{"type":"choice","q":"√(−16)을 간단히 한 것은?","options":["4i","−4i","4","16i"],"answer":0,"explanation":"√(−16)=√16·i=4i예요. i는 제곱해서 −1이 되는 수입니다."},"unit":"복소수","unitShort":"복소수","group":"예비 고1","no":43},{"id":"m44","unitId":"u8","level":"기초","title":"복소수의 뜻","formula":"a+bi (a, b는 실수) · a+bi=c+di ⇔ a=c, b=d","principle":"실수 a와 허수 부분 bi를 합친 수가 복소수예요. a를 실수부분, b를 허수부분이라고 합니다. 두 복소수가 같으려면 실수부분끼리, 허수부분끼리 각각 같아야 해요.","example":{"problem":"복소수 3+2i의 실수부분과 허수부분을 구하세요.","steps":["실수부분: 3","허수부분: 2"],"answer":"실수부분 3, 허수부분 2"},"quiz":{"type":"choice","q":"(x+1)+(y−2)i = 4+3i일 때 x+y의 값은?","options":["8","7","6","5"],"answer":0,"explanation":"실수부분과 허수부분을 각각 비교하면 x+1=4, y−2=3이에요. x=3, y=5이므로 x+y=8입니다."},"unit":"복소수","unitShort":"복소수","group":"예비 고1","no":44},{"id":"m45","unitId":"u8","level":"기초","title":"복소수의 덧셈·뺄셈","formula":"(a+bi) ± (c+di) = (a±c) + (b±d)i","principle":"복소수의 덧셈과 뺄셈은 실수부분끼리, 허수부분끼리 계산해요. i를 하나의 문자처럼 생각하고 동류항을 정리하면 됩니다.","example":{"problem":"(3+2i)−(1−5i)를 계산하세요.","steps":["실수부분: 3−1=2","허수부분: 2−(−5)=7","2+7i"],"answer":"2+7i"},"quiz":{"type":"choice","q":"(2−3i)−(5+i)를 계산한 것은?","options":["−3−4i","−3−2i","7−4i","−3+4i"],"answer":0,"explanation":"실수부분은 2−5=−3, 허수부분은 −3−1=−4예요. 그래서 −3−4i입니다."},"unit":"복소수","unitShort":"복소수","group":"예비 고1","no":45},{"id":"m46","unitId":"u8","level":"표준","title":"복소수의 곱셈","formula":"(a+bi)(c+di) = (ac−bd) + (ad+bc)i","principle":"분배법칙으로 전개한 뒤 i<sup>2</sup>이 나오면 −1로 바꿔요. 실수부분과 허수부분을 따로 모아 정리하면 됩니다.","example":{"problem":"(2+3i)(1−2i)를 계산하세요.","steps":["2−4i+3i−6i<sup>2</sup>","i<sup>2</sup>=−1이므로 −6i<sup>2</sup>=6","2−i+6 = 8−i"],"answer":"8−i"},"quiz":{"type":"choice","q":"(1+i)(2−i)를 계산한 것은?","options":["3+i","3−i","1+3i","1−3i"],"answer":0,"explanation":"2−i+2i−i<sup>2</sup> = 2+i+1 = 3+i예요. −i<sup>2</sup>=+1이 되는 부분을 놓치지 마세요."},"unit":"복소수","unitShort":"복소수","group":"예비 고1","no":46},{"id":"m47","unitId":"u8","level":"표준","title":"켤레복소수와 나눗셈","formula":"z̄ = a−bi · (a+bi)/(c+di) = (a+bi)(c−di)/(c<sup>2</sup>+d<sup>2</sup>)","principle":"a+bi의 켤레복소수는 a−bi예요. 분모를 실수로 만들고 싶을 때 분모의 켤레복소수를 분모와 분자에 곱합니다. (c+di)(c−di)=c<sup>2</sup>+d<sup>2</sup>이 됩니다.","example":{"problem":"(1+2i)/(1−i)를 계산하세요.","steps":["분모의 켤레 1+i를 곱하기","분자: (1+2i)(1+i)=1+i+2i+2i<sup>2</sup>=−1+3i","분모: (1−i)(1+i)=1+1=2","−1/2 + 3/2 i"],"answer":"−1/2 + 3/2 i"},"quiz":{"type":"choice","q":"2/(1+i)를 계산한 것은?","options":["1−i","1+i","2−2i","−1+i"],"answer":0,"explanation":"분모의 켤레 1−i를 곱하면 분자는 2(1−i), 분모는 (1+i)(1−i)=2예요. 그래서 1−i입니다."},"unit":"복소수","unitShort":"복소수","group":"예비 고1","no":47},{"id":"m48","unitId":"u8","level":"심화","title":"i의 거듭제곱","formula":"i<sup>1</sup>=i, i<sup>2</sup>=−1, i<sup>3</sup>=−i, i<sup>4</sup>=1 (주기 4)","principle":"i를 네 번 곱하면 1이 되어 같은 값이 반복돼요. 그래서 지수를 4로 나눈 나머지로 값을 정할 수 있습니다. 나머지 1이면 i, 2면 −1, 3이면 −i, 0이면 1이에요.","example":{"problem":"i<sup>10</sup>의 값을 구하세요.","steps":["10 = 4×2 + 2","i<sup>10</sup> = (i<sup>4</sup>)<sup>2</sup>·i<sup>2</sup> = 1·(−1)","= −1"],"answer":"−1"},"quiz":{"type":"blank","q":"i<sup>2027</sup>의 값은?","answers":["-i","−i"],"displayAnswer":"−i","explanation":"2027을 4로 나누면 몫 506, 나머지 3이에요. 나머지가 3이므로 i<sup>2027</sup>=i<sup>3</sup>=−i입니다."},"unit":"복소수","unitShort":"복소수","group":"예비 고1","no":48},{"id":"m49","unitId":"u9","level":"기초","title":"두 점의 기울기","formula":"m = (y<sub>2</sub>−y<sub>1</sub>) / (x<sub>2</sub>−x<sub>1</sub>)","principle":"기울기는 x가 1만큼 늘어날 때 y가 얼마나 변하는지를 나타내요. 두 점의 y의 변화량을 x의 변화량으로 나눠 구합니다.","example":{"problem":"두 점 (1, 2), (4, 11)을 지나는 직선의 기울기를 구하세요.","steps":["m = (11−2)/(4−1)","= 9/3","= 3"],"answer":"3"},"quiz":{"type":"blank","q":"두 점 (2, −1), (5, 5)를 지나는 직선의 기울기는?","answers":["2"],"displayAnswer":"2","explanation":"(5−(−1))/(5−2) = 6/3 = 2예요. y의 변화량을 x의 변화량으로 나눕니다."},"unit":"직선의 방정식 기초","unitShort":"직선","group":"예비 고1","no":49},{"id":"m50","unitId":"u9","level":"기초","title":"y=mx+n","formula":"y = mx + n · 기울기 m, y절편 n","principle":"일차함수의 식을 기울기와 y절편으로 나타낸 꼴이에요. x=0일 때 y=n이므로 그래프는 y축의 n에서 시작합니다.","example":{"problem":"기울기가 −2이고 y절편이 3인 직선의 방정식을 구하세요.","steps":["m=−2, n=3","y=−2x+3"],"answer":"y = −2x + 3"},"quiz":{"type":"choice","q":"직선 y=3x−4의 기울기와 y절편은?","options":["기울기 3, y절편 −4","기울기 −4, y절편 3","기울기 3, y절편 4","기울기 −3, y절편 −4"],"answer":0,"explanation":"y=mx+n에서 m이 기울기, n이 y절편이에요. y=3x−4이므로 기울기 3, y절편 −4입니다."},"unit":"직선의 방정식 기초","unitShort":"직선","group":"예비 고1","no":50},{"id":"m51","unitId":"u9","level":"표준","title":"점과 기울기로 직선 구하기","formula":"y − y<sub>1</sub> = m(x − x<sub>1</sub>)","principle":"한 점과 기울기를 알면 점-기울기 꼴로 바로 식을 세울 수 있어요. 세운 뒤 y=mx+n 꼴로 정리하면 기울기와 y절편이 보입니다.","example":{"problem":"기울기가 2이고 점 (1, 3)을 지나는 직선의 방정식을 구하세요.","steps":["y−3 = 2(x−1)","y = 2x−2+3","y = 2x+1"],"answer":"y = 2x + 1"},"quiz":{"type":"choice","q":"기울기가 −1이고 점 (2, 5)를 지나는 직선의 방정식은?","options":["y=−x+7","y=−x+3","y=x+3","y=−x−7"],"answer":0,"explanation":"y−5=−1(x−2)를 정리하면 y=−x+2+5=−x+7이에요."},"unit":"직선의 방정식 기초","unitShort":"직선","group":"예비 고1","no":51},{"id":"m52","unitId":"u9","level":"표준","title":"두 점을 지나는 직선","formula":"기울기 m을 구한 뒤 y−y<sub>1</sub>=m(x−x<sub>1</sub>)","principle":"두 점이 주어지면 먼저 기울기를 구하고, 한 점을 골라 점-기울기 꼴에 넣어요. 어느 점을 골라도 같은 직선이 나옵니다.","example":{"problem":"두 점 (1, 2), (3, 8)을 지나는 직선의 방정식을 구하세요.","steps":["m=(8−2)/(3−1)=3","y−2=3(x−1)","y=3x−1"],"answer":"y = 3x − 1"},"quiz":{"type":"blank","q":"두 점 (0, 1), (2, 5)를 지나는 직선을 y=ax+b라 할 때 a+b의 값은?","answers":["3"],"displayAnswer":"3","explanation":"기울기 a=(5−1)/(2−0)=2이고, (0, 1)을 지나므로 b=1이에요. a+b=3입니다."},"unit":"직선의 방정식 기초","unitShort":"직선","group":"예비 고1","no":52},{"id":"m53","unitId":"u9","level":"표준","title":"평행 조건","formula":"두 직선이 평행 ⇔ m<sub>1</sub> = m<sub>2</sub> (y절편은 다름)","principle":"기울기가 같으면 두 직선은 같은 방향으로 나란히 가요. y절편까지 같으면 두 직선이 완전히 겹치는 경우이므로 평행하다고 하지 않습니다.","example":{"problem":"y=2x+1과 평행하고 점 (0, −3)을 지나는 직선을 구하세요.","steps":["평행하므로 기울기 2","y절편이 −3","y=2x−3"],"answer":"y = 2x − 3"},"quiz":{"type":"choice","q":"y=−3x+2와 평행한 직선은?","options":["y=−3x+5","y=3x+5","y=(1/3)x+5","y=−(1/3)x+5"],"answer":0,"explanation":"평행하려면 기울기가 같아야 해요. y=−3x+5만 기울기가 −3으로 같습니다."},"unit":"직선의 방정식 기초","unitShort":"직선","group":"예비 고1","no":53},{"id":"m54","unitId":"u9","level":"심화","title":"수직 조건","formula":"두 직선이 수직 ⇔ m<sub>1</sub> · m<sub>2</sub> = −1","principle":"서로 수직인 두 직선의 기울기를 곱하면 항상 −1이에요. 한 직선의 기울기가 m이면 수직인 직선의 기울기는 −1/m입니다.","example":{"problem":"y=2x+1에 수직이고 점 (2, 1)을 지나는 직선을 구하세요.","steps":["수직인 기울기: −1/2","y−1=−1/2(x−2)","y=−1/2x+2"],"answer":"y = −1/2 x + 2"},"quiz":{"type":"choice","q":"y=(2/3)x+1에 수직인 직선의 기울기는?","options":["−3/2","3/2","2/3","−2/3"],"answer":0,"explanation":"기울기의 곱이 −1이어야 하므로 (2/3)×m=−1에서 m=−3/2예요."},"unit":"직선의 방정식 기초","unitShort":"직선","group":"예비 고1","no":54}];
+window.__MATH_UNITS__ = [{"id":"u1","group":"중3","name":"곱셈공식·인수분해","short":"곱셈공식"},{"id":"u2","group":"중3","name":"이차방정식","short":"이차방정식"},{"id":"u3","group":"중3","name":"이차함수","short":"이차함수"},{"id":"u4","group":"중3","name":"삼각비","short":"삼각비"},{"id":"u5","group":"중3","name":"원의 성질","short":"원의 성질"},{"id":"u6","group":"예비 고1","name":"다항식 연산","short":"다항식"},{"id":"u7","group":"예비 고1","name":"나머지정리","short":"나머지정리"},{"id":"u8","group":"예비 고1","name":"복소수","short":"복소수"},{"id":"u9","group":"예비 고1","name":"직선의 방정식 기초","short":"직선"}];
+</script>
+<script>
+/*__CORE_START__*/
+(function (global) {
+  "use strict";
+
+  var DATA = (global.__MATH__ || []).slice();
+  var UNITS = (global.__MATH_UNITS__ || []).slice();
+  var UNIT_BY_ID = {};
+  var UNIT_INDEX = {};
+
+  UNITS.forEach(function (u, i) {
+    UNIT_BY_ID[u.id] = u;
+    UNIT_INDEX[u.id] = i + 1;
+  });
+
+  DATA.forEach(function (c, i) {
+    var u = UNIT_BY_ID[c.unitId] || { name: "", short: "", group: "" };
+    c.unit = u.name;
+    c.unitShort = u.short;
+    c.group = u.group;
+    c.no = i + 1;
+    c.ui = UNIT_INDEX[c.unitId] || 1;
+  });
+
+  var store = {
+    get: function (k) {
+      try { return global.localStorage.getItem(k); } catch (e) { return null; }
+    },
+    set: function (k, v) {
+      try { global.localStorage.setItem(k, String(v)); } catch (e) {}
+    },
+    del: function (k) {
+      try { global.localStorage.removeItem(k); } catch (e) {}
+    },
+    keys: function () {
+      var out = [];
+      try {
+        for (var i = 0; i < global.localStorage.length; i++) {
+          var k = global.localStorage.key(i);
+          if (k) out.push(k);
+        }
+      } catch (e) {}
+      return out;
+    }
+  };
+
+  var PREFIX = { known: "smn.k.", wrong: "smn.w.", fixed: "smn.f.", today: "smn.t." };
+  var K = {
+    known: function (id) { return PREFIX.known + id; },
+    wrong: function (id) { return PREFIX.wrong + id; },
+    fixed: function (id) { return PREFIX.fixed + id; },
+    today: function (date, id) { return PREFIX.today + date + "." + id; }
+  };
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  function todayStr(d) {
+    d = d || new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+
+  function isKnown(id) { return store.get(K.known(id)) === "1"; }
+
+  function setKnown(id, on) {
+    if (on) { store.set(K.known(id), "1"); markStudied(id); }
+    else { store.del(K.known(id)); }
+    return isKnown(id);
+  }
+
+  function toggleKnown(id) { return setKnown(id, !isKnown(id)); }
+
+  function wrongCount(id) {
+    var n = parseInt(store.get(K.wrong(id)) || "0", 10);
+    return isNaN(n) ? 0 : n;
+  }
+
+  function recordWrong(id) {
+    store.set(K.wrong(id), wrongCount(id) + 1);
+    if (isFixed(id)) store.del(K.fixed(id));
+    markStudied(id);
+  }
+
+  function isFixed(id) { return store.get(K.fixed(id)) === "1"; }
+
+  function setFixed(id, on) {
+    if (on) store.set(K.fixed(id), "1");
+    else store.del(K.fixed(id));
+  }
+
+  function markStudied(id) { store.set(K.today(todayStr(), id), "1"); }
+
+  function todayStudied() {
+    var prefix = PREFIX.today + todayStr() + ".";
+    var n = 0;
+    store.keys().forEach(function (k) {
+      if (k.indexOf(prefix) === 0) n++;
+    });
+    return n;
+  }
+
+  function noteItems() {
+    return DATA.filter(function (c) {
+      return wrongCount(c.id) > 0 && !isFixed(c.id);
+    }).sort(function (a, b) {
+      var d = wrongCount(b.id) - wrongCount(a.id);
+      return d !== 0 ? d : a.no - b.no;
+    });
+  }
+
+  function byId(id) {
+    for (var i = 0; i < DATA.length; i++) if (DATA[i].id === id) return DATA[i];
+    return null;
+  }
+
+  function unitsIn(group) {
+    return UNITS.filter(function (u) { return !group || group === "전체" || u.group === group; });
+  }
+
+  function filterConcepts(opt) {
+    opt = opt || {};
+    return DATA.filter(function (c) {
+      if (opt.group && opt.group !== "전체" && c.group !== opt.group) return false;
+      if (opt.unitId && opt.unitId !== "전체" && c.unitId !== opt.unitId) return false;
+      if (opt.level && opt.level !== "전체" && c.level !== opt.level) return false;
+      return true;
+    });
+  }
+
+  function countKnown(list) {
+    var n = 0;
+    (list || DATA).forEach(function (c) { if (isKnown(c.id)) n++; });
+    return n;
+  }
+
+  function groupStats(group) {
+    var list = filterConcepts({ group: group });
+    return { total: list.length, known: countKnown(list), today: todayStudied() };
+  }
+
+  function shuffle(arr, rnd) {
+    rnd = rnd || Math.random;
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* 보기 순서를 실제로 섞어 정답 위치가 매번 달라지게 한다. */
+  function buildQuestions(pool, n, rnd) {
+    var picked = shuffle(pool || [], rnd).slice(0, Math.min(n || 10, (pool || []).length));
+    return picked.map(function (c) {
+      var q = c.quiz;
+      if (q.type === "choice") {
+        var tagged = q.options.map(function (text, i) {
+          return { text: text, ok: i === q.answer };
+        });
+        var opts = shuffle(tagged, rnd);
+        var answer = 0;
+        opts.forEach(function (o, i) { if (o.ok) answer = i; });
+        return {
+          item: c, type: "choice",
+          options: opts.map(function (o) { return o.text; }),
+          answer: answer
+        };
+      }
+      return { item: c, type: "blank" };
+    });
+  }
+
+  function normalizeAnswer(s) {
+    s = String(s == null ? "" : s).toLowerCase();
+    s = s.replace(/<sup>2<\/sup>/g, "^2").replace(/<sup>3<\/sup>/g, "^3");
+    s = s.replace(/<[^>]*>/g, "");
+    s = s.replace(/[−–—]/g, "-");
+    s = s.replace(/[×·]/g, "*");
+    s = s.replace(/÷/g, "/");
+    s = s.replace(/√/g, "sqrt");
+    s = s.replace(/루트/g, "sqrt");
+    s = s.replace(/sqrt\(([^()]*)\)/g, "sqrt$1");
+    s = s.replace(/π/g, "pi");
+    s = s.replace(/[°도]/g, "");
+    s = s.replace(/²/g, "^2").replace(/³/g, "^3");
+    s = s.replace(/\*\*/g, "^");
+    s = s.replace(/\s+/g, "");
+    s = s.replace(/[.。]+$/g, "");
+    return s;
+  }
+
+  function checkBlank(quiz, text) {
+    var v = normalizeAnswer(text);
+    if (!v) return false;
+    var answers = quiz.answers || [];
+    for (var i = 0; i < answers.length; i++) {
+      if (normalizeAnswer(answers[i]) === v) return true;
+    }
+    return false;
+  }
+
+  function checkChoice(question, idx) {
+    return question.type === "choice" && idx === question.answer;
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function levelClass(level) {
+    if (level === "기초") return "lv-base";
+    if (level === "심화") return "lv-deep";
+    return "lv-mid";
+  }
+
+  function exampleHTML(c) {
+    var ex = c.example;
+    var steps = (ex.steps || []).map(function (s) {
+      return "<li>" + s + "</li>";
+    }).join("");
+    return '<div class="example">' +
+      '<h4>예제로 확인</h4>' +
+      '<p class="ex-problem">' + ex.problem + "</p>" +
+      '<ol class="steps">' + steps + "</ol>" +
+      '<p class="ex-answer"><span>답</span> ' + ex.answer + "</p>" +
+      "</div>";
+  }
+
+  function detailHTML(c) {
+    return '<div class="detail">' +
+      '<div class="principle"><h4>왜 그럴까?</h4><p>' + c.principle + "</p></div>" +
+      exampleHTML(c) +
+      "</div>";
+  }
+
+  function cardHTML(c, open) {
+    var known = isKnown(c.id);
+    var wc = wrongCount(c.id);
+    return '<article class="card u' + c.ui + (known ? " done" : "") + '" data-id="' + c.id + '">' +
+      '<div class="card-top">' +
+        '<span class="idx">' + pad2(c.no) + "</span>" +
+        '<div class="card-title">' +
+          '<div class="tags">' +
+            '<span class="tag unit">' + esc(c.group) + " · " + esc(c.unitShort) + "</span>" +
+            '<span class="tag ' + levelClass(c.level) + '">' + esc(c.level) + "</span>" +
+            (wc > 0 ? '<span class="tag wrongtag">오답 ' + wc + "회</span>" : "") +
+          "</div>" +
+          "<h3>" + esc(c.title) + "</h3>" +
+        "</div>" +
+        '<button type="button" class="stamp' + (known ? " on" : "") + '" data-stamp="' + c.id + '" aria-pressed="' + (known ? "true" : "false") + '">' +
+          (known ? "익힘 ✓" : "익혔어요") +
+        "</button>" +
+      "</div>" +
+      '<div class="formula" data-reveal="' + c.id + '">' +
+        '<span class="f-label">공식</span>' +
+        '<div class="fbody">' + c.formula + "</div>" +
+        '<span class="peek">눌러서 공식 보기</span>' +
+      "</div>" +
+      '<button type="button" class="detail-toggle" data-toggle="' + c.id + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+        (open ? "원리·예제 접기 ▲" : "원리·예제 펼치기 ▼") +
+      "</button>" +
+      '<div class="detail-wrap"' + (open ? "" : " hidden") + ">" + detailHTML(c) + "</div>" +
+      "</article>";
+  }
+
+  function noteCardHTML(c) {
+    var wc = wrongCount(c.id);
+    return '<article class="note-card u' + c.ui + '" data-id="' + c.id + '">' +
+      '<div class="note-top">' +
+        '<span class="tag unit">' + esc(c.group) + " · " + esc(c.unitShort) + "</span>" +
+        '<span class="wnum">' + wc + "번 틀림</span>" +
+      "</div>" +
+      "<h3>" + esc(c.title) + "</h3>" +
+      '<div class="formula"><span class="f-label">공식</span><div class="fbody">' + c.formula + "</div></div>" +
+      detailHTML(c) +
+      '<div class="note-actions">' +
+        '<button type="button" class="btn soft" data-done="' + c.id + '">복습 완료</button>' +
+        '<button type="button" class="btn" data-done-known="' + c.id + '">익혔어요 + 완료</button>' +
+      "</div>" +
+      "</article>";
+  }
+
+  global.SMN = {
+    DATA: DATA, UNITS: UNITS, PREFIX: PREFIX, K: K,
+    pad2: pad2, todayStr: todayStr,
+    isKnown: isKnown, setKnown: setKnown, toggleKnown: toggleKnown,
+    wrongCount: wrongCount, recordWrong: recordWrong,
+    isFixed: isFixed, setFixed: setFixed,
+    markStudied: markStudied, todayStudied: todayStudied,
+    noteItems: noteItems, byId: byId,
+    unitsIn: unitsIn, filterConcepts: filterConcepts, countKnown: countKnown,
+    groupStats: groupStats, shuffle: shuffle, buildQuestions: buildQuestions,
+    normalizeAnswer: normalizeAnswer, checkBlank: checkBlank, checkChoice: checkChoice,
+    esc: esc, levelClass: levelClass, cardHTML: cardHTML, noteCardHTML: noteCardHTML,
+    detailHTML: detailHTML, exampleHTML: exampleHTML
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+/*__CORE_END__*/
+
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var M = window.SMN;
+  var DATA = M.DATA;
+  var UNITS = M.UNITS;
+
+  var S = {
+    view: "study",
+    group: "전체",
+    unitId: "전체",
+    level: "전체",
+    conceal: false,
+    open: {},
+    quiz: null
+  };
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  };
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $("#toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 1900);
+  }
+
+  function scrollTop() {
+    try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+  }
+
+  /* ---------------- 머리말 ---------------- */
+  function renderHeader() {
+    var total = DATA.length;
+    var known = M.countKnown(DATA);
+    var m3 = M.groupStats("중3");
+    var g1 = M.groupStats("예비 고1");
+    $("#knownCount").textContent = known;
+    $("#totalCount").textContent = "/ " + total;
+    $("#todayCount").textContent = M.todayStudied();
+    $("#subTotal").textContent = total;
+    $("#progFill").style.width = (total ? Math.round(known / total * 100) : 0) + "%";
+    var bar = $("#progBar");
+    bar.setAttribute("aria-valuemax", String(total));
+    bar.setAttribute("aria-valuenow", String(known));
+    $("#progCap").textContent = "중3 " + m3.known + "/" + m3.total + " · 예비 고1 " + g1.known + "/" + g1.total;
+    var n = M.noteItems().length;
+    var badge = $("#noteBadge");
+    badge.textContent = n;
+    badge.hidden = n === 0;
+  }
+
+  /* ---------------- 필터 ---------------- */
+  function renderGroupSeg() {
+    $$(".seg [data-group]").forEach(function (b) {
+      var on = b.getAttribute("data-group") === S.group;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function renderUnitChips() {
+    var box = $("#unitChips");
+    var units = M.unitsIn(S.group);
+    var all = '<button type="button" class="chip' + (S.unitId === "전체" ? " on" : "") + '" data-unitid="전체">전체 단원</button>';
+    box.innerHTML = all + units.map(function (u) {
+      var n = M.filterConcepts({ unitId: u.id }).length;
+      return '<button type="button" class="chip' + (S.unitId === u.id ? " on" : "") + '" data-unitid="' + u.id + '">' +
+        M.esc(u.short) + " <b>" + n + "</b></button>";
+    }).join("");
+  }
+
+  function renderLevelChips() {
+    var levels = ["전체", "기초", "표준", "심화"];
+    $("#levelChips").innerHTML = levels.map(function (lv) {
+      return '<button type="button" class="chip lv' + (S.level === lv ? " on" : "") + '" data-level="' + lv + '">' + lv + "</button>";
+    }).join("");
+  }
+
+  function updateListMeta(list) {
+    var known = M.countKnown(list);
+    $("#listMeta").innerHTML = "<b>" + list.length + "</b>개 · 익힌 <b>" + known + "</b>개";
+  }
+
+  /* ---------------- 공식 카드 ---------------- */
+  function renderStudy() {
+    var list = M.filterConcepts({ group: S.group, unitId: S.unitId, level: S.level });
+    var box = $("#cardList");
+    box.classList.toggle("conceal", S.conceal);
+    updateListMeta(list);
+    if (!list.length) {
+      box.innerHTML = '<div class="panel empty"><div class="big">✎</div><h3>조건에 맞는 공식이 없어요</h3>' +
+        "<p>과정이나 단원 필터를 ‘전체’로 바꿔 보세요.</p></div>";
+      return;
+    }
+    box.innerHTML = list.map(function (c) {
+      return M.cardHTML(c, !!S.open[c.id]);
+    }).join("");
+  }
+
+  function onStamp(btn) {
+    var id = btn.getAttribute("data-stamp");
+    var on = M.toggleKnown(id);
+    btn.classList.toggle("on", on);
+    btn.textContent = on ? "익힘 ✓" : "익혔어요";
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    if (on) {
+      btn.classList.add("pop");
+      setTimeout(function () { btn.classList.remove("pop"); }, 420);
+    }
+    var card = btn.closest(".card");
+    if (card) card.classList.toggle("done", on);
+    renderHeader();
+    var list = M.filterConcepts({ group: S.group, unitId: S.unitId, level: S.level });
+    updateListMeta(list);
+    toast(on ? "잘했어요! 익힌 공식에 담았어요" : "‘익혔어요’를 풀었어요");
+  }
+
+  function onDetailToggle(btn) {
+    var id = btn.getAttribute("data-toggle");
+    var card = btn.closest(".card");
+    var wrap = card ? card.querySelector(".detail-wrap") : null;
+    if (!wrap) return;
+    var open = !S.open[id];
+    S.open[id] = open;
+    wrap.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.textContent = open ? "원리·예제 접기 ▲" : "원리·예제 펼치기 ▼";
+  }
+
+  /* ---------------- 퀴즈 ---------------- */
+  function renderQuiz() {
+    if (!S.quiz) S.quiz = { screen: "home" };
+    var box = $("#view-quiz");
+    if (S.quiz.screen === "home") { box.innerHTML = quizHomeHTML(); return; }
+    if (S.quiz.screen === "done") { box.innerHTML = quizResultHTML(); return; }
+    box.innerHTML = quizPlayHTML();
+    if (S.quiz.answered) restoreFeedback();
+  }
+
+  function quizHomeHTML() {
+    var total = DATA.length;
+    var m3 = M.filterConcepts({ group: "중3" }).length;
+    var g1 = M.filterConcepts({ group: "예비 고1" }).length;
+    var note = M.noteItems().length;
+    var units = UNITS.map(function (u) {
+      var n = M.filterConcepts({ unitId: u.id }).length;
+      return '<button type="button" class="ubtn" data-quiz-unit="' + u.id + '"><span>' + M.esc(u.short) +
+        "</span><b>" + n + "문제</b></button>";
+    }).join("");
+    return '<div class="panel quizhome">' +
+      "<h2>확인 퀴즈</h2>" +
+      '<p class="desc">한 번에 <b>10문제</b>가 나와요. 4지선다와 빈칸 채우기가 섞여 있고, 틀린 문제는 자동으로 <b>오답노트</b>에 담깁니다.</p>' +
+      (M.countKnown(DATA) === 0 ? '<div class="nudge"><p>아직 익힌 공식이 0개예요. <b>① 공식 익히기</b>에서 카드를 먼저 읽고 오면 퀴즈가 더 쉬워져요.</p><button type="button" class="btn alt" data-act="tostudy">공식 읽으러 가기</button></div>' : '') +
+      '<div class="modes">' +
+        '<button type="button" class="modebtn" data-pool="all"><span class="modeic">全</span><span><b>전체에서 풀기</b><small>' + total + "개 공식 중 10문제</small></span></button>" +
+        '<button type="button" class="modebtn" data-pool="중3"><span class="modeic">中3</span><span><b>중3 마무리</b><small>' + m3 + "개 공식 중 10문제</small></span></button>" +
+        '<button type="button" class="modebtn" data-pool="예비 고1"><span class="modeic">高1</span><span><b>예비 고1</b><small>' + g1 + "개 공식 중 10문제</small></span></button>" +
+      "</div>" +
+      '<div class="unitpick"><h3>단원 골라서 풀기</h3><div class="ugrid">' + units + "</div></div>" +
+      (note ? '<div class="wrongpick"><h3>오답노트</h3><p>지금 다시 볼 문제가 <b>' + note + "개</b> 있어요.</p>" +
+        '<button type="button" class="btn" data-pool="wrong">오답 ' + note + "개만 다시 풀기</button></div>" : "") +
+      '<p class="footnote" style="text-align:left;margin-top:16px">오늘 ' + M.todayStudied() + "개 공식·문제를 봤어요.</p>" +
+      "</div>";
+  }
+
+  function poolFor(kind) {
+    if (kind === "all") return DATA.slice();
+    if (kind === "중3" || kind === "예비 고1") return M.filterConcepts({ group: kind });
+    if (kind === "wrong") return M.noteItems();
+    return M.filterConcepts({ unitId: kind });
+  }
+
+  function labelFor(kind) {
+    if (kind === "all") return "전체 퀴즈";
+    if (kind === "wrong") return "오답 복습";
+    if (kind === "중3") return "중3 마무리 퀴즈";
+    if (kind === "예비 고1") return "예비 고1 퀴즈";
+    var u = null;
+    UNITS.forEach(function (x) { if (x.id === kind) u = x; });
+    return u ? u.name + " 퀴즈" : "확인 퀴즈";
+  }
+
+  function startQuiz(kind) {
+    var pool = poolFor(kind);
+    if (!pool.length) { toast("출제할 문제가 없어요"); return; }
+    S.quiz = {
+      screen: "play",
+      qs: M.buildQuestions(pool, 10),
+      i: 0,
+      score: 0,
+      wrong: [],
+      answered: false,
+      label: labelFor(kind)
+    };
+    renderQuiz();
+    scrollTop();
+  }
+
+  function quizPlayHTML() {
+    var q = S.quiz.qs[S.quiz.i];
+    if (!q) { S.quiz.screen = "done"; return quizResultHTML(); }
+    var total = S.quiz.qs.length;
+    var c = q.item;
+    var quiz = c.quiz;
+    var body = "";
+    if (q.type === "choice") {
+      body = '<div class="opts" id="qOpts">' + q.options.map(function (text, i) {
+        var letter = ["A", "B", "C", "D"][i] || String(i + 1);
+        return '<button type="button" class="opt" data-opt="' + i + '"><span class="key">' + letter +
+          '</span><span class="otxt">' + text + "</span></button>";
+      }).join("") + "</div>";
+    } else {
+      body = '<div class="blankbox"><label for="blankInput">답을 직접 써 보세요</label>' +
+        '<input class="answer-input" id="blankInput" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 2(x+1)">' +
+        '<p class="blank-hint">분수는 /, 제곱은 ^2로 써도 돼요. (예: 3/4, x^2)</p>' +
+        '<div class="blank-actions"><button type="button" class="btn" id="blankCheck">정답 확인</button>' +
+        '<button type="button" class="btn alt" id="blankGiveUp">모르겠어요</button></div></div>';
+    }
+    return '<div class="panel qpanel u' + c.ui + '">' +
+      '<div class="qtop"><span class="qcount">' + (S.quiz.i + 1) + " / " + total + "</span>" +
+        '<span class="qtype">' + (q.type === "choice" ? "4지선다" : "빈칸 채우기") + "</span></div>" +
+      '<div class="qbar"><i style="width:' + Math.round(S.quiz.i / total * 100) + '%"></i></div>' +
+      '<div class="qmeta"><span class="tag unit">' + M.esc(c.group) + " · " + M.esc(c.unitShort) + "</span>" +
+        '<span class="tag ' + M.levelClass(c.level) + '">' + M.esc(c.level) + "</span></div>" +
+      '<p class="qtext">' + quiz.q + "</p>" +
+      body +
+      '<div id="explainSlot"></div>' +
+      '<div class="actions" id="nextSlot" hidden><button type="button" class="btn" id="nextBtn">' +
+        (S.quiz.i === total - 1 ? "결과 보기" : "다음 문제") + "</button></div>" +
+      "</div>";
+  }
+
+  function recordResult(ok) {
+    var q = S.quiz.qs[S.quiz.i];
+    var c = q.item;
+    if (ok) {
+      S.quiz.score++;
+      M.markStudied(c.id);
+    } else {
+      S.quiz.wrong.push(c);
+      M.recordWrong(c.id);
+    }
+    renderHeader();
+  }
+
+  function feedbackHTML(ok) {
+    var q = S.quiz.qs[S.quiz.i];
+    var c = q.item;
+    var quiz = c.quiz;
+    var correctText = q.type === "choice" ? q.options[q.answer] : quiz.displayAnswer;
+    return '<div class="explain' + (ok ? "" : " bad") + '" id="explainBox">' +
+      '<p class="verdict">' + (ok ? "○ 정답이에요!" : "× 아쉬워요") + "</p>" +
+      '<p class="correct-answer"><b>정답</b> · ' + correctText + "</p>" +
+      "<p>" + quiz.explanation + "</p>" +
+      '<p class="enote">' + M.esc(c.group) + " · " + M.esc(c.unit) + " · " + M.esc(c.title) +
+        (ok ? "" : " · 오답노트에 담았어요") + "</p></div>";
+  }
+
+  function restoreFeedback() {
+    var slot = $("#explainSlot");
+    if (!slot) return;
+    var q = S.quiz.qs[S.quiz.i];
+    var correct;
+    if (q.type === "choice") {
+      correct = S.quiz.lastOk;
+      $$(".opt", $("#qOpts")).forEach(function (b) {
+        b.disabled = true;
+        if (Number(b.getAttribute("data-opt")) === q.answer) b.classList.add("correct");
+        else if (Number(b.getAttribute("data-opt")) === S.quiz.lastPick) b.classList.add("wrong");
+      });
+    } else {
+      correct = S.quiz.lastOk;
+      var inp = $("#blankInput");
+      if (inp) { inp.disabled = true; inp.value = S.quiz.lastText || ""; }
+      var acts = $(".blank-actions");
+      if (acts) acts.hidden = true;
+    }
+    slot.innerHTML = feedbackHTML(correct);
+    $("#nextSlot").hidden = false;
+  }
+
+  function answerChoice(idx) {
+    if (S.quiz.answered) return;
+    var q = S.quiz.qs[S.quiz.i];
+    var ok = Number(idx) === q.answer;
+    S.quiz.answered = true;
+    S.quiz.lastOk = ok;
+    S.quiz.lastPick = Number(idx);
+    recordResult(ok);
+    $$(".opt", $("#qOpts")).forEach(function (b) {
+      b.disabled = true;
+      var i = Number(b.getAttribute("data-opt"));
+      if (i === q.answer) b.classList.add("correct");
+      else if (i === Number(idx)) b.classList.add("wrong");
+    });
+    $("#explainSlot").innerHTML = feedbackHTML(ok);
+    $("#nextSlot").hidden = false;
+    var box = $("#explainBox");
+    if (box && box.scrollIntoView) box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  function submitBlank(giveUp) {
+    if (S.quiz.answered) return;
+    var q = S.quiz.qs[S.quiz.i];
+    var quiz = q.item.quiz;
+    var inp = $("#blankInput");
+    var text = inp ? inp.value : "";
+    if (!giveUp && !String(text).trim()) {
+      toast("답을 입력하거나 ‘모르겠어요’를 눌러 주세요");
+      if (inp) inp.focus();
+      return;
+    }
+    var ok = !giveUp && M.checkBlank(quiz, text);
+    S.quiz.answered = true;
+    S.quiz.lastOk = ok;
+    S.quiz.lastText = text;
+    recordResult(ok);
+    if (inp) inp.disabled = true;
+    $(".blank-actions").hidden = true;
+    $("#explainSlot").innerHTML = feedbackHTML(ok);
+    $("#nextSlot").hidden = false;
+    var box = $("#explainBox");
+    if (box && box.scrollIntoView) box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  function nextQuestion() {
+    if (S.quiz.i < S.quiz.qs.length - 1) {
+      S.quiz.i++;
+      S.quiz.answered = false;
+      renderQuiz();
+      scrollTop();
+    } else {
+      S.quiz.screen = "done";
+      renderQuiz();
+      renderHeader();
+      scrollTop();
+    }
+  }
+
+  function quizResultHTML() {
+    var total = S.quiz.qs.length;
+    var pct = total ? Math.round(S.quiz.score / total * 100) : 0;
+    var msg = pct === 100 ? "완벽해요! 오늘의 공식 요정" :
+      pct >= 80 ? "아주 좋아요, 거의 다 맞혔어요" :
+      pct >= 50 ? "절반은 넘었어요. 오답만 다시 보면 돼요" :
+      "괜찮아요, 공식을 다시 읽고 오답부터 풀어 봐요";
+    var wrongHTML = S.quiz.wrong.length
+      ? '<div class="wrongbox"><h4>틀린 문제 ' + S.quiz.wrong.length + "개</h4>" +
+        S.quiz.wrong.map(function (c) {
+          return '<div class="wrow"><span class="w">' + M.esc(c.title) + "</span>" +
+            '<span class="t">오답 ' + M.wrongCount(c.id) + "회</span></div>";
+        }).join("") + "</div>"
+      : '<div class="wrongbox"><h4>틀린 문제</h4><div class="wrow"><span class="w">없어요 — 모두 맞혔어요</span></div></div>';
+    return '<div class="panel">' +
+      '<div class="score-wrap"><div class="score-ring">' + S.quiz.score + "/" + total + "</div>" +
+        '<p class="score-cap">' + msg + "</p>" +
+        '<p class="score-sub">' + M.esc(S.quiz.label) + " · 정답 " + S.quiz.score + " · 오답 " + S.quiz.wrong.length + "</p></div>" +
+      wrongHTML +
+      '<div class="actions">' +
+        (S.quiz.wrong.length ? '<button type="button" class="btn" data-act="retry">틀린 ' + S.quiz.wrong.length + "개 다시 풀기</button>" : "") +
+        '<button type="button" class="btn alt" data-act="home">퀴즈 처음으로</button>' +
+        '<button type="button" class="btn alt" data-act="note">오답노트 보기</button>' +
+      "</div></div>";
+  }
+
+  /* ---------------- 오답노트 ---------------- */
+  function renderNote() {
+    var items = M.noteItems();
+    var box = $("#view-note");
+    var head = '<div class="panel"><div class="notehead"><h2>오답노트</h2><span class="cnt">' + items.length + "</span></div>" +
+      '<p class="hint">퀴즈에서 틀린 문제가 자동으로 모여요. 공식과 예제를 다시 보고 ‘복습 완료’를 눌러 보세요.</p></div>';
+    if (!items.length) {
+      box.innerHTML = head + '<div class="panel empty" style="margin-top:12px"><div class="big">✓</div><h3>오답이 없어요</h3>' +
+        "<p>확인 퀴즈를 풀면 틀린 문제가 여기에 모여요.<br>모두 익혔다면 정말 잘하고 있어요.</p>" +
+        '<div class="actions"><button type="button" class="btn alt" data-act="toquiz">확인 퀴즈 풀러 가기</button></div></div>';
+      return;
+    }
+    box.innerHTML = head + '<div class="notelist">' + items.map(M.noteCardHTML).join("") + "</div>" +
+      '<div class="actions" style="margin-top:14px"><button type="button" class="btn" data-act="retrywrong">오답 ' + items.length + "개만 다시 풀기</button></div>";
+  }
+
+  function completeNote(id, alsoKnown) {
+    M.setFixed(id, true);
+    if (alsoKnown) M.setKnown(id, true);
+    M.markStudied(id);
+    renderHeader();
+    renderNote();
+    toast(alsoKnown ? "익힌 공식으로 담고 오답노트에서 지웠어요" : "복습 완료! 오답노트에서 지웠어요");
+  }
+
+  /* ---------------- 화면 전환 ---------------- */
+  function showView(name) {
+    S.view = name;
+    $$(".tab").forEach(function (t) {
+      var on = t.getAttribute("data-view") === name;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    $("#view-study").hidden = name !== "study";
+    $("#view-quiz").hidden = name !== "quiz";
+    $("#view-note").hidden = name !== "note";
+    if (name === "study") renderStudy();
+    if (name === "quiz") renderQuiz();
+    if (name === "note") renderNote();
+    scrollTop();
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  $$(".tab").forEach(function (t) {
+    t.addEventListener("click", function () { showView(t.getAttribute("data-view")); });
+  });
+
+  $(".seg").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-group]");
+    if (!b) return;
+    S.group = b.getAttribute("data-group");
+    S.unitId = "전체";
+    renderGroupSeg();
+    renderUnitChips();
+    renderStudy();
+  });
+
+  $("#unitChips").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-unitid]");
+    if (!b) return;
+    S.unitId = b.getAttribute("data-unitid");
+    renderUnitChips();
+    renderStudy();
+  });
+
+  $("#levelChips").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-level]");
+    if (!b) return;
+    S.level = b.getAttribute("data-level");
+    renderLevelChips();
+    renderStudy();
+  });
+
+  $("#concealBtn").addEventListener("click", function () {
+    S.conceal = !S.conceal;
+    this.classList.toggle("on", S.conceal);
+    this.setAttribute("aria-pressed", S.conceal ? "true" : "false");
+    this.textContent = S.conceal ? "공식 보이기" : "공식 가리기";
+    $("#cardList").classList.toggle("conceal", S.conceal);
+    toast(S.conceal ? "공식을 가렸어요. 카드를 눌러 확인하세요" : "공식을 다시 보여요");
+  });
+
+  $("#cardList").addEventListener("click", function (e) {
+    var stamp = e.target.closest("[data-stamp]");
+    if (stamp) { onStamp(stamp); return; }
+    var toggle = e.target.closest("[data-toggle]");
+    if (toggle) { onDetailToggle(toggle); return; }
+    var f = e.target.closest("[data-reveal]");
+    if (f && S.conceal) f.classList.add("revealed");
+  });
+
+  $("#view-quiz").addEventListener("click", function (e) {
+    var mode = e.target.closest("[data-pool]");
+    if (mode) { startQuiz(mode.getAttribute("data-pool")); return; }
+    var u = e.target.closest("[data-quiz-unit]");
+    if (u) { startQuiz(u.getAttribute("data-quiz-unit")); return; }
+    var opt = e.target.closest("[data-opt]");
+    if (opt) { answerChoice(opt.getAttribute("data-opt")); return; }
+    if (e.target.closest("#blankCheck")) { submitBlank(false); return; }
+    if (e.target.closest("#blankGiveUp")) { submitBlank(true); return; }
+    if (e.target.closest("#nextBtn")) { nextQuestion(); return; }
+    var act = e.target.closest("[data-act]");
+    if (act) {
+      var a = act.getAttribute("data-act");
+      if (a === "retry") {
+        S.quiz = { screen: "play", qs: M.buildQuestions(S.quiz.wrong, 10), i: 0, score: 0, wrong: [], answered: false, label: "틀린 문제 다시 풀기" };
+        renderQuiz(); scrollTop();
+      } else if (a === "home") {
+        S.quiz = { screen: "home" };
+        renderQuiz(); scrollTop();
+      } else if (a === "note") {
+        showView("note");
+      } else if (a === "tostudy") {
+        showView("study");
+      }
+    }
+  });
+
+  $("#view-quiz").addEventListener("keydown", function (e) {
+    if (e.target && e.target.id === "blankInput" && e.key === "Enter") {
+      e.preventDefault();
+      submitBlank(false);
+    }
+  });
+
+  $("#view-note").addEventListener("click", function (e) {
+    var d = e.target.closest("[data-done]");
+    if (d) { completeNote(d.getAttribute("data-done"), false); return; }
+    var dk = e.target.closest("[data-done-known]");
+    if (dk) { completeNote(dk.getAttribute("data-done-known"), true); return; }
+    var act = e.target.closest("[data-act]");
+    if (act) {
+      var a = act.getAttribute("data-act");
+      if (a === "toquiz") { S.quiz = { screen: "home" }; showView("quiz"); }
+      if (a === "retrywrong") { startQuiz("wrong"); showView("quiz"); }
+    }
+  });
+
+  /* ---------------- 시작 ---------------- */
+  renderHeader();
+  renderGroupSeg();
+  renderUnitChips();
+  renderLevelChips();
+  renderStudy();
+  S.quiz = { screen: "home" };
+})();
+
+</script>
+
+<script>
+/* 오프라인 PWA — 서비스 워커 등록 */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

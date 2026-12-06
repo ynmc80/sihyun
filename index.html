@@ -2,459 +2,933 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<title>시현이 스터디 메이트</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="영단어 · 사자성어·관용어 · 고전시가를 한곳에서. 인터넷이 없어도 열리는 공부 노트.">
-<meta name="theme-color" content="#FFF7FA">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="스터디 메이트">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fdf6f4" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#171320" media="(prefers-color-scheme:dark)">
+<meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>시현이의 다이어리 허브</title>
 <style>
 :root{
-  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
-  --cream:#FFF8F3;
-  --card:#FFFDFB;
-  --card-2:#FFF6F8;
-  --ink:#564449;
-  --ink-2:#8B7580;
-  --ink-3:#B7A5AD;
-  --line:#F4E3E8;
-  --line-2:#EEDCE4;
-  --pink:#FFE6EE;
-  --pink-2:#FFD4E1;
-  --rose:#E47A93;
-  --rose-deep:#C8607A;
-  --lav:#EEE7FD;
-  --lav-2:#DCD1F6;
-  --violet:#8B78C7;
-  --mint:#E1F4EC;
-  --mint-2:#C3E7D8;
-  --teal:#5C9B85;
-  --butter:#FFF1D2;
-  --butter-2:#FBE1AC;
-  --caramel:#C08A46;
-  --shadow-s:0 1px 2px rgba(140,100,120,.05);
-  --shadow:0 2px 4px rgba(140,100,120,.05),0 14px 26px -18px rgba(140,100,120,.45);
-  --shadow-l:0 4px 8px rgba(140,100,120,.06),0 26px 44px -28px rgba(150,105,130,.55);
-  --r:20px;
+  --font:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  --bg:#fdf6f4;
+  --dot:rgba(214,160,182,.22);
+  --glow-1:rgba(246,178,199,.42);
+  --glow-2:rgba(203,184,234,.38);
+  --glow-3:rgba(186,227,212,.30);
+
+  --card:#fffdfc;
+  --card-2:#fff8fa;
+  --ink:#43303c;
+  --ink-2:#6f5a68;
+  --ink-3:#94818d;
+  --line:#f1dfe6;
+  --line-2:#e7cfda;
+
+  --pink:#f5b6c9;
+  --pink-soft:#ffe7ef;
+  --pink-strong:#d4718f;
+  --lav:#cbb9ea;
+  --lav-soft:#efe8fb;
+  --lav-strong:#8267b7;
+  --butter:#ffe1a6;
+  --butter-soft:#fff5dc;
+  --butter-strong:#b3853a;
+  --mint:#b9e3d3;
+  --mint-soft:#e6f7f0;
+  --mint-strong:#3d8a74;
+  --sky:#bdd8f1;
+  --sky-soft:#e9f2fc;
+  --sky-strong:#4a76a6;
+  --peach:#ffcdab;
+  --peach-soft:#fff0e4;
+  --peach-strong:#b56f3c;
+
+  --shadow:0 16px 30px -20px rgba(146,94,116,.55), 0 2px 4px rgba(146,94,116,.06);
+  --shadow-lift:0 22px 38px -20px rgba(146,94,116,.62), 0 3px 6px rgba(146,94,116,.09);
+  --r:24px;
 }
-@media (prefers-color-scheme: dark){
+
+@media (prefers-color-scheme:dark){
   :root{
-    --cream:#1A161D;
-    --card:#241E28;
-    --card-2:#2A222E;
-    --ink:#F2E8EC;
-    --ink-2:#BDACB4;
-    --ink-3:#8C7C86;
-    --line:#382E36;
-    --line-2:#453844;
-    --pink:#3A2730;
-    --pink-2:#4C303C;
-    --rose:#F0A0B4;
-    --rose-deep:#F7BCCA;
-    --lav:#2F283F;
-    --lav-2:#3E3453;
-    --violet:#BCAAEC;
-    --mint:#22332C;
-    --mint-2:#2E463B;
-    --teal:#8FD0B8;
-    --butter:#37301F;
-    --butter-2:#4A3F26;
-    --caramel:#E0B67A;
-    --shadow-s:0 1px 2px rgba(0,0,0,.35);
-    --shadow:0 2px 4px rgba(0,0,0,.3),0 16px 30px -20px rgba(0,0,0,.9);
-    --shadow-l:0 4px 8px rgba(0,0,0,.35),0 26px 46px -28px rgba(0,0,0,.95);
+    --bg:#171320;
+    --dot:rgba(203,184,234,.13);
+    --glow-1:rgba(243,169,196,.16);
+    --glow-2:rgba(176,150,230,.16);
+    --glow-3:rgba(110,180,158,.12);
+
+    --card:#241e30;
+    --card-2:#2a2338;
+    --ink:#f6edf4;
+    --ink-2:#cbbccb;
+    --ink-3:#9b8b9d;
+    --line:#372e46;
+    --line-2:#4a3d5c;
+
+    --pink:#f3a9c4;
+    --pink-soft:#3a2333;
+    --pink-strong:#ffc2d8;
+    --lav:#c7b4f0;
+    --lav-soft:#302841;
+    --lav-strong:#d7c4ff;
+    --butter:#f5d391;
+    --butter-soft:#3b3122;
+    --butter-strong:#f0cd8c;
+    --mint:#9dd8c3;
+    --mint-soft:#21362f;
+    --mint-strong:#a6e3cc;
+    --sky:#a8c8ea;
+    --sky-soft:#222f42;
+    --sky-strong:#b3d0ee;
+    --peach:#f6bf98;
+    --peach-soft:#3b2a20;
+    --peach-strong:#ffcba6;
+
+    --shadow:0 18px 32px -20px rgba(0,0,0,.85), 0 2px 4px rgba(0,0,0,.35);
+    --shadow-lift:0 24px 40px -20px rgba(0,0,0,.9), 0 3px 6px rgba(0,0,0,.4);
   }
 }
+
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;
-  min-height:100vh;
-  background:var(--cream);
-  background-image:
-    radial-gradient(circle at 6% -4%, var(--pink) 0, transparent 40%),
-    radial-gradient(circle at 96% 4%, var(--lav) 0, transparent 36%),
-    radial-gradient(circle at 50% 104%, var(--butter) 0, transparent 44%);
-  background-repeat:no-repeat;
-  background-attachment:fixed;
+  min-height:100svh;
   color:var(--ink);
-  font-family:var(--sans);
-  font-size:15px;
-  line-height:1.55;
+  font-family:var(--font);
+  font-size:16px;
+  line-height:1.6;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 1.6px),
+    radial-gradient(115% 58% at 0% -8%, var(--glow-1), transparent 62%),
+    radial-gradient(90% 50% at 100% 0%, var(--glow-2), transparent 58%),
+    radial-gradient(85% 50% at 50% 106%, var(--glow-3), transparent 62%);
+  background-size:18px 18px, 100% 100%, 100% 100%, 100% 100%;
+  background-repeat:repeat, no-repeat, no-repeat, no-repeat;
   -webkit-font-smoothing:antialiased;
-  letter-spacing:-.01em;
 }
-body::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background-image:radial-gradient(rgba(196,150,170,.20) 1px, transparent 1px);
-  background-size:15px 15px;opacity:.5;
-}
-@media (prefers-color-scheme: dark){body::before{background-image:radial-gradient(rgba(255,225,240,.13) 1px, transparent 1px)}}
-a{color:inherit;-webkit-tap-highlight-color:transparent}
-h1,h2,h3,p{margin:0}
-.page{position:relative;z-index:1;max-width:470px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(34px + env(safe-area-inset-bottom))}
+a{color:inherit}
+svg{display:block}
 
-/* ---------- 표지 ---------- */
-.cover{
-  position:relative;
-  padding:22px 20px 20px;
-  border-radius:26px;
-  border:1px solid var(--line-2);
-  background:linear-gradient(158deg,var(--card-2) 0%,var(--card) 46%,var(--lav) 128%);
-  box-shadow:var(--shadow-l);
-  overflow:hidden;
+.wrap{
+  max-width:760px;
+  margin:0 auto;
+  padding:calc(22px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));
 }
-.cover::after{
-  content:"";position:absolute;right:-38px;bottom:-54px;width:158px;height:158px;border-radius:50%;
-  background:radial-gradient(circle,rgba(228,122,147,.14),transparent 68%);
+@media (min-width:1024px){
+  html[data-wide] .wrap{max-width:960px;padding-left:28px;padding-right:28px}
+}
+
+/* ---------------- hero ---------------- */
+.hero{display:grid;gap:14px}
+@media (min-width:820px){
+  .hero{grid-template-columns:1.12fr .88fr;gap:18px;align-items:stretch}
+}
+
+.hero-card{
+  position:relative;
+  padding:26px 20px 20px;
+  border-radius:26px;
+  background:var(--card);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+}
+.hero-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background-image:radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 1.4px);
+  background-size:16px 16px;
+  opacity:.55;
   pointer-events:none;
 }
+.hero-card::after{
+  content:"";
+  position:absolute;
+  left:34px;
+  top:14px;
+  bottom:14px;
+  width:1px;
+  background:linear-gradient(180deg, transparent, var(--pink) 12%, var(--pink) 88%, transparent);
+  opacity:.65;
+  pointer-events:none;
+}
+.hero-card > *{position:relative;z-index:1}
+
+.bookmark{
+  position:absolute;
+  top:-1px;
+  right:24px;
+  width:20px;
+  height:35px;
+  color:var(--pink);
+  opacity:.95;
+  z-index:2;
+  pointer-events:none;
+}
+.bookmark svg{width:100%;height:100%;overflow:visible}
+@media (prefers-color-scheme:dark){
+  .bookmark{opacity:.8}
+}
+
 .tape{
-  position:absolute;top:-9px;left:26px;width:74px;height:22px;border-radius:3px;
-  background:repeating-linear-gradient(45deg,var(--pink-2) 0 6px,var(--pink) 6px 12px);
-  opacity:.9;transform:rotate(-4deg);box-shadow:0 1px 2px rgba(150,110,130,.12);
+  position:absolute;
+  top:-13px;
+  left:50%;
+  width:118px;
+  height:27px;
+  margin-left:-59px;
+  transform:rotate(-2.4deg);
+  background-color:rgba(247,170,199,.88);
+  background-image:repeating-linear-gradient(45deg, rgba(255,255,255,.5) 0 6px, rgba(255,255,255,0) 6px 13px);
+  box-shadow:0 3px 6px rgba(146,94,116,.18);
+  clip-path:polygon(2% 4%, 98% 0, 100% 96%, 0 100%);
+  z-index:2;
 }
-.tape.b{left:auto;right:32px;transform:rotate(5deg);
-  background:repeating-linear-gradient(45deg,var(--lav-2) 0 6px,var(--lav) 6px 12px)}
-.bow{position:absolute;right:14px;top:12px;width:52px;height:52px;opacity:.9}
+@media (prefers-color-scheme:dark){
+  .tape{
+    background-color:rgba(255,190,214,.42);
+    background-image:repeating-linear-gradient(45deg, rgba(255,255,255,.30) 0 6px, rgba(255,255,255,0) 6px 13px);
+    box-shadow:0 3px 8px rgba(0,0,0,.45);
+  }
+}
+
 .kicker{
-  display:inline-flex;align-items:center;gap:6px;
-  font-size:9.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin:0 0 6px;
+  padding-left:22px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.06em;
+  color:var(--ink-2);
 }
-.kicker svg{width:11px;height:11px}
-h1{
-  margin:10px 0 0;font-size:clamp(24px,7.4vw,28px);line-height:1.28;font-weight:800;
-  letter-spacing:-.035em;color:var(--ink);
-}
-h1 em{font-style:normal;color:var(--rose-deep)}
-.cover .sub{margin:7px 0 0;font-size:12.5px;color:var(--ink-2);letter-spacing:-.015em}
-.dateline{
-  display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:6px 11px 6px 9px;
-  border-radius:99px;background:var(--card);border:1px solid var(--line);
-  font-size:11.5px;font-weight:700;color:var(--ink-2);box-shadow:var(--shadow-s);
-}
-.dateline .dot{width:6px;height:6px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 3px var(--pink)}
-.dateline b{color:var(--ink);font-weight:800}
+.kicker .spark{width:13px;height:13px;color:var(--pink)}
 
-/* ---------- 오늘의 코스 ---------- */
-.course{
-  position:relative;margin-top:18px;padding:16px 15px 13px;border-radius:var(--r);
-  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
-}
-.course-head{display:flex;align-items:center;gap:9px;margin-bottom:2px}
-.course-head .ic{
-  width:29px;height:29px;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;
-  background:var(--pink);color:var(--rose-deep);
-}
-.course-head .ic svg{width:16px;height:16px}
-.course-head h2{font-size:14.5px;font-weight:800;letter-spacing:-.025em;flex:1}
-.minutes{
-  flex:0 0 auto;font-size:10px;font-weight:800;color:var(--rose-deep);
-  background:var(--pink);border-radius:99px;padding:3px 8px;letter-spacing:-.01em;
-}
-.course-head p{display:none}
-.steps-list{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
-.step{
-  display:flex;align-items:center;gap:10px;text-decoration:none;
-  padding:9px 10px;border-radius:13px;background:var(--card-2);
-  border:1px solid transparent;transition:border-color .18s,background .18s,transform .1s;
-}
-.step:active{transform:scale(.99)}
-.step:hover{border-color:var(--line-2)}
-.step .no{
-  flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
-  font-size:10.5px;font-weight:800;color:#fff;background:var(--rose);letter-spacing:0;
-}
-.step:nth-child(2) .no{background:var(--violet)}
-.step:nth-child(3) .no{background:var(--teal)}
-.step .t{flex:1;min-width:0}
-.step .t b{display:block;font-size:13px;font-weight:800;letter-spacing:-.025em}
-.step .t span{display:block;font-size:10.5px;color:var(--ink-3);letter-spacing:-.01em;margin-top:1px}
-.step .min{flex:0 0 auto;font-size:10.5px;font-weight:700;color:var(--ink-3)}
-.step .arrow{flex:0 0 auto;color:var(--ink-3);display:grid;place-items:center}
-.step .arrow svg{width:13px;height:13px}
-.course-note{margin:10px 0 0;font-size:10.5px;color:var(--ink-3);text-align:center;letter-spacing:-.01em}
-
-/* ---------- 섹션 제목 ---------- */
-.sec{display:flex;align-items:center;gap:8px;margin:24px 2px 11px}
-.sec .line{flex:1;height:1px;background:linear-gradient(90deg,var(--line-2),transparent)}
-.sec h2{font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--ink-2)}
-.sec .star{width:13px;height:13px;color:var(--rose);flex:0 0 auto}
-
-/* ---------- 과목 카드 ---------- */
-.cards{display:flex;flex-direction:column;gap:11px}
-.card{
-  position:relative;display:flex;align-items:center;gap:13px;text-decoration:none;
-  padding:15px 14px;border-radius:var(--r);
-  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
-  transition:transform .1s,box-shadow .18s;overflow:hidden;
-}
-.card:active{transform:scale(.988)}
-.card::before{
-  content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--accent);
-}
-.card.eng{--accent:#7FA8CE;--wash:#EEF4FB;--wash2:#DCE9F7}
-.card.voc{--accent:#A98DD8;--wash:#F4EFFD;--wash2:#E7DCFB}
-.card.poe{--accent:#7FB89E;--wash:#EDF8F2;--wash2:#D8EFE4}
-@media (prefers-color-scheme: dark){
-  .card.eng{--wash:#232D38;--wash2:#2C3947}
-  .card.voc{--wash:#2B2539;--wash2:#372F49}
-  .card.poe{--wash:#223029;--wash2:#2C3F36}
-}
-.card .thumb{
-  flex:0 0 auto;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;
-  background:linear-gradient(150deg,var(--wash),var(--wash2));
-  border:1px solid rgba(255,255,255,.5);color:var(--accent);
-}
-@media (prefers-color-scheme: dark){.card .thumb{border-color:rgba(255,255,255,.07)}}
-.card .thumb svg{width:25px;height:25px}
-.card .body{flex:1;min-width:0}
-.card .body .eyebrow{
-  font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
-}
-.card .body h3{margin:2px 0 0;font-size:15px;font-weight:800;letter-spacing:-.03em}
-.card .body p{margin:4px 0 0;font-size:10.5px;color:var(--ink-2);line-height:1.45;letter-spacing:-.015em}
-.card .count{
-  display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:3px 8px 3px 6px;border-radius:99px;
-  background:var(--wash);color:var(--accent);font-size:10px;font-weight:800;letter-spacing:-.01em;
-}
-.card .count svg{width:10px;height:10px}
-.card .go{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
-  background:var(--wash);color:var(--accent)}
-.card .go svg{width:13px;height:13px}
-
-/* ---------- 곧 추가 ---------- */
-.soon{
-  margin-top:12px;padding:14px 13px 13px;border-radius:var(--r);
-  border:1px dashed var(--line-2);background:rgba(255,255,255,.42);
-}
-@media (prefers-color-scheme: dark){.soon{background:rgba(255,255,255,.03)}}
-.soon > p{font-size:10.5px;color:var(--ink-3);letter-spacing:-.01em;margin-bottom:9px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{
-  display:inline-flex;align-items:center;gap:5px;padding:6px 10px 6px 8px;border-radius:99px;
-  background:var(--card);border:1px solid var(--line);font-size:10.5px;font-weight:700;color:var(--ink-2);
+.date{
+  margin:0;
+  padding-left:22px;
+  font-size:clamp(21px,5.4vw,27px);
+  line-height:1.35;
+  font-weight:800;
   letter-spacing:-.02em;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
 }
-.chip svg{width:12px;height:12px;flex:0 0 auto;color:var(--rose)}
-.chip:nth-child(2) svg{color:var(--violet)}
-.chip:nth-child(3) svg{color:var(--caramel)}
-.chip:nth-child(4) svg{color:var(--teal)}
-.chip:nth-child(5) svg{color:var(--rose-deep)}
+.dow{
+  display:inline-block;
+  margin-left:5px;
+  padding:1px 9px 2px;
+  border-radius:999px;
+  font-size:.72em;
+  font-weight:800;
+  letter-spacing:-.01em;
+  color:var(--pink-strong);
+  background:var(--pink-soft);
+  border:1px solid var(--pink);
+  vertical-align:2px;
+}
+.dow.is-sunday{
+  color:var(--lav-strong);
+  background:var(--lav-soft);
+  border-color:var(--lav);
+}
 
-/* ---------- footer ---------- */
-.foot{margin:22px 4px 0;text-align:center}
-.foot .heart{width:15px;height:15px;color:var(--rose);opacity:.85}
-.foot p{margin:7px 0 0;font-size:10px;color:var(--ink-3);line-height:1.7;letter-spacing:-.015em}
-.foot p b{color:var(--ink-2);font-weight:700}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.week{
+  display:flex;
+  gap:5px;
+  margin:15px 0 14px;
+  padding:0 0 0 22px;
+  list-style:none;
+}
+.week li{flex:1 1 0;min-width:0}
+.week li span{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:31px;
+  border-radius:11px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--ink-2);
+  background:var(--card-2);
+  border:1px solid var(--line);
+}
+.week li[data-d="0"] span{
+  color:var(--lav-strong);
+  background:var(--lav-soft);
+  border-style:dashed;
+  border-color:var(--lav);
+}
+.week li.today span{
+  font-weight:800;
+  color:#fff;
+  background:var(--pink-strong);
+  border-color:var(--pink-strong);
+  box-shadow:0 5px 12px -5px rgba(212,113,143,.85);
+}
+.week li[data-d="0"].today span{
+  background:var(--lav-strong);
+  border-color:var(--lav-strong);
+  box-shadow:0 5px 12px -5px rgba(130,103,183,.85);
+}
+@media (prefers-color-scheme:dark){
+  .week li.today span{color:#2a1620}
+  .week li[data-d="0"].today span{color:#1f1629}
+}
+
+.badge{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  margin:0 0 0 22px;
+  font-size:12.5px;
+  line-height:1.5;
+  color:var(--ink-2);
+}
+.chip{
+  position:relative;
+  display:inline-block;
+  padding:6px 11px;
+  border-radius:999px;
+  border:1px dashed var(--line-2);
+  background:var(--card-2);
+  white-space:nowrap;
+}
+.chip.on{
+  font-weight:800;
+  color:var(--pink-strong);
+  background:var(--pink-soft);
+  border:1px solid var(--pink);
+}
+.chip-review.on{
+  color:var(--lav-strong);
+  background:var(--lav-soft);
+  border-color:var(--lav);
+}
+.chip.on::after{
+  content:"오늘";
+  position:absolute;
+  top:-8px;
+  right:2px;
+  padding:1px 5px 2px;
+  border-radius:999px;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.02em;
+  color:#fff;
+  background:var(--pink-strong);
+}
+.chip-review.on::after{background:var(--lav-strong)}
+@media (prefers-color-scheme:dark){
+  .chip.on::after{color:#2a1620}
+  .chip-review.on::after{color:#1f1629}
+}
+.sep{color:var(--ink-3)}
+@media (max-width:430px){
+  .badge{flex-direction:column;align-items:flex-start;gap:7px}
+  .sep{display:none}
+}
+.badge-note{
+  margin:10px 0 0 22px;
+  font-size:12px;
+  color:var(--ink-2);
+}
+
+/* ---------------- quote ---------------- */
+.quote-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:24px 22px 22px;
+  border-radius:26px;
+  border:1px solid var(--line);
+  background:linear-gradient(155deg, var(--lav-soft) 0%, var(--pink-soft) 78%);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.quote-card::before{
+  content:"\201C";
+  position:absolute;
+  top:-16px;
+  right:14px;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:96px;
+  line-height:1;
+  color:var(--pink);
+  opacity:.45;
+  pointer-events:none;
+}
+.quote-card::after{
+  content:"";
+  position:absolute;
+  right:-34px;
+  bottom:-40px;
+  width:130px;
+  height:130px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(255,255,255,.55), rgba(255,255,255,0) 70%);
+  pointer-events:none;
+}
+@media (prefers-color-scheme:dark){
+  .quote-card::after{background:radial-gradient(circle, rgba(255,255,255,.07), rgba(255,255,255,0) 70%)}
+}
+.quote-card > *{position:relative;z-index:1}
+
+.quote-label{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  margin:0 0 10px;
+  font-size:11.5px;
+  font-weight:800;
+  letter-spacing:.08em;
+  color:var(--lav-strong);
+}
+.quote-label .flower{width:15px;height:15px;color:var(--lav-strong)}
+.quote{
+  margin:0;
+  font-size:15.5px;
+  line-height:1.8;
+  font-weight:600;
+  letter-spacing:-.01em;
+  color:var(--ink);
+  word-break:keep-all;
+}
+.quote-tail{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  margin-top:14px;
+  color:var(--pink-strong);
+}
+.quote-tail svg{width:13px;height:13px}
+.quote-tail svg:nth-child(2){width:9px;height:9px;opacity:.7}
+.quote-tail svg:nth-child(3){width:6px;height:6px;opacity:.45}
+
+.quote-sticker{
+  position:absolute;
+  right:20px;
+  bottom:16px;
+  width:46px;
+  height:46px;
+  color:var(--pink-strong);
+  opacity:.45;
+  pointer-events:none;
+}
+.quote-card > .quote-sticker{z-index:0}
+.quote-sticker svg{width:100%;height:100%}
+@media (max-width:767px){
+  .quote-sticker{display:none}
+}
+
+/* ---------------- section heading ---------------- */
+.sec-head{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:26px 2px 12px;
+}
+.sec-head h2{
+  margin:0;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.08em;
+  color:var(--ink-2);
+}
+.sec-line{
+  flex:1 1 auto;
+  height:1px;
+  background:repeating-linear-gradient(90deg, var(--line-2) 0 4px, transparent 4px 8px);
+}
+.sec-spark{color:var(--pink)}
+.sec-spark svg{width:14px;height:14px}
+
+/* ---------------- menu cards ---------------- */
+.menu{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:11px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+@media (min-width:560px){
+  .menu{gap:13px}
+}
+@media (min-width:980px){
+  .menu{gap:15px}
+}
+
+.card{
+  position:relative;
+  display:flex;
+  align-items:flex-start;
+  flex:1 1 240px;
+  max-width:100%;
+  gap:12px;
+  min-width:0;
+  padding:16px 14px 16px 14px;
+  border-radius:20px;
+  border:1px solid var(--line);
+  background:var(--card);
+  box-shadow:var(--shadow);
+  text-decoration:none;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:radial-gradient(72% 68% at 106% -10%, var(--tint) 0%, transparent 68%);
+  opacity:.9;
+  pointer-events:none;
+}
+@media (prefers-color-scheme:dark){
+  .card::before{opacity:.6}
+}
+.card::after{
+  content:"";
+  position:absolute;
+  left:14px;
+  right:14px;
+  bottom:0;
+  height:2px;
+  border-radius:2px 2px 0 0;
+  background:linear-gradient(90deg, transparent, var(--tint-line), transparent);
+  opacity:.5;
+  pointer-events:none;
+}
+.card > *{position:relative;z-index:1}
+.card:hover,.card:focus-visible{
+  transform:translateY(-3px) rotate(-.4deg);
+  box-shadow:var(--shadow-lift);
+  border-color:var(--tint-line);
+}
+.card:active{transform:translateY(-1px) rotate(0deg) scale(.995)}
+.card:focus-visible{
+  outline:2px solid var(--pink-strong);
+  outline-offset:3px;
+}
+
+.card-no{
+  position:absolute;
+  top:9px;
+  right:11px;
+  font-size:9.5px;
+  font-weight:800;
+  letter-spacing:.12em;
+  color:var(--ink-3);
+  font-variant-numeric:tabular-nums;
+}
+.card-ico{
+  flex:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  border-radius:14px;
+  color:var(--tint-ink);
+  background:var(--tint);
+  border:1px solid var(--tint-line);
+}
+.card-ico svg{width:23px;height:23px}
+.card-txt{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  min-width:0;
+  padding-right:14px;
+}
+@media (min-width:980px){
+  .card{flex:1 1 260px;max-width:calc((100% - 30px)/3)}
+}
+.card-title{
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:-.015em;
+  color:var(--ink);
+}
+.card-sub{
+  font-size:12px;
+  line-height:1.55;
+  color:var(--ink-2);
+  word-break:keep-all;
+}
+
+.c1{--tint:var(--pink-soft);--tint-ink:var(--pink-strong);--tint-line:var(--pink)}
+.c2{--tint:var(--lav-soft);--tint-ink:var(--lav-strong);--tint-line:var(--lav)}
+.c3{--tint:var(--butter-soft);--tint-ink:var(--butter-strong);--tint-line:var(--butter)}
+.c4{--tint:var(--mint-soft);--tint-ink:var(--mint-strong);--tint-line:var(--mint)}
+.c5{--tint:var(--sky-soft);--tint-ink:var(--sky-strong);--tint-line:var(--sky)}
+.c6{--tint:var(--peach-soft);--tint-ink:var(--peach-strong);--tint-line:var(--peach)}
+.c7{--tint:var(--pink-soft);--tint-ink:var(--pink-strong);--tint-line:var(--pink)}
+.c8{--tint:var(--lav-soft);--tint-ink:var(--lav-strong);--tint-line:var(--lav)}
+
+/* ---------------- footer ---------------- */
+.foot{
+  margin-top:26px;
+  padding-top:16px;
+  border-top:1px dashed var(--line-2);
+  text-align:center;
+  font-size:11.5px;
+  line-height:1.7;
+  color:var(--ink-3);
+}
+.foot .dots{
+  display:flex;
+  justify-content:center;
+  gap:7px;
+  margin-bottom:8px;
+  color:var(--pink);
+}
+.foot .dots svg{width:11px;height:11px}
+.foot .dots svg:nth-child(2){color:var(--lav);width:9px;height:9px;margin-top:1px}
+.foot .dots svg:nth-child(3){color:var(--butter);width:12px;height:12px}
+
+@media (prefers-reduced-motion:no-preference){
+  .kicker .spark,.sec-spark svg{animation:twinkle 4.5s ease-in-out infinite}
+  @keyframes twinkle{
+    0%,100%{opacity:.55;transform:scale(.92) rotate(0deg)}
+    50%{opacity:1;transform:scale(1.08) rotate(9deg)}
+  }
+}
 </style>
 </head>
 <body>
-<div class="page">
+<main class="wrap">
 
-  <!-- ===== 표지 ===== -->
-  <header class="cover">
-    <span class="tape" aria-hidden="true"></span>
-    <span class="tape b" aria-hidden="true"></span>
-    <svg class="bow" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <path d="M32 30c-4.6-6.2-9-9.6-13.4-9.6-4.2 0-6.8 2.8-6.8 6.6 0 4.3 3.7 7.2 9.6 8.3-5.9 1.1-9.6 4-9.6 8.3 0 3.8 2.6 6.6 6.8 6.6 4.4 0 8.8-3.4 13.4-9.6" fill="#FFD8E4" stroke="#E9A7BB" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M32 30c4.6-6.2 9-9.6 13.4-9.6 4.2 0 6.8 2.8 6.8 6.6 0 4.3-3.7 7.2-9.6 8.3 5.9 1.1 9.6 4 9.6 8.3 0 3.8-2.6 6.6-6.8 6.6-4.4 0-8.8-3.4-13.4-9.6" fill="#FFD8E4" stroke="#E9A7BB" stroke-width="1.3" stroke-linejoin="round"/>
-      <circle cx="32" cy="35" r="4.2" fill="#F6B7C8" stroke="#E9A7BB" stroke-width="1.2"/>
-      <path d="M27.5 39.5 23 52m13.5-12.5L41 52" stroke="#E9A7BB" stroke-width="1.2" stroke-linecap="round"/>
-    </svg>
+  <header class="hero">
+    <div class="hero-card">
+      <span class="tape" aria-hidden="true"></span>
+      <span class="bookmark" aria-hidden="true">
+        <svg viewBox="0 0 26 44" fill="none">
+          <path d="M3 1h20a2 2 0 0 1 2 2v39l-12-8-12 8V3a2 2 0 0 1 2-2Z" fill="currentColor"/>
+          <path d="M13 7v9" stroke="#fffdfc" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </span>
 
-    <span class="kicker">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l1.9 5.1 5.4.3-4.2 3.4 1.5 5.2L12 13.6l-4.6 3 1.5-5.2L4.7 8l5.4-.3L12 2.6z"/></svg>
-      Study Mate
-    </span>
-    <h1>시현이 <em>스터디 메이트</em></h1>
-    <p class="sub">예비 고1 · 오늘도 한 칸씩, 천천히 🌿</p>
-    <span class="dateline"><i class="dot"></i><b id="todayLabel">오늘</b><span id="greetLabel">화이팅!</span></span>
+      <p class="kicker">
+        <svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c.5 3.4 1.6 5.4 3.5 6.4-1.9 1-3 3-3.5 6.4-.5-3.4-1.6-5.4-3.5-6.4 1.9-1 3-3 3.5-6.4Z"/><circle cx="19" cy="17.5" r="1.7"/><circle cx="6.2" cy="16.2" r="1.2"/></svg>
+        오늘의 다이어리
+      </p>
+
+      <h1 class="date"><span id="dateYmd">오늘</span> <span class="dow" id="dateDow">날짜</span></h1>
+
+      <ol class="week" id="week" aria-label="이번 주 학습 흐름">
+        <li data-d="1"><span>월</span></li>
+        <li data-d="2"><span>화</span></li>
+        <li data-d="3"><span>수</span></li>
+        <li data-d="4"><span>목</span></li>
+        <li data-d="5"><span>금</span></li>
+        <li data-d="6"><span>토</span></li>
+        <li data-d="0"><span>일</span></li>
+      </ol>
+
+      <div class="badge" id="scheduleBadge" aria-label="학습 일정">
+        <span class="chip chip-study" id="chipStudy"><span>월~토 주 6일 공부</span></span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span class="chip chip-review" id="chipReview"><span>일요일 주간 복습 데이</span></span>
+      </div>
+      <p class="badge-note" id="badgeNote">오늘은 공부하는 날이에요. 가볍게 시작해 봐요.</p>
+    </div>
+
+    <section class="quote-card" aria-label="오늘의 따뜻한 한마디">
+      <p class="quote-label">
+        <svg class="flower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="6.4" r="3.1"/><circle cx="17.6" cy="10.4" r="3.1"/><circle cx="15.4" cy="17" r="3.1"/>
+          <circle cx="8.6" cy="17" r="3.1"/><circle cx="6.4" cy="10.4" r="3.1"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/>
+        </svg>
+        오늘의 따뜻한 한마디
+      </p>
+      <p class="quote" id="quoteText">오늘 하루도 스스로를 다정하게 안아 주세요. 잘하고 있어요.</p>
+      <span class="quote-tail" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c.5 3.6 1.7 5.8 3.9 6.9-2.2 1.1-3.4 3.3-3.9 6.9-.5-3.6-1.7-5.8-3.9-6.9C10.3 8.8 11.5 6.6 12 3Z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c.5 3.6 1.7 5.8 3.9 6.9-2.2 1.1-3.4 3.3-3.9 6.9-.5-3.6-1.7-5.8-3.9-6.9C10.3 8.8 11.5 6.6 12 3Z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c.5 3.6 1.7 5.8 3.9 6.9-2.2 1.1-3.4 3.3-3.9 6.9-.5-3.6-1.7-5.8-3.9-6.9C10.3 8.8 11.5 6.6 12 3Z"/></svg>
+      </span>
+      <span class="quote-sticker" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="24" cy="24" r="21" stroke-dasharray="2.4 4.2" opacity=".85"/>
+          <circle cx="24" cy="16.4" r="4"/><circle cx="31" cy="21.6" r="4"/><circle cx="28.4" cy="29.6" r="4"/>
+          <circle cx="19.6" cy="29.6" r="4"/><circle cx="17" cy="21.6" r="4"/>
+          <circle cx="24" cy="24" r="1.6" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+    </section>
   </header>
 
-  <!-- ===== 오늘의 20분 코스 ===== -->
-  <section class="course" aria-label="오늘의 20분 코스">
-    <div class="course-head">
-      <span class="ic" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="13" r="8"/><path d="M12 9.4V13l2.6 1.7M9.2 2.8h5.6"/>
-        </svg>
-      </span>
-      <h2>오늘의 20분 코스</h2>
-      <span class="minutes">20분</span>
-    </div>
-    <ol class="steps-list">
-      <li>
-        <a class="step" href="eng.html">
-          <span class="no">1</span>
-          <span class="t"><b>영단어 10개</b><span>뜻 · 발음 · 예문으로 익히기</span></span>
-          <span class="min">6분</span>
-          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
-        </a>
-      </li>
-      <li>
-        <a class="step" href="vocab.html">
-          <span class="no">2</span>
-          <span class="t"><b>사자성어·관용어 5개</b><span>유래와 예문 보고 확인 퀴즈</span></span>
-          <span class="min">7분</span>
-          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
-        </a>
-      </li>
-      <li>
-        <a class="step" href="poetry.html">
-          <span class="no">3</span>
-          <span class="t"><b>고전시가 1편</b><span>원문 → 현대어 풀이 → 표현법</span></span>
-          <span class="min">7분</span>
-          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
-        </a>
-      </li>
-    </ol>
-    <p class="course-note">순서대로 하면 딱 20분 · 하나만 해도 좋아요</p>
-  </section>
-
-  <!-- ===== 공부 노트 ===== -->
-  <div class="sec">
-    <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l1.9 5.1 5.4.3-4.2 3.4 1.5 5.2L12 13.6l-4.6 3 1.5-5.2L4.7 8l5.4-.3L12 2.6z"/></svg>
-    <h2>공부 노트</h2>
-    <span class="line"></span>
+  <div class="sec-head">
+    <h2>공부방 메뉴</h2>
+    <span class="sec-line" aria-hidden="true"></span>
+    <span class="sec-spark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c.5 3.6 1.7 5.8 3.9 6.9-2.2 1.1-3.4 3.3-3.9 6.9-.5-3.6-1.7-5.8-3.9-6.9C10.3 8.8 11.5 6.6 12 3Z"/></svg>
+    </span>
   </div>
 
-  <div class="cards">
-    <!-- 영어 -->
-    <a class="card eng" href="eng.html">
-      <span class="thumb" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 5.4A2.4 2.4 0 0 1 6.4 3H19v15.4H6.4A2.4 2.4 0 0 0 4 20.8V5.4Z"/>
-          <path d="M4 20.8A2.4 2.4 0 0 1 6.4 18.4H19"/>
-          <path d="M9 7.6h6M9 11h4.4"/>
+  <nav class="menu" aria-label="공부방 메뉴 카드">
+
+    <a class="card c1" href="eng.html">
+      <span class="card-no" aria-hidden="true">01</span>
+      <span class="card-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.6" y="5.2" width="13.4" height="13.6" rx="3.2"/>
+          <path d="M6.1 9.4h6.4M6.1 12.9h4.6"/>
+          <path d="M18.6 8.7a5.2 5.2 0 0 1 0 6.6M21 6.4a8.4 8.4 0 0 1 0 11.2"/>
         </svg>
       </span>
-      <span class="body">
-        <span class="eyebrow">English</span>
-        <h3>영단어 노트</h3>
-        <p>중3 핵심 + 예비 고1 · 9일 코스</p>
-        <span class="count">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
-          96단어
-        </span>
+      <span class="card-txt">
+        <span class="card-title">영단어 500</span>
+        <span class="card-sub">하루 10개 · 🔊 발음</span>
       </span>
-      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
     </a>
 
-    <!-- 어휘 -->
-    <a class="card voc" href="vocab.html">
-      <span class="thumb" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5.5 3.6h13v16.8l-6.5-3.9-6.5 3.9V3.6Z"/>
-          <path d="M9.4 8.6h5.2M9.4 12h3.4"/>
+    <a class="card c2" href="vocab.html">
+      <span class="card-no" aria-hidden="true">02</span>
+      <span class="card-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 6.4C10.3 5.1 8 4.5 5.5 4.5c-1 0-1.9.1-2.7.3v13.3c.8-.2 1.7-.3 2.7-.3 2.5 0 4.8.6 6.5 1.9"/>
+          <path d="M12 6.4c1.7-1.3 4-1.9 6.5-1.9 1 0 1.9.1 2.7.3v13.3c-.8-.2-1.7-.3-2.7-.3-2.5 0-4.8.6-6.5 1.9"/>
+          <path d="M12 6.4v13.3"/>
         </svg>
       </span>
-      <span class="body">
-        <span class="eyebrow">국어 어휘</span>
-        <h3>사자성어·관용어</h3>
-        <p>유래와 예문으로 익히고 퀴즈로 확인</p>
-        <span class="count">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
-          116개
-        </span>
+      <span class="card-txt">
+        <span class="card-title">국어 어휘 226+</span>
+        <span class="card-sub">하루 10개씩 차곡차곡</span>
       </span>
-      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
     </a>
 
-    <!-- 고전시가 -->
-    <a class="card poe" href="poetry.html">
-      <span class="thumb" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6 3.2h9.4L20 7.8v13H6z"/>
-          <path d="M15.2 3.2v4.8H20"/>
-          <path d="M9.2 12.6h6.6M9.2 16.2h4.6"/>
+    <a class="card c3" href="poetry.html">
+      <span class="card-no" aria-hidden="true">03</span>
+      <span class="card-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 3.6c-5.2 0-9.2 2.5-11.7 6.6C6.2 13.1 5.6 16 5.1 19.8c3.7-.5 6.6-1.1 9.5-3.1C18.7 14.2 21 10 20 3.6Z"/>
+          <path d="M5.1 19.8 12.9 12"/>
         </svg>
       </span>
-      <span class="body">
-        <span class="eyebrow">문학</span>
-        <h3>고전시가 노트</h3>
-        <p>원문 · 현대어 풀이 · 핵심 시어</p>
-        <span class="count">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
-          18편
-        </span>
+      <span class="card-txt">
+        <span class="card-title">고전시가</span>
+        <span class="card-sub">18편 · 옛 노래와 시조</span>
       </span>
-      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
     </a>
-  </div>
 
-  <!-- ===== 곧 추가 ===== -->
-  <div class="sec">
-    <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l1.9 5.1 5.4.3-4.2 3.4 1.5 5.2L12 13.6l-4.6 3 1.5-5.2L4.7 8l5.4-.3L12 2.6z"/></svg>
-    <h2>곧 추가될 코너</h2>
-    <span class="line"></span>
-  </div>
+    <a class="card c4" href="math.html">
+      <span class="card-no" aria-hidden="true">04</span>
+      <span class="card-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4.4" y="2.8" width="15.2" height="18.4" rx="3.2"/>
+          <path d="M7.8 6.6h8.4"/>
+          <path d="M8.5 11h.9M12 11h.9M15.5 11h.9M8.5 14.6h.9M12 14.6h.9M15.5 14.6h.9M8.5 18.1h7.9"/>
+        </svg>
+      </span>
+      <span class="card-txt">
+        <span class="card-title">수학 공식·개념</span>
+        <span class="card-sub">54개 한 번에 정리</span>
+      </span>
+    </a>
 
-  <div class="soon">
-    <p>하나씩 차곡차곡 준비 중이에요 ✿</p>
-    <div class="chips">
-      <span class="chip">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.4 5.6H7l5.6 6.4L7 18.4h10.4"/></svg>
-        수학 공식
+    <a class="card c5" href="history.html">
+      <span class="card-no" aria-hidden="true">05</span>
+      <span class="card-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6.8 3.4h10.4M6.8 20.6h10.4"/>
+          <path d="M8.2 3.4v1.7c0 2 1.7 3.4 3.8 4.6 2.1-1.2 3.8-2.6 3.8-4.6V3.4"/>
+          <path d="M8.2 20.6v-1.7c0-2 1.7-3.4 3.8-4.6 2.1 1.2 3.8 2.6 3.8 4.6v1.7"/>
+          <path d="M12 9.7v4.6"/>
+        </svg>
       </span>
-      <span class="chip">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6.5 20V9.5M12 20V4.5M17.5 20v-7"/></svg>
-        한국사 연표
+      <span class="card-txt">
+        <span class="card-title">한국사 흐름 연표</span>
+        <span class="card-sub">58사건으로 읽는 역사</span>
       </span>
-      <span class="chip">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c2.4-.6 3.4-2 4.2-4.4L16.6 6.2a2 2 0 0 1 2.8 0l-.6-.6a2 2 0 0 1 0 2.8L10.4 16.8C8.6 18.4 6.4 19.4 4 20Z"/></svg>
-        시크릿 스타일 노트
+    </a>
+
+    <a class="card c6" href="grammar.html">
+      <span class="card-no" aria-hidden="true">06</span>
+      <span class="card-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15.4 4.1 19.9 8.6 9.4 19.1l-4.6.9.9-4.6L15.4 4.1Z"/>
+          <path d="M13.7 5.8l4.5 4.5"/>
+          <path d="M4 21.4h7"/>
+        </svg>
       </span>
-      <span class="chip">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5.5 13.2H11l-1 7.8 7.6-10.4H12l1-7.6Z"/></svg>
-        5분 하체운동
+      <span class="card-txt">
+        <span class="card-title">필수 영문법</span>
+        <span class="card-sub">15가지 핵심 정리</span>
       </span>
-      <span class="chip">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h16v10.2H4z"/><path d="M4 9.5 12 3l8 6.5"/><path d="M12 9.5v10.2"/></svg>
-        소원 쿠폰함
+    </a>
+
+    <a class="card c7" href="life.html">
+      <span class="card-no" aria-hidden="true">07</span>
+      <span class="card-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20.2c-.3 0-.6-.1-.8-.3C8.4 17.6 4 14.6 4 10.6 4 7.6 6.2 5.4 9 5.4c1.2 0 2.3.5 3 1.3.7-.8 1.8-1.3 3-1.3 2.8 0 5 2.2 5 5.2 0 4-4.4 7-7.2 9.3-.2.2-.5.3-.8.3Z"/>
+        </svg>
       </span>
-    </div>
-  </div>
+      <span class="card-txt">
+        <span class="card-title">생활 노트</span>
+        <span class="card-sub">시크릿 스타일 노트 · 5분 하체운동 · 카톡 선물함 소원 쿠폰 · 기분 일기 · 엄마/아빠 전화·문자</span>
+      </span>
+    </a>
+
+    <a class="card c8" href="tools.html">
+      <span class="card-no" aria-hidden="true">08</span>
+      <span class="card-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3.4" y="5.4" width="17.2" height="15.2" rx="3.2"/>
+          <path d="M3.4 10h17.2M8 3.4v4M16 3.4v4"/>
+          <path d="M12 13v2.6l1.9 1.3"/>
+        </svg>
+      </span>
+      <span class="card-txt">
+        <span class="card-title">도구함</span>
+        <span class="card-sub">일정·D-day 캘린더 · 고1 버킷리스트 10 · 백색소음 4종 · 구미역 버스 시간표</span>
+      </span>
+    </a>
+
+  </nav>
 
   <footer class="foot">
-    <svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.4s-7.6-4.6-7.6-9.6A4.4 4.4 0 0 1 12 8.1a4.4 4.4 0 0 1 7.6 2.7c0 5-7.6 9.6-7.6 9.6Z"/></svg>
-    <p>시현이만 보는 노트 · <b>인터넷이 없어도 열려요</b><br>홈 화면에 추가하면 앱처럼 바로 열 수 있어요</p>
+    <span class="dots" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c.5 3.6 1.7 5.8 3.9 6.9-2.2 1.1-3.4 3.3-3.9 6.9-.5-3.6-1.7-5.8-3.9-6.9C10.3 8.8 11.5 6.6 12 3Z"/></svg>
+      <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="6"/></svg>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21c-.3 0-.5-.1-.7-.3C9.1 18.7 5 15.8 5 12c0-2.9 2.1-5 4.7-5 1.2 0 2.2.5 2.3 1.2C12.1 7.5 13.1 7 14.3 7 16.9 7 19 9.1 19 12c0 3.8-4.1 6.7-6.3 8.7-.2.2-.4.3-.7.3Z"/></svg>
+    </span>
+    하루 한 장씩, 천천히 채워 가는 나의 다이어리
   </footer>
 
-</div>
+</main>
 
 <script>
-(function(){
-  'use strict';
-  var days = ['일','월','화','수','목','금','토'];
-  var d = new Date();
-  var el = document.getElementById('todayLabel');
-  if (el) el.textContent = (d.getMonth()+1) + '월 ' + d.getDate() + '일 ' + days[d.getDay()] + '요일';
-  var g = document.getElementById('greetLabel');
-  if (g) {
-    var h = d.getHours(), msg;
-    if (h < 6) msg = '새벽 감성 ✧';
-    else if (h < 11) msg = '좋은 아침!';
-    else if (h < 14) msg = '점심 먹고 한 칸!';
-    else if (h < 18) msg = '오후도 화이팅';
-    else if (h < 22) msg = '저녁 한 칸!';
-    else msg = '오늘도 수고했어 ✿';
-    g.textContent = msg;
+(function () {
+  "use strict";
+
+  var DAY = ["일", "월", "화", "수", "목", "금", "토"];
+
+  var QUOTES = [
+    "오늘 하루도 스스로를 다정하게 안아 주세요. 잘하고 있어요.",
+    "아주 작은 시작도 내일의 나를 조금 더 환하게 만듭니다.",
+    "모르는 건 부끄러운 게 아니라, 알아 가는 중이라는 뜻이에요.",
+    "어제의 나보다 한 걸음만 앞서면 충분해요.",
+    "천천히 걷는 사람이 결국 멀리 갑니다.",
+    "오늘 외운 단어 하나가 내일의 문장을 바꿔 놓아요.",
+    "힘들 때는 잠깐 쉬어도 괜찮아요. 쉼도 공부의 일부예요.",
+    "너의 속도가 맞는 속도예요. 남과 비교하지 않아도 돼요.",
+    "틀린 문제는 너를 이끄는 작은 선생님이에요.",
+    "지금의 노력은 조용하지만, 분명히 쌓이고 있어요.",
+    "오늘을 버틴 것만으로도 충분히 대단한 일이에요.",
+    "마음이 무거울 땐 창밖을 한 번 바라보세요. 숨이 편해져요.",
+    "한 페이지씩 넘기면 어느새 책 한 권이 돼요.",
+    "스스로를 믿는 마음이 가장 좋은 필기구예요.",
+    "완벽하지 않아도 괜찮아요. 꾸준함이 완벽을 이겨요.",
+    "오늘의 작은 성실이 내일의 큰 자신감이 됩니다.",
+    "잠깐 멈춰도 괜찮아요. 다시 걷는 힘이 이미 있어요.",
+    "너의 하루에는 너만의 반짝임이 있어요.",
+    "어려운 개념일수록 이해했을 때 기쁨이 커요.",
+    "오늘 한 번 더 읽은 그 문장이 시험 날의 너를 도와요.",
+    "포기하지 않은 하루가 쌓여 단단한 내가 돼요.",
+    "잘 풀리지 않는 날은 더 천천히 가면 돼요.",
+    "너는 생각보다 훨씬 단단한 사람이에요.",
+    "오늘도 스스로에게 잘하고 있다고 말해 주세요.",
+    "기억은 반복을 좋아해요. 오늘 한 번 더 만나요.",
+    "실수는 기록이고, 기록은 성장의 재료예요.",
+    "마음의 여유가 공부의 속도를 만들어요.",
+    "조금 졸리면 물 한 잔, 창문 한 번, 그리고 다시.",
+    "지금의 나를 응원하는 사람이 한 명 있다면, 그건 바로 너예요.",
+    "작은 목표 하나를 이룬 오늘이 자랑스러워요.",
+    "모든 문장은 처음엔 낯설지만, 곧 내 것이 돼요.",
+    "쉬어 가는 마음에도 꽃은 피어요.",
+    "오늘의 노트 한 줄이 내일의 답이 됩니다.",
+    "너의 노력은 반드시 너에게로 돌아와요.",
+    "어제보다 조금 더 친절한 오늘이면 충분해요.",
+    "긴장되는 날일수록 천천히 숨을 쉬어 보세요.",
+    "모르는 것을 물어보는 용기가 진짜 실력이에요.",
+    "오늘도 너만의 리듬으로, 너만의 길을 걸어요.",
+    "완주하는 사람은 빠른 사람이 아니라 멈추지 않은 사람이에요.",
+    "밤이 깊어도 내일의 아침은 반드시 와요. 푹 쉬어요."
+  ];
+
+  function pad2(n) {
+    return n < 10 ? "0" + n : String(n);
   }
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function(){
-      navigator.serviceWorker.register('sw.js').catch(function(){});
-    });
+
+  var now = new Date();
+  var year = now.getFullYear();
+  var month = now.getMonth() + 1;
+  var day = now.getDate();
+  var wday = now.getDay();
+
+  var ymd = document.getElementById("dateYmd");
+  if (ymd) {
+    ymd.textContent = year + "년 " + month + "월 " + day + "일";
+  }
+
+  var dow = document.getElementById("dateDow");
+  if (dow) {
+    dow.textContent = DAY[wday] + "요일";
+    if (wday === 0) {
+      dow.className = "dow is-sunday";
+    }
+  }
+
+  var dayNumber = Math.floor(Date.UTC(year, month - 1, day) / 86400000);
+  var quoteIndex = ((dayNumber % QUOTES.length) + QUOTES.length) % QUOTES.length;
+  var quoteEl = document.getElementById("quoteText");
+  if (quoteEl) {
+    quoteEl.textContent = QUOTES[quoteIndex];
+  }
+
+  var days = document.querySelectorAll("#week li");
+  var i;
+  for (i = 0; i < days.length; i++) {
+    if (Number(days[i].getAttribute("data-d")) === wday) {
+      days[i].className = "today";
+      days[i].setAttribute("aria-current", "date");
+    }
+  }
+
+  var isSunday = wday === 0;
+  var chipStudy = document.getElementById("chipStudy");
+  var chipReview = document.getElementById("chipReview");
+  if (chipStudy) {
+    chipStudy.className = "chip chip-study" + (isSunday ? "" : " on");
+  }
+  if (chipReview) {
+    chipReview.className = "chip chip-review" + (isSunday ? " on" : "");
+  }
+
+  var note = document.getElementById("badgeNote");
+  if (note) {
+    note.textContent = isSunday
+      ? "오늘은 한 주를 되짚는 복습 데이예요. 천천히 돌아봐요."
+      : "오늘은 공부하는 날이에요. 가볍게 시작해 봐요.";
   }
 })();
+</script>
+
+<script>
+/* 오프라인 PWA — 서비스 워커 등록 */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>

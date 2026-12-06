@@ -1,0 +1,2337 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF1F3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>시현이 필수 영문법</title>
+<script>
+try{
+  var t = localStorage.getItem('sihyun_theme');
+  if(!t){ t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+  document.documentElement.setAttribute('data-theme', t);
+}catch(e){}
+</script>
+<style>
+/* =========================================================
+   시현이 필수 영문법 — pastel diary theme
+   ========================================================= */
+:root{
+  --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  --serif:"Hahmlet","Nanum Myeongjo","Apple SD Gothic Neo",Georgia,serif;
+
+  --bg:#FBF1F3;
+  --paper:#FFFBF8;
+  --card:#FFFFFF;
+  --card-2:#FDF4F7;
+  --glass:rgba(251,241,243,.86);
+
+  --ink:#4B3540;
+  --ink-2:#806B77;
+  --ink-3:#B4A2AD;
+
+  --line:#F3E6EA;
+  --line-2:#EBD9DF;
+  --line-strong:#E2C9D3;
+
+  --pink:#F4A9BC;
+  --pink-deep:#D5677F;
+  --pink-soft:#FCE7ED;
+  --lav:#BBA8E4;
+  --lav-deep:#8A70C6;
+  --lav-soft:#EFE9FB;
+  --cream:#F8E7C9;
+  --cream-deep:#9C7630;
+  --cream-soft:#FDF6E7;
+  --mint:#A9D9C8;
+  --mint-deep:#3F8E75;
+  --mint-soft:#E7F6F0;
+
+  --hero-1:rgba(244,169,188,.35);
+  --hero-2:rgba(187,168,228,.28);
+  --dot:rgba(196,150,170,.16);
+  --shadow:0 2px 2px rgba(160,110,130,.05),0 14px 30px -18px rgba(160,110,130,.5);
+  --shadow-soft:0 1px 1px rgba(160,110,130,.04),0 8px 18px -14px rgba(160,110,130,.4);
+  --radius:22px;
+  --danger:#C0503F;
+}
+[data-theme="dark"]{
+  --bg:#191520;
+  --paper:#211B27;
+  --card:#261F2D;
+  --card-2:#2C2433;
+  --glass:rgba(25,21,32,.88);
+
+  --ink:#F3E7EF;
+  --ink-2:#C6B4C1;
+  --ink-3:#8C7B88;
+
+  --line:#342B3B;
+  --line-2:#3F3347;
+  --line-strong:#544260;
+
+  --pink:#F0A6BA;
+  --pink-deep:#F7BFCE;
+  --pink-soft:#3B2630;
+  --lav:#C6B4EE;
+  --lav-deep:#D6C7F7;
+  --lav-soft:#2F2742;
+  --cream:#3A3021;
+  --cream-deep:#E7C783;
+  --cream-soft:#2C2418;
+  --mint:#9FD6C4;
+  --mint-deep:#8FD6BF;
+  --mint-soft:#20302B;
+
+  --hero-1:rgba(130,70,95,.30);
+  --hero-2:rgba(90,70,140,.28);
+  --dot:rgba(255,255,255,.05);
+  --shadow:0 2px 2px rgba(0,0,0,.3),0 16px 32px -18px rgba(0,0,0,.85);
+  --shadow-soft:0 1px 1px rgba(0,0,0,.25),0 10px 20px -16px rgba(0,0,0,.8);
+  --danger:#F0A08C;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;
+  font-family:var(--sans);font-size:15px;line-height:1.58;letter-spacing:-.01em;
+  color:var(--ink);
+  background:
+    radial-gradient(85vw 50vh at 50% -12%,var(--hero-1) 0%,transparent 62%),
+    radial-gradient(70vw 45vh at 104% 102%,var(--hero-2) 0%,transparent 60%),
+    radial-gradient(60vw 40vh at -10% 60%,rgba(248,231,201,.5) 0%,transparent 65%),
+    var(--bg);
+  background-attachment:fixed;
+  -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(var(--dot) 1px,transparent 1px);
+  background-size:22px 22px;opacity:.75;
+}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font-family:inherit;color:inherit}
+input,textarea,select{font-family:inherit}
+::selection{background:var(--pink-soft);color:var(--ink)}
+:focus-visible{outline:2.5px solid var(--pink-deep);outline-offset:2px;border-radius:8px}
+svg{display:block}
+.app{position:relative;z-index:1}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- header ---------- */
+.app-header{
+  position:sticky;top:0;z-index:40;
+  padding:calc(10px + env(safe-area-inset-top)) 0 10px;
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(16px) saturate(1.15);
+  backdrop-filter:blur(16px) saturate(1.15);
+  border-bottom:1px solid transparent;
+  transition:border-color .2s;
+}
+.app-header.scrolled{border-bottom-color:var(--line)}
+.header-inner{max-width:980px;margin:0 auto;padding:0 14px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.brand-badge{
+  width:42px;height:42px;flex:0 0 42px;border-radius:14px;
+  display:grid;place-items:center;color:#fff;
+  background:linear-gradient(140deg,#F7B6C7 0%,#DDA6C8 52%,#B9A6E3 100%);
+  box-shadow:0 6px 14px -8px rgba(213,103,127,.9), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.brand-badge svg{width:23px;height:23px}
+.brand-text{min-width:0}
+.brand h1{
+  font-size:16.5px;font-weight:800;line-height:1.25;letter-spacing:-.02em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.brand-sub{font-size:10.5px;color:var(--ink-3);letter-spacing:.02em;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.icon-btn{
+  width:44px;height:44px;border-radius:13px;border:1.5px solid var(--line-2);
+  background:var(--card);display:grid;place-items:center;color:var(--ink-2);
+  transition:transform .12s,background .15s,color .15s;cursor:pointer;
+}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:19px;height:19px}
+[data-theme="dark"] .ico-sun{display:none}
+[data-theme="light"] .ico-moon{display:none}
+
+/* ---------- page / views ---------- */
+.page{
+  position:relative;z-index:1;max-width:720px;margin:0 auto;
+  padding:16px 14px calc(104px + env(safe-area-inset-bottom));
+}
+.view{animation:fadein .28s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.view-head{display:flex;align-items:flex-end;gap:10px;margin:8px 4px 14px}
+.view-head .head-ico{width:34px;height:34px;flex:0 0 34px;color:var(--pink-deep);margin-bottom:3px}
+.view-head .head-ico svg{width:100%;height:100%}
+.eyebrow{
+  display:block;font-size:9.5px;font-weight:800;letter-spacing:.18em;
+  color:var(--ink-3);text-transform:uppercase;margin-bottom:2px;
+}
+.view-title{font-family:var(--serif);font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.view-sub{font-size:12px;color:var(--ink-2);margin-top:3px;line-height:1.45}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  border-radius:24px;border:1px solid var(--line);
+  padding:18px 18px 15px;
+  background:
+    radial-gradient(140px 110px at 100% 0%,rgba(187,168,228,.28),transparent 72%),
+    radial-gradient(150px 120px at 0% 100%,rgba(248,231,201,.55),transparent 72%),
+    linear-gradient(135deg,#FFF7FA 0%,#FDF1F6 52%,#F7F1FD 100%);
+  box-shadow:var(--shadow);
+  margin-bottom:14px;
+}
+[data-theme="dark"] .hero{
+  background:
+    radial-gradient(140px 110px at 100% 0%,rgba(130,100,180,.3),transparent 72%),
+    radial-gradient(150px 120px at 0% 100%,rgba(120,100,60,.22),transparent 72%),
+    linear-gradient(135deg,#2C2130 0%,#2C2334 52%,#2A2138 100%);
+  border-color:#3F334A;
+}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.pct-label{font-size:10px;font-weight:900;letter-spacing:.14em;color:var(--ink-3)}
+.pct{display:flex;align-items:baseline;gap:2px;margin:2px 0 1px}
+.pct strong{font-family:var(--serif);font-size:40px;font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--pink-deep)}
+.pct span{font-size:15px;font-weight:800;color:var(--pink-deep);opacity:.8}
+.hero-sub{font-size:11.5px;color:var(--ink-2);font-weight:700}
+.hero-seal{
+  width:52px;height:52px;flex:0 0 52px;border-radius:16px;display:grid;place-items:center;
+  background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.8);color:var(--pink-deep);
+}
+[data-theme="dark"] .hero-seal{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
+.hero-seal svg{width:26px;height:26px}
+.pbar{height:9px;border-radius:99px;background:rgba(255,255,255,.75);overflow:hidden;margin-top:12px;box-shadow:inset 0 1px 2px rgba(160,110,130,.14)}
+[data-theme="dark"] .pbar{background:rgba(255,255,255,.08)}
+.pbar i{
+  display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#F6B3C4,#DDA6C8 55%,#BBA8E4);
+  transition:width .45s cubic-bezier(.2,.9,.3,1);
+}
+.pbar.thin{height:6px;margin:8px 0 12px}
+.stat-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.stat-pill{
+  display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:3px 10px;border-radius:99px;
+  background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);
+  font-size:10.5px;font-weight:800;color:var(--ink-2);
+}
+[data-theme="dark"] .stat-pill{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.09);color:var(--ink-2)}
+.stat-pill b{color:var(--pink-deep);font-variant-numeric:tabular-nums}
+.stat-pill.lav b{color:var(--lav-deep)}
+.stat-pill.cream b{color:var(--cream-deep)}
+.cat-break{display:grid;gap:5px;margin-top:11px}
+.gram .ex-en + .ex-ko{margin-top:3px}
+.opt span:last-child{word-break:keep-all}
+.break-row{display:grid;grid-template-columns:88px 1fr 34px;align-items:center;gap:7px}
+.break-name{font-size:10px;font-weight:800;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.break-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.7);overflow:hidden}
+[data-theme="dark"] .break-bar{background:rgba(255,255,255,.08)}
+.break-bar i{display:block;height:100%;border-radius:99px;background:var(--pink);transition:width .4s}
+.break-num{font-size:9.5px;font-weight:800;color:var(--ink-3);text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- card ---------- */
+.card{
+  position:relative;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-soft);
+}
+.card + .card{margin-top:14px}
+.card-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.card-ico{
+  width:36px;height:36px;flex:0 0 36px;border-radius:12px;display:grid;place-items:center;
+  background:var(--pink-soft);color:var(--pink-deep);
+}
+.card-ico.lav{background:var(--lav-soft);color:var(--lav-deep)}
+.card-ico.cream{background:var(--cream-soft);color:var(--cream-deep)}
+.card-ico.mint{background:var(--mint-soft);color:var(--mint-deep)}
+.card-ico svg{width:20px;height:20px}
+.card-title{font-size:15.5px;font-weight:800;line-height:1.3}
+.card-sub{font-size:11.5px;color:var(--ink-3);margin-top:1px}
+.card-body{font-size:13.5px;color:var(--ink-2);line-height:1.6}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:48px;padding:0 16px;border-radius:15px;border:1.5px solid transparent;
+  font-size:14px;font-weight:800;letter-spacing:-.01em;cursor:pointer;
+  background:var(--card);color:var(--ink);
+  transition:transform .12s,filter .15s,background .15s;
+  -webkit-user-select:none;user-select:none;
+}
+.btn:active{transform:scale(.975)}
+.btn svg{width:18px;height:18px;flex:0 0 18px}
+.btn-primary{
+  background:linear-gradient(135deg,#F6B3C4 0%,#E38FA9 55%,#C9A6DF 100%);
+  color:#fff;box-shadow:0 10px 20px -12px rgba(213,103,127,.95), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.btn-soft{background:var(--pink-soft);color:var(--pink-deep);border-color:rgba(244,169,188,.35)}
+.btn-lav{background:var(--lav-soft);color:var(--lav-deep);border-color:rgba(187,168,228,.4)}
+.btn-ghost{background:transparent;border-color:var(--line-2);color:var(--ink-2)}
+.btn-block{width:100%}
+.btn-sm{min-height:44px;padding:0 13px;font-size:13px;border-radius:13px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- chips ---------- */
+.chip-row{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;scrollbar-width:none}
+.chip-row::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 13px;
+  border-radius:999px;border:1.5px solid var(--line-2);background:var(--paper);
+  color:var(--ink-2);font-size:12.5px;font-weight:800;cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s,transform .12s;
+}
+.chip:active{transform:scale(.97)}
+.chip.on{background:var(--pink-soft);border-color:var(--pink);color:var(--pink-deep)}
+.chip.lav.on{background:var(--lav-soft);border-color:var(--lav);color:var(--lav-deep)}
+.chip svg{width:14px;height:14px}
+
+/* ---------- section head ---------- */
+.sec-head{margin:18px 4px 9px}
+.sec-head h2{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+.sec-head p{font-size:11.5px;color:var(--ink-3);margin-top:2px;line-height:1.45}
+
+/* ---------- grammar card ---------- */
+.g-list{display:grid;gap:10px}
+.gram{
+  position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow-soft);overflow:hidden;
+  transition:border-color .18s,box-shadow .18s;
+}
+.gram.open{border-color:var(--line-strong);box-shadow:var(--shadow)}
+.gram.done{border-color:rgba(244,169,188,.5)}
+.gram-head{
+  width:100%;display:flex;align-items:center;gap:11px;padding:13px 13px;min-height:72px;
+  border:0;background:transparent;text-align:left;cursor:pointer;
+}
+.g-num{
+  width:34px;height:34px;flex:0 0 34px;border-radius:11px;display:grid;place-items:center;
+  background:var(--card-2);border:1px solid var(--line);color:var(--ink-3);
+  font-size:11px;font-weight:900;font-variant-numeric:tabular-nums;
+}
+.gram.done .g-num{background:var(--pink-soft);border-color:rgba(244,169,188,.5);color:var(--pink-deep)}
+.g-main{min-width:0;flex:1}
+.g-title{
+  display:block;font-size:14.5px;font-weight:800;line-height:1.3;letter-spacing:-.02em;
+  word-break:keep-all;
+}
+.g-sub{display:block;font-size:10.5px;color:var(--ink-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-badges{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.g-flag{
+  width:26px;height:26px;border-radius:9px;display:grid;place-items:center;
+  background:var(--pink-soft);color:var(--pink-deep);
+}
+.g-flag svg{width:14px;height:14px}
+.g-flag.star{background:var(--cream-soft);color:var(--cream-deep)}
+.g-chev{width:24px;height:24px;flex:0 0 24px;color:var(--ink-3);transition:transform .22s}
+.g-chev svg{width:20px;height:20px}
+.gram.open .g-chev{transform:rotate(180deg)}
+.g-body{padding:0 13px 14px}
+.g-body .block{
+  border-top:1px dashed var(--line-2);padding-top:12px;margin-top:2px;
+}
+.sec-label{
+  display:flex;align-items:center;gap:6px;font-size:10px;font-weight:900;letter-spacing:.1em;
+  color:var(--pink-deep);margin-bottom:7px;
+}
+.sec-label.lav{color:var(--lav-deep)}
+.sec-label.cream{color:var(--cream-deep)}
+.sec-label.mint{color:var(--mint-deep)}
+.sec-label svg{width:13px;height:13px}
+
+.pts{display:grid;gap:6px}
+.pts li{
+  position:relative;padding-left:15px;font-size:13px;line-height:1.62;color:var(--ink-2);
+  word-break:keep-all;
+}
+.pts li::before{
+  content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;
+  background:var(--pink);
+}
+.pts li b{color:var(--ink);font-weight:800}
+
+.formula{
+  border:1.5px dashed rgba(187,168,228,.55);border-radius:14px;background:var(--lav-soft);
+  padding:10px 12px;display:grid;gap:5px;
+}
+.formula line, .f-line{
+  display:block;font-size:12.5px;line-height:1.55;color:var(--ink);
+  font-weight:700;letter-spacing:-.01em;word-break:keep-all;
+}
+.f-line em{font-style:normal;color:var(--lav-deep);font-weight:800}
+
+.trap{
+  display:flex;gap:8px;border-radius:14px;border:1px solid rgba(244,169,188,.45);
+  background:var(--pink-soft);padding:10px 12px;
+}
+.trap-ico{flex:0 0 18px;width:18px;height:18px;color:var(--pink-deep);margin-top:1px}
+.trap-ico svg{width:18px;height:18px}
+.trap p{font-size:12.5px;line-height:1.6;color:var(--ink);word-break:keep-all}
+.trap p b{color:var(--pink-deep)}
+
+.ex-list{display:grid;gap:8px}
+.ex{
+  display:grid;grid-template-columns:44px 1fr;gap:9px;align-items:start;
+  padding:9px 10px;border-radius:14px;background:var(--card-2);border:1px solid var(--line);
+}
+.spk{
+  width:44px;height:44px;border-radius:13px;border:1.5px solid rgba(244,169,188,.45);
+  background:var(--card);color:var(--pink-deep);display:grid;place-items:center;cursor:pointer;
+  transition:transform .12s,background .15s;
+}
+.spk:active{transform:scale(.93)}
+.spk svg{width:19px;height:19px}
+.spk.playing{background:var(--pink-soft);animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(244,169,188,.45)}50%{box-shadow:0 0 0 6px rgba(244,169,188,0)}}
+.ex-en{font-size:13.5px;line-height:1.45;color:var(--ink);font-weight:600;word-break:break-word}
+.ex-en b.hl{
+  font-weight:900;color:var(--pink-deep);
+  background:linear-gradient(transparent 62%,rgba(244,169,188,.42) 62%);
+  padding:0 1px;
+}
+[data-theme="dark"] .ex-en b.hl{background:linear-gradient(transparent 62%,rgba(240,166,186,.28) 62%)}
+.ex-ko{font-size:11.5px;line-height:1.5;color:var(--ink-2);margin-top:3px;word-break:keep-all}
+.ex-ko b{color:var(--pink-deep);font-weight:800}
+
+.g-actions{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.learn-toggle{
+  flex:1;min-height:46px;border-radius:13px;border:1.5px solid var(--line-2);
+  background:var(--paper);color:var(--ink-2);font-size:12.5px;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.learn-toggle svg{width:16px;height:16px}
+.learn-toggle.on{background:var(--pink-soft);border-color:var(--pink);color:var(--pink-deep)}
+.star-toggle{
+  flex:0 0 auto;min-width:74px;min-height:46px;padding:0 12px;border-radius:13px;
+  border:1.5px solid var(--line-2);background:var(--paper);color:var(--ink-2);
+  font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  cursor:pointer;transition:background .15s,color .15s,border-color .15s;
+}
+.star-toggle svg{width:16px;height:16px}
+.star-toggle.on{background:var(--cream-soft);border-color:var(--cream);color:var(--cream-deep)}
+.star-toggle.on svg{fill:currentColor;fill-opacity:.35}
+.stamp{
+  display:none;flex:0 0 40px;width:40px;height:40px;color:var(--pink-deep);
+  transform:rotate(-10deg);pointer-events:none;
+}
+.gram.done .stamp{display:block;animation:stampIn .5s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes stampIn{
+  0%{opacity:0;transform:scale(1.9) rotate(-18deg)}
+  55%{opacity:1}
+  100%{opacity:.9;transform:scale(1) rotate(-10deg)}
+}
+.stamp svg{width:100%;height:100%}
+
+/* ---------- quiz cta ---------- */
+.quiz-cta{display:flex;align-items:center;gap:10px;margin-top:12px}
+.cta-txt{min-width:0;flex:1}
+.cta-txt h3{font-size:13.5px;font-weight:800;line-height:1.3;word-break:keep-all}
+.cta-txt p{font-size:11px;color:var(--ink-3);margin-top:2px;line-height:1.4;word-break:keep-all}
+
+/* ---------- quiz setup ---------- */
+.lead{font-size:12.5px;color:var(--ink-2);line-height:1.6;margin-bottom:12px;word-break:keep-all}
+.field-label{font-size:10.5px;font-weight:900;letter-spacing:.08em;color:var(--ink-3);margin:12px 0 5px}
+.seg{display:grid;gap:5px;grid-template-columns:repeat(3,1fr)}
+.seg button{
+  min-height:46px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--paper);
+  color:var(--ink-2);font-size:11.5px;font-weight:800;cursor:pointer;padding:2px 3px;
+  word-break:keep-all;line-height:1.25;
+}
+.seg button.on{border-color:var(--pink);background:var(--pink-soft);color:var(--pink-deep)}
+.count-chip{
+  margin-left:auto;flex:0 0 auto;font-size:10.5px;font-weight:900;padding:4px 9px;border-radius:99px;
+  background:var(--lav-soft);color:var(--lav-deep);
+}
+.setup-note{font-size:11px;color:var(--ink-3);line-height:1.5;margin-top:10px;word-break:keep-all}
+.inline-msg{
+  font-size:11.5px;font-weight:800;color:var(--pink-deep);background:var(--pink-soft);
+  border-radius:12px;padding:9px 11px;margin-top:10px;line-height:1.45;
+}
+.mt10{margin-top:10px}
+.mt12{margin-top:12px}
+
+/* ---------- quiz run ---------- */
+.quiz-top{display:flex;align-items:center;gap:10px;margin:2px 2px 2px}
+.link-btn{
+  min-height:44px;padding:0 4px;border:0;background:transparent;color:var(--ink-3);
+  font-size:12px;font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:3px;
+}
+.quiz-count{font-size:12px;font-weight:800;color:var(--ink-2);margin-left:auto;font-variant-numeric:tabular-nums}
+.quiz-score{font-size:12px;font-weight:900;color:var(--pink-deep);font-variant-numeric:tabular-nums}
+.q-card{padding:16px 15px}
+.q-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.q-work{
+  font-size:10px;font-weight:900;padding:3px 8px;border-radius:99px;
+  background:var(--lav-soft);color:var(--lav-deep);
+}
+.q-type{
+  font-size:10px;font-weight:900;padding:3px 8px;border-radius:99px;
+  border:1px dashed var(--line-strong);color:var(--ink-3);
+}
+.q-text{font-size:16px;font-weight:800;line-height:1.55;letter-spacing:-.01em;word-break:keep-all}
+.q-text u{text-decoration:none;border-bottom:2px solid var(--pink);padding-bottom:1px}
+.q-text b{color:var(--pink-deep)}
+.opts{display:grid;gap:7px;margin-top:13px}
+.opt{
+  display:flex;align-items:center;gap:9px;width:100%;min-height:52px;padding:10px 12px;text-align:left;
+  border-radius:14px;border:1.5px solid var(--line-2);background:var(--paper);
+  color:var(--ink);font-size:13.5px;font-weight:700;line-height:1.45;cursor:pointer;
+  transition:border-color .15s,background .15s,opacity .15s;
+}
+.opt .num{
+  width:24px;height:24px;flex:0 0 24px;border-radius:8px;display:grid;place-items:center;
+  background:var(--card-2);border:1px solid var(--line-2);color:var(--ink-3);
+  font-size:11px;font-weight:900;
+}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--mint);background:var(--mint-soft);color:var(--ink)}
+.opt.correct .num{background:var(--mint);border-color:var(--mint);color:#fff}
+.opt.wrong{border-color:#E8A08E;background:#FCEBE7}
+[data-theme="dark"] .opt.wrong{background:#3A2622;border-color:#8C5546}
+.opt.wrong .num{background:#D9836C;border-color:#D9836C;color:#fff}
+.opt.dim{opacity:.45}
+.fb{margin-top:12px;border-radius:14px;padding:11px 12px;font-size:12.5px;line-height:1.62;word-break:keep-all}
+.fb.ok{background:var(--mint-soft);border:1px solid rgba(169,217,200,.7)}
+.fb.no{background:var(--pink-soft);border:1px solid rgba(244,169,188,.55)}
+.fb b{display:block;font-size:12.5px;font-weight:900;margin-bottom:3px}
+.fb.ok b{color:var(--mint-deep)}
+.fb.no b{color:var(--pink-deep)}
+.fb p{color:var(--ink-2);font-size:12px;line-height:1.62}
+
+/* ---------- result ---------- */
+.result-card{text-align:center;padding:22px 18px}
+.result-eyebrow{font-size:9.5px;font-weight:900;letter-spacing:.16em;color:var(--ink-3)}
+.result-num{font-family:var(--serif);font-size:44px;font-weight:800;line-height:1.15;color:var(--pink-deep);margin:4px 0 2px;letter-spacing:-.03em}
+.result-num span{font-size:16px;color:var(--ink-3);margin-left:4px;letter-spacing:0}
+.result-msg{font-size:12.5px;color:var(--ink-2);line-height:1.6;margin:0 auto;max-width:280px;word-break:keep-all}
+.result-stats{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:12px 0 14px}
+.stat-chip{
+  display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;
+  padding:5px 10px;border-radius:99px;background:var(--mint-soft);color:var(--mint-deep);
+}
+.stat-chip.rose{background:var(--pink-soft);color:var(--pink-deep)}
+.stat-chip i{width:5px;height:5px;border-radius:50%;background:currentColor}
+.result-actions{display:grid;gap:8px}
+
+/* ---------- wrong note ---------- */
+.wrong-head{display:flex;align-items:center;gap:11px;margin:8px 2px 12px}
+.cnt{
+  width:52px;height:52px;flex:0 0 52px;border-radius:16px;display:grid;place-items:center;
+  background:var(--pink-soft);color:var(--pink-deep);font-family:var(--serif);
+  font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;
+}
+.wrong-head .txt{min-width:0;flex:1}
+.wrong-head h2{font-family:var(--serif);font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.wrong-head p{font-size:11.5px;color:var(--ink-3);margin-top:2px;line-height:1.45;word-break:keep-all}
+.reset-wrap{flex:0 0 auto}
+.reset-btn{
+  min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line-2);
+  background:var(--paper);color:var(--ink-3);font-size:11px;font-weight:800;cursor:pointer;
+}
+.confirm-row{display:flex;gap:5px}
+.confirm-row button{
+  min-height:44px;padding:0 10px;border-radius:12px;border:1.5px solid var(--line-2);
+  background:var(--paper);color:var(--ink-2);font-size:11px;font-weight:800;cursor:pointer;
+}
+.confirm-row .yes{border-color:rgba(192,80,63,.4);color:var(--danger)}
+
+.star-box{
+  border-radius:20px;border:1px solid var(--line);background:var(--card);
+  box-shadow:var(--shadow-soft);padding:14px;margin-bottom:14px;
+}
+.star-box-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.star-box-head svg{width:17px;height:17px;color:var(--cream-deep)}
+.star-box-head h3{font-size:13.5px;font-weight:800}
+.star-box-head .n{margin-left:auto;font-size:10.5px;font-weight:900;color:var(--cream-deep);font-variant-numeric:tabular-nums}
+.star-box p{font-size:11.5px;color:var(--ink-3);line-height:1.5;margin-bottom:9px;word-break:keep-all}
+.star-chips{display:flex;gap:6px;flex-wrap:wrap}
+.star-chip{
+  display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 12px;border-radius:12px;
+  border:1.5px solid var(--cream);background:var(--cream-soft);color:var(--cream-deep);
+  font-size:11.5px;font-weight:800;cursor:pointer;text-align:left;line-height:1.25;
+}
+.star-chip b{font-size:9.5px;opacity:.75;font-variant-numeric:tabular-nums}
+
+.wrong-list{display:grid;gap:10px}
+.wrong-item{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;
+  box-shadow:var(--shadow-soft);
+}
+.w-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+.w-q{font-size:14px;font-weight:800;line-height:1.5;word-break:keep-all}
+.w-ans{display:grid;gap:4px;margin-top:8px}
+.w-ans span{
+  font-size:11.5px;font-weight:800;line-height:1.45;padding:6px 9px;border-radius:10px;
+  word-break:keep-all;
+}
+.w-ans .no{background:var(--pink-soft);color:var(--pink-deep)}
+.w-ans .ok{background:var(--mint-soft);color:var(--mint-deep)}
+.w-ex{font-size:11.5px;color:var(--ink-2);line-height:1.6;margin-top:8px;word-break:keep-all}
+.w-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.mini-btn{
+  min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line-2);
+  background:var(--paper);color:var(--ink-2);font-size:11.5px;font-weight:800;cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;
+}
+.mini-btn.rose{border-color:rgba(244,169,188,.5);background:var(--pink-soft);color:var(--pink-deep)}
+.mini-btn.mint{border-color:rgba(169,217,200,.6);background:var(--mint-soft);color:var(--mint-deep)}
+.mini-btn.lav{border-color:rgba(187,168,228,.5);background:var(--lav-soft);color:var(--lav-deep)}
+.w-note{
+  margin-top:9px;border-top:1px dashed var(--line-2);padding-top:9px;
+  font-size:11.5px;color:var(--ink-2);line-height:1.6;word-break:keep-all;
+}
+.w-note b{color:var(--ink);font-weight:800}
+.retry{margin-top:9px;border-top:1px dashed var(--line-2);padding-top:9px}
+.retry .opts{margin-top:0}
+.retry-fb{margin-top:8px;font-size:11.5px;font-weight:800;line-height:1.5;border-radius:10px;padding:8px 10px}
+.retry-fb.ok{background:var(--mint-soft);color:var(--mint-deep)}
+.retry-fb.no{background:var(--pink-soft);color:var(--pink-deep)}
+
+.empty-card{text-align:center;padding:26px 18px}
+.empty-icon{
+  width:52px;height:52px;border-radius:16px;margin:0 auto 10px;display:grid;place-items:center;
+  background:var(--mint-soft);color:var(--mint-deep);
+}
+.empty-icon svg{width:26px;height:26px}
+.empty-card h2{font-family:var(--serif);font-size:17px;font-weight:800;margin-bottom:4px}
+.empty-card p{font-size:12px;color:var(--ink-3);line-height:1.55;margin-bottom:14px}
+.list-empty{text-align:center;font-size:12.5px;color:var(--ink-3);padding:24px 14px}
+
+/* ---------- tabbar ---------- */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(18px) saturate(1.2);
+  backdrop-filter:blur(18px) saturate(1.2);
+  border-top:1px solid var(--line);
+}
+.tabbar-inner{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.tab{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:56px;padding:5px 2px;border:0;border-radius:16px;background:transparent;
+  color:var(--ink-3);cursor:pointer;transition:color .15s,background .15s;
+}
+.tab svg{width:22px;height:22px}
+.tab span{font-size:9.5px;font-weight:800;letter-spacing:-.01em}
+.tab[aria-pressed="true"]{color:var(--pink-deep);background:linear-gradient(180deg,rgba(244,169,188,.16),rgba(244,169,188,.04))}
+.tab[aria-pressed="true"]::after{
+  content:"";position:absolute;bottom:3px;width:16px;height:3px;border-radius:99px;background:var(--pink-deep);
+}
+.tab-badge{
+  position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;
+  border-radius:9px;background:var(--pink-deep);color:#fff;font-size:9.5px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;line-height:1;
+}
+[data-theme="dark"] .tab-badge{color:#2A1D26}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));z-index:90;
+  transform:translate(-50%,14px);opacity:0;pointer-events:none;
+  max-width:calc(100vw - 32px);padding:11px 16px;border-radius:999px;
+  background:rgba(58,38,50,.94);color:#FFF6FA;font-size:12.5px;font-weight:700;
+  line-height:1.4;text-align:center;box-shadow:0 12px 26px -12px rgba(50,20,40,.7);
+  transition:opacity .22s,transform .22s;
+}
+[data-theme="dark"] .toast{background:rgba(245,230,240,.95);color:#33222E}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- wide / small ---------- */
+@media (min-width:760px){
+  .page{max-width:980px;padding-left:20px;padding-right:20px}
+  .g-list{grid-template-columns:1fr 1fr;align-items:start}
+  .star-chips{gap:8px}
+  .seg{gap:8px}
+}
+@media (max-width:430px){
+  .brand-badge{width:38px;height:38px;flex:0 0 38px;border-radius:12px}
+  .brand h1{font-size:15.5px;white-space:normal;line-height:1.22;word-break:keep-all}
+  .brand-sub{display:none}
+  .header-actions{gap:5px}
+  .break-row{grid-template-columns:74px 1fr 30px}
+  .pct strong{font-size:36px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+
+<style>
+/* ── 홈으로 가는 작은 버튼 (통합) ── */
+.sh-home{display:inline-flex;align-items:center;gap:2px;padding:5px 11px 5px 8px;border-radius:999px;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:-.01em;line-height:1.15;white-space:nowrap;text-decoration:none;color:var(--ink-2,#7a6470);background:rgba(255,255,255,.70);border:1px solid rgba(150,120,135,.24);-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .2s ease}
+.sh-home:active{transform:scale(.95)}
+.sh-home .sh-home-ar{font-size:14px;line-height:1;margin-top:-1.5px;opacity:.75}
+.sh-home-row{display:flex;margin:0 0 9px}
+.sh-home-bar{display:flex;justify-content:flex-start;max-width:720px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 16px 0}
+html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18);color:#E9DAE5}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .sh-home{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18);color:#E9DAE5}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="app-header" id="appHeader">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/>
+            <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19"/>
+            <path d="M8.6 7.2h6.2M8.6 10.6h4.4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>시현이 필수 영문법</h1>
+          <p class="brand-sub">예비 고1 · 첫 내신 15가지</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="sh-home" href="index.html" aria-label="스터디 메이트 홈으로"><span class="sh-home-ar" aria-hidden="true">‹</span>홈으로</a>
+        <button class="icon-btn" id="btnTheme" type="button" aria-label="다크 모드로 바꾸기">
+          <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.1"/>
+            <path d="M12 2.4v2.2M12 19.4v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/>
+          </svg>
+          <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 14.6A8.6 8.6 0 1 1 9.4 4a7 7 0 0 0 10.6 10.6Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- ============ ① 문법 익히기 ============ -->
+    <section class="view" id="viewLearn" aria-label="문법 익히기">
+      <section class="hero" aria-label="학습 진도">
+        <div class="hero-top">
+          <div>
+            <p class="pct-label">오늘의 진도</p>
+            <div class="pct"><strong id="pctNum">0</strong><span>%</span></div>
+            <p class="hero-sub" id="progCount">15가지 가운데 0가지를 익혔어요</p>
+          </div>
+          <div class="hero-seal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20.4s-6.6-4.1-6.6-9A4.4 4.4 0 0 1 12 8a4.4 4.4 0 0 1 6.6 3.4c0 4.9-6.6 9-6.6 9Z"/>
+              <path d="M12 8V3.6"/>
+              <path d="M12 5.8c1.5 0 2.5-1 2.5-2.2C13.2 3.6 12 4.3 12 5.8Z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="pbar" id="progBarWrap" role="progressbar" aria-label="전체 학습 진도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progBar"></i></div>
+        <div class="stat-row">
+          <span class="stat-pill">익힘 <b id="statLearned">0</b></span>
+          <span class="stat-pill lav">어려워요 <b id="statStar">0</b></span>
+          <span class="stat-pill cream">오답 <b id="statWrong">0</b></span>
+        </div>
+        <div class="cat-break" id="catBreak"></div>
+      </section>
+
+      <div class="sec-head">
+        <h2>① 문법 익히기</h2>
+        <p>핵심 포인트와 공식만 먼저 읽고, 예문은 소리 내어 들어 보세요.</p>
+      </div>
+
+      <div class="chip-row" id="filterChips" role="group" aria-label="문법 보기 필터"></div>
+      <div class="g-list" id="gList"></div>
+
+      <div class="card quiz-cta">
+        <div class="cta-txt">
+          <h3>준비됐으면 확인해 볼까요?</h3>
+          <p>45문항 중에서 10·20문항을 골라 풀 수 있어요.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" id="goQuiz" type="button">퀴즈 풀기</button>
+      </div>
+    </section>
+
+    <!-- ============ ② 확인 퀴즈 ============ -->
+    <section class="view" id="viewQuiz" aria-label="확인 퀴즈" hidden>
+      <div id="quizSetup">
+        <div class="view-head">
+          <span class="head-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="4.4"/>
+              <path d="M9.2 9.3a3 3 0 1 1 4.4 2.6c-.8.5-1.4 1.2-1.4 2.3"/>
+              <path d="M12 17.4v.1"/>
+            </svg>
+          </span>
+          <div>
+            <span class="eyebrow">Step 02</span>
+            <h2 class="view-title">확인 퀴즈</h2>
+            <p class="view-sub">빈칸 채우기와 어법 판단, 45문항에서 골라 풀어요.</p>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="card-head">
+            <span class="card-ico lav" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6.2h7.2v13.4H4z"/><path d="M12.8 6.2H20v13.4h-7.2z"/><path d="M6.4 9.6h2.4M6.4 12.8h2.4M15.2 9.6h2.4M15.2 12.8h2.4"/>
+              </svg>
+            </span>
+            <div>
+              <h3 class="card-title">오늘 풀 문제 고르기</h3>
+              <p class="card-sub">틀린 문제는 자동으로 오답노트에 쌓여요</p>
+            </div>
+            <span class="count-chip" id="qPool">0문항</span>
+          </div>
+
+          <p class="lead">선지를 누르면 바로 정답과 해설이 나옵니다. 어려운 문법만 골라 집중할 수도 있어요.</p>
+
+          <p class="field-label">출제 범위</p>
+          <div class="seg" id="scopeSeg" role="group" aria-label="출제 범위">
+            <button type="button" class="on" data-scope="all" aria-pressed="true">전체 문법</button>
+            <button type="button" data-scope="learned" aria-pressed="false">익힌 문법만</button>
+            <button type="button" data-scope="star" aria-pressed="false">⭐ 어려워요</button>
+          </div>
+
+          <p class="field-label">문항 수</p>
+          <div class="seg" id="countSeg" role="group" aria-label="문항 수">
+            <button type="button" class="on" data-count="10" aria-pressed="true">10문항</button>
+            <button type="button" data-count="20" aria-pressed="false">20문항</button>
+            <button type="button" data-count="all" aria-pressed="false">전체</button>
+          </div>
+
+          <p class="setup-note" id="quizPoolNote">선택한 범위의 문항을 무작위로 출제합니다.</p>
+          <p class="inline-msg" id="quizMsg" hidden></p>
+          <button class="btn btn-primary btn-block mt12" id="startQuiz" type="button">퀴즈 시작하기</button>
+        </section>
+        <p class="setup-note" style="padding:0 4px">해설은 ① 문법 카드의 핵심 포인트와 이어져요. 헷갈리면 그 문법으로 돌아가 다시 읽어 보세요.</p>
+      </div>
+
+      <div id="quizRun" hidden>
+        <div class="quiz-top">
+          <button class="link-btn" id="quitQuiz" type="button">그만두기</button>
+          <span class="quiz-count" id="qCounter">1 / 10</span>
+          <span class="quiz-score" id="qScore">0점</span>
+        </div>
+        <div class="pbar thin"><i id="qBar"></i></div>
+        <section class="card q-card">
+          <div class="q-meta">
+            <span class="q-work" id="qWork"></span>
+            <span class="q-type" id="qType"></span>
+          </div>
+          <h3 class="q-text" id="qText"></h3>
+          <div class="opts" id="qOpts"></div>
+          <div class="fb" id="qFb" hidden role="status" aria-live="polite"></div>
+          <button class="btn btn-primary btn-block mt12" id="nextQ" type="button" hidden>다음 문제</button>
+        </section>
+      </div>
+
+      <div id="quizResult" hidden></div>
+    </section>
+
+    <!-- ============ ③ 오답노트 & 찜 ============ -->
+    <section class="view" id="viewWrong" aria-label="오답노트와 찜한 문법" hidden>
+      <div class="wrong-head">
+        <div class="cnt" id="wrongCnt">0</div>
+        <div class="txt">
+          <span class="eyebrow">Step 03</span>
+          <h2>오답노트 &amp; ⭐ 찜</h2>
+          <p id="wrongDesc">틀린 문제는 여기 모이고, 맞히면 사라져요.</p>
+        </div>
+        <div class="reset-wrap" id="resetWrap"></div>
+      </div>
+
+      <div class="star-box" id="starBox">
+        <div class="star-box-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 4.2l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/>
+          </svg>
+          <h3>⭐ 어려워요 모아 보기</h3>
+          <span class="n" id="starCount">0</span>
+        </div>
+        <p>찜해 둔 문법만 다시 읽고, 그 문법 문제로 바로 확인할 수 있어요.</p>
+        <div class="star-chips" id="starChips"></div>
+      </div>
+
+      <div class="wrong-list" id="wrongList"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="화면 전환">
+    <div class="tabbar-inner">
+      <button class="tab" type="button" data-view="learn" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/>
+          <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19"/>
+        </svg>
+        <span>① 문법 익히기</span>
+      </button>
+      <button class="tab" type="button" data-view="quiz" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="4.4"/>
+          <path d="M9.2 9.3a3 3 0 1 1 4.4 2.6c-.8.5-1.4 1.2-1.4 2.3"/>
+          <path d="M12 17.4v.1"/>
+        </svg>
+        <span>② 확인 퀴즈</span>
+      </button>
+      <button class="tab" type="button" data-view="wrong" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5.4 3.4h8.2l5 5v12.2H5.4z"/>
+          <path d="M13.6 3.4v5h5"/>
+          <path d="M8.6 13h6.8M8.6 16.6h4.4"/>
+        </svg>
+        <span>③ 오답노트</span>
+        <span class="tab-badge" id="wrongBadge" hidden>0</span>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   DATA — 15가지 필수 영문법
+   ========================================================= */
+var CATS = [
+  { name: "관계사·접속사", color: "var(--pink)" },
+  { name: "준동사", color: "var(--lav)" },
+  { name: "시제·조동사·수동태", color: "var(--mint)" },
+  { name: "가정법·비교·강조", color: "var(--cream-deep)" },
+  { name: "문장 구조", color: "var(--pink-deep)" }
+];
+
+var GRAMMAR = [
+  {
+    id: "rel", cat: "관계사·접속사",
+    t: "관계대명사 vs 관계부사", en: "Relative Pronoun vs Relative Adverb",
+    points: [
+      "관계대명사 뒤에는 〈주어나 목적어가 빠진 불완전한 절〉이 오고, 관계부사 뒤에는 〈완전한 절〉이 와요. 이 한 가지 차이로 대부분의 문제가 갈립니다.",
+      "선행사가 장소·시간·이유이고 뒤가 완전하면 where / when / why, 뒤가 불완전하면 which / that을 씁니다.",
+      "계속적 용법(, which)은 앞 절 전체나 앞 명사를 덧붙여 설명하는 방식이고, that으로 바꿀 수 없어요.",
+      "전치사 + 관계대명사(the city in which she grew up)는 관계부사(where)로 바꿔 쓸 수 있습니다."
+    ],
+    formula: [
+      "관계대명사: 선행사 + <em>which / who / whom / whose</em> + 〈불완전한 절〉",
+      "관계부사: 선행사 + <em>where / when / why</em> + 〈완전한 절〉",
+      "전치사 + which = where · 전치사 + whom = 사람",
+      ", which = 앞 절 전체를 받는 <em>계속적 용법</em> (that 불가)"
+    ],
+    trap: "뒤에 동사의 목적어가 남아 있으면 관계부사가 아니라 관계대명사예요. the house where I lived는 lived에 목적어가 필요 없어 완전한 절이라 where, the house which I bought는 bought의 목적어가 비어 있어 which. 계속적 용법 자리에 that을 쓰면 바로 오답이 됩니다.",
+    ex: [
+      { en: "This is the café [[where]] we first met.", ko: "이곳은 우리가 처음 만난 카페야." },
+      { en: "This is the book [[which]] I bought yesterday.", ko: "이건 내가 어제 산 책이야." },
+      { en: "He failed the exam, [[which]] made his parents worry.", ko: "그는 시험에 떨어졌고, 그것이 부모님을 걱정하게 했다." },
+      { en: "The city [[in which]] she grew up is famous for apples.", ko: "그녀가 자란 도시는 사과로 유명하다." }
+    ]
+  },
+  {
+    id: "part", cat: "준동사",
+    t: "현재분사 vs 과거분사 & 분사구문", en: "Present / Past Participle & Participle Clause",
+    points: [
+      "감정동사는 -ing(감정을 일으키는)와 -p.p.(감정을 느끼는)로 뜻이 갈려요. surprising news / surprised girl.",
+      "분사구문은 접속사와 주어를 지우고 동사를 -ing로 바꾼 것. 의미상 주어가 주절 주어와 같아야 합니다.",
+      "Being, Having been은 보통 생략하지만, 앞선 시점을 분명히 할 때는 완료형 Having p.p.를 써요.",
+      "부정어는 분사 앞에 둡니다. Not knowing what to do, she called her mom."
+    ],
+    formula: [
+      "감정동사: <em>-ing</em> = ~하게 하는 / <em>-p.p.</em> = ~한(느끼는)",
+      "접속사 + 주어 + 동사 → (접속사·주어 생략) + <em>-ing</em>",
+      "Having p.p. = 앞선 일을 나타내는 <em>완료 분사구문</em>",
+      "수동 분사구문 = (Being) p.p. / 부정 = <em>Not</em> -ing"
+    ],
+    trap: "분사구문의 주어가 주절 주어와 다르면 틀린 문장이 돼요. Walking down the street, the trees were beautiful은 나무가 걷는 셈이라 오답. 사람 주어에 -ing를 붙이는 실수(I was surprising)도 잦습니다.",
+    ex: [
+      { en: "The news was [[surprising]] to everyone.", ko: "그 소식은 모두를 놀라게 했다." },
+      { en: "I was [[surprised]] at the result.", ko: "나는 결과에 놀랐다." },
+      { en: "[[Walking]] home, I saw a cat.", ko: "집에 걸어가다가 고양이를 봤어." },
+      { en: "[[Having finished]] the report, she went home.", ko: "보고서를 끝낸 뒤 그녀는 집에 갔다." }
+    ]
+  },
+  {
+    id: "cond", cat: "가정법·비교·강조",
+    t: "가정법 과거 & 가정법 과거완료", en: "Subjunctive: Past & Past Perfect",
+    points: [
+      "가정법 과거는 현재 사실의 반대, 가정법 과거완료는 과거 사실의 반대를 말해요.",
+      "가정법 과거에서 be동사는 인칭과 상관없이 were를 씁니다.",
+      "I wish + 과거는 현재 이루어지지 않은 소망, I wish + had p.p.는 과거에 대한 후회예요.",
+      "as if + 과거 / 과거완료는 사실과 다른 가정을 나타냅니다."
+    ],
+    formula: [
+      "현재 반대: If + 주어 + <em>were / 과거동사</em>, 주어 + would/could/might + 동사원형",
+      "과거 반대: If + 주어 + <em>had p.p.</em>, 주어 + would/could/might + <em>have p.p.</em>",
+      "I wish + 과거 (현재 소망) / I wish + had p.p. (과거 후회)",
+      "If 생략 도치: <em>Were</em> I you / <em>Had</em> I known"
+    ],
+    trap: "if절 안에 would를 쓰지 않아요. If I would be you는 오답이고, If she would have left도 감점입니다. 시험에서는 was보다 were가 정답인 경우가 많으니 If I were you를 통째로 기억해 두세요.",
+    ex: [
+      { en: "If I [[were]] you, I would apologize.", ko: "내가 너라면 사과할 거야." },
+      { en: "If she [[had studied]] harder, she could have passed.", ko: "그녀가 더 공부했더라면 합격했을 텐데." },
+      { en: "I wish I [[had]] more time.", ko: "시간이 더 있으면 좋겠다." },
+      { en: "He talks as if he [[knew]] everything.", ko: "그는 모든 걸 아는 것처럼 말한다." }
+    ]
+  },
+  {
+    id: "pass", cat: "시제·조동사·수동태",
+    t: "수동태 시제별 & 주의할 수동태", en: "Passive Voice by Tense",
+    points: [
+      "기본은 be + p.p.이고, 시제는 be동사로, 진행은 being, 완료는 been으로 만들어요.",
+      "조동사가 있으면 조동사 + be + p.p. 형태가 됩니다.",
+      "4형식은 사람 목적어를 주어로 세우는 것이 자연스러워요. I was given a book.",
+      "감정·상태를 나타내는 수동태는 by 대신 다른 전치사를 씁니다. be interested in / be covered with / be known to.",
+      "happen, occur, belong, resemble 같은 자동사는 수동태로 쓸 수 없어요."
+    ],
+    formula: [
+      "be + p.p. / <em>be being p.p.</em>(진행) / <em>have been p.p.</em>(완료) / can <em>be p.p.</em>(조동사)",
+      "4형식: A is given B = B is given <em>to</em> A",
+      "5형식: It is said that he is rich = He <em>is said to be</em> rich",
+      "자동사는 수동 불가: happen, occur, belong, resemble"
+    ],
+    trap: "The accident was happened는 대표 오답이에요. 진행 수동 is being repaired를 is repairing으로 쓰면 능동이 되어 뜻이 뒤집힙니다. by 이외의 전치사(be filled with, be made of)도 자주 출제돼요.",
+    ex: [
+      { en: "The bridge [[is being repaired]] now.", ko: "다리가 지금 수리 중이다." },
+      { en: "The work [[had been finished]] by the time we arrived.", ko: "우리가 도착했을 때 일은 끝나 있었다." },
+      { en: "He [[is said to be]] rich.", ko: "그는 부자라고 한다." },
+      { en: "I [[was given]] a nice gift.", ko: "나는 멋진 선물을 받았다." }
+    ]
+  },
+  {
+    id: "infin", cat: "준동사",
+    t: "to부정사 vs 동명사", en: "Infinitive vs Gerund",
+    points: [
+      "목적어 자리에 무엇이 오는지는 동사가 정해요. to부정사만, 동명사만 오는 동사를 묶어서 외웁니다.",
+      "remember / forget / regret / try / stop은 to부정사와 동명사의 뜻이 달라져요.",
+      "전치사 뒤에는 동명사가 옵니다. look forward to -ing, be used to -ing.",
+      "의미상 주어는 일반적 판단이면 for, 성격·감정 평가면 of를 씁니다."
+    ],
+    formula: [
+      "want / hope / decide / plan / promise / refuse + <em>to V</em>",
+      "enjoy / finish / avoid / mind / give up / postpone + <em>-ing</em>",
+      "forget + to V(할 일) vs forget + -ing(한 일)",
+      "It is kind <em>of</em> you to V / It is easy <em>for</em> me to V"
+    ],
+    trap: "look forward to, be used to의 to는 전치사라서 뒤에 -ing가 와요. I am looking forward to meet you는 오답. forget + -ing는 이미 한 일을 잊는다는 뜻이라 뜻이 반대로 뒤집힙니다.",
+    ex: [
+      { en: "She decided [[to take]] a short break.", ko: "그녀는 잠깐 쉬기로 했다." },
+      { en: "I enjoy [[listening]] to music.", ko: "나는 음악 듣는 것을 즐긴다." },
+      { en: "I will never forget [[meeting]] her for the first time.", ko: "그녀를 처음 만난 것을 결코 잊지 못할 거야." },
+      { en: "It was kind [[of you]] to help me.", ko: "도와줘서 정말 친절했어." }
+    ]
+  },
+  {
+    id: "tense", cat: "시제·조동사·수동태",
+    t: "시제 & 현재완료", en: "Tense & Present Perfect",
+    points: [
+      "현재완료는 완료·경험·계속·결과의 네 가지 뜻으로 쓰이고, 과거의 특정 시점을 말하는 부사와는 함께 쓰지 않아요.",
+      "for + 기간, since + 시점(또는 과거 절)으로 계속을 나타냅니다.",
+      "ago, yesterday, last week, just now, when절은 과거시제와 함께 씁니다.",
+      "have gone to(가서 없다)와 have been to(가 본 적 있다)를 구별해요."
+    ],
+    formula: [
+      "완료: have p.p. + <em>just / already / yet</em>",
+      "경험: have p.p. + <em>ever / never / before / twice</em>",
+      "계속: have p.p. + <em>for / since / how long</em>",
+      "과거: 동사 과거형 + <em>ago / yesterday / last / when</em>"
+    ],
+    trap: "I have lived here since three years는 오답이에요. since 뒤에는 시점(2019), for 뒤에는 기간(three years)이 옵니다. just now는 과거시제와 함께 쓰고, 현재완료와 yesterday를 같이 쓰는 것도 감점 포인트예요.",
+    ex: [
+      { en: "I [[have lived]] in this town for ten years.", ko: "나는 이 동네에서 10년째 살고 있다." },
+      { en: "She [[has just finished]] her homework.", ko: "그녀는 방금 숙제를 끝냈다." },
+      { en: "I [[met]] him yesterday.", ko: "나는 어제 그를 만났다." },
+      { en: "He [[has gone]] to Busan, so he is not here.", ko: "그는 부산에 가서 여기 없다." }
+    ]
+  },
+  {
+    id: "modal", cat: "시제·조동사·수동태",
+    t: "조동사 + have p.p.", en: "Modal + have p.p.",
+    points: [
+      "과거 사실에 대한 후회·추측·유감은 조동사 + have p.p.로 표현해요.",
+      "should have p.p.는 했어야 했는데 안 했다, must have p.p.는 틀림없이 ~했다, cannot have p.p.는 ~했을 리 없다.",
+      "needn't have p.p.는 안 해도 됐는데 했다는 뜻으로, didn't need to와 미묘하게 달라요.",
+      "must not have p.p.는 과거 추측이 아니라 금지로 읽히기 때문에 추측 문제에서는 쓰지 않습니다."
+    ],
+    formula: [
+      "should / ought to <em>have p.p.</em> = ~했어야 했는데 (후회)",
+      "must have p.p. = 틀림없이 ~했다 / cannot have p.p. = ~했을 리 없다",
+      "may / might have p.p. = ~했을지도 모른다",
+      "needn't have p.p. = 안 해도 됐는데 했다"
+    ],
+    trap: "must의 과거 추측은 must have p.p.입니다. He must not have said that은 금지의 뜻으로 읽혀 추측 문제에서는 오답이 돼요. cannot have p.p.(그럴 리 없다)와 must have p.p.(틀림없다)의 방향을 헷갈리지 마세요.",
+    ex: [
+      { en: "You [[should have called]] me earlier.", ko: "너는 나에게 더 일찍 전화했어야 했어." },
+      { en: "She [[must have stayed]] up all night.", ko: "그녀는 밤새 깨어 있었음이 틀림없다." },
+      { en: "He [[cannot have said]] that.", ko: "그가 그런 말을 했을 리 없다." },
+      { en: "You [[needn't have brought]] an umbrella.", ko: "우산을 가져올 필요 없었는데." }
+    ]
+  },
+  {
+    id: "comp", cat: "가정법·비교·강조",
+    t: "비교 구문", en: "Comparatives & Superlatives",
+    points: [
+      "원급은 as + 원급 + as, 비교급은 -er / more ~ than, 최상급은 the + -est / most로 만들어요.",
+      "비교급 앞에는 much, far, a lot, even, still이 오고 very는 오지 않습니다.",
+      "the 비교급 ~, the 비교급 ...은 ~하면 할수록 더 ...라는 뜻이에요.",
+      "최상급 앞에는 the를 쓰고, one of the + 최상급 + 복수명사 형태를 기억합니다."
+    ],
+    formula: [
+      "as + 원급 + as / not as + 원급 + as",
+      "<em>much / far / even / still</em> + 비교급 + than",
+      "the + 최상급 (+ in / of) · one of the 최상급 + <em>복수</em>",
+      "The 비교급 ~, the 비교급 ... = ~할수록 더 ..."
+    ],
+    trap: "more better, very taller, as more as는 모두 오답이에요. 최상급 앞 the를 빼먹거나, one of the best student처럼 복수명사를 단수로 쓰는 실수도 잦습니다. than 뒤에는 같은 종류의 대상이 와야 해요.",
+    ex: [
+      { en: "She is [[much taller]] than her sister.", ko: "그녀는 언니보다 훨씬 키가 크다." },
+      { en: "This is [[the most interesting]] book I have ever read.", ko: "이건 내가 읽은 책 중 가장 재미있는 책이다." },
+      { en: "[[The more]] you practice, [[the better]] you get.", ko: "연습하면 할수록 더 나아진다." },
+      { en: "English is [[as important as]] math.", ko: "영어는 수학만큼 중요하다." }
+    ]
+  },
+  {
+    id: "inv", cat: "가정법·비교·강조",
+    t: "도치 & 강조 구문", en: "Inversion & Emphasis",
+    points: [
+      "Never, Little, Hardly, Not only 같은 부정어가 문장 앞에 오면 조동사가 주어 앞으로 나가요.",
+      "장소 부사구가 앞에 오면 동사가 주어 앞에 오지만, 주어가 대명사면 도치하지 않습니다(Here it is).",
+      "It is / was ~ that으로 문장의 특정 부분을 강조하고, 사람은 who로도 받을 수 있어요.",
+      "동사 앞에 do / does / did를 넣어 강조하기도 합니다."
+    ],
+    formula: [
+      "<em>Never / Hardly / Little</em> + 조동사 + 주어 + 동사원형",
+      "Here / There + 동사 + 주어 (주어가 대명사면 Here it is)",
+      "It is / was + 강조 부분 + <em>that / who</em> ~",
+      "do / does / did + 동사원형 (강조)"
+    ],
+    trap: "Never I have seen처럼 조동사를 빼먹는 실수가 가장 많아요. 주어가 대명사일 때 Here comes it이라고 쓰면 틀립니다. It ~ that 강조에 which를 쓰거나, 강조구문과 가주어 it을 혼동하지 마세요.",
+    ex: [
+      { en: "[[Never have I seen]] such a beautiful sunset.", ko: "그런 아름다운 노을은 본 적이 없다." },
+      { en: "[[Here comes]] the bus.", ko: "버스가 온다." },
+      { en: "It was [[my brother that]] broke the window.", ko: "창문을 깬 것은 내 동생이었다." },
+      { en: "I [[do]] like this song.", ko: "나는 정말 이 노래가 좋다." }
+    ]
+  },
+  {
+    id: "conj", cat: "관계사·접속사",
+    t: "접속사 vs 전치사 구별", en: "Conjunction vs Preposition",
+    points: [
+      "although / though / even though는 절을, despite / in spite of는 명사(구)를 받아요.",
+      "while은 절, during은 명사와 함께 씁니다.",
+      "because는 절, because of는 명사(구)를 받습니다.",
+      "so that + 절은 목적이나 결과를 나타내요."
+    ],
+    formula: [
+      "<em>although</em> + 주어 + 동사 ↔ <em>despite</em> + 명사 / -ing",
+      "<em>while</em> + 주어 + 동사 ↔ <em>during</em> + 명사",
+      "<em>because</em> + 주어 + 동사 ↔ <em>because of</em> + 명사",
+      "so that + 주어 + can / could = ~하도록"
+    ],
+    trap: "Although the rain처럼 절 없이 쓰면 오답이에요. Despite it rained도 틀리고, despite 뒤에는 명사나 동명사가 옵니다. during 뒤에 절을 붙이지 않도록 주의하세요.",
+    ex: [
+      { en: "[[Although]] it was raining, we went out.", ko: "비가 오고 있었지만 우리는 나갔다." },
+      { en: "[[Despite]] the rain, we went out.", ko: "비에도 불구하고 우리는 나갔다." },
+      { en: "[[During]] the break, we talked about the trip.", ko: "쉬는 시간에 우리는 여행 이야기를 했다." },
+      { en: "We stayed home [[because of]] the heavy snow.", ko: "폭설 때문에 우리는 집에 있었다." }
+    ]
+  },
+  {
+    id: "parallel", cat: "문장 구조",
+    t: "병렬구조 & 상관접속사 수일치", en: "Parallelism & Correlative Conjunctions",
+    points: [
+      "and, or, but으로 이어지는 요소는 문법 형태를 같게 맞춰요.",
+      "both A and B는 항상 복수 취급합니다.",
+      "either A or B, neither A nor B, not only A but also B는 동사를 가까운 B에 맞춰요.",
+      "짝을 정확히 써야 합니다. both ~ and, either ~ or, neither ~ nor, not only ~ but also."
+    ],
+    formula: [
+      "A and B · A or B · not A but B → 같은 품사·형태",
+      "<em>both A and B</em> + 복수동사",
+      "either A or B / neither A nor B / not only A but also B + <em>B에 수 일치</em>",
+      "Not only + 도치: Not only <em>did</em> she sing, but she also danced."
+    ],
+    trap: "Both my brother and I is는 오답이에요. 병렬 안에서 to부정사와 동명사를 섞는 것(singing, dancing, and to draw)도 감점입니다. neither ~ or처럼 짝을 틀리는 경우도 자주 나와요.",
+    ex: [
+      { en: "She likes [[singing, dancing, and drawing]].", ko: "그녀는 노래, 춤, 그림 그리기를 좋아한다." },
+      { en: "[[Both]] my brother [[and]] I [[are]] early risers.", ko: "형과 나는 둘 다 아침형이다." },
+      { en: "[[Neither]] the teacher [[nor]] the students [[were]] ready.", ko: "선생님도 학생들도 준비가 안 되어 있었다." },
+      { en: "He is [[not only]] kind [[but also]] honest.", ko: "그는 친절할 뿐만 아니라 정직하다." }
+    ]
+  },
+  {
+    id: "dummy", cat: "문장 구조",
+    t: "가주어·진주어 & 가목적어·진목적어", en: "Dummy it",
+    points: [
+      "to부정사·that절·동명사가 주어 자리에 길게 오면 It을 가주어로 세우고 진주어를 뒤로 보내요.",
+      "find, think, make, consider는 가목적어 it을 자주 씁니다. find it hard to V.",
+      "진주어가 사람의 성격을 평가하면 of + 목적격, 일반적 판단이면 for + 목적격을 써요.",
+      "It is no use -ing, It is worth -ing처럼 굳어진 표현도 함께 외웁니다."
+    ],
+    formula: [
+      "It is + 형용사 / 명사 + <em>to V · that절 · -ing</em>",
+      "It is + 형용사 + <em>for / of</em> + 목적격 + to V",
+      "find / think / make / consider + <em>it</em> + 형용사 + to V",
+      "It is no use -ing = ~해도 소용없다"
+    ],
+    trap: "I found hard to wake up처럼 가목적어 it을 빼면 오답이에요. 성격 형용사(kind, nice, foolish, careless) 뒤에는 of, 그 밖에는 for를 씁니다. 가주어 자리에 this나 that을 쓰지 않도록 주의하세요.",
+    ex: [
+      { en: "[[It]] is fun [[to learn]] English.", ko: "영어를 배우는 것은 재미있다." },
+      { en: "I found [[it]] hard [[to wake up]] early.", ko: "나는 일찍 일어나기가 힘들다고 느꼈다." },
+      { en: "It is no use [[crying]] over spilt milk.", ko: "엎질러진 물을 두고 우는 것은 소용없다." },
+      { en: "It was careless [[of him]] to forget the key.", ko: "열쇠를 잊은 것은 그의 부주의였다." }
+    ]
+  },
+  {
+    id: "percep", cat: "준동사",
+    t: "사역동사 & 지각동사", en: "Causative & Perception Verbs",
+    points: [
+      "make, have, let은 목적격보어로 동사원형을 써요. get은 to부정사를 씁니다.",
+      "지각동사(see, hear, watch, feel)는 동사원형(전체 동작)과 -ing(진행 중)를 모두 쓸 수 있어요.",
+      "사역·지각동사의 목적격보어가 수동태가 되면 to부정사가 살아납니다. be made to V, be seen to V.",
+      "get / have + 목적어 + p.p.는 ~하게 시키다, ~을 당하다는 뜻이에요."
+    ],
+    formula: [
+      "make / have / let + 목적어 + <em>동사원형</em>",
+      "get + 목적어 + <em>to V</em> / help + 목적어 + (to) V",
+      "see / hear + 목적어 + <em>동사원형 or -ing</em>",
+      "수동태: be made <em>to</em> V / be seen <em>to</em> V"
+    ],
+    trap: "He made me to go는 대표 오답이에요. 반대로 수동태에서 to를 빼면 I was made go가 되어 틀립니다. 지각동사의 -ing와 동사원형은 진행 중 / 처음부터 끝까지의 차이로 해석해요.",
+    ex: [
+      { en: "The teacher [[made]] us [[clean]] the classroom.", ko: "선생님은 우리에게 교실 청소를 시키셨다." },
+      { en: "I saw her [[crossing]] the street.", ko: "나는 그녀가 길을 건너고 있는 것을 봤다." },
+      { en: "He [[was made to apologize]].", ko: "그는 사과하도록 강요받았다." },
+      { en: "I [[got my hair cut]] yesterday.", ko: "나는 어제 머리를 잘랐다." }
+    ]
+  },
+  {
+    id: "noun", cat: "관계사·접속사",
+    t: "명사절 접속사 that vs what", en: "Noun Clause: that vs what",
+    points: [
+      "that절은 절이 완전하고 ~라는 것, what절은 절이 불완전하고 ~하는 것이라는 뜻이에요.",
+      "what은 the thing(s) that으로 바꿔 쓸 수 있습니다.",
+      "whether / if는 ~인지 아닌지, 의문사는 무엇·누가·어디를 나타내는 명사절을 만들어요.",
+      "명사절 that은 전치사 바로 뒤에 오지 못해요. in that, except that처럼 굳어진 표현만 예외로 씁니다."
+    ],
+    formula: [
+      "<em>that</em> + 완전한 절 = ~라는 것",
+      "<em>what</em> + 불완전한 절 = ~하는 것 (= the thing that)",
+      "whether / if + 절 = ~인지 아닌지",
+      "What matters is ~ / What she said was ~"
+    ],
+    trap: "I know what he is honest는 오답이에요. he is honest는 주어와 보어가 다 찬 완전한 절이라 that. 반대로 This is that I want는 want의 목적어가 비어 있어 what입니다. what을 that으로 바꾸는 실수가 가장 흔해요.",
+    ex: [
+      { en: "I know [[that]] he is honest.", ko: "나는 그가 정직하다는 것을 안다." },
+      { en: "Tell me [[what]] you want.", ko: "네가 원하는 것을 말해 봐." },
+      { en: "[[What]] matters is your effort.", ko: "중요한 것은 네 노력이다." },
+      { en: "I wonder [[whether]] she will come.", ko: "그녀가 올지 궁금하다." }
+    ]
+  },
+  {
+    id: "agree", cat: "문장 구조",
+    t: "주어-동사 수일치 핵심 함정", en: "Subject-Verb Agreement",
+    points: [
+      "주어와 동사 사이에 수식어구가 길게 끼어도 동사는 진짜 주어에 맞춰요.",
+      "each, every, either, neither는 단수 취급합니다.",
+      "the number of + 복수명사는 ~의 수로 단수, a number of + 복수명사는 많은 ~으로 복수예요.",
+      "동명사·to부정사·명사절 주어는 단수로 받고, 부분 표현(many of, half of)은 뒤 명사에 맞춥니다."
+    ],
+    formula: [
+      "주어 + (전치사구 수식) + 동사 → <em>진짜 주어</em>에 일치",
+      "The number of + 복수 + <em>단수동사</em> / A number of + 복수 + <em>복수동사</em>",
+      "each / every / either / neither + 단수동사",
+      "동명사 · to부정사 · that절 주어 + 단수동사"
+    ],
+    trap: "One of the students are는 오답이에요. 주어가 one이라 is. The number of applicants are도 틀립니다. 부분 표현에서 뒤 명사가 복수인지 불가산인지 확인하지 않고 넘기는 실수가 많아요.",
+    ex: [
+      { en: "[[The number of]] applicants [[is]] increasing.", ko: "지원자 수가 늘고 있다." },
+      { en: "[[Each]] of the students [[has]] a book.", ko: "학생들 각자에게 책이 한 권씩 있다." },
+      { en: "[[What]] she said [[was]] surprising.", ko: "그녀가 한 말은 놀라웠다." },
+      { en: "A number of students [[are]] absent today.", ko: "오늘 많은 학생이 결석했다." }
+    ]
+  }
+];
+
+/* =========================================================
+   QUIZ — 45문항 (문법당 3문항)
+   ========================================================= */
+var QUIZ = [
+  /* --- 1 관계대명사 vs 관계부사 --- */
+  { id: "rel1", g: "rel", type: "빈칸 채우기", q: "This is the café ____ we first met.", o: ["where", "which", "that"], a: 0,
+    e: "met 뒤에 목적어가 없는 완전한 절이 왔으므로 장소의 관계부사 where가 맞아요. which나 that을 쓰려면 met의 목적어 자리가 비어 있어야 합니다." },
+  { id: "rel2", g: "rel", type: "어법 판단", q: "다음 중 어법상 옳은 문장을 고르세요.", o: ["The book what you lent me was really fun.", "The book which you lent me was really fun.", "The book where you lent me was really fun."], a: 1,
+    e: "lent의 목적어가 비어 있는 불완전한 절이라 관계대명사 which. what은 앞에 선행사가 있으면 쓸 수 없고, where는 뒤에 완전한 절이 와야 해요." },
+  { id: "rel3", g: "rel", type: "어법 판단", q: "다음 중 어법상 옳은 문장을 고르세요.", o: ["He passed the exam, that made us happy.", "He passed the exam, what made us happy.", "He passed the exam, which made us happy."], a: 2,
+    e: "쉼표 뒤에서 앞 절 전체를 받는 계속적 용법에는 which만 쓸 수 있어요. that과 what은 계속적 용법에 쓰지 않습니다." },
+
+  /* --- 2 분사 --- */
+  { id: "part1", g: "part", type: "어법 판단", q: "다음 중 어법상 옳은 문장을 고르세요.", o: ["The news was surprising to everyone.", "Everyone was surprising at the news.", "The news was surprised to everyone."], a: 0,
+    e: "소식이 사람들을 놀라게 하는 쪽이므로 -ing. 사람이 감정을 느끼면 surprised라서 Everyone was surprising은 반대가 되고, 소식에 surprised를 쓰는 것도 틀립니다." },
+  { id: "part2", g: "part", type: "어법 판단", q: "다음 중 어법상 옳은 문장을 고르세요.", o: ["Walked home, I saw a cat under the bench.", "Walking home, I saw a cat under the bench.", "Walk home, I saw a cat under the bench."], a: 1,
+    e: "접속사와 주어가 생략된 분사구문이에요. 주절 주어 I가 걸어가는 주체이므로 현재분사 Walking. 과거분사 Walked는 수동의 뜻이 되어 틀립니다." },
+  { id: "part3", g: "part", type: "빈칸 채우기", q: "____ the letter, she put it in the envelope.", o: ["Writing", "Written", "Having written"], a: 2,
+    e: "편지를 다 쓴 뒤 봉투에 넣는 순서이므로 앞선 일을 나타내는 완료분사 Having written을 씁니다." },
+
+  /* --- 3 가정법 --- */
+  { id: "cond1", g: "cond", type: "빈칸 채우기", q: "If I ____ you, I would study harder.", o: ["were", "was", "am"], a: 0,
+    e: "현재 사실의 반대를 말하는 가정법 과거예요. be동사는 인칭과 상관없이 were를 씁니다." },
+  { id: "cond2", g: "cond", type: "빈칸 채우기", q: "If she had left earlier, she ____ the bus.", o: ["would not miss", "would not have missed", "did not miss"], a: 1,
+    e: "if절이 had p.p.이므로 과거 사실의 반대인 가정법 과거완료예요. 주절은 would have p.p.로 받습니다." },
+  { id: "cond3", g: "cond", type: "빈칸 채우기", q: "I wish I ____ more time to read.", o: ["have", "will have", "had"], a: 2,
+    e: "이루어지지 않은 현재의 소망은 I wish + 과거형. 과거에 대한 후회라면 I wish + had p.p.를 씁니다." },
+
+  /* --- 4 수동태 --- */
+  { id: "pass1", g: "pass", type: "어법 판단", q: "다음 중 어법상 옳은 문장을 고르세요.", o: ["The bridge is being repaired now.", "The bridge is repairing now.", "The bridge has repairing now."], a: 0,
+    e: "지금 진행 중인 수동태는 be being p.p. is repairing은 능동이라 다리가 스스로 수리하는 뜻이 되고, has repairing은 형태 자체가 틀립니다." },
+  { id: "pass2", g: "pass", type: "빈칸 채우기", q: "The work ____ by the time we arrived.", o: ["has been finished", "had been finished", "was being finished"], a: 1,
+    e: "도착한 시점보다 먼저 끝나 있었으므로 과거완료 수동 had been p.p.를 씁니다." },
+  { id: "pass3", g: "pass", type: "빈칸 채우기", q: "He ____ rich, but he lives a simple life.", o: ["says to be", "is said being", "is said to be"], a: 2,
+    e: "It is said that he is rich를 5형식 수동으로 바꾸면 He is said to be rich. 수동태 뒤에는 to부정사가 옵니다." },
+
+  /* --- 5 to부정사 vs 동명사 --- */
+  { id: "infin1", g: "infin", type: "빈칸 채우기", q: "She decided ____ a short break.", o: ["to take", "taking", "take"], a: 0,
+    e: "decide는 목적어로 to부정사만 취하는 동사예요. enjoy, finish, avoid는 -ing를 씁니다." },
+  { id: "infin2", g: "infin", type: "빈칸 채우기", q: "I enjoy ____ to music before bed.", o: ["to listen", "listening", "listen"], a: 1,
+    e: "enjoy 뒤에는 동명사가 와요. 여기의 to는 전치사가 아니라 동사 enjoy의 목적어 자리입니다." },
+  { id: "infin3", g: "infin", type: "빈칸 채우기", q: "I will never forget ____ her for the first time.", o: ["to meet", "meet", "meeting"], a: 2,
+    e: "이미 만난 일을 잊지 못한다는 뜻이므로 forget + -ing. forget + to V는 만날 일을 잊다로 뜻이 달라져요." },
+
+  /* --- 6 시제·현재완료 --- */
+  { id: "tense1", g: "tense", type: "빈칸 채우기", q: "I ____ in this town for ten years.", o: ["have lived", "live", "lived"], a: 0,
+    e: "for + 기간과 함께 지금까지 이어지는 일을 말하므로 현재완료 have p.p.를 씁니다." },
+  { id: "tense2", g: "tense", type: "어법 판단", q: "다음 중 어법상 옳은 문장을 고르세요.", o: ["She has finished her homework just now.", "She finished her homework just now.", "She has been finishing her homework just now."], a: 1,
+    e: "just now는 방금이라는 과거 시점을 가리키므로 과거시제와 함께 씁니다. 현재완료(has finished, has been finishing)와는 어울리지 않아요." },
+  { id: "tense3", g: "tense", type: "빈칸 채우기", q: "He ____ to Busan, so he is not here now.", o: ["went", "has been", "has gone"], a: 2,
+    e: "가서 지금 여기 없다는 뜻은 have gone to. have been to는 가 본 적이 있다는 뜻이에요." },
+
+  /* --- 7 조동사 + have p.p. --- */
+  { id: "modal1", g: "modal", type: "빈칸 채우기", q: "You ____ me earlier. I could have helped you.", o: ["should have called", "should call", "must call"], a: 0,
+    e: "과거에 하지 않은 일에 대한 후회는 should have p.p.로 표현합니다." },
+  { id: "modal2", g: "modal", type: "빈칸 채우기", q: "She looks tired. She ____ up all night.", o: ["must stay", "must have stayed", "should stay"], a: 1,
+    e: "과거 사실에 대한 강한 추측은 must have p.p.로, 틀림없이 ~했다는 뜻이에요." },
+  { id: "modal3", g: "modal", type: "빈칸 채우기", q: "You ____ an umbrella. It did not rain at all.", o: ["needn't bring", "mustn't bring", "needn't have brought"], a: 2,
+    e: "안 해도 됐는데 했다는 뜻은 needn't have p.p.입니다. needn't bring은 지금 기준의 불필요를 말해요." },
+
+  /* --- 8 비교 --- */
+  { id: "comp1", g: "comp", type: "어법 판단", q: "다음 중 어법상 옳은 문장을 고르세요.", o: ["She is much taller than her sister.", "She is very taller than her sister.", "She is more taller than her sister."], a: 0,
+    e: "비교급을 강조하는 부사는 much, far, even, still. very는 원급과 쓰고, more taller처럼 비교급을 두 번 만들면 안 됩니다." },
+  { id: "comp2", g: "comp", type: "빈칸 채우기", q: "This is ____ book I have ever read.", o: ["most interesting", "the most interesting", "more interesting"], a: 1,
+    e: "경험을 나타내는 최상급에는 the가 붙어요. I have ever read와 함께 쓰이는 최상급 표현입니다." },
+  { id: "comp3", g: "comp", type: "빈칸 채우기", q: "____ you practice, ____ you get.", o: ["The much / the good", "More / better", "The more / the better"], a: 2,
+    e: "the 비교급 ~, the 비교급 ... 형태로 ~하면 할수록 더 ...라는 뜻이에요." },
+
+  /* --- 9 도치·강조 --- */
+  { id: "inv1", g: "inv", type: "어법 판단", q: "다음 중 어법상 옳은 문장을 고르세요.", o: ["Never have I seen such a beautiful sunset.", "Never I have seen such a beautiful sunset.", "Never I saw such a beautiful sunset."], a: 0,
+    e: "부정어 Never가 문장 앞에 오면 조동사가 주어 앞으로 나갑니다. Never + have + I + p.p. 순서이고, 과거형 saw만으로는 도치가 되지 않아요." },
+  { id: "inv2", g: "inv", type: "빈칸 채우기", q: "It was my brother ____ broke the window.", o: ["which", "that", "whose"], a: 1,
+    e: "It is / was ~ that 강조구문이에요. 사람을 강조하면 that이나 who를 쓸 수 있고 which는 쓰지 않습니다." },
+  { id: "inv3", g: "inv", type: "빈칸 채우기", q: "On the top of the hill ____ an old temple.", o: ["standing", "stand", "stands"], a: 2,
+    e: "장소 부사구가 앞에 오면 동사가 주어 앞으로 옵니다. 주어 an old temple이 단수라 stands를 씁니다." },
+
+  /* --- 10 접속사 vs 전치사 --- */
+  { id: "conj1", g: "conj", type: "어법 판단", q: "다음 중 어법상 옳은 문장을 고르세요.", o: ["Although it was raining, we went out.", "Despite it was raining, we went out.", "Although the rain, we went out."], a: 0,
+    e: "although는 절을, despite는 명사를 받아요. Despite it was raining은 절이 와서 틀리고, Although the rain은 절이 없어서 틀립니다." },
+  { id: "conj2", g: "conj", type: "빈칸 채우기", q: "____ the rain, we went out.", o: ["Although", "Despite", "While"], a: 1,
+    e: "the rain은 명사(구)라서 전치사 Despite가 맞아요. Although와 While은 절을 받습니다." },
+  { id: "conj3", g: "conj", type: "빈칸 채우기", q: "____ the break, we talked about the trip.", o: ["While", "Although", "During"], a: 2,
+    e: "the break는 명사라서 전치사 During. while 뒤에는 주어와 동사가 오는 절이 와요." },
+
+  /* --- 11 병렬 · 상관접속사 --- */
+  { id: "parallel1", g: "parallel", type: "빈칸 채우기", q: "She likes singing, dancing, and ____.", o: ["drawing", "to draw", "draw"], a: 0,
+    e: "and로 이어진 요소는 형태를 맞춰야 하므로 동명사 drawing을 씁니다." },
+  { id: "parallel2", g: "parallel", type: "어법 판단", q: "다음 중 어법상 옳은 문장을 고르세요.", o: ["Both my brother and I is early risers.", "Both my brother and I are early risers.", "Both my brother and I am early risers."], a: 1,
+    e: "both A and B는 항상 복수 취급하므로 are. I가 들어 있어도 am을 쓰지 않아요." },
+  { id: "parallel3", g: "parallel", type: "어법 판단", q: "다음 중 어법상 옳은 문장을 고르세요.", o: ["Neither the teacher nor the students was ready.", "Neither the teacher or the students were ready.", "Neither the teacher nor the students were ready."], a: 2,
+    e: "neither A nor B는 동사를 가까운 B에 맞추므로 students에 맞춰 were. nor 자리에 or를 쓰면 짝이 틀린 표현이 돼요." },
+
+  /* --- 12 가주어·가목적어 --- */
+  { id: "dummy1", g: "dummy", type: "빈칸 채우기", q: "____ is fun to learn English with friends.", o: ["It", "That", "This"], a: 0,
+    e: "to learn 이하가 진주어이고 앞의 It이 가주어예요. 가주어 자리에 this나 that을 쓰지 않습니다." },
+  { id: "dummy2", g: "dummy", type: "어법 판단", q: "다음 중 어법상 옳은 문장을 고르세요.", o: ["I found hard to wake up early.", "I found it hard to wake up early.", "I found hard it to wake up early."], a: 1,
+    e: "find는 가목적어 it을 써서 find it + 형용사 + to V 형태로 만듭니다. it을 빼거나 순서를 바꾸면 문장 성분이 맞지 않아요." },
+  { id: "dummy3", g: "dummy", type: "빈칸 채우기", q: "It is no use ____ over spilt milk.", o: ["to cry", "cry", "crying"], a: 2,
+    e: "It is no use -ing는 굳어진 표현으로 ~해도 소용없다는 뜻이에요." },
+
+  /* --- 13 사역 · 지각 --- */
+  { id: "percep1", g: "percep", type: "어법 판단", q: "다음 중 어법상 옳은 문장을 고르세요.", o: ["The teacher made us clean the classroom.", "The teacher made us to clean the classroom.", "The teacher made us cleaning the classroom."], a: 0,
+    e: "make는 목적격보어로 동사원형을 씁니다. to를 붙이거나 -ing를 쓰면 틀려요." },
+  { id: "percep2", g: "percep", type: "빈칸 채우기", q: "He was made ____ to the teacher.", o: ["apologize", "to apologize", "apologizing"], a: 1,
+    e: "사역동사가 수동태가 되면 목적격보어의 to가 살아납니다. be made to V 형태예요." },
+  { id: "percep3", g: "percep", type: "빈칸 채우기", q: "I got my hair ____ yesterday.", o: ["cutting", "to cut", "cut"], a: 2,
+    e: "get + 목적어 + p.p.는 ~하게 시키다, ~을 당하다는 사역 표현입니다." },
+
+  /* --- 14 that vs what --- */
+  { id: "noun1", g: "noun", type: "빈칸 채우기", q: "I know ____ he is honest.", o: ["that", "what", "which"], a: 0,
+    e: "he is honest는 주어와 보어가 다 있는 완전한 절이라 접속사 that을 씁니다." },
+  { id: "noun2", g: "noun", type: "빈칸 채우기", q: "Tell me ____ you want.", o: ["that", "what", "which"], a: 1,
+    e: "want의 목적어가 비어 있는 불완전한 절이라 what. 네가 원하는 것이라는 뜻이에요." },
+  { id: "noun3", g: "noun", type: "빈칸 채우기", q: "____ matters is your effort, not the result.", o: ["That", "It", "What"], a: 2,
+    e: "matters의 주어가 비어 있는 불완전한 절이라 what. What matters는 중요한 것이라는 뜻입니다." },
+
+  /* --- 15 수일치 --- */
+  { id: "agree1", g: "agree", type: "어법 판단", q: "다음 중 어법상 옳은 문장을 고르세요.", o: ["The number of applicants is increasing every year.", "The number of applicants are increasing every year.", "The number of applicants were increasing every year."], a: 0,
+    e: "the number of는 ~의 수라는 단수 주어라 is. are, were를 쓰면 주어와 수가 맞지 않아요. a number of라면 복수 취급합니다." },
+  { id: "agree2", g: "agree", type: "빈칸 채우기", q: "Each of the students ____ a book.", o: ["have", "has", "are having"], a: 1,
+    e: "each는 단수 취급하므로 has를 씁니다. of the students에 끌려 have를 쓰지 않아요." },
+  { id: "agree3", g: "agree", type: "빈칸 채우기", q: "A number of students ____ absent today.", o: ["is", "was", "are"], a: 2,
+    e: "a number of는 많은 ~으로 복수 취급하므로 are. the number of와 헷갈리지 마세요." }
+];
+
+</script>
+<script>
+(function(){
+"use strict";
+
+/* =========================================================
+   0. 도우미
+   ========================================================= */
+var LS = {
+  get: function(k, fb){ try{ var v = localStorage.getItem(k); return v === null ? fb : v; }catch(e){ return fb; } },
+  set: function(k, v){ try{ localStorage.setItem(k, v); return true; }catch(e){ return false; } },
+  del: function(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+function $(id){ return document.getElementById(id); }
+function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+function esc(s){
+  return String(s === null || s === undefined ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+function up(el, sel){
+  while(el && el.nodeType === 1){
+    if(el.matches && el.matches(sel)) return el;
+    el = el.parentNode;
+  }
+  return null;
+}
+
+var learnedKey = function(id){ return "sihyun_grammar_learned_" + id; };
+var starKey = function(id){ return "sihyun_grammar_star_" + id; };
+var wrongKey = function(id){ return "sihyun_grammar_wrong_" + id; };
+
+function isLearned(id){ return LS.get(learnedKey(id), "0") === "1"; }
+function isStar(id){ return LS.get(starKey(id), "0") === "1"; }
+function setLearned(id, on){ if(on){ LS.set(learnedKey(id), "1"); } else { LS.del(learnedKey(id)); } }
+function setStar(id, on){ if(on){ LS.set(starKey(id), "1"); } else { LS.del(starKey(id)); } }
+
+function gById(id){ for(var i=0;i<GRAMMAR.length;i++){ if(GRAMMAR[i].id === id) return GRAMMAR[i]; } return null; }
+function qById(id){ for(var i=0;i<QUIZ.length;i++){ if(QUIZ[i].id === id) return QUIZ[i]; } return null; }
+
+function getWrong(id){
+  var raw = LS.get(wrongKey(id), null);
+  if(!raw) return null;
+  try{
+    var o = JSON.parse(raw);
+    if(o && typeof o === "object") return o;
+  }catch(e){}
+  return { c: -1, t: 0 };
+}
+function setWrong(id, choice, text){ LS.set(wrongKey(id), JSON.stringify({ c: choice, x: String(text || ""), t: Date.now() })); }
+function clearWrong(id){ LS.del(wrongKey(id)); }
+function wrongIds(){
+  var out = [];
+  for(var i=0;i<QUIZ.length;i++){ if(getWrong(QUIZ[i].id)) out.push(QUIZ[i].id); }
+  return out;
+}
+function learnedCount(){
+  var n = 0;
+  for(var i=0;i<GRAMMAR.length;i++){ if(isLearned(GRAMMAR[i].id)) n++; }
+  return n;
+}
+function starIds(){
+  var out = [];
+  for(var i=0;i<GRAMMAR.length;i++){ if(isStar(GRAMMAR[i].id)) out.push(GRAMMAR[i].id); }
+  return out;
+}
+
+var PRAISE = [
+  "이건 이제 네 거야. 멋지다!",
+  "하나 더 익혔어. 오늘 진짜 잘하고 있어.",
+  "이 문법은 시험에 꼭 나와. 미리 잡아 둔 게 커.",
+  "천천히 해도 돼. 한 걸음씩 쌓이고 있어.",
+  "여기까지 온 것만으로 충분히 잘했어."
+];
+
+/* =========================================================
+   1. 토스트 · 테마
+   ========================================================= */
+var toastTimer = null;
+function toast(msg){
+  var el = $("toast");
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2600);
+}
+
+function themeLabel(){
+  var dark = document.documentElement.getAttribute("data-theme") === "dark";
+  var b = $("btnTheme");
+  if(b) b.setAttribute("aria-label", dark ? "라이트 모드로 바꾸기" : "다크 모드로 바꾸기");
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute("content", dark ? "#191520" : "#FBF1F3");
+}
+$("btnTheme").addEventListener("click", function(){
+  var dark = document.documentElement.getAttribute("data-theme") === "dark";
+  var next = dark ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  LS.set("sihyun_theme", next);
+  themeLabel();
+  toast(next === "dark" ? "밤 모드로 바꿨어요" : "낮 모드로 바꿨어요");
+});
+themeLabel();
+
+window.addEventListener("scroll", function(){
+  var h = $("appHeader");
+  if(!h) return;
+  if(window.pageYOffset > 4) h.classList.add("scrolled");
+  else h.classList.remove("scrolled");
+}, { passive: true });
+
+/* =========================================================
+   2. 발음 듣기 (speechSynthesis)
+   ========================================================= */
+var speechOK = false;
+try{ speechOK = !!(window.speechSynthesis && window.SpeechSynthesisUtterance); }catch(e){ speechOK = false; }
+
+function pickEnVoice(synth){
+  try{
+    var list = synth.getVoices ? synth.getVoices() : [];
+    var i;
+    for(i=0;i<list.length;i++){
+      if(list[i].lang && list[i].lang.toLowerCase() === "en-us") return list[i];
+    }
+    for(i=0;i<list.length;i++){
+      if(list[i].lang && list[i].lang.toLowerCase().indexOf("en") === 0) return list[i];
+    }
+  }catch(e){}
+  return null;
+}
+
+var speakingBtn = null;
+function clearSpeaking(){
+  if(speakingBtn && speakingBtn.classList) speakingBtn.classList.remove("playing");
+  speakingBtn = null;
+}
+
+function speak(text, btn){
+  if(!text) return;
+  if(!speechOK){
+    toast("이 기기에서는 발음을 들려줄 수 없어요. 예문을 소리 내어 읽어 보세요.");
+    return;
+  }
+  var synth;
+  try{ synth = window.speechSynthesis; }catch(e){
+    toast("이 기기에서는 발음을 들려줄 수 없어요. 예문을 소리 내어 읽어 보세요.");
+    return;
+  }
+  try{
+    if(synth.speaking || synth.pending){ synth.cancel(); }
+    if(synth.paused && synth.resume){ synth.resume(); }
+  }catch(e){}
+
+  clearSpeaking();
+  if(btn){ btn.classList.add("playing"); speakingBtn = btn; }
+
+  var done = false;
+  function finish(msg){
+    if(done) return;
+    done = true;
+    clearSpeaking();
+    if(msg) toast(msg);
+  }
+  function doSpeak(){
+    try{
+      var u = new SpeechSynthesisUtterance(String(text));
+      u.lang = "en-US";
+      u.rate = 0.9;
+      u.pitch = 1;
+      var v = pickEnVoice(synth);
+      if(v) u.voice = v;
+      u.onend = function(){ finish(""); };
+      u.onerror = function(){ finish("발음을 재생하지 못했어요. 잠시 뒤 다시 눌러 주세요."); };
+      synth.speak(u);
+      var wait = Math.min(14000, 1600 + String(text).split(/\s+/).length * 520);
+      setTimeout(function(){
+        if(done) return;
+        if(!synth.speaking && !synth.pending){
+          finish("이 기기에서는 발음을 들려주지 못했어요. 소리 없이 읽어 봐도 좋아요.");
+        }
+      }, 1200);
+      setTimeout(function(){
+        if(!done && (!synth.speaking || !synth.pending)){ finish(""); }
+      }, wait);
+    }catch(e){
+      finish("발음을 재생하지 못했어요. 잠시 뒤 다시 눌러 주세요.");
+    }
+  }
+  setTimeout(doSpeak, 60);
+}
+
+/* =========================================================
+   3. ① 문법 카드
+   ========================================================= */
+function hl(text){
+  return esc(text).replace(/\[\[(.+?)\]\]/g, '<b class="hl">$1</b>');
+}
+
+var STAMP_RIBBON = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<circle cx="32" cy="32" r="27" stroke-dasharray="4 3"/><circle cx="32" cy="27" r="12"/>' +
+  '<path d="M24.5 36.4 22 50l10-5.4L42 50l-2.5-13.6"/><path d="M27 27l3.4 3.4L38 23.8" stroke-width="2.6"/></svg>';
+var STAMP_STAR = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<circle cx="32" cy="32" r="27" stroke-dasharray="4 3"/>' +
+  '<path d="M32 15.5l5 10.1 11.2 1.6-8.1 7.9 1.9 11.1L32 41.7l-10 5.5 1.9-11.1-8.1-7.9 11.2-1.6z" fill="currentColor" fill-opacity=".12"/></svg>';
+var STAMP_HEART = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<circle cx="32" cy="32" r="27" stroke-dasharray="4 3"/>' +
+  '<path d="M32 46S18 37 18 28.5a7 7 0 0 1 14-2.2 7 7 0 0 1 14 2.2C46 37 32 46 32 46z" fill="currentColor" fill-opacity=".16"/></svg>';
+var STAMPS = [STAMP_RIBBON, STAMP_STAR, STAMP_HEART];
+
+var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg>';
+var STAR_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 17.1 6.8 19.8l1-5.8-4.2-4.1 5.8-.8z"/></svg>';
+var CHEV_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>';
+var SPK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<path d="M4.4 9.4h3.4L12.6 5v14l-4.8-4.4H4.4z"/><path d="M16.2 8.6a4.6 4.6 0 0 1 0 6.8"/><path d="M18.8 6a8 8 0 0 1 0 12"/></svg>';
+
+function exRows(list){
+  var out = "";
+  for(var i=0;i<list.length;i++){
+    var x = list[i];
+    var plain = String(x.en).replace(/\[\[|\]\]/g, "");
+    out += '<div class="ex">' +
+      '<button class="spk" type="button" data-say="' + esc(plain) + '" aria-label="예문 발음 듣기">' + SPK_SVG + '</button>' +
+      '<div><p class="ex-en">' + hl(x.en) + '</p><p class="ex-ko">' + hl(x.ko) + '</p></div>' +
+    '</div>';
+  }
+  return '<div class="ex-list">' + out + '</div>';
+}
+
+function gramCardHtml(g, idx){
+  var done = isLearned(g.id);
+  var star = isStar(g.id);
+
+  var pts = "";
+  for(var i=0;i<g.points.length;i++) pts += '<li>' + esc(g.points[i]) + '</li>';
+
+  var f = "";
+  for(var j=0;j<g.formula.length;j++) f += '<span class="f-line">' + g.formula[j] + '</span>';
+
+  var flags = "";
+  if(done) flags += '<span class="g-flag" aria-hidden="true">' + CHECK_SVG + '</span>';
+  if(star) flags += '<span class="g-flag star" aria-hidden="true">' + STAR_SVG + '</span>';
+
+  var stamp = STAMPS[idx % STAMPS.length];
+
+  return '<article class="gram' + (done ? " done" : "") + '" data-id="' + esc(g.id) + '" data-cat="' + esc(g.cat) + '" id="gram-' + esc(g.id) + '">' +
+    '<button class="gram-head" type="button" aria-expanded="false" aria-controls="body-' + esc(g.id) + '">' +
+      '<span class="g-num">' + pad2(idx + 1) + '</span>' +
+      '<span class="g-main">' +
+        '<span class="g-title">' + esc(g.t) + '</span>' +
+        '<span class="g-sub">' + esc(g.en) + '</span>' +
+      '</span>' +
+      '<span class="g-badges" data-flags>' + flags + '</span>' +
+      '<span class="g-chev" aria-hidden="true">' + CHEV_SVG + '</span>' +
+    '</button>' +
+    '<div class="g-body" id="body-' + esc(g.id) + '" hidden>' +
+      '<div class="block">' +
+        '<p class="sec-label">핵심 포인트</p>' +
+        '<ul class="pts">' + pts + '</ul>' +
+      '</div>' +
+      '<div class="block">' +
+        '<p class="sec-label lav">한눈에 보는 공식</p>' +
+        '<div class="formula">' + f + '</div>' +
+      '</div>' +
+      '<div class="block">' +
+        '<p class="sec-label cream">내신 함정 팁</p>' +
+        '<div class="trap">' +
+          '<span class="trap-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.4 21 20H3z"/><path d="M12 9.6v4.6M12 17.1v.1"/></svg></span>' +
+          '<p>' + esc(g.trap) + '</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="block">' +
+        '<p class="sec-label mint">쉬운 예문 · 눌러서 듣기</p>' +
+        exRows(g.ex) +
+      '</div>' +
+      '<div class="g-actions">' +
+        '<button class="learn-toggle' + (done ? " on" : "") + '" type="button" data-act="learn" aria-pressed="' + (done ? "true" : "false") + '">' +
+          CHECK_SVG + '<span>' + (done ? "익혔어요 · 완료" : "이 문법 익혔어요") + '</span>' +
+        '</button>' +
+        '<button class="star-toggle' + (star ? " on" : "") + '" type="button" data-act="star" aria-pressed="' + (star ? "true" : "false") + '">' +
+          STAR_SVG + '<span>' + (star ? "찜함" : "어려워요") + '</span>' +
+        '</button>' +
+        '<span class="stamp" aria-hidden="true">' + stamp + '</span>' +
+      '</div>' +
+    '</div>' +
+  '</article>';
+}
+
+function renderList(){
+  var html = "";
+  for(var i=0;i<GRAMMAR.length;i++) html += gramCardHtml(GRAMMAR[i], i);
+  $("gList").innerHTML = html;
+  applyFilter();
+}
+
+var filterMode = "all";
+function applyFilter(){
+  var cards = $$("#gList .gram");
+  var shown = 0;
+  for(var i=0;i<cards.length;i++){
+    var id = cards[i].getAttribute("data-id");
+    var ok = filterMode === "all" ? true
+      : filterMode === "learned" ? isLearned(id)
+      : filterMode === "star" ? isStar(id)
+      : !isLearned(id);
+    cards[i].hidden = !ok;
+    if(ok) shown++;
+  }
+  $$("#filterChips .chip").forEach(function(ch){
+    var on = ch.getAttribute("data-f") === filterMode;
+    ch.classList.toggle("on", on);
+    ch.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  var empty = $("listEmpty");
+  var lab = filterMode === "learned" ? "아직 익힌 문법이 없어요. 카드를 읽고 ‘이 문법 익혔어요’를 눌러 보세요."
+    : filterMode === "star" ? "⭐ 표시한 문법이 없어요. 헷갈리는 문법에 별을 찍어 두면 여기 모여요."
+    : "모든 문법을 다 익혔어요. ② 확인 퀴즈로 넘어가 볼까요?";
+  if(shown === 0){
+    if(!empty){
+      empty = document.createElement("div");
+      empty.id = "listEmpty";
+      empty.className = "card list-empty";
+      $("gList").appendChild(empty);
+    }
+    empty.textContent = lab;
+    empty.hidden = false;
+  } else if(empty){ empty.hidden = true; }
+}
+
+var CHIPS = [
+  { f: "all", label: "전체" },
+  { f: "learned", label: "익힌 문법" },
+  { f: "star", label: "⭐ 어려워요" },
+  { f: "todo", label: "아직 안 익힘" }
+];
+(function buildChips(){
+  var html = "";
+  for(var i=0;i<CHIPS.length;i++){
+    var on = CHIPS[i].f === filterMode;
+    html += '<button class="chip' + (on ? " on" : "") + '" type="button" data-f="' + CHIPS[i].f + '" aria-pressed="' + (on ? "true" : "false") + '">' + CHIPS[i].label + '</button>';
+  }
+  $("filterChips").innerHTML = html;
+})();
+$("filterChips").addEventListener("click", function(e){
+  var b = up(e.target, ".chip");
+  if(!b) return;
+  filterMode = b.getAttribute("data-f");
+  applyFilter();
+});
+
+function renderProgress(){
+  var total = GRAMMAR.length;
+  var done = learnedCount();
+  var pct = total ? Math.round(done / total * 100) : 0;
+  $("pctNum").textContent = pct;
+  $("progCount").textContent = total + "가지 가운데 " + done + "가지를 익혔어요";
+  $("progBar").style.width = pct + "%";
+  $("progBarWrap").setAttribute("aria-valuenow", String(pct));
+  $("statLearned").textContent = done;
+  $("statStar").textContent = starIds().length;
+  $("statWrong").textContent = wrongIds().length;
+
+  var html = "";
+  for(var c=0;c<CATS.length;c++){
+    var all = 0, got = 0;
+    for(var i=0;i<GRAMMAR.length;i++){
+      if(GRAMMAR[i].cat === CATS[c].name){ all++; if(isLearned(GRAMMAR[i].id)) got++; }
+    }
+    var p = all ? Math.round(got / all * 100) : 0;
+    html += '<div class="break-row" style="--gc:' + CATS[c].color + '">' +
+      '<span class="break-name">' + esc(CATS[c].name) + '</span>' +
+      '<span class="break-bar"><i style="width:' + p + '%;background:' + CATS[c].color + '"></i></span>' +
+      '<span class="break-num">' + got + "/" + all + '</span>' +
+    '</div>';
+  }
+  $("catBreak").innerHTML = html;
+  renderBadge();
+}
+
+function renderBadge(){
+  var n = wrongIds().length;
+  var b = $("wrongBadge");
+  if(!b) return;
+  if(n > 0){ b.hidden = false; b.textContent = n > 99 ? "99+" : String(n); }
+  else { b.hidden = true; }
+}
+
+function refreshCard(id){
+  var card = document.getElementById("gram-" + id);
+  if(!card) return;
+  var g = gById(id);
+  if(!g) return;
+  var idx = 0;
+  for(var i=0;i<GRAMMAR.length;i++){ if(GRAMMAR[i].id === id){ idx = i; break; } }
+  var open = card.classList.contains("open");
+  var tmp = document.createElement("div");
+  tmp.innerHTML = gramCardHtml(g, idx);
+  var fresh = tmp.firstChild;
+  if(open){
+    fresh.classList.add("open");
+    var h = fresh.querySelector(".gram-head");
+    var b = fresh.querySelector(".g-body");
+    if(h) h.setAttribute("aria-expanded", "true");
+    if(b) b.hidden = false;
+  }
+  if(card.parentNode) card.parentNode.replaceChild(fresh, card);
+  applyFilter();
+}
+
+$("gList").addEventListener("click", function(e){
+  var t = e.target;
+  var spk = up(t, ".spk");
+  if(spk){
+    var say = spk.getAttribute("data-say");
+    speak(say, spk);
+    return;
+  }
+  var head = up(t, ".gram-head");
+  if(head){
+    var card = up(head, ".gram");
+    var body = card.querySelector(".g-body");
+    var open = card.classList.toggle("open");
+    head.setAttribute("aria-expanded", open ? "true" : "false");
+    body.hidden = !open;
+    return;
+  }
+  var btn = up(t, "button[data-act]");
+  if(!btn) return;
+  var gcard = up(btn, ".gram");
+  if(!gcard) return;
+  var id = gcard.getAttribute("data-id");
+  var act = btn.getAttribute("data-act");
+
+  if(act === "learn"){
+    var now = !isLearned(id);
+    setLearned(id, now);
+    refreshCard(id);
+    renderProgress();
+    updatePoolNote();
+    if(now){
+      var left = GRAMMAR.length - learnedCount();
+      toast(left === 0 ? "15가지 전부 익혔어요! 정말 대단해." : PRAISE[Math.floor(Math.random() * PRAISE.length)]);
+    } else {
+      toast("익힘 표시를 풀었어요. 다시 볼 수 있어요.");
+    }
+    return;
+  }
+  if(act === "star"){
+    var on = !isStar(id);
+    setStar(id, on);
+    refreshCard(id);
+    renderProgress();
+    updatePoolNote();
+    toast(on ? "⭐ 어려워요에 담아 뒀어요. ③에서 모아 볼 수 있어요." : "⭐ 표시를 풀었어요.");
+    return;
+  }
+});
+
+function openGrammar(id){
+  showView("learn");
+  filterMode = "all";
+  applyFilter();
+  var card = document.getElementById("gram-" + id);
+  if(!card){
+    renderList();
+    card = document.getElementById("gram-" + id);
+  }
+  if(!card) return;
+  card.hidden = false;
+  card.classList.add("open");
+  var h = card.querySelector(".gram-head");
+  var b = card.querySelector(".g-body");
+  if(h) h.setAttribute("aria-expanded", "true");
+  if(b) b.hidden = false;
+  setTimeout(function(){
+    try{ card.scrollIntoView({ block: "start", behavior: "smooth" }); }
+    catch(err){ card.scrollIntoView(); }
+  }, 40);
+}
+
+/* =========================================================
+   4. 화면 전환
+   ========================================================= */
+function showView(name){
+  var map = { learn: "viewLearn", quiz: "viewQuiz", wrong: "viewWrong" };
+  Object.keys(map).forEach(function(k){
+    var el = $(map[k]);
+    if(el) el.hidden = (k !== name);
+  });
+  $$(".tab").forEach(function(t){
+    var on = t.getAttribute("data-view") === name;
+    t.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  try{ window.scrollTo({ top: 0, behavior: "auto" }); }catch(e){ window.scrollTo(0, 0); }
+  if(name === "wrong") renderWrong();
+  if(name === "quiz") updatePoolNote();
+}
+$$(".tab").forEach(function(t){
+  t.addEventListener("click", function(){ showView(t.getAttribute("data-view")); });
+});
+$("goQuiz").addEventListener("click", function(){ showView("quiz"); });
+
+/* =========================================================
+   5. ② 확인 퀴즈
+   ========================================================= */
+var quizCfg = { scope: "all", count: 10 };
+
+function poolQuestions(){
+  var out = [];
+  for(var i=0;i<QUIZ.length;i++){
+    var q = QUIZ[i];
+    if(!gById(q.g)) continue;
+    if(quizCfg.scope === "learned" && !isLearned(q.g)) continue;
+    if(quizCfg.scope === "star" && !isStar(q.g)) continue;
+    out.push(q);
+  }
+  return out;
+}
+
+function scopeEmptyText(){
+  return quizCfg.scope === "learned"
+    ? "익힌 문법이 아직 없어요. ①에서 ‘이 문법 익혔어요’를 먼저 눌러 주세요."
+    : "⭐ 어려워요로 찜한 문법이 없어요. ①에서 별을 먼저 찍어 주세요.";
+}
+
+function updatePoolNote(){
+  var pool = poolQuestions();
+  $("qPool").textContent = pool.length + "문항";
+  var n = quizCfg.count === "all" ? pool.length : Math.min(quizCfg.count, pool.length);
+  if(pool.length === 0){
+    $("quizPoolNote").textContent = scopeEmptyText();
+  } else {
+    $("quizPoolNote").textContent = "이 범위에서 " + n + "문항을 무작위로 출제합니다. (전체 " + pool.length + "문항)";
+  }
+}
+
+$("scopeSeg").addEventListener("click", function(e){
+  var b = up(e.target, "button");
+  if(!b) return;
+  quizCfg.scope = b.getAttribute("data-scope");
+  $$("#scopeSeg button").forEach(function(x){
+    var on = x === b;
+    x.classList.toggle("on", on);
+    x.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  $("quizMsg").hidden = true;
+  updatePoolNote();
+});
+
+$("countSeg").addEventListener("click", function(e){
+  var b = up(e.target, "button");
+  if(!b) return;
+  var v = b.getAttribute("data-count");
+  quizCfg.count = (v === "all") ? "all" : parseInt(v, 10);
+  $$("#countSeg button").forEach(function(x){
+    var on = x === b;
+    x.classList.toggle("on", on);
+    x.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  $("quizMsg").hidden = true;
+  updatePoolNote();
+});
+
+function shuffle(arr){
+  var a = arr.slice();
+  for(var i=a.length-1;i>0;i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+var run = { list: [], idx: 0, score: 0, answered: false, sessionWrong: [] };
+
+function startQuiz(list){
+  run.list = list;
+  run.idx = 0;
+  run.score = 0;
+  run.answered = false;
+  run.sessionWrong = [];
+  $("quizSetup").hidden = true;
+  $("quizResult").hidden = true;
+  $("quizRun").hidden = false;
+  renderQuestion();
+  try{ window.scrollTo({ top: 0, behavior: "auto" }); }catch(e){ window.scrollTo(0, 0); }
+}
+
+$("startQuiz").addEventListener("click", function(){
+  var pool = poolQuestions();
+  var msg = $("quizMsg");
+  if(pool.length === 0){
+    msg.hidden = false;
+    msg.textContent = scopeEmptyText();
+    return;
+  }
+  msg.hidden = true;
+  var n = quizCfg.count === "all" ? pool.length : Math.min(quizCfg.count, pool.length);
+  startQuiz(shuffle(pool).slice(0, n));
+});
+
+function renderQuestion(){
+  run.answered = false;
+  var q = run.list[run.idx];
+  var g = gById(q.g);
+  $("qWork").textContent = g ? (pad2(GRAMMAR.indexOf(g) + 1) + " " + g.t) : "";
+  $("qType").textContent = q.type;
+  $("qText").innerHTML = esc(q.q).replace(/_{3,}/g, "<u>\u00a0\u00a0\u00a0\u00a0\u00a0</u>");
+  $("qCounter").textContent = (run.idx + 1) + " / " + run.list.length;
+  $("qScore").textContent = run.score + "점";
+  $("qBar").style.width = Math.round(run.idx / run.list.length * 100) + "%";
+  var fb = $("qFb");
+  fb.hidden = true;
+  fb.className = "fb";
+  fb.innerHTML = "";
+  $("nextQ").hidden = true;
+
+  var opts = "";
+  for(var i=0;i<q.o.length;i++){
+    opts += '<button class="opt" type="button" data-i="' + i + '">' +
+      '<span class="num">' + String.fromCharCode(65 + i) + '</span>' +
+      '<span>' + esc(q.o[i]) + '</span></button>';
+  }
+  var box = $("qOpts");
+  box.innerHTML = opts;
+  $$(".opt", box).forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(run.answered) return;
+      answer(parseInt(btn.getAttribute("data-i"), 10));
+    });
+  });
+}
+
+function answer(choice){
+  run.answered = true;
+  var q = run.list[run.idx];
+  var correct = choice === q.a;
+  var btns = $$("#qOpts .opt");
+
+  for(var i=0;i<btns.length;i++){
+    btns[i].disabled = true;
+    if(i === q.a) btns[i].classList.add("correct");
+    else if(i === choice) btns[i].classList.add("wrong");
+    else btns[i].classList.add("dim");
+  }
+
+  var fb = $("qFb");
+  fb.hidden = false;
+
+  if(correct){
+    run.score++;
+    fb.className = "fb ok";
+    fb.innerHTML = "<b>정답이에요. " + PRAISE[Math.floor(Math.random() * PRAISE.length)] + "</b><p>" + esc(q.e) + "</p>";
+    if(getWrong(q.id)) clearWrong(q.id);
+  } else {
+    fb.className = "fb no";
+    fb.innerHTML = "<b>아쉬워요. 정답은 " + String.fromCharCode(65 + q.a) + "번.</b><p>" + esc(q.e) + "</p>";
+    setWrong(q.id, choice, q.o[choice]);
+    run.sessionWrong.push(q.id);
+    renderBadge();
+  }
+  $("qScore").textContent = run.score + "점";
+  var next = $("nextQ");
+  next.hidden = false;
+  next.textContent = (run.idx === run.list.length - 1) ? "결과 보기" : "다음 문제";
+}
+
+$("nextQ").addEventListener("click", function(){
+  if(run.idx < run.list.length - 1){
+    run.idx++;
+    renderQuestion();
+    try{ window.scrollTo({ top: 0, behavior: "auto" }); }catch(e){ window.scrollTo(0, 0); }
+  } else {
+    finishQuiz();
+  }
+});
+
+function finishQuiz(){
+  $("quizRun").hidden = true;
+  var total = run.list.length;
+  var pct = total ? Math.round(run.score / total * 100) : 0;
+  var msg = pct === 100 ? "완벽해요. 이 범위는 다 잡았네요."
+    : pct >= 80 ? "아주 좋아요. 틀린 문제만 한 번 더 보면 완벽해."
+    : pct >= 50 ? "절반 넘게 맞혔어요. 오답노트로 약한 문법만 채워 보자."
+    : "괜찮아. 해설을 다시 읽고 오답노트에서 다시 풀면 금방 늘어.";
+
+  var wrongCount = run.sessionWrong.length;
+  var html = '<section class="card result-card">' +
+    '<p class="result-eyebrow">퀴즈 결과</p>' +
+    '<p class="result-num">' + run.score + '<span>/ ' + total + '</span></p>' +
+    '<p class="result-msg">' + esc(msg) + '</p>' +
+    '<div class="result-stats">' +
+      '<span class="stat-chip"><i></i>' + pct + '% 정답</span>' +
+      '<span class="stat-chip rose"><i></i>이번에 틀린 문제 ' + wrongCount + '개</span>' +
+    '</div>' +
+    '<div class="result-actions">' +
+      (wrongCount ? '<button class="btn btn-primary btn-block" type="button" id="retrySession">이번에 틀린 문제 다시 풀기</button>' : '') +
+      '<button class="btn btn-soft btn-block" type="button" id="goWrong">오답노트 보기</button>' +
+      '<button class="btn btn-ghost btn-block" type="button" id="newQuiz">새 퀴즈 풀기</button>' +
+    '</div>' +
+  '</section>';
+
+  var box = $("quizResult");
+  box.innerHTML = html;
+  box.hidden = false;
+
+  var r = $("retrySession");
+  if(r){
+    r.addEventListener("click", function(){
+      var list = [];
+      for(var i=0;i<run.sessionWrong.length;i++){
+        var q = qById(run.sessionWrong[i]);
+        if(q) list.push(q);
+      }
+      if(list.length) startQuiz(list);
+    });
+  }
+  $("goWrong").addEventListener("click", function(){ showView("wrong"); });
+  $("newQuiz").addEventListener("click", function(){
+    box.hidden = true;
+    $("quizSetup").hidden = false;
+    updatePoolNote();
+    try{ window.scrollTo({ top: 0, behavior: "auto" }); }catch(e){ window.scrollTo(0, 0); }
+  });
+  renderProgress();
+}
+
+$("quitQuiz").addEventListener("click", function(){
+  $("quizRun").hidden = true;
+  $("quizSetup").hidden = false;
+  updatePoolNote();
+  toast("퀴즈를 그만뒀어요. 틀린 문제는 오답노트에 남아 있어요.");
+});
+
+/* =========================================================
+   6. ③ 오답노트 & ⭐ 찜
+   ========================================================= */
+var resetAsk = false;
+
+function renderReset(){
+  var box = $("resetWrap");
+  if(!resetAsk){
+    box.innerHTML = '<button class="reset-btn" type="button" id="askReset">오답노트 비우기</button>';
+  } else {
+    box.innerHTML = '<div class="confirm-row"><button type="button" id="noReset">취소</button><button type="button" class="yes" id="yesReset">비우기</button></div>';
+  }
+  var a = $("askReset");
+  if(a) a.addEventListener("click", function(){ resetAsk = true; renderReset(); });
+  var n = $("noReset");
+  if(n) n.addEventListener("click", function(){ resetAsk = false; renderReset(); });
+  var y = $("yesReset");
+  if(y) y.addEventListener("click", function(){
+    var ids = wrongIds();
+    for(var i=0;i<ids.length;i++) clearWrong(ids[i]);
+    resetAsk = false;
+    renderReset();
+    renderWrong();
+    renderProgress();
+    toast("오답노트를 비웠어요. 다시 시작해 보자.");
+  });
+}
+
+function renderStarBox(){
+  var ids = starIds();
+  $("starCount").textContent = ids.length + "개";
+  var box = $("starChips");
+  if(!ids.length){
+    box.innerHTML = '<p class="setup-note" style="margin:0">아직 찜한 문법이 없어요. ①에서 헷갈리는 문법에 ⭐를 찍어 두면 여기 모여요.</p>';
+    return;
+  }
+  var html = "";
+  for(var i=0;i<ids.length;i++){
+    var g = gById(ids[i]);
+    if(!g) continue;
+    html += '<button class="star-chip" type="button" data-open="' + esc(g.id) + '">' +
+      '<b>' + pad2(GRAMMAR.indexOf(g) + 1) + '</b>' + esc(g.t) + '</button>';
+  }
+  box.innerHTML = html;
+}
+
+$("starChips").addEventListener("click", function(e){
+  var b = up(e.target, "[data-open]");
+  if(!b) return;
+  openGrammar(b.getAttribute("data-open"));
+});
+
+function wrongNoteHtml(q){
+  var g = gById(q.g);
+  var rec = getWrong(q.id) || {};
+  var mine = (rec && typeof rec.x === "string" && rec.x) ? rec.x : ((typeof rec.c === "number" && rec.c >= 0 && q.o[rec.c]) ? q.o[rec.c] : "기록 없음");
+  return '<article class="wrong-item" data-qid="' + esc(q.id) + '">' +
+    '<div class="w-meta">' +
+      '<span class="q-work">' + esc(g ? (pad2(GRAMMAR.indexOf(g) + 1) + " " + g.t) : "문법") + '</span>' +
+      '<span class="q-type">' + esc(q.type) + '</span>' +
+    '</div>' +
+    '<p class="w-q">' + esc(q.q) + '</p>' +
+    '<div class="w-ans">' +
+      '<span class="no">내가 고른 답 · ' + esc(mine) + '</span>' +
+      '<span class="ok">정답 · ' + esc(q.o[q.a]) + '</span>' +
+    '</div>' +
+    '<p class="w-ex">' + esc(q.e) + '</p>' +
+    '<div class="w-actions">' +
+      '<button class="mini-btn rose" type="button" data-act="retry">다시 풀기</button>' +
+      '<button class="mini-btn lav" type="button" data-act="open">문법 카드</button>' +
+      '<button class="mini-btn mint" type="button" data-act="solve">해결됨으로</button>' +
+    '</div>' +
+    '<div class="retry" hidden></div>' +
+  '</article>';
+}
+
+function renderWrong(){
+  resetAsk = false;
+  renderReset();
+  renderStarBox();
+
+  var ids = wrongIds();
+  $("wrongCnt").textContent = ids.length;
+  $("wrongDesc").textContent = ids.length
+    ? "틀린 문제를 다시 풀어 맞히면 오답노트에서 사라져요."
+    : "아직 틀린 문제가 없어요.";
+
+  var box = $("wrongList");
+  if(!ids.length){
+    box.innerHTML = '<div class="card empty-card">' +
+      '<div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>' +
+      '<h2>오답노트가 비어 있어요</h2>' +
+      '<p>② 확인 퀴즈에서 틀린 문제가<br>이곳에 자동으로 모입니다.</p>' +
+      '<button class="btn btn-primary btn-block" type="button" id="emptyGoQuiz">퀴즈 풀러 가기</button>' +
+    '</div>';
+    var e = $("emptyGoQuiz");
+    if(e) e.addEventListener("click", function(){ showView("quiz"); });
+    renderBadge();
+    return;
+  }
+
+  ids.sort(function(a, b){
+    var wa = getWrong(a), wb = getWrong(b);
+    return (wb && wb.t ? wb.t : 0) - (wa && wa.t ? wa.t : 0);
+  });
+
+  var html = "";
+  for(var i=0;i<ids.length;i++){
+    var q = qById(ids[i]);
+    if(q) html += wrongNoteHtml(q);
+  }
+  box.innerHTML = html;
+  renderBadge();
+}
+
+$("wrongList").addEventListener("click", function(e){
+  var item = up(e.target, ".wrong-item");
+  if(!item) return;
+  var qid = item.getAttribute("data-qid");
+  var q = qById(qid);
+  if(!q) return;
+  var btn = up(e.target, "button[data-act]");
+  if(!btn) return;
+  var act = btn.getAttribute("data-act");
+
+  if(act === "open"){
+    openGrammar(q.g);
+    return;
+  }
+  if(act === "solve"){
+    clearWrong(qid);
+    renderWrong();
+    renderProgress();
+    toast("오답 하나를 해결했어요.");
+    return;
+  }
+  if(act === "retry"){
+    var retry = item.querySelector(".retry");
+    if(!retry) return;
+    if(!retry.hidden){ retry.hidden = true; retry.innerHTML = ""; btn.textContent = "다시 풀기"; return; }
+    var html = '<div class="opts">';
+    for(var i=0;i<q.o.length;i++){
+      html += '<button class="opt" type="button" data-ri="' + i + '">' +
+        '<span class="num">' + String.fromCharCode(65 + i) + '</span>' +
+        '<span>' + esc(q.o[i]) + '</span></button>';
+    }
+    retry.innerHTML = html + "</div>" + '<p class="retry-fb" hidden></p>';
+    retry.hidden = false;
+    btn.textContent = "접기";
+
+    $$("button[data-ri]", retry).forEach(function(b){
+      b.addEventListener("click", function(){
+        var pick = parseInt(b.getAttribute("data-ri"), 10);
+        var fb = retry.querySelector(".retry-fb");
+        $$("button[data-ri]", retry).forEach(function(x){
+          x.disabled = true;
+          var xi = parseInt(x.getAttribute("data-ri"), 10);
+          if(xi === q.a) x.classList.add("correct");
+          else if(xi === pick) x.classList.add("wrong");
+          else x.classList.add("dim");
+        });
+        if(!fb) return;
+        fb.hidden = false;
+        if(pick === q.a){
+          fb.className = "retry-fb ok";
+          fb.textContent = "정답이에요. 오답노트에서 지웠어요.";
+          clearWrong(qid);
+          renderBadge();
+          setTimeout(function(){
+            renderWrong();
+            renderProgress();
+            toast("오답 하나를 해결했어요.");
+          }, 950);
+        } else {
+          fb.className = "retry-fb no";
+          fb.textContent = "다시 확인해 봐. 정답은 " + String.fromCharCode(65 + q.a) + "번이야.";
+          setWrong(qid, pick, q.o[pick]);
+        }
+      });
+    });
+    return;
+  }
+});
+
+/* =========================================================
+   7. 시작
+   ========================================================= */
+renderList();
+renderProgress();
+updatePoolNote();
+renderWrong();
+
+var first = document.querySelector("#gList .gram");
+if(first){
+  first.classList.add("open");
+  var fh = first.querySelector(".gram-head");
+  var fb2 = first.querySelector(".g-body");
+  if(fh) fh.setAttribute("aria-expanded", "true");
+  if(fb2) fb2.hidden = false;
+}
+
+window.addEventListener("storage", function(e){
+  if(e && e.key && e.key.indexOf("sihyun_grammar_") === 0){
+    renderProgress();
+    updatePoolNote();
+    renderList();
+  }
+});
+
+})();
+
+</script>
+
+<script>
+/* 오프라인 PWA — 서비스 워커 등록 */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
