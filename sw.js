@@ -1,5 +1,5 @@
-/* 시현이 스터디 메이트 — 오프라인 캐시 v2 */
-var CACHE = 'sihyun-study-mate-v2';
+/* 시현이 스터디 메이트 — 오프라인 캐시 v3 */
+var CACHE = 'sihyun-study-mate-v3';
 var ASSETS = [
   './',
   './index.html',
@@ -11,6 +11,7 @@ var ASSETS = [
   './grammar.html',
   './life.html',
   './tools.html',
+  './timeguard.js',
   './songs/study-piano.mp3',
   './songs/evening-lofi.mp3',
   './manifest.webmanifest',
@@ -70,7 +71,7 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  /* 그 밖의 파일(음악·아이콘 등): 저장해 둔 걸 먼저 주고 뒤에서 갱신 */
+  /* 그 밖의 파일(음악·아이콘·timeguard.js 등): 저장해 둔 걸 먼저 주고 뒤에서 갱신 */
   event.respondWith(
     caches.match(request, { ignoreSearch: true }).then(function (hit) {
       var network = fetch(request).then(function (response) {

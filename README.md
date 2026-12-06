@@ -4,7 +4,8 @@
 
 ## 페이지
 
-- `index.html` — 메인 허브 (오늘의 20분 코스 · 8개 공부 노트로 가는 메뉴)
+- `index.html` — 메인 허브 (오늘의 할당량 · 셀프 평가 · 8개 공부 노트로 가는 메뉴)
+- `timeguard.js` — 하루 60분 시간 지킴이(잠금 화면 · 엄마 비밀번호 1234)
 - `eng.html` — 중등 필수 영단어 500
 - `vocab.html` — 국어 어휘(사자성어·관용어·속담·한자어·개념어) 220
 - `poetry.html` — 고전시가 노트
@@ -16,7 +17,7 @@
 
 ## 오프라인
 
-- `manifest.webmanifest`, `sw.js` — 홈 화면 추가 · 오프라인 캐시(`sihyun-study-mate-v2`)
+- `manifest.webmanifest`, `sw.js` — 홈 화면 추가 · 오프라인 캐시(`sihyun-study-mate-v3`)
 - `songs/study-piano.mp3` — 잔잔한 피아노 연주곡(1분 27초)
 - `songs/evening-lofi.mp3` — 따뜻한 로파이 피아노 연주곡(1분 30초)
   (직접 생성한 오리지널 트랙이라 저작권 걱정 없이 `tools.html` 도구함에서 재생)

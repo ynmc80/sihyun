@@ -2,14 +2,14 @@
 <html lang="ko" data-wide data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F5F0E6">
+<meta name="robots" content="noindex, nofollow">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>시현이 고전시가 노트</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F0E6">
+<title>시현이 고전시가 노트 · 오늘의 1편</title>
 <script>
 try{
   var t = localStorage.getItem('sihyun_theme');
@@ -50,6 +50,7 @@ try{
   --danger:#B4553F;
   --sun:#B8564C;
   --sat:#52709B;
+  --stamp:#C0504A;
 }
 [data-theme="dark"]{
   --bg:#141218;
@@ -78,6 +79,7 @@ try{
   --danger:#E58E77;
   --sun:#E28C80;
   --sat:#8FAAD6;
+  --stamp:#E2938A;
 }
 
 /* ---------- base ---------- */
@@ -434,7 +436,7 @@ svg{display:block}
   border-top:1px solid var(--line-2);
   padding-bottom:env(safe-area-inset-bottom);
 }
-.tabbar-inner{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:7px 12px 8px}
+.tabbar-inner{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:7px 8px 8px}
 .tab{
   position:relative;height:54px;border:0;background:none;border-radius:15px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
@@ -457,6 +459,131 @@ svg{display:block}
 }
 @keyframes pop{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
 
+/* ================= ① 오늘의 1편 (Day 1~18) ================= */
+.day-hero{
+  overflow:hidden;padding:17px 17px 14px;
+  background:
+    radial-gradient(120% 90% at 100% 0%,var(--hero-glow) 0%,transparent 58%),
+    linear-gradient(160deg,var(--card) 0%,var(--card-2) 100%);
+}
+.day-hero::before{
+  content:"";position:absolute;top:16px;left:0;width:4px;height:52px;border-radius:0 4px 4px 0;
+  background:linear-gradient(180deg,var(--rose),var(--rose-deep));opacity:.75;
+}
+.day-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.day-top-txt{min-width:0}
+.day-eyebrow{font-size:10.5px;letter-spacing:.14em;color:var(--ink-3);font-weight:700}
+.day-title{
+  font-family:var(--serif);font-size:clamp(23px,7.4vw,30px);font-weight:700;
+  letter-spacing:-.03em;line-height:1.22;margin-top:5px;word-break:keep-all;
+}
+.day-sub{font-style:normal;font-size:.5em;font-weight:600;color:var(--ink-3);margin-left:6px;letter-spacing:0;white-space:nowrap}
+.day-meta{font-size:11.5px;color:var(--ink-2);margin-top:5px;word-break:keep-all}
+.day-status{
+  flex:0 0 auto;display:inline-flex;align-items:center;min-height:26px;padding:0 9px;
+  border-radius:999px;border:1px solid var(--line);background:var(--card);
+  font-size:10.5px;font-weight:700;color:var(--ink-3);white-space:nowrap;
+}
+.day-status.done{background:var(--sage-soft);border-color:transparent;color:var(--sage-deep)}
+.day-prog{margin-top:14px}
+.dp-line{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11px;color:var(--ink-3)}
+.dp-line b{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);font-weight:700}
+.day-dots{display:flex;gap:4px;margin-top:8px}
+.day-dot{flex:1 1 0;min-width:0;height:7px;border-radius:2px;background:var(--line-2)}
+.day-dot.done{background:var(--rose)}
+.day-dot.cur{background:var(--rose-soft);box-shadow:inset 0 0 0 1.5px var(--rose)}
+.day-dot.done.cur{background:var(--rose);box-shadow:inset 0 0 0 1.5px var(--rose-deep)}
+.day-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:7px;margin-top:14px}
+.day-nav button{
+  min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);
+  font-size:12.5px;font-weight:700;color:var(--ink-2);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 8px;
+  transition:background .15s,color .15s,transform .12s;
+}
+.day-nav button:active{transform:scale(.98)}
+.day-nav button:disabled{opacity:.38;cursor:default}
+.day-nav .dpick{background:var(--card);padding:0 15px;color:var(--ink);border-color:var(--line-strong)}
+.day-nav svg{width:15px;height:15px;flex:0 0 15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* day picker */
+.day-picker{margin-top:10px;padding:13px}
+.dp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.dp-head b{font-family:var(--serif);font-size:14px;font-weight:700}
+.dp-close{
+  border:0;background:none;min-height:44px;padding:0 2px;font-size:11.5px;font-weight:600;
+  color:var(--ink-3);cursor:pointer;text-decoration:underline;text-underline-offset:3px;
+  text-decoration-color:var(--line-strong);
+}
+.dp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:44vh;overflow:auto;-webkit-overflow-scrolling:touch}
+.dp-item{
+  display:flex;align-items:center;gap:6px;min-height:46px;padding:6px 9px;border-radius:11px;
+  border:1px solid var(--line);background:var(--card-2);text-align:left;cursor:pointer;
+  transition:background .15s,border-color .15s;
+}
+.dp-item .dp-n{font-family:var(--mono);font-size:9.5px;font-weight:700;color:var(--ink-3);flex:0 0 auto}
+.dp-item .dp-t{flex:1;min-width:0;font-size:11.5px;font-weight:600;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dp-item .dp-mark{
+  flex:0 0 16px;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;
+  font-size:10px;font-weight:800;line-height:1;color:transparent;background:var(--line-2);
+}
+.dp-item.done .dp-mark{background:var(--sage);color:#fff}
+[data-theme="dark"] .dp-item.done .dp-mark{color:#15201A}
+.dp-item.on{border-color:var(--rose);background:var(--rose-soft);box-shadow:inset 0 0 0 1px var(--rose)}
+.dp-item.on .dp-n,.dp-item.on .dp-t{color:var(--rose-deep)}
+
+/* 오늘 완료 스탬프 */
+.stamp-card{
+  display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px;
+  border-color:var(--line-strong);
+  background:linear-gradient(150deg,var(--card) 0%,var(--card-2) 100%);
+}
+.stamp-holder{flex:0 0 82px;width:82px}
+.stamp{display:block;width:100%;height:auto;color:var(--stamp);opacity:.92;overflow:visible}
+.stamp.fresh{animation:stampIn .62s cubic-bezier(.2,1.25,.5,1) both;transform-origin:center center}
+@keyframes stampIn{
+  0%{opacity:0;transform:scale(1.85) rotate(-17deg)}
+  55%{opacity:.95;transform:scale(.95) rotate(3deg)}
+  100%{opacity:.92;transform:none}
+}
+.st-t1{font-family:var(--serif);font-size:25px;font-weight:700;letter-spacing:.5px;fill:currentColor}
+.st-t2{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:2px;fill:currentColor}
+.st-t3{font-family:var(--mono);font-size:10px;letter-spacing:.5px;fill:currentColor;opacity:.85}
+.stamp-copy{min-width:0}
+.stamp-eyebrow{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--sage-deep);font-weight:700}
+.stamp-copy h3{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--ink);margin-top:3px}
+.stamp-copy p{font-size:11.5px;line-height:1.55;color:var(--ink-2);margin-top:4px;word-break:keep-all}
+.dz-stamp{width:98px;margin:16px auto 0}
+.stamp-msg{font-size:12px;line-height:1.6;color:var(--ink-2);margin-top:10px;word-break:keep-all}
+
+/* 오늘의 작품 카드 */
+.day-work-list{margin-top:12px}
+.day-work .wk-num{display:none}
+.day-work .wk-actions{flex-wrap:wrap}
+
+/* 오늘의 확인 퀴즈 */
+.day-quiz{margin-top:12px}
+.dq-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.dq-lead{font-size:12px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.dq-steps{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.dq-step{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);font-weight:600}
+.dq-step .chk{
+  flex:0 0 20px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line-strong);
+  display:grid;place-items:center;color:transparent;font-size:11px;font-weight:800;line-height:1;
+}
+.dq-step.on{color:var(--sage-deep)}
+.dq-step.on .chk{background:var(--sage);border-color:var(--sage);color:#fff}
+[data-theme="dark"] .dq-step.on .chk{color:#15201A}
+
+@media (min-width:560px){
+  .dp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .day-dots{gap:5px}
+}
+@media (max-width:359px){
+  .day-title{font-size:22px}
+  .day-status{font-size:10px;padding:0 7px}
+  .dp-item .dp-t{font-size:11px}
+}
+
 /* ---------- responsive ---------- */
 @media (max-width:359px){
   .brand-text h1{font-size:15.5px}
@@ -467,7 +594,7 @@ svg{display:block}
 @media (min-width:900px){
   .header-inner{max-width:760px;padding:0 26px}
   .wrap{max-width:760px;padding:24px 26px calc(108px + env(safe-area-inset-bottom))}
-  .tabbar-inner{max-width:760px;grid-template-columns:repeat(3,170px);justify-content:center}
+  .tabbar-inner{max-width:760px;grid-template-columns:repeat(4,140px);justify-content:center}
   .card{padding:19px}
   .hero{padding:20px 22px 17px}
 }
@@ -475,19 +602,18 @@ svg{display:block}
   *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
 }
 </style>
-
-<style>
+<style id="sh-home-style">
 /* ── 홈으로 가는 작은 버튼 (통합) ── */
-.sh-home{display:inline-flex;align-items:center;gap:2px;padding:5px 11px 5px 8px;border-radius:999px;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:-.01em;line-height:1.15;white-space:nowrap;text-decoration:none;color:var(--ink-2,#7a6470);background:rgba(255,255,255,.70);border:1px solid rgba(150,120,135,.24);-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .2s ease}
+.sh-home{display:inline-flex;align-items:center;gap:2px;padding:5px 11px 5px 8px;border-radius:999px;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:-.01em;line-height:1.15;white-space:nowrap;text-decoration:none;color:#7a6470;background:rgba(255,255,255,.72);border:1px solid rgba(150,120,135,.24);-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .2s ease}
 .sh-home:active{transform:scale(.95)}
 .sh-home .sh-home-ar{font-size:14px;line-height:1;margin-top:-1.5px;opacity:.75}
-.sh-home-row{display:flex;margin:0 0 9px}
-.sh-home-bar{display:flex;justify-content:flex-start;max-width:720px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 16px 0}
+.sh-home-bar{display:flex;justify-content:flex-start;max-width:820px;margin:0 auto;padding:calc(9px + env(safe-area-inset-top)) 14px 2px}
 html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18);color:#E9DAE5}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .sh-home{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18);color:#E9DAE5}}
 </style>
 </head>
 <body>
+<div class="sh-home-bar"><a class="sh-home" href="index.html" aria-label="스터디 메이트 홈으로"><span class="sh-home-ar" aria-hidden="true">‹</span>홈으로</a></div>
 <div class="app">
   <header class="app-header" id="appHeader">
     <div class="header-inner">
@@ -501,10 +627,9 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
         </div>
         <div class="brand-text">
           <h1>시현이 고전시가 노트</h1>
-          <p>예비 고1 · 3단계 학습</p>
+          <p>예비 고1 · 18일 완성</p>
         </div>
       </div>
-      <a class="sh-home" href="index.html" aria-label="스터디 메이트 홈으로"><span class="sh-home-ar" aria-hidden="true">‹</span>홈으로</a>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="어두운 화면으로 전환">
         <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
           <circle cx="12" cy="12" r="4"/>
@@ -518,12 +643,85 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
   </header>
 
   <main class="wrap">
+    <!-- ① 오늘의 1편 (Day 1~18) -->
+    <section class="view" id="viewToday" aria-label="오늘의 1편">
+      <section class="card day-hero" aria-label="오늘의 학습 안내">
+        <div class="day-top">
+          <div class="day-top-txt">
+            <p class="day-eyebrow" id="dayEyebrow">오늘의 1편 · DAY 01 / 18</p>
+            <h2 class="day-title"><span id="dayTitle">공무도하가</span><em class="day-sub" id="daySub"></em></h2>
+            <p class="day-meta" id="dayMeta"></p>
+          </div>
+          <span class="day-status" id="dayStatus">학습 중</span>
+        </div>
+        <div class="day-prog">
+          <p class="dp-line"><span id="dayProgText">18일 가운데 0일 완료</span><b id="dayProgNum">0 / 18</b></p>
+          <div class="pbar"><i id="dayBar"></i></div>
+          <div class="day-dots" id="dayDots" aria-hidden="true"></div>
+        </div>
+        <div class="day-nav">
+          <button type="button" id="dayPrev" aria-label="이전 Day">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>이전
+          </button>
+          <button type="button" class="dpick" id="dayPickBtn" aria-expanded="false" aria-controls="dayPicker">Day 선택</button>
+          <button type="button" id="dayNext" aria-label="다음 Day">
+            다음<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="card day-picker" id="dayPicker" aria-label="Day 선택" hidden></section>
+
+      <section class="card stamp-card" id="dayStampCard" aria-live="polite" hidden>
+        <div class="stamp-holder" id="dayStampHolder" aria-hidden="true"></div>
+        <div class="stamp-copy">
+          <p class="stamp-eyebrow" id="dayStampEyebrow"></p>
+          <h3 id="dayStampTitle">오늘의 1편 완료!</h3>
+          <p id="dayStampMsg"></p>
+        </div>
+      </section>
+
+      <div class="work-list day-work-list" id="dayWorkBox" aria-label="오늘의 작품"></div>
+
+      <section class="card day-quiz" id="dayQuizCard" aria-label="오늘의 확인 퀴즈">
+        <div class="dq-head">
+          <div class="card-title"><span class="idx">CHECK</span><h3>오늘의 확인 퀴즈</h3></div>
+          <span class="count-chip" id="dayQuizCount">0문항</span>
+        </div>
+        <p class="dq-lead" id="dayQuizLead"></p>
+        <ul class="dq-steps" id="daySteps"></ul>
+        <p class="inline-msg" id="dayQuizMsg" hidden></p>
+        <button class="btn btn-primary wide" id="dayQuizStart" type="button">오늘의 확인 퀴즈 풀기</button>
+      </section>
+
+      <div id="dayQuizRun" hidden>
+        <div class="quiz-top">
+          <button class="link-btn" id="dayQuizQuit" type="button">그만두기</button>
+          <span class="quiz-count" id="dayQCounter">1 / 3</span>
+          <span class="quiz-score" id="dayQScore">0점</span>
+        </div>
+        <div class="pbar thin"><i id="dayQBar"></i></div>
+        <section class="card q-card">
+          <div class="q-meta">
+            <span class="q-work" id="dayQWork"></span>
+            <span class="q-type" id="dayQType"></span>
+          </div>
+          <h3 class="q-text" id="dayQText"></h3>
+          <div class="opts" id="dayQOpts"></div>
+          <div class="fb" id="dayQFb" hidden></div>
+          <button class="btn btn-primary wide" id="dayNextQ" type="button" hidden>다음 문제</button>
+        </section>
+      </div>
+
+      <div id="dayQuizResult" hidden></div>
+    </section>
+
     <!-- ① 작품 익히기 -->
-    <section class="view" id="viewLearn" aria-label="작품 익히기">
+    <section class="view" id="viewLearn" aria-label="전체 목록" hidden>
       <section class="card hero" aria-label="학습 진도">
         <div class="hero-top">
           <div>
-            <p class="eyebrow">오늘의 학습 진도</p>
+            <p class="eyebrow">전체 학습 진도</p>
             <div class="pct"><strong id="pctNum">0</strong><span>%</span></div>
             <p class="hero-sub" id="progCount">18작품 가운데 0작품을 익혔어요</p>
             <button class="hero-star" id="heroStarBtn" type="button" aria-pressed="false" aria-label="어려운 작품에 별표하고 모아 보기">
@@ -544,8 +742,8 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
       </section>
 
       <div class="sec-head">
-        <h2>① 작품 익히기</h2>
-        <p>원문과 현대어 풀이를 먼저 읽고, 다 익혔으면 ‘익혔어요’를 눌러 두세요.</p>
+        <h2>② 전체 목록</h2>
+        <p>18작품 전체를 원문·해설과 함께 볼 수 있어요. 장르별로 골라 보거나 ★ 어려워요만 모아 볼 수도 있어요.</p>
       </div>
       <div class="chip-row" id="genreChips" role="group" aria-label="장르 선택"></div>
       <div class="work-list" id="workList"></div>
@@ -556,7 +754,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
       <div id="quizSetup">
         <section class="card">
           <div class="card-head">
-            <div class="card-title"><span class="idx">02</span><h3>확인 퀴즈</h3></div>
+            <div class="card-title"><span class="idx">03</span><h3>확인 퀴즈</h3></div>
             <span class="count-chip" id="qPool">0문항</span>
           </div>
           <p class="lead">익힌 작품부터 골라서 풀어 보세요. 틀린 문제는 자동으로 오답노트에 쌓입니다.</p>
@@ -582,7 +780,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
           <p class="inline-msg" id="quizMsg" hidden></p>
           <button class="btn btn-primary wide" id="startQuiz" type="button">퀴즈 시작하기</button>
         </section>
-        <p class="setup-note" style="padding:0 4px">선지를 누르면 바로 정답과 짧은 해설이 나옵니다. 틀린 문제는 ③ 오답노트에서 다시 풀 수 있어요.</p>
+        <p class="setup-note" style="padding:0 4px">선지를 누르면 바로 정답과 짧은 해설이 나옵니다. 틀린 문제는 ④ 오답노트에서 다시 풀 수 있어요.</p>
       </div>
 
       <div id="quizRun" hidden>
@@ -612,7 +810,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
       <div class="wrong-head">
         <div class="cnt" id="wrongCnt">0</div>
         <div class="txt">
-          <h2>③ 오답노트</h2>
+          <h2>④ 오답노트</h2>
           <p id="wrongDesc">틀린 문제와 작품 해설을 모아 두었어요.</p>
         </div>
         <div class="reset-wrap" id="resetWrap"></div>
@@ -623,9 +821,13 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
 
   <nav class="tabbar" aria-label="화면 전환">
     <div class="tabbar-inner">
-      <button class="tab on" type="button" data-view="learn" aria-pressed="true">
+      <button class="tab on" type="button" data-view="today" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3.4"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/><path d="m8.8 14.4 2 2 4.2-4.3"/></svg>
+        <span>오늘의 1편</span>
+      </button>
+      <button class="tab" type="button" data-view="learn" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19"/></svg>
-        <span>작품 익히기</span>
+        <span>전체 목록</span>
       </button>
       <button class="tab" type="button" data-view="quiz" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9a3 3 0 1 1 4.5 2.6c-.9.5-1.5 1.2-1.5 2.4"/><circle cx="12" cy="17.5" r=".6" fill="currentColor"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
@@ -1827,7 +2029,8 @@ const QUIZ = [
       '<div class="verse">' + rows + '</div></div>';
   }
 
-  function workCardHtml(w, idx){
+  function workCardHtml(w, idx, idp){
+    idp = idp || '';
     var blocks = '';
     for(var i=0;i<w.blocks.length;i++) blocks += blockHtml(w.blocks[i]);
 
@@ -1849,7 +2052,7 @@ const QUIZ = [
 
     return '<article class="work' + (done ? ' done' : '') + (starred ? ' starred' : '') + '" data-id="' + esc(w.id) + '" data-g="' + esc(w.g) + '">' +
       '<div class="work-top">' +
-      '<button class="work-head" type="button" aria-expanded="false" aria-controls="body-' + esc(w.id) + '">' +
+      '<button class="work-head" type="button" aria-expanded="false" aria-controls="' + idp + 'body-' + esc(w.id) + '">' +
         '<span class="wk-num">' + num + '</span>' +
         '<span class="wk-main">' +
           '<span class="wk-title">' + esc(w.t) + '</span>' +
@@ -1862,7 +2065,7 @@ const QUIZ = [
         STAR_ICON +
       '</button>' +
       '</div>' +
-      '<div class="work-body" id="body-' + esc(w.id) + '" hidden>' +
+      '<div class="work-body" id="' + idp + 'body-' + esc(w.id) + '" hidden>' +
         '<div class="wk-tags">' + tags + '</div>' +
         blocks +
         '<h4 class="wk-h4">주제 및 감상 포인트</h4>' +
@@ -2024,7 +2227,7 @@ const QUIZ = [
 
   /* ---------- views ---------- */
   function showView(name){
-    var map = { learn:'#viewLearn', quiz:'#viewQuiz', wrong:'#viewWrong' };
+    var map = { today:'#viewToday', learn:'#viewLearn', quiz:'#viewQuiz', wrong:'#viewWrong' };
     Object.keys(map).forEach(function(k){
       var el = $(map[k]);
       if(k === name) el.hidden = false; else el.hidden = true;
@@ -2037,6 +2240,7 @@ const QUIZ = [
     window.scrollTo({ top:0, behavior:'auto' });
     if(name === 'wrong') renderWrong();
     if(name === 'quiz') updatePoolNote();
+    if(name === 'today') renderToday();
   }
   $$('.tab').forEach(function(t){
     t.addEventListener('click', function(){ showView(t.getAttribute('data-view')); });
@@ -2060,10 +2264,10 @@ const QUIZ = [
   }
   function poolEmptyMsg(){
     if(quizCfg.scope === 'star'){
-      if(starCount() === 0) return '★ 어려워요로 표시한 작품이 아직 없어요. ① 작품 익히기에서 어려운 작품의 별표를 먼저 눌러 주세요.';
+      if(starCount() === 0) return '★ 어려워요로 표시한 작품이 아직 없어요. ② 전체 목록에서 어려운 작품의 별표를 먼저 눌러 주세요.';
       return '★ 어려워요 작품 가운데 이 장르에는 문항이 없어요. 장르를 ‘전체’로 바꿔 보세요.';
     }
-    if(quizCfg.scope === 'learned') return '익힌 작품이 아직 없어요. ①에서 작품을 먼저 익혀 주세요.';
+    if(quizCfg.scope === 'learned') return '익힌 작품이 아직 없어요. ② 전체 목록에서 작품을 먼저 익혀 주세요.';
     return '선택한 장르에 문항이 없습니다.';
   }
   function updatePoolNote(){
@@ -2318,7 +2522,7 @@ const QUIZ = [
       box.innerHTML = '<div class="card empty-card">' +
         '<div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>' +
         '<h2>오답노트가 비어 있어요</h2>' +
-        '<p>② 확인 퀴즈에서 틀린 문제가<br>이곳에 자동으로 모입니다.</p>' +
+        '<p>③ 확인 퀴즈에서 틀린 문제가<br>이곳에 자동으로 모입니다.</p>' +
         '<button class="btn btn-primary wide" type="button" id="emptyGoQuiz">퀴즈 풀러 가기</button>' +
       '</div>';
       $('#emptyGoQuiz').addEventListener('click', function(){ showView('quiz'); });
@@ -2388,7 +2592,7 @@ const QUIZ = [
         showView('learn');
         learnGenre = ALL;
         applyLearnFilter();
-        var target = document.querySelector('.work[data-id="' + wid + '"]');
+        var target = $('#workList .work[data-id="' + wid + '"]');
         if(target){
           target.hidden = false;
           target.classList.add('open');
@@ -2453,12 +2657,445 @@ const QUIZ = [
     }
   });
 
+  /* ================= ① 오늘의 1편 (Day 1~18) ================= */
+  var DAY_TOTAL = 18;
+  var DAYS = WORKS.slice(0, DAY_TOTAL);
+  var dayCurKey = 'sihyun_poetry_day_cur';
+  var dayQuizKey = function(n){ return 'sihyun_poetry_day_quiz_' + n; };
+  var dayDoneKey = function(n){ return 'sihyun_poetry_day_done_' + n; };
+  var dayView = 1;
+  var dayRun = { list:[], idx:0, score:0, answered:false };
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
+  }
+  function clampDay(n){
+    n = parseInt(n, 10);
+    if(isNaN(n)) n = 1;
+    return Math.max(1, Math.min(DAY_TOTAL, n));
+  }
+  function dayWork(n){ return DAYS[n - 1] || null; }
+  function isDayDone(n){ return !!lsGet(dayDoneKey(n)); }
+  function dayDoneDate(n){ return lsGet(dayDoneKey(n)) || ''; }
+  function isDayQuizDone(n){ return !!lsGet(dayQuizKey(n)); }
+  function doneDayCount(){
+    var c = 0;
+    for(var i=1;i<=DAY_TOTAL;i++){ if(isDayDone(i)) c++; }
+    return c;
+  }
+  function firstOpenDay(){
+    for(var i=1;i<=DAY_TOTAL;i++){ if(!isDayDone(i)) return i; }
+    return DAY_TOTAL;
+  }
+  function dayQuestions(n){
+    var w = dayWork(n), out = [];
+    if(!w) return out;
+    for(var i=0;i<QUIZ.length;i++){ if(QUIZ[i].w === w.id) out.push(QUIZ[i]); }
+    return out;
+  }
+  function stampSvg(n, date, fresh){
+    var label = 'DAY ' + pad2(n) + ' 오늘 완료 도장';
+    return '<svg class="stamp' + (fresh ? ' fresh' : '') + '" viewBox="0 0 160 160" role="img" aria-label="' + esc(label) + '">' +
+      '<g transform="rotate(-9 80 80)">' +
+        '<rect x="8.5" y="8.5" width="143" height="143" rx="20" fill="none" stroke="currentColor" stroke-width="5.5"/>' +
+        '<rect x="18" y="18" width="124" height="124" rx="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4" opacity=".7"/>' +
+        '<text class="st-t1" x="80" y="63" text-anchor="middle">오늘 완료</text>' +
+        '<text class="st-t2" x="80" y="90" text-anchor="middle">DAY ' + pad2(n) + '</text>' +
+        '<text class="st-t3" x="80" y="114" text-anchor="middle">' + esc(date || '') + '</text>' +
+        '<path d="M54 130h52" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>' +
+      '</g>' +
+    '</svg>';
+  }
+  function doneMsg(n){
+    if(doneDayCount() >= DAY_TOTAL) return '열여덟 작품을 모두 끝냈어요. 이제 확인 퀴즈와 오답노트로 복습해 보세요.';
+    if(n < DAY_TOTAL) return '오늘 몫은 여기까지! 다음은 DAY ' + pad2(n + 1) + ' ‘' + dayWork(n + 1).t + '’예요.';
+    return '마지막 작품까지 끝냈어요. 정말 수고했어요!';
+  }
+
+  /* ---------- 오늘의 1편: 화면 ---------- */
+  function renderToday(){
+    dayView = clampDay(dayView);
+    var w = dayWork(dayView);
+    if(!w) return;
+    $('#dayEyebrow').textContent = '오늘의 1편 · DAY ' + pad2(dayView) + ' / ' + DAY_TOTAL;
+    $('#dayTitle').textContent = w.t;
+    $('#daySub').textContent = w.sub || '';
+    $('#daySub').hidden = !w.sub;
+    $('#dayMeta').textContent = w.who + ' · ' + w.form;
+    $('#dayPrev').disabled = dayView <= 1;
+    $('#dayNext').disabled = dayView >= DAY_TOTAL;
+    renderDayProgress();
+    renderDayWork();
+    renderDayStatus();
+  }
+
+  function renderDayProgress(){
+    var doneCount = doneDayCount();
+    $('#dayProgText').textContent = DAY_TOTAL + '일 가운데 ' + doneCount + '일 완료';
+    $('#dayProgNum').textContent = doneCount + ' / ' + DAY_TOTAL;
+    $('#dayBar').style.width = Math.round(doneCount / DAY_TOTAL * 100) + '%';
+    var dots = '';
+    for(var i=1;i<=DAY_TOTAL;i++){
+      dots += '<span class="day-dot' + (isDayDone(i) ? ' done' : '') + (i === dayView ? ' cur' : '') + '"></span>';
+    }
+    $('#dayDots').innerHTML = dots;
+  }
+
+  function renderDayWork(){
+    var w = dayWork(dayView);
+    if(!w) return;
+    var idx = WORKS.indexOf(w);
+    var box = $('#dayWorkBox');
+    box.innerHTML = workCardHtml(w, idx, 'day-');
+    var card = $('.work', box);
+    if(!card) return;
+    card.classList.add('day-work', 'open');
+    var head = $('.work-head', card);
+    if(head) head.setAttribute('aria-expanded', 'true');
+    var body = $('.work-body', card);
+    if(body) body.hidden = false;
+  }
+
+  function syncDayLearnedUI(on){
+    var card = $('#dayWorkBox .work');
+    if(!card) return;
+    card.classList.toggle('done', on);
+    var lb = $('.learn-toggle', card);
+    if(lb){
+      lb.classList.toggle('on', on);
+      lb.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var sp = $('span', lb);
+      if(sp) sp.textContent = on ? '익혔어요 · 완료' : '이 작품 익혔어요';
+    }
+  }
+
+  function renderDayStatus(){
+    var n = dayView, w = dayWork(n);
+    if(!w) return;
+    var done = isDayDone(n), learned = isLearned(w), qdone = isDayQuizDone(n);
+    renderDayProgress();
+
+    var chip = $('#dayStatus');
+    if(chip){
+      chip.textContent = done ? '오늘 완료' : '학습 중';
+      chip.className = 'day-status' + (done ? ' done' : '');
+    }
+
+    var sc = $('#dayStampCard');
+    if(sc){
+      if(done){
+        $('#dayStampHolder').innerHTML = stampSvg(n, dayDoneDate(n), false);
+        $('#dayStampEyebrow').textContent = 'DAY ' + pad2(n) + ' · ' + dayDoneDate(n) + ' 완료';
+        $('#dayStampTitle').textContent = doneDayCount() >= DAY_TOTAL ? '18일 모두 완료했어요!' : '오늘의 1편 완료!';
+        $('#dayStampMsg').textContent = doneMsg(n);
+        sc.hidden = false;
+      } else {
+        $('#dayStampHolder').innerHTML = '';
+        sc.hidden = true;
+      }
+    }
+
+    var qc = $('#dayQuizCard');
+    if(qc) qc.hidden = !($('#dayQuizRun').hidden && $('#dayQuizResult').hidden);
+    var qn = dayQuestions(n).length;
+    $('#dayQuizCount').textContent = qn + '문항';
+    $('#dayQuizLead').textContent = done
+      ? '오늘의 확인 퀴즈를 마쳤어요. 다시 풀어 봐도 되고, 틀린 문항은 ④ 오답노트에 쌓여요.'
+      : learned
+        ? '작품을 익혔으니 이제 퀴즈만 풀면 오늘 완료! 이 작품에서 나온 ' + qn + '문항이에요.'
+        : '이 작품에서 나온 ' + qn + '문항이에요. 작품을 읽고 ‘익혔어요’까지 체크하면 오늘 완료!';
+    $('#daySteps').innerHTML =
+      '<li class="dq-step' + (learned ? ' on' : '') + '"><span class="chk" aria-hidden="true">✓</span>작품 읽고 ‘익혔어요’ 체크</li>' +
+      '<li class="dq-step' + (qdone ? ' on' : '') + '"><span class="chk" aria-hidden="true">✓</span>오늘의 확인 퀴즈 풀고 결과 보기</li>';
+    $('#dayQuizStart').textContent = qdone ? '오늘의 퀴즈 다시 풀기' : '오늘의 확인 퀴즈 풀기';
+    if($('#dayQuizRun').hidden) $('#dayQuizMsg').hidden = true;
+  }
+
+  /* ---------- Day 선택 ---------- */
+  function renderDayPicker(){
+    var html = '<div class="dp-head"><b>Day 선택</b><button class="dp-close" type="button" id="dayPickClose">닫기</button></div><div class="dp-grid" id="dayGrid">';
+    for(var i=1;i<=DAY_TOTAL;i++){
+      var w = dayWork(i), d = isDayDone(i);
+      html += '<button class="dp-item' + (i === dayView ? ' on' : '') + (d ? ' done' : '') + '" type="button" data-day="' + i + '"' +
+        ' aria-label="DAY ' + pad2(i) + ' ' + esc(w.t) + (d ? ' 완료' : ' 미완료') + '"' + (i === dayView ? ' aria-current="true"' : '') + '>' +
+        '<span class="dp-n">DAY ' + pad2(i) + '</span>' +
+        '<span class="dp-t">' + esc(w.t) + '</span>' +
+        (d ? '<span class="dp-mark" aria-hidden="true">✓</span>' : '') +
+      '</button>';
+    }
+    html += '</div>';
+    $('#dayPicker').innerHTML = html;
+  }
+  function setDayPicker(open){
+    var box = $('#dayPicker'), btn = $('#dayPickBtn');
+    if(open){ renderDayPicker(); box.hidden = false; }
+    else { box.hidden = true; }
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'Day 접기' : 'Day 선택';
+  }
+  function goDay(n){
+    dayView = clampDay(n);
+    lsSet(dayCurKey, String(dayView));
+    $('#dayQuizRun').hidden = true;
+    $('#dayQuizResult').hidden = true;
+    renderToday();
+    if(!$('#dayPicker').hidden) renderDayPicker();
+    window.scrollTo({ top:0, behavior:'auto' });
+  }
+
+  $('#dayPrev').addEventListener('click', function(){ if(dayView > 1) goDay(dayView - 1); });
+  $('#dayNext').addEventListener('click', function(){ if(dayView < DAY_TOTAL) goDay(dayView + 1); });
+  $('#dayPickBtn').addEventListener('click', function(){ setDayPicker(!!$('#dayPicker').hidden); });
+  $('#dayPicker').addEventListener('click', function(e){
+    if(e.target.closest('#dayPickClose')){ setDayPicker(false); return; }
+    var b = e.target.closest('.dp-item');
+    if(!b) return;
+    setDayPicker(false);
+    goDay(parseInt(b.getAttribute('data-day'), 10));
+  });
+
+  /* ---------- 오늘의 작품 카드 조작 ---------- */
+  $('#dayWorkBox').addEventListener('click', function(e){
+    var sbtn = e.target.closest('[data-act="star"]');
+    if(sbtn){
+      var scard = sbtn.closest('.work');
+      if(scard){
+        var sid = scard.getAttribute('data-id');
+        var nowStar = !isStarredById(sid);
+        if(nowStar){ lsSet(starKey(sid), '1'); } else { lsDel(starKey(sid)); }
+        applyStarUI(scard, nowStar);
+        renderStarMeta();
+        updatePoolNote();
+        toast(nowStar ? '★ 어려워요에 담았어요. 전체 목록의 별표 작품에서 모아 볼 수 있어요.' : '어려워요 표시를 풀었어요.');
+      }
+      return;
+    }
+    var head = e.target.closest('.work-head');
+    if(head){
+      var card = head.closest('.work');
+      var body = $('.work-body', card);
+      var open = card.classList.toggle('open');
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+      body.hidden = !open;
+      return;
+    }
+    var lbtn = e.target.closest('.learn-toggle');
+    if(lbtn){
+      var wcard = lbtn.closest('.work');
+      var wid = wcard.getAttribute('data-id');
+      var now = !wcard.classList.contains('done');
+      if(now){ lsSet(learnedKey(wid), '1'); } else { lsDel(learnedKey(wid)); }
+      syncDayLearnedUI(now);
+      renderProgress();
+      updatePoolNote();
+      if(now){
+        var res = checkDayDone();
+        toast(res ? '오늘의 1편 완료! 도장을 찍었어요.' : '익혔어요! 이제 오늘의 확인 퀴즈를 풀면 오늘 완료예요.');
+      } else {
+        renderDayStatus();
+        toast('익힘 표시를 해제했어요.');
+      }
+    }
+  });
+
+  /* ---------- 오늘 완료 판정 ---------- */
+  function checkDayDone(){
+    var n = dayView, w = dayWork(n);
+    if(!w) return false;
+    if(!(isLearned(w) && isDayQuizDone(n))){ renderDayStatus(); return false; }
+    var fresh = false;
+    if(!isDayDone(n)){ lsSet(dayDoneKey(n), todayStr()); fresh = true; }
+    if(n < DAY_TOTAL && parseInt(lsGet(dayCurKey), 10) === n){ lsSet(dayCurKey, String(n + 1)); }
+    renderDayStatus();
+    return fresh ? 'fresh' : 'done';
+  }
+
+  /* ---------- 오늘의 확인 퀴즈 ---------- */
+  function startDayQuiz(){
+    var list = dayQuestions(dayView);
+    var msg = $('#dayQuizMsg');
+    if(!list.length){
+      msg.hidden = false;
+      msg.textContent = '이 작품에는 아직 등록된 문항이 없어요. ② 전체 목록에서 다른 작품을 골라 보세요.';
+      return;
+    }
+    dayRun.list = list;
+    dayRun.idx = 0;
+    dayRun.score = 0;
+    dayRun.answered = false;
+    $('#dayQuizCard').hidden = true;
+    $('#dayQuizResult').hidden = true;
+    $('#dayQuizRun').hidden = false;
+    renderDayQuestion();
+  }
+  $('#dayQuizStart').addEventListener('click', startDayQuiz);
+
+  function renderDayQuestion(){
+    dayRun.answered = false;
+    var q = dayRun.list[dayRun.idx];
+    var w = workById(q.w);
+    $('#dayQWork').textContent = w ? w.t : '';
+    $('#dayQType').textContent = q.type;
+    $('#dayQText').textContent = q.q;
+    $('#dayQCounter').textContent = (dayRun.idx + 1) + ' / ' + dayRun.list.length;
+    $('#dayQScore').textContent = dayRun.score + '점';
+    $('#dayQBar').style.width = Math.round(dayRun.idx / dayRun.list.length * 100) + '%';
+    $('#dayQFb').hidden = true;
+    $('#dayQFb').className = 'fb';
+    $('#dayNextQ').hidden = true;
+    var opts = '';
+    for(var i=0;i<q.o.length;i++){
+      opts += '<button class="opt" type="button" data-i="' + i + '">' +
+        '<span class="num">' + String.fromCharCode(65 + i) + '</span>' +
+        '<span>' + esc(q.o[i]) + '</span></button>';
+    }
+    var box = $('#dayQOpts');
+    box.innerHTML = opts;
+    $$('.opt', box).forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(dayRun.answered) return;
+        answerDay(parseInt(btn.getAttribute('data-i'), 10));
+      });
+    });
+  }
+
+  function answerDay(choice){
+    dayRun.answered = true;
+    var q = dayRun.list[dayRun.idx];
+    var correct = choice === q.a;
+    var btns = $$('#dayQOpts .opt');
+    for(var i=0;i<btns.length;i++){
+      btns[i].disabled = true;
+      if(i === q.a) btns[i].classList.add('correct');
+      else if(i === choice) btns[i].classList.add('wrong');
+      else btns[i].classList.add('dim');
+    }
+    var fb = $('#dayQFb');
+    fb.hidden = false;
+    if(correct){
+      dayRun.score++;
+      fb.className = 'fb ok';
+      fb.innerHTML = '<b>정답이에요.</b><p>' + esc(q.e) + '</p>';
+      if(getWrong(q.id)) clearWrong(q.id);
+    } else {
+      fb.className = 'fb no';
+      fb.innerHTML = '<b>아쉬워요. 정답은 ' + String.fromCharCode(65 + q.a) + '번이에요.</b><p>' + esc(q.e) + '</p>';
+      setWrong(q.id, choice);
+      renderWrongBadge();
+    }
+    $('#dayQScore').textContent = dayRun.score + '점';
+    var next = $('#dayNextQ');
+    next.hidden = false;
+    next.textContent = (dayRun.idx === dayRun.list.length - 1) ? '결과 보기' : '다음 문제';
+  }
+
+  $('#dayNextQ').addEventListener('click', function(){
+    if(dayRun.idx < dayRun.list.length - 1){
+      dayRun.idx++;
+      renderDayQuestion();
+    } else {
+      finishDayQuiz();
+    }
+  });
+
+  function finishDayQuiz(){
+    $('#dayQuizRun').hidden = true;
+    if(!isDayQuizDone(dayView)) lsSet(dayQuizKey(dayView), todayStr());
+    renderDayResult();
+  }
+
+  function renderDayResult(){
+    var n = dayView, total = dayRun.list.length;
+    var pct = total ? Math.round(dayRun.score / total * 100) : 0;
+    var res = checkDayDone();
+    var doneNow = !!res;
+    var msg = pct === 100 ? '오늘 문항을 모두 맞혔어요.'
+      : pct >= 50 ? '절반 넘게 맞혔어요. 틀린 문항은 ④ 오답노트에서 다시 볼 수 있어요.'
+      : '괜찮아요. 해설을 다시 읽고 오답노트에서 한 번 더 풀어 보면 좋아요.';
+    var html = '<section class="card result-card">' +
+      '<p class="result-eyebrow">오늘의 확인 퀴즈 결과</p>' +
+      '<p class="result-num">' + dayRun.score + '<span>/ ' + total + '</span></p>' +
+      '<p class="result-msg">' + esc(msg) + '</p>' +
+      '<div class="result-stats">' +
+        '<span class="stat-chip"><i></i>' + pct + '% 정답</span>' +
+        '<span class="stat-chip rose"><i></i>틀린 문항 ' + (total - dayRun.score) + '개</span>' +
+      '</div>';
+    if(doneNow){
+      html += '<div class="dz-stamp">' + stampSvg(n, dayDoneDate(n), res === 'fresh') + '</div>' +
+        '<p class="stamp-msg">' + esc(doneMsg(n)) + '</p>';
+    } else {
+      html += '<p class="inline-msg" style="margin-top:16px">퀴즈는 끝냈어요. 작품 카드에서 <b>‘익혔어요’</b>까지 체크하면 오늘 완료 도장이 찍혀요.</p>';
+    }
+    html += '<div class="result-actions">';
+    if(!doneNow){
+      html += '<button class="btn btn-primary wide" type="button" id="dayDoLearn">익혔어요 체크하고 오늘 완료하기</button>';
+    }
+    if(n < DAY_TOTAL){
+      html += '<button class="btn ' + (doneNow ? 'btn-primary' : 'btn-soft') + '" type="button" id="dayGoNextQuiz">DAY ' + pad2(n + 1) + ' · ' + esc(dayWork(n + 1).t) + ' 시작하기</button>';
+    }
+    html += '<button class="btn btn-soft" type="button" id="dayRetryQuiz">오늘의 퀴즈 다시 풀기</button>' +
+      '<button class="btn btn-soft" type="button" id="dayBackTop">작품 다시 읽기</button>' +
+    '</div></section>';
+
+    var box = $('#dayQuizResult');
+    box.innerHTML = html;
+    box.hidden = false;
+    $('#dayQuizCard').hidden = true;
+
+    var dl = $('#dayDoLearn');
+    if(dl) dl.addEventListener('click', function(){
+      var w2 = dayWork(dayView);
+      if(!w2) return;
+      lsSet(learnedKey(w2.id), '1');
+      syncDayLearnedUI(true);
+      renderProgress();
+      updatePoolNote();
+      renderDayResult();
+      toast('오늘의 1편 완료! 도장을 찍었어요.');
+    });
+    var gn = $('#dayGoNextQuiz');
+    if(gn) gn.addEventListener('click', function(){
+      box.hidden = true;
+      goDay(dayView + 1);
+    });
+    var rq = $('#dayRetryQuiz');
+    if(rq) rq.addEventListener('click', function(){ startDayQuiz(); });
+    var bt = $('#dayBackTop');
+    if(bt) bt.addEventListener('click', function(){
+      box.hidden = true;
+      renderDayStatus();
+      var dw = $('#dayWorkBox');
+      if(dw) dw.scrollIntoView({ block:'start', behavior:'smooth' });
+    });
+  }
+
+  $('#dayQuizQuit').addEventListener('click', function(){
+    $('#dayQuizRun').hidden = true;
+    $('#dayQuizResult').hidden = true;
+    renderDayStatus();
+    toast('퀴즈를 그만두었어요. 푼 문항은 오답노트에 남아 있어요.');
+  });
+
+  function initDay(){
+    var saved = parseInt(lsGet(dayCurKey), 10);
+    var start = isNaN(saved) ? firstOpenDay() : clampDay(saved);
+    if(isDayDone(start) && isNaN(saved)){
+      for(var i=start;i<=DAY_TOTAL;i++){ if(!isDayDone(i)){ start = i; break; } }
+    }
+    dayView = start;
+    setDayPicker(false);
+    renderToday();
+  }
+
   /* ---------- init ---------- */
   renderWorkList();
   renderProgress();
   renderStarMeta();
   updatePoolNote();
   renderWrong();
+  initDay();
 
   // keep quiz pool note fresh when returning to quiz tab
   window.addEventListener('storage', function(e){
@@ -2470,18 +3107,13 @@ const QUIZ = [
       renderWorkList();
       renderStarMeta();
       updatePoolNote();
+    } else if(e.key.indexOf('sihyun_poetry_day') === 0){
+      if($('#dayQuizRun').hidden) renderDayStatus();
+      syncDayLearnedUI(isLearned(dayWork(dayView)));
     }
   });
 })();
 </script>
-
-<script>
-/* 오프라인 PWA — 서비스 워커 등록 */
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function () {});
-  });
-}
-</script>
+<script src="timeguard.js"></script>
 </body>
 </html>
