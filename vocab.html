@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>시현이 어휘 노트 (사자성어·관용어)</title>
+<style>
+  :root{
+    --paper:#F6F1E5;
+    --card:#FFFDF6;
+    --ink:#221F19;
+    --ink2:#6E6557;
+    --line:#E3DAC6;
+    --line2:#EFE8D6;
+    --seal:#BF3B2B;
+    --seal-soft:#F7E2DC;
+    --mint:#2B7A63;
+    --mint-soft:#DFEFE8;
+    --hl:#FFD84D;
+    --hl2:#FFE98A;
+    --shadow:0 1px 2px rgba(70,55,25,.05), 0 10px 24px -18px rgba(70,55,25,.45);
+    --r:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#15140F;
+      --card:#1F1D16;
+      --ink:#F2ECDE;
+      --ink2:#A79D8A;
+      --line:#37322A;
+      --line2:#28251D;
+      --seal:#E67966;
+      --seal-soft:#3A211C;
+      --mint:#74C4AA;
+      --mint-soft:#1C2E28;
+      --hl:#9C8A33;
+      --hl2:#B8A44A;
+      --shadow:0 1px 2px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    font-size:15px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(circle at 12% -10%, var(--line2), transparent 45%);
+    background-repeat:no-repeat;
+  }
+  button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+  h1,h2,h3,p{margin:0}
+  .app{
+    max-width:720px;
+    margin:0 auto;
+    padding:0 16px calc(36px + env(safe-area-inset-bottom));
+  }
+  @media (min-width:820px){
+    .app{max-width:1000px;padding-left:24px;padding-right:24px}
+  }
+
+  /* ---- 표지 ---- */
+  .masthead{
+    position:relative;
+    margin-top:16px;
+    padding:26px 20px 18px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:22px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .masthead::after{
+    content:"";
+    position:absolute;
+    left:0;right:0;bottom:0;height:5px;
+    background:repeating-linear-gradient(90deg,var(--hl) 0 22px, transparent 22px 34px);
+    opacity:.75;
+  }
+  .tape{
+    position:absolute;
+    top:-11px;left:26px;
+    width:92px;height:26px;
+    background:var(--hl2);
+    opacity:.85;
+    border-radius:2px;
+    transform:rotate(-3.5deg);
+    box-shadow:0 1px 3px rgba(60,45,15,.12);
+  }
+  .eyebrow{
+    font-family:"Barlow Condensed","Pretendard",sans-serif;
+    font-size:12px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--ink2);
+    font-weight:600;
+  }
+  h1{
+    font-family:"Jua","Pretendard",sans-serif;
+    font-weight:400;
+    font-size:clamp(27px,7.4vw,36px);
+    line-height:1.18;
+    letter-spacing:-.01em;
+    margin:4px 0 2px;
+  }
+  .sub{font-size:13px;color:var(--ink2)}
+  .sub b{color:var(--ink);font-weight:700}
+
+  .prog{margin-top:16px}
+  .prog-row{display:flex;align-items:baseline;gap:6px}
+  .prog-big{
+    font-family:"Barlow Condensed","Pretendard",sans-serif;
+    font-size:38px;line-height:1;font-weight:600;
+    letter-spacing:.01em;
+  }
+  .prog-total{font-size:13px;color:var(--ink2);font-weight:600}
+  .prog-today{
+    margin-left:auto;
+    font-size:12px;font-weight:700;color:var(--ink);
+    background:var(--hl);
+    padding:4px 10px;border-radius:999px;
+  }
+  .prog-today b{font-family:"Barlow Condensed",sans-serif;font-size:15px}
+  .bar{
+    margin-top:8px;height:11px;border-radius:999px;
+    background:var(--line2);
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .bar i{
+    display:block;height:100%;width:0%;
+    background:linear-gradient(90deg,var(--hl2),var(--hl));
+    border-radius:999px;
+    transition:width .45s cubic-bezier(.2,.9,.25,1);
+  }
+  .prog-cap{margin-top:7px;font-size:11.5px;color:var(--ink2);letter-spacing:.01em}
+
+  /* ---- 탭 ---- */
+  .tabs{
+    position:sticky;top:0;z-index:30;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+    padding:12px 0 10px;
+    background:var(--paper);
+  }
+  .tab{
+    border:1px solid var(--line);
+    background:var(--card);
+    color:var(--ink2);
+    border-radius:12px;
+    padding:10px 2px;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:-.02em;
+    display:flex;align-items:center;justify-content:center;gap:4px;
+    white-space:nowrap;
+    transition:background .18s,color .18s,border-color .18s;
+  }
+  .tab .n{
+    font-family:"Barlow Condensed",sans-serif;
+    font-size:13px;opacity:.65;
+  }
+  .tab.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .tab .badge{
+    min-width:17px;height:17px;padding:0 4px;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:var(--seal);color:#FFF6F2;
+    border-radius:999px;font-size:10.5px;font-weight:800;
+    font-family:"Barlow Condensed",sans-serif;
+  }
+  .tab.active .badge{background:var(--hl);color:#231F10}
+  .tab .badge[hidden]{display:none}
+  @media (max-width:345px){
+    .tab .n{display:none}
+  }
+
+  /* ---- 공통 ---- */
+  .view[hidden]{display:none}
+  .toolbar{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+  .seg{display:flex;flex:1;min-width:0;background:var(--line2);border:1px solid var(--line);border-radius:13px;padding:3px}
+  .seg button{
+    flex:1;min-width:0;border:0;background:transparent;color:var(--ink2);
+    border-radius:10px;padding:8px 4px;font-size:13.5px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;gap:5px;
+    transition:background .18s,color .18s;
+  }
+  .seg button b{font-family:"Barlow Condensed",sans-serif;font-size:13px;opacity:.65}
+  .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(60,45,20,.12)}
+  .ghost{
+    flex:0 0 auto;border:1px solid var(--line);background:var(--card);
+    border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:800;color:var(--ink2);
+    white-space:nowrap;
+  }
+  .ghost.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+  .filters{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+  .chips{
+    display:flex;gap:6px;overflow-x:auto;
+    padding:1px 1px 3px;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;
+    border:1px solid var(--line);background:var(--card);color:var(--ink2);
+    border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;
+    white-space:nowrap;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .chip .cnt{opacity:.55;font-family:"Barlow Condensed",sans-serif;margin-left:3px}
+
+  .listmeta{font-size:11.5px;color:var(--ink2);margin:0 2px 10px;display:flex;gap:8px;align-items:center}
+  .listmeta b{color:var(--ink)}
+
+  /* ---- 어휘 카드 ---- */
+  .cards{display:grid;gap:12px}
+  @media (min-width:820px){.cards{grid-template-columns:1fr 1fr;align-items:start}}
+  .vcard{
+    position:relative;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left:3px solid var(--line);
+    border-radius:var(--r);
+    padding:14px 15px 15px;
+    box-shadow:var(--shadow);
+  }
+  .vcard.done{border-left-color:var(--mint)}
+  .vhead{display:flex;gap:10px;align-items:flex-start}
+  .vnum{
+    font-family:"Barlow Condensed",sans-serif;
+    font-size:12px;color:var(--ink2);font-weight:600;
+    padding-top:4px;min-width:20px;
+  }
+  .vword{flex:1;min-width:0}
+  .vword h3{
+    font-family:"Jua","Pretendard",sans-serif;
+    font-weight:400;font-size:22px;line-height:1.2;letter-spacing:-.01em;
+  }
+  .vword .hanja{
+    font-size:12px;color:var(--ink2);margin-top:1px;
+    letter-spacing:.04em;
+    overflow-wrap:anywhere;
+  }
+  .vcard.done .vword h3{color:var(--mint)}
+  .stamp{
+    flex:0 0 auto;
+    border:1.5px dashed var(--line);
+    background:transparent;color:var(--ink2);
+    border-radius:999px;padding:7px 11px;
+    font-size:11.5px;font-weight:800;
+    transition:transform .18s,color .18s,border-color .18s,background .18s;
+  }
+  .stamp.on{
+    border:1.5px solid var(--seal);
+    border-style:solid;
+    color:var(--seal);
+    background:var(--seal-soft);
+    transform:rotate(-6deg);
+  }
+  .stamp.pop{animation:pop .32s ease}
+  @keyframes pop{0%{transform:scale(.8) rotate(-6deg)}60%{transform:scale(1.12) rotate(-8deg)}100%{transform:scale(1) rotate(-6deg)}}
+
+  .vchips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 9px 30px}
+  .tag{
+    font-size:10.5px;font-weight:800;letter-spacing:.01em;
+    padding:3px 8px;border-radius:6px;
+    background:var(--line2);color:var(--ink2);
+  }
+  .tag.lv-기초{background:var(--mint-soft);color:var(--mint)}
+  .tag.lv-필수{background:var(--hl);color:#4A3B00}
+  .tag.lv-심화{background:var(--seal-soft);color:var(--seal)}
+  @media (prefers-color-scheme: dark){
+    .tag.lv-필수{color:#231F10}
+    .prog-today{color:#1B1A12}
+  }
+  .tag.wrongtag{background:var(--seal);color:#FFF6F2}
+
+  .meaning{position:relative;margin-left:30px;font-size:14.5px;line-height:1.62}
+  .meaning .lbl{
+    display:inline-block;font-size:10px;font-weight:800;color:var(--mint);
+    border:1px solid var(--mint);border-radius:5px;padding:0 4px;margin-right:6px;
+    transform:translateY(-1px);
+  }
+  .example{
+    margin:9px 0 0 30px;
+    padding:2px 0 2px 10px;
+    border-left:3px solid var(--hl);
+    font-family:"Gaegu","Pretendard",sans-serif;
+    font-size:16.5px;line-height:1.5;color:var(--ink);
+    overflow-wrap:anywhere;
+  }
+  .origin{
+    margin:9px 0 0 30px;font-size:11.5px;color:var(--ink2);line-height:1.5;
+  }
+  .origin b{color:var(--ink2);font-weight:800;letter-spacing:.02em}
+  .peek{
+    display:none;
+    position:absolute;left:0;top:0;right:0;
+    font-size:11.5px;font-weight:800;color:var(--ink2);
+    text-align:center;padding-top:2px;
+  }
+  .conceal .vcard:not(.revealed) .meaning .mtxt{filter:blur(6px);opacity:.55;user-select:none}
+  .conceal .vcard:not(.revealed) .meaning{cursor:pointer;min-height:44px}
+  .conceal .vcard:not(.revealed) .peek{display:block;position:static;text-align:left;margin-bottom:2px}
+  .conceal .vcard:not(.revealed) .meaning .lbl{display:none}
+
+  /* ---- 퀴즈 ---- */
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:20px 18px;box-shadow:var(--shadow);
+  }
+  .panel h2{font-family:"Jua",sans-serif;font-weight:400;font-size:25px;line-height:1.25}
+  .panel .desc{margin-top:6px;font-size:13.5px;color:var(--ink2);line-height:1.6}
+  .modes{display:grid;gap:8px;margin-top:16px}
+  .modebtn{
+    display:flex;align-items:center;gap:12px;
+    border:1px solid var(--line);background:var(--paper);
+    border-radius:14px;padding:14px;text-align:left;font-weight:800;font-size:14.5px;
+    transition:transform .15s,border-color .15s;
+  }
+  .modebtn:active{transform:scale(.985)}
+  .modebtn .modeic{
+    width:36px;height:36px;flex:0 0 auto;border-radius:10px;
+    background:var(--hl);color:#2B2300;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Barlow Condensed",sans-serif;font-size:15px;font-weight:700;
+  }
+  .modebtn small{display:block;font-weight:600;font-size:11.5px;color:var(--ink2);margin-top:1px}
+  .modebtn:last-child .modeic{background:var(--mint-soft);color:var(--mint)}
+  .quiznote{
+    margin-top:14px;font-size:12px;color:var(--ink2);
+    background:var(--line2);border-radius:10px;padding:9px 11px;line-height:1.55;
+  }
+
+  .qtop{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;color:var(--ink2)}
+  .qtop .qkind{
+    margin-left:auto;background:var(--line2);border-radius:6px;padding:3px 8px;color:var(--ink2);
+  }
+  .qbar{height:6px;background:var(--line2);border-radius:999px;margin-top:10px;overflow:hidden}
+  .qbar i{display:block;height:100%;width:0;background:var(--ink);border-radius:999px;transition:width .3s}
+  .qtext{
+    margin-top:18px;
+    font-size:19px;font-weight:800;line-height:1.5;letter-spacing:-.01em;
+    min-height:58px;
+    overflow-wrap:anywhere;
+  }
+  .qtext .qword{
+    font-family:"Jua",sans-serif;font-weight:400;font-size:30px;
+    display:block;margin-top:2px;
+  }
+  .qtext .qsub{display:block;font-size:13.5px;font-weight:700;color:var(--ink2);margin-top:5px}
+  .opts{display:grid;gap:8px;margin-top:16px}
+  .opt{
+    display:flex;gap:10px;align-items:flex-start;
+    width:100%;text-align:left;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:12px 13px;
+    font-size:14.5px;line-height:1.45;font-weight:600;
+    transition:background .15s,border-color .15s;
+  }
+  .opt .key{
+    flex:0 0 auto;
+    width:22px;height:22px;border-radius:50%;
+    background:var(--line2);color:var(--ink2);
+    font-family:"Barlow Condensed",sans-serif;font-size:12px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    margin-top:1px;
+  }
+  .opt .otxt{flex:1;min-width:0;overflow-wrap:anywhere}
+  .opt:disabled{opacity:1}
+  .opt.correct{background:var(--mint-soft);border-color:var(--mint)}
+  .opt.correct .key{background:var(--mint);color:var(--card)}
+  .opt.wrong{background:var(--seal-soft);border-color:var(--seal)}
+  .opt.wrong .key{background:var(--seal);color:#FFF6F2}
+  .opt .mark{font-weight:800;font-size:12px;margin-left:2px}
+
+  .explain{
+    margin-top:14px;padding:14px;
+    border:1px solid var(--line);border-left:4px solid var(--mint);
+    border-radius:14px;background:var(--paper);
+    animation:slidein .22s ease;
+  }
+  .explain.bad{border-left-color:var(--seal)}
+  @keyframes slidein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .explain .verdict{font-size:13px;font-weight:800;color:var(--mint);display:flex;align-items:center;gap:6px}
+  .explain.bad .verdict{color:var(--seal)}
+  .explain .eword{
+    font-family:"Jua",sans-serif;font-size:23px;margin-top:3px;
+  }
+  .explain .ehanja{font-size:11.5px;color:var(--ink2);margin-top:1px}
+  .explain .eline{font-size:13.5px;margin-top:8px;line-height:1.55}
+  .explain .eline b{font-size:10.5px;color:var(--mint);border:1px solid var(--mint);border-radius:4px;padding:0 4px;margin-right:5px;vertical-align:1px}
+  .explain .eex{
+    margin-top:8px;padding-left:9px;border-left:3px solid var(--hl);
+    font-family:"Gaegu",sans-serif;font-size:16px;line-height:1.45;
+  }
+  .explain .enote{font-size:11.5px;color:var(--ink2);margin-top:8px}
+
+  .actions{margin-top:14px;display:grid;gap:8px}
+  .btn{
+    width:100%;border:0;border-radius:14px;
+    background:var(--ink);color:var(--paper);
+    padding:15px 16px;font-size:15px;font-weight:800;
+    transition:transform .12s,opacity .15s;
+  }
+  .btn:active{transform:scale(.99)}
+  .btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  .btn.mint{background:var(--mint);color:var(--card)}
+  .btn.small{padding:11px 14px;font-size:13.5px;border-radius:12px}
+  .btnrow{display:flex;gap:8px}
+  .btnrow .btn{flex:1}
+
+  /* ---- 결과 ---- */
+  .score-wrap{text-align:center;padding:8px 0 4px}
+  .score-big{font-family:"Barlow Condensed",sans-serif;font-size:74px;line-height:.95;font-weight:600}
+  .score-big span{font-size:30px;color:var(--ink2)}
+  .score-cap{font-size:14px;font-weight:800;margin-top:4px}
+  .score-sub{font-size:12.5px;color:var(--ink2);margin-top:3px}
+  .score-ring{
+    width:104px;height:104px;margin:0 auto 12px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--hl);border:2px solid var(--ink);
+    font-family:"Barlow Condensed",sans-serif;font-size:30px;font-weight:600;
+    color:#231F10;
+    transform:rotate(-6deg);
+  }
+  .wrongbox{margin-top:16px;text-align:left}
+  .wrongbox h4{margin:0 0 8px;font-size:12px;color:var(--ink2);letter-spacing:.04em}
+  .wrow{
+    display:flex;gap:8px;align-items:baseline;
+    border-top:1px dashed var(--line);padding:8px 2px;font-size:13.5px;
+  }
+  .wrow .w{font-weight:800}
+  .wrow .h{font-size:11px;color:var(--ink2)}
+  .wrow .t{margin-left:auto;font-size:11px;color:var(--seal);font-weight:800;white-space:nowrap}
+
+  /* ---- 오답노트 ---- */
+  .notehead{display:flex;align-items:baseline;gap:8px;margin:2px 2px 4px}
+  .notehead h2{font-family:"Jua",sans-serif;font-weight:400;font-size:25px}
+  .notehead .cnt{
+    font-family:"Barlow Condensed",sans-serif;font-size:17px;
+    background:var(--seal-soft);color:var(--seal);
+    border-radius:999px;padding:1px 9px;font-weight:700;
+  }
+  .hint{font-size:12px;color:var(--ink2);margin:0 2px 12px;line-height:1.55}
+  .wcard{
+    background:var(--card);border:1px solid var(--line);
+    border-left:3px solid var(--seal);
+    border-radius:var(--r);padding:14px 15px;box-shadow:var(--shadow);
+    margin-bottom:10px;
+  }
+  .wcard .wtop{display:flex;align-items:baseline;gap:8px}
+  .wcard h3{font-family:"Jua",sans-serif;font-weight:400;font-size:20px}
+  .wcard .h{font-size:11.5px;color:var(--ink2)}
+  .wcard .wnum{
+    margin-left:auto;font-size:10.5px;font-weight:800;color:var(--seal);
+    background:var(--seal-soft);border-radius:999px;padding:2px 8px;white-space:nowrap;
+  }
+  .wcard .wm{font-size:14px;margin-top:6px;line-height:1.5}
+  .wcard .we{
+    margin-top:7px;padding-left:9px;border-left:3px solid var(--hl);
+    font-family:"Gaegu",sans-serif;font-size:15.5px;line-height:1.45;
+  }
+  .wcard .wo{font-size:11px;color:var(--ink2);margin-top:6px}
+  .wcard .wactions{display:flex;gap:7px;margin-top:11px}
+  .wcard .wactions button{
+    flex:1;border-radius:11px;padding:10px 8px;font-size:12.5px;font-weight:800;
+    border:1px solid var(--line);background:var(--paper);color:var(--ink2);
+  }
+  .wcard .wactions .ok{background:var(--mint);border-color:var(--mint);color:var(--card)}
+
+  .empty{
+    text-align:center;padding:40px 18px;
+    background:var(--card);border:1px dashed var(--line);border-radius:20px;
+  }
+  .empty .big{
+    width:64px;height:64px;margin:0 auto 12px;border-radius:50%;
+    background:var(--mint-soft);color:var(--mint);
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;font-weight:800;
+    transform:rotate(-5deg);
+  }
+  .empty h3{font-family:"Jua",sans-serif;font-weight:400;font-size:19px}
+  .empty p{font-size:12.5px;color:var(--ink2);margin-top:5px;line-height:1.55}
+
+  #toast{
+    position:fixed;left:50%;z-index:60;
+    bottom:calc(18px + env(safe-area-inset-bottom));
+    transform:translate(-50%,14px);
+    background:var(--ink);color:var(--paper);
+    padding:11px 16px;border-radius:999px;
+    font-size:12.5px;font-weight:800;
+    opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;
+    max-width:calc(100% - 32px);text-align:center;
+    box-shadow:0 8px 24px -12px rgba(0,0,0,.6);
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .foot{margin:26px 4px 0;font-size:11px;color:var(--ink2);text-align:center;line-height:1.7}
+
+/* ---------- 홈으로 (스터디 메이트 허브 연결용) ---------- */
+.homeback{display:inline-flex;align-items:center;gap:4px;margin:14px 0 0;padding:5px 11px 5px 8px;border-radius:99px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:11.5px;font-weight:700;
+  letter-spacing:-.01em;text-decoration:none;box-shadow:var(--shadow);-webkit-tap-highlight-color:transparent}
+.homeback svg{width:12px;height:12px;flex:0 0 auto}
+.homeback:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+<div class="app">
+  <a class="homeback" href="index.html" aria-label="스터디 메이트 홈으로"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span>홈으로</span></a>
+
+  <header class="masthead">
+    <div class="tape" aria-hidden="true"></div>
+    <p class="eyebrow">Korean Vocabulary · 예비 고1</p>
+    <h1>시현이 어휘 노트</h1>
+    <p class="sub">사자성어 <b>60</b> · 관용어 <b>56</b> — 익히고, 풀고, 다시 보기</p>
+    <div class="prog">
+      <div class="prog-row">
+        <span class="prog-big" id="knownCount">0</span>
+        <span class="prog-total" id="totalCount">/ 116 익힘</span>
+        <span class="prog-today">오늘 <b id="todayCount">0</b>개</span>
+      </div>
+      <div class="bar" id="progBar" role="progressbar" aria-label="전체 학습 진도" aria-valuemin="0" aria-valuemax="116" aria-valuenow="0">
+        <i id="progFill"></i>
+      </div>
+      <p class="prog-cap" id="progCap">사자성어 0/60 · 관용어 0/56</p>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="학습 단계">
+    <button class="tab active" role="tab" aria-selected="true" data-view="study"><span class="n">①</span>익히기</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="quiz"><span class="n">②</span>확인 퀴즈</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="note"><span class="n">③</span>오답노트 <span class="badge" id="noteBadge" hidden>0</span></button>
+  </nav>
+
+  <!-- ① 익히기 -->
+  <section class="view" id="view-study" role="tabpanel" aria-label="익히기">
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="어휘 종류">
+        <button class="on" data-type="사자성어">사자성어 <b>60</b></button>
+        <button data-type="관용어">관용어 <b>56</b></button>
+      </div>
+      <button class="ghost" id="concealBtn" aria-pressed="false">뜻 가리기</button>
+    </div>
+    <div class="filters">
+      <div class="chips" id="levelChips" aria-label="난이도 필터"></div>
+      <div class="chips" id="topicChips" aria-label="주제 필터"></div>
+    </div>
+    <p class="listmeta"><span id="listMeta">60개</span></p>
+    <div class="cards" id="cardList"></div>
+    <p class="foot" id="studyFoot">카드의 <b>익혔어요</b>를 누르면 학습 상태가 저장돼요.<br>닫았다 다시 열어도 그대로 남아 있어요.</p>
+  </section>
+
+  <!-- ② 확인 퀴즈 -->
+  <section class="view" id="view-quiz" role="tabpanel" aria-label="확인 퀴즈" hidden></section>
+
+  <!-- ③ 오답노트 -->
+  <section class="view" id="view-note" role="tabpanel" aria-label="오답노트" hidden></section>
+
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>window.__VOCAB__ = [{"id":"s01","type":"사자성어","word":"일석이조","hanjaOrOrigin":"一石二鳥 (한 번 돌을 던져 두 마리의 새를 잡음)","meaning":"한 가지 일로 두 가지 이익을 함께 얻음.","example":"“도서관에서 공부도 하고 친구도 만났으니 일석이조였다.”","situation":"주말 자원봉사로 봉사 시간도 채우고 새로운 친구도 사귀었다. 이런 경우를 이르는 말은?","level":"기초","topic":"상황·판단"},{"id":"s02","type":"사자성어","word":"고진감래","hanjaOrOrigin":"苦盡甘來 (쓴 것이 다하면 단 것이 옴)","meaning":"고생 끝에 즐거움이 옴.","example":"“3년 동안 준비한 끝에 합격했으니 고진감래라더니 정말이다.”","situation":"오랜 시간 힘들게 노력한 끝에 마침내 좋은 결과를 얻었다. 이 상황을 가장 잘 나타내는 말은?","level":"기초","topic":"태도·노력"},{"id":"s03","type":"사자성어","word":"새옹지마","hanjaOrOrigin":"塞翁之馬 (변방 노인의 말)","meaning":"인생의 화와 복은 예측할 수 없이 서로 바뀐다는 말.","example":"“전학 간 것이 처음엔 속상했지만 새옹지마라고 그곳에서 좋은 친구를 만났다.”","situation":"시험에 떨어져 속상했지만 그 덕분에 다른 길을 찾게 되었다. 좋은 일과 나쁜 일은 알 수 없다는 뜻의 사자성어는?","level":"필수","topic":"상황·판단"},{"id":"s04","type":"사자성어","word":"망양보뢰","hanjaOrOrigin":"亡羊補牢 (양을 잃은 뒤에 우리를 고침)","meaning":"늦었지만 지금이라도 대비하면 피해를 줄일 수 있음.","example":"“이미 점수를 잃었지만 망양보뢰라고 지금부터라도 오답을 정리하자.”","situation":"중간고사를 망친 뒤에야 공부 계획을 세웠다. 늦었지만 지금이라도 준비해야 한다고 말할 때 알맞은 사자성어는?","level":"심화","topic":"태도·노력"},{"id":"s05","type":"사자성어","word":"와신상담","hanjaOrOrigin":"臥薪嘗膽 (섶에 누워 자고 쓸개를 맛봄)","meaning":"원한을 잊지 않고 고생을 참으며 때를 기다림.","example":"“그는 와신상담의 각오로 매일 새벽까지 공부했다.”","situation":"지난 대회에서 아쉽게 진 선수는 그 아픔을 잊지 않고 이를 갈며 다음 대회를 준비했다. 이 각오를 이르는 사자성어는?","level":"필수","topic":"태도·노력"},{"id":"s06","type":"사자성어","word":"삼인성호","hanjaOrOrigin":"三人成虎 (세 사람이 호랑이를 만든다)","meaning":"거짓말도 여러 사람이 하면 사실로 믿게 됨.","example":"“확인하지 않은 소문이 삼인성호처럼 퍼져 결국 사실인 것처럼 되었다.”","situation":"아무 근거 없는 이야기가 여러 사람 입에 오르내리자 모두가 진짜라고 믿게 되었다. 이런 상황을 이르는 말은?","level":"심화","topic":"상황·판단"},{"id":"s07","type":"사자성어","word":"수주대토","hanjaOrOrigin":"守株待兔 (그루터기를 지키며 토끼를 기다림)","meaning":"요행만 바라고 노력하지 않음.","example":"“열심히 공부하지 않고 요행만 바라는 것은 수주대토와 다름없다.”","situation":"지난번에 우연히 맞힌 문제만 기다리며 공부를 하지 않는 친구에게 해 줄 수 있는 말은?","level":"심화","topic":"태도·노력"},{"id":"s08","type":"사자성어","word":"어부지리","hanjaOrOrigin":"漁父之利 (조개와 도요새가 다투는 사이 어부가 이득을 봄)","meaning":"두 사람이 다투는 사이에 엉뚱한 사람이 이득을 봄.","example":"“두 팀이 다툰 사이 어부지리로 우리 반이 우승했다.”","situation":"두 친구가 서로 자기 잘못이라고 다투는 사이, 옆에서 보던 다른 친구가 그 자리를 차지했다. 이 상황에 알맞은 사자성어는?","level":"필수","topic":"상황·판단"},{"id":"s09","type":"사자성어","word":"동병상련","hanjaOrOrigin":"同病相憐 (같은 병을 앓는 사람끼리 서로 불쌍히 여김)","meaning":"같은 처지에 있는 사람끼리 서로 이해하고 위로함.","example":"“나도 지난해에 시험에 떨어진 적이 있어서 그 친구의 마음이 동병상련으로 느껴졌다.”","situation":"발표를 앞두고 떨고 있는 친구에게, 나도 지난번에 똑같이 떨었던 경험이 있어 마음이 쓰였다. 이 마음을 이르는 사자성어는?","level":"필수","topic":"감정·표현"},{"id":"s10","type":"사자성어","word":"결자해지","hanjaOrOrigin":"結者解之 (매듭을 맺은 사람이 풂)","meaning":"일을 저지른 사람이 끝까지 책임지고 수습해야 함.","example":"“말썽을 일으킨 사람이 직접 사과하는 것이 결자해지다.”","situation":"친구 사이를 어긋나게 만든 장본인이 스스로 나서서 화해를 이끌어 냈다. 이런 태도를 이르는 말은?","level":"필수","topic":"태도·노력"},{"id":"s11","type":"사자성어","word":"자업자득","hanjaOrOrigin":"自業自得 (자기가 한 일의 결과를 자기가 받음)","meaning":"자기가 저지른 일의 결과를 자기가 받음.","example":"“숙제를 미뤄 둔 채 놀기만 한 것이 자업자득으로 벌점이 되어 돌아왔다.”","situation":"친구가 미리 준비하지 않은 탓에 발표에서 실수했다. 그 결과는 결국 자기 몫이라는 뜻의 사자성어는?","level":"필수","topic":"상황·판단"},{"id":"s12","type":"사자성어","word":"아전인수","hanjaOrOrigin":"我田引水 (자기 논에 물을 끌어댐)","meaning":"무슨 일이든 자기에게 이롭게만 해석함.","example":"“그 주장은 아전인수식 해석이라서 다른 사람은 받아들이기 어렵다.”","situation":"규칙을 자기에게 유리한 쪽으로만 해석하며 억지를 부리는 친구를 두고 할 수 있는 말은?","level":"필수","topic":"상황·판단"},{"id":"s13","type":"사자성어","word":"사시이비","hanjaOrOrigin":"似是而非 (비슷한 듯하지만 다른)","meaning":"겉으로는 비슷해 보이지만 실제로는 다름.","example":"“그 계획은 좋아 보였지만 사시이비여서 실제로 해 보니 문제가 많았다.”","situation":"처음에는 좋은 방법처럼 보였지만 실제로 해 보니 전혀 아니었다. 겉과 속이 다르다는 뜻의 사자성어는?","level":"심화","topic":"상황·판단"},{"id":"s14","type":"사자성어","word":"대기만성","hanjaOrOrigin":"大器晩成 (큰 그릇은 늦게 이루어짐)","meaning":"크게 될 사람은 늦게 성공함.","example":"“형은 늘 뒤처지는 것 같았지만 대기만성이라 대학에서 두각을 나타냈다.”","situation":"어릴 때는 평범했던 친구가 오랜 노력 끝에 훌륭한 사람으로 성장했다. 이런 경우에 알맞은 사자성어는?","level":"기초","topic":"태도·노력"},{"id":"s15","type":"사자성어","word":"산전수전","hanjaOrOrigin":"山戰水戰 (산에서의 싸움과 물에서의 싸움)","meaning":"세상의 온갖 고생과 어려움을 다 겪음.","example":"“산전수전을 겪은 선생님은 어떤 문제도 침착하게 해결하셨다.”","situation":"여러 대회를 오가며 온갖 어려움을 다 겪어 경험이 많은 선수를 이르는 말은?","level":"필수","topic":"태도·노력"},{"id":"s16","type":"사자성어","word":"칠전팔기","hanjaOrOrigin":"七轉八起 (일곱 번 넘어져도 여덟 번 일어남)","meaning":"실패해도 굴하지 않고 다시 일어섬.","example":"“칠전팔기로 도전한 끝에 마침내 대회 입상이라는 결과를 얻었다.”","situation":"세 번이나 떨어졌지만 다시 도전해서 합격했다는 친구의 이야기에 어울리는 사자성어는?","level":"기초","topic":"태도·노력"},{"id":"s17","type":"사자성어","word":"전화위복","hanjaOrOrigin":"轉禍爲福 (화가 바뀌어 복이 됨)","meaning":"나쁜 일이 계기가 되어 좋은 일이 생김.","example":"“발목을 다쳐 쉬는 동안 책을 많이 읽은 것이 전화위복이 되었다.”","situation":"큰 시험에서 떨어졌지만 그 덕분에 자신에게 맞는 진로를 찾게 되었다. 이 경우를 이르는 말은?","level":"기초","topic":"상황·판단"},{"id":"s18","type":"사자성어","word":"가화만사성","hanjaOrOrigin":"家和萬事成 (집안이 화목하면 만사가 이루어짐)","meaning":"집안이 화목하면 모든 일이 잘 이루어짐.","example":"“가화만사성이라더니 요즘 우리 집은 늘 웃음이 끊이지 않는다.”","situation":"가족끼리 서로 아끼고 화목하게 지내면 어떤 일이든 잘 풀린다는 뜻의 사자성어는?","level":"기초","topic":"인간관계"},{"id":"s19","type":"사자성어","word":"이심전심","hanjaOrOrigin":"以心傳心 (마음에서 마음으로 전함)","meaning":"말하지 않아도 마음이 서로 통함.","example":"“오랜 친구와는 눈빛만 봐도 이심전심으로 통한다.”","situation":"말을 하지 않았는데도 친구가 내 마음을 알아채고 먼저 도와주었다. 이런 사이를 이르는 사자성어는?","level":"필수","topic":"인간관계"},{"id":"s20","type":"사자성어","word":"일언구정","hanjaOrOrigin":"一言九鼎 (한 마디 말이 아홉 개의 솥과 같음)","meaning":"말의 무게가 매우 큼.","example":"“회장님의 일언구정처럼 무게 있는 말씀에 모두가 조용해졌다.”","situation":"평소 말이 적지만 한번 하면 무게가 있어 모두가 따르는 선배의 말을 이르는 사자성어는?","level":"심화","topic":"감정·표현"},{"id":"s21","type":"사자성어","word":"견물생심","hanjaOrOrigin":"見物生心 (물건을 보면 마음이 생김)","meaning":"물건을 보면 갖고 싶은 마음이 생김.","example":"“가게 앞을 지나가다 견물생심으로 예쁜 공책을 사 버렸다.”","situation":"별생각 없이 전시장에 들어갔다가 예쁜 물건을 보자 갑자기 사고 싶어졌다. 이 마음을 이르는 사자성어는?","level":"필수","topic":"감정·표현"},{"id":"s22","type":"사자성어","word":"송무백열","hanjaOrOrigin":"松茂柏悅 (솔이 무성하니 잣나무가 기뻐함)","meaning":"친구가 잘되면 함께 기뻐함.","example":"“친구의 합격 소식에 송무백열의 마음으로 축하를 보냈다.”","situation":"친한 친구가 원하던 상을 받자 내 일처럼 기뻤다. 이 마음을 이르는 사자성어는?","level":"심화","topic":"인간관계"},{"id":"s23","type":"사자성어","word":"절차탁마","hanjaOrOrigin":"切磋琢磨 (옥을 갈고 다듬음)","meaning":"학문이나 인격을 열심히 갈고닦음.","example":"“친구와 함께 문제집을 풀며 절차탁마한 시간이 참 값졌다.”","situation":"친구들과 매일 토론하며 실력을 함께 키워 나가는 모습을 이르는 사자성어는?","level":"필수","topic":"태도·노력"},{"id":"s24","type":"사자성어","word":"우공이산","hanjaOrOrigin":"愚公移山 (어리석은 노인이 산을 옮김)","meaning":"꾸준히 하면 결국 무엇이든 이룸.","example":"“매일 30분씩 단어를 외운 것이 우공이산이 되어 1년 뒤 큰 힘이 되었다.”","situation":"조금씩이라도 매일 꾸준히 하면 결국 큰일을 이룬다는 뜻의 사자성어는?","level":"필수","topic":"태도·노력"},{"id":"s25","type":"사자성어","word":"수적석천","hanjaOrOrigin":"水滴石穿 (물방울이 돌을 뚫음)","meaning":"작은 노력도 계속하면 큰일을 이룸.","example":"“수적석천이라더니 꾸준히 쓴 일기가 어느새 백 권이 되었다.”","situation":"매일 조금씩 연습한 것이 쌓여 1년 뒤에는 누구도 따라올 수 없는 실력이 되었다. 이 경우에 알맞은 사자성어는?","level":"심화","topic":"태도·노력"},{"id":"s26","type":"사자성어","word":"형설지공","hanjaOrOrigin":"螢雪之功 (반딧불과 눈빛으로 공부한 공로)","meaning":"어려운 형편 속에서도 노력한 공부.","example":"“그 선생님의 형설지공 이야기는 많은 학생에게 용기를 주었다.”","situation":"가난해 불을 밝힐 수 없어 반딧불과 눈빛에 의지해 공부한 옛이야기에서 나온 말은?","level":"심화","topic":"태도·노력"},{"id":"s27","type":"사자성어","word":"일낙천금","hanjaOrOrigin":"一諾千金 (한 번 승낙이 천 금)","meaning":"약속을 무겁게 여겨 반드시 지킴.","example":"“그 선배는 일낙천금이라 한번 한 약속은 꼭 지킨다.”","situation":"문서를 쓰지 않았는데도 말로 한 약속을 반드시 지키는 사람을 이르는 사자성어는?","level":"심화","topic":"인간관계"},{"id":"s28","type":"사자성어","word":"배수지진","hanjaOrOrigin":"背水之陣 (물을 등지고 진을 침)","meaning":"물러설 곳 없이 결사적으로 싸우는 각오.","example":"“선수들은 배수지진의 각오로 마지막 경기에 임했다.”","situation":"이번 시험이 마지막 기회라는 생각으로 물러설 곳 없이 최선을 다했다. 이 각오를 이르는 사자성어는?","level":"심화","topic":"상황·판단"},{"id":"s29","type":"사자성어","word":"빙산일각","hanjaOrOrigin":"氷山一角 (빙산의 한 모퉁이)","meaning":"거대한 일의 겉으로 드러난 아주 작은 부분.","example":"“지금 보이는 피해는 빙산일각에 불과하다.”","situation":"겉으로는 조금만 보이지만 실제로는 훨씬 큰 문제임을 이르는 사자성어는?","level":"필수","topic":"상황·판단"},{"id":"s30","type":"사자성어","word":"오십보백보","hanjaOrOrigin":"五十步百步 (오십 보 도망친 자가 백 보 도망친 자를 웃음)","meaning":"정도의 차이는 있으나 본질적으로 같음.","example":"“내가 늦은 것도 그 친구가 더 늦은 것도 오십보백보였다.”","situation":"하루 늦게 낸 것과 이틀 늦게 낸 것이 결국 둘 다 지각인 상황에 알맞은 사자성어는?","level":"기초","topic":"상황·판단"},{"id":"s31","type":"사자성어","word":"조삼모사","hanjaOrOrigin":"朝三暮四 (아침에 세 개, 저녁에 네 개)","meaning":"간사한 꾀로 사람을 속여 이익을 챙김.","example":"“그 광고는 조삼모사에 불과해서 실제 혜택은 거의 없었다.”","situation":"겉으로 조건을 바꾼 것처럼 보이게 해서 소비자를 속이는 상술을 이르는 사자성어는?","level":"필수","topic":"상황·판단"},{"id":"s32","type":"사자성어","word":"당랑포선","hanjaOrOrigin":"螳螂捕蟬 (사마귀가 매미를 잡음)","meaning":"눈앞의 이익만 쫓다가 뒤에 닥칠 위험을 모름.","example":"“당랑포선이라더니 작은 이익에 눈이 어두워 큰 손해를 보았다.”","situation":"작은 이득을 챙기려다 뒤에서 다가오는 큰 위험을 놓쳤다. 이 상황을 이르는 사자성어는?","level":"심화","topic":"상황·판단"},{"id":"s33","type":"사자성어","word":"골육상잔","hanjaOrOrigin":"骨肉相殘 (뼈와 살이 서로 해침)","meaning":"가족이나 가까운 사이가 서로 다툼.","example":"“유산 문제로 골육상잔하는 모습을 보니 참 안타까웠다.”","situation":"재산 문제로 형제가 서로 소송을 벌이는 상황에 알맞은 사자성어는?","level":"심화","topic":"인간관계"},{"id":"s34","type":"사자성어","word":"견원지간","hanjaOrOrigin":"犬猿之間 (개와 원숭이 사이)","meaning":"사이가 매우 나쁨.","example":"“그 두 사람은 견원지간이라 같은 자리에만 있어도 긴장된다.”","situation":"만나기만 하면 으르렁대는 두 친구의 관계를 이르는 사자성어는?","level":"필수","topic":"인간관계"},{"id":"s35","type":"사자성어","word":"이이제이","hanjaOrOrigin":"以夷制夷 (오랑캐로 오랑캐를 제압함)","meaning":"적을 이용해 다른 적을 침.","example":"“두 경쟁 업체를 이이제이로 활용한 셈이 되었다.”","situation":"맞서는 상대를 다른 상대와 겨루게 해서 이익을 얻는 방법을 이르는 사자성어는?","level":"심화","topic":"상황·판단"},{"id":"s36","type":"사자성어","word":"사면초가","hanjaOrOrigin":"四面楚歌 (사방에서 초나라 노래가 들림)","meaning":"고립되어 도움을 받을 곳이 없음.","example":"“회의에서 나만 다른 의견을 내자 사면초가의 심정이었다.”","situation":"아무도 내 편이 없이 모두가 반대하는 상황에 놓였다. 이 처지를 이르는 사자성어는?","level":"필수","topic":"상황·판단"},{"id":"s37","type":"사자성어","word":"오리무중","hanjaOrOrigin":"五里霧中 (오 리 안의 짙은 안개)","meaning":"방향을 잡지 못하고 헤맴.","example":"“사건의 실마리가 없어 수사는 오리무중이다.”","situation":"앞으로 어떻게 해야 할지 아무것도 알 수 없어 답답한 상황을 이르는 사자성어는?","level":"필수","topic":"상황·판단"},{"id":"s38","type":"사자성어","word":"전광석화","hanjaOrOrigin":"電光石火 (번개와 부싯돌의 불)","meaning":"동작이 매우 빠름.","example":"“그 선수의 동작은 전광석화처럼 빨라 눈으로 따라가기 어려웠다.”","situation":"눈 깜짝할 사이에 일어난 아주 빠른 동작을 이르는 사자성어는?","level":"필수","topic":"감정·표현"},{"id":"s39","type":"사자성어","word":"죽마고우","hanjaOrOrigin":"竹馬故友 (대나무 말을 타고 놀던 옛 친구)","meaning":"어릴 때부터의 친구.","example":"“그는 죽마고우인 친구와 지금도 매주 만난다.”","situation":"초등학교 때부터 함께 자란 친구를 이르는 사자성어는?","level":"기초","topic":"인간관계"},{"id":"s40","type":"사자성어","word":"관포지교","hanjaOrOrigin":"管鮑之交 (관중과 포숙아의 사귐)","meaning":"이해를 떠난 깊고 참된 우정.","example":"“두 사람의 관포지교는 어려울 때일수록 더 빛났다.”","situation":"서로 손해를 보더라도 친구를 먼저 생각하는 깊은 우정을 이르는 사자성어는?","level":"심화","topic":"인간관계"},{"id":"s41","type":"사자성어","word":"문경지교","hanjaOrOrigin":"刎頸之交 (목이 잘릴지라도 변하지 않는 사귐)","meaning":"생사를 함께하는 우정.","example":"“그들은 문경지교를 맺은 사이로 소문나 있다.”","situation":"죽을 고비를 함께 넘기며 생사를 같이한 두 사람의 우정을 이르는 사자성어는?","level":"심화","topic":"인간관계"},{"id":"s42","type":"사자성어","word":"간담상조","hanjaOrOrigin":"肝膽相照 (간과 쓸개를 내보임)","meaning":"속마음을 터놓고 친하게 사귐.","example":"“우리는 간담상조하는 사이로 비밀도 서로 다 안다.”","situation":"속마음을 숨기지 않고 무엇이든 털어놓는 친한 사이를 이르는 사자성어는?","level":"필수","topic":"인간관계"},{"id":"s43","type":"사자성어","word":"일자천금","hanjaOrOrigin":"一字千金 (한 글자가 천 금)","meaning":"한 글자가 천 금의 값어치가 있을 만큼 뛰어난 글.","example":"“그 시인은 일자천금의 문장으로 이름을 떨쳤다.”","situation":"단 한 줄의 글도 큰 값어치가 있는 훌륭한 글을 이르는 사자성어는?","level":"심화","topic":"감정·표현"},{"id":"s44","type":"사자성어","word":"환골탈태","hanjaOrOrigin":"換骨奪胎 (뼈를 바꾸고 태를 빼앗음)","meaning":"모습이나 태도가 완전히 달라짐.","example":"“방학 동안 운동을 한 그는 환골탈태하여 다른 사람 같았다.”","situation":"몇 달 만에 만난 친구가 정말 몰라볼 정도로 달라져 있었다. 이 변화를 이르는 사자성어는?","level":"필수","topic":"감정·표현"},{"id":"s45","type":"사자성어","word":"명불허전","hanjaOrOrigin":"名不虛傳 (이름이 헛되이 전해지지 않음)","meaning":"소문대로 뛰어남.","example":"“직접 보니 명불허전이라는 말이 맞았다.”","situation":"소문으로만 듣던 가게의 음식이 정말 그 소문대로 맛있었다. 이 상황에 알맞은 사자성어는?","level":"기초","topic":"감정·표현"},{"id":"s46","type":"사자성어","word":"용두사미","hanjaOrOrigin":"龍頭蛇尾 (용의 머리에 뱀의 꼬리)","meaning":"시작은 거창하지만 끝이 흐지부지함.","example":"“대회를 연다는 계획은 결국 용두사미로 끝나고 말았다.”","situation":"거창하게 시작한 행사가 정작 마지막에는 어수선하게 끝났다. 이 경우를 이르는 사자성어는?","level":"기초","topic":"상황·판단"},{"id":"s47","type":"사자성어","word":"금과옥조","hanjaOrOrigin":"金科玉條 (금과 옥으로 만든 법과 조항)","meaning":"소중히 여겨 꼭 지켜야 할 규범.","example":"“먼저 인사하는 것은 우리 가족의 금과옥조이다.”","situation":"가족마다 꼭 지키는 소중한 생활 수칙을 이르는 사자성어는?","level":"필수","topic":"태도·노력"},{"id":"s48","type":"사자성어","word":"개권유익","hanjaOrOrigin":"開卷有益 (책을 펼치면 이로움이 있음)","meaning":"책을 읽으면 언제나 이로움이 있음.","example":"“개권유익이라 하니 어떤 책이든 읽어 두면 좋다.”","situation":"무슨 책이든 읽으면 얻는 것이 있다는 뜻으로 독서를 권할 때 쓰는 사자성어는?","level":"필수","topic":"태도·노력"},{"id":"s49","type":"사자성어","word":"온고지신","hanjaOrOrigin":"溫故知新 (옛것을 익혀 새것을 앎)","meaning":"지난 일을 돌아보아 새로운 것을 깨달음.","example":"“온고지신의 마음으로 지난 시험 오답을 다시 정리했다.”","situation":"지난 시험의 오답을 다시 보며 새로 깨달음을 얻는 태도를 이르는 사자성어는?","level":"기초","topic":"태도·노력"},{"id":"s50","type":"사자성어","word":"불치하문","hanjaOrOrigin":"不恥下問 (아랫사람에게 묻기를 부끄러워하지 않음)","meaning":"자기보다 낮은 사람에게도 부끄러워하지 않고 물어 배움.","example":"“공부 잘하는 선배라도 모르는 것은 후배에게 불치하문하며 배웠다.”","situation":"자기보다 어린 친구에게도 부끄러워하지 않고 모르는 것을 묻는 태도를 이르는 사자성어는?","level":"기초","topic":"태도·노력"},{"id":"s51","type":"사자성어","word":"교학상장","hanjaOrOrigin":"敎學相長 (가르치고 배우며 서로 자람)","meaning":"가르치면서 배우고 배우면서 가르쳐 서로 발전함.","example":"“동생에게 문제를 설명해 주니 교학상장이라고 내가 더 잘 이해하게 되었다.”","situation":"친구에게 설명해 주는 과정에서 오히려 내 실력도 함께 늘었다. 이 상황을 이르는 사자성어는?","level":"필수","topic":"태도·노력"},{"id":"s52","type":"사자성어","word":"화룡점정","hanjaOrOrigin":"畵龍點睛 (용을 그리고 눈동자를 찍음)","meaning":"가장 중요한 마무리.","example":"“거의 다 만든 작품에 제목을 붙인 것이 화룡점정이었다.”","situation":"거의 다 만든 작품에 마지막 한 가지를 더해 완성도를 높이는 것을 이르는 사자성어는?","level":"필수","topic":"태도·노력"},{"id":"s53","type":"사자성어","word":"공중누각","hanjaOrOrigin":"空中樓閣 (공중에 지은 누각)","meaning":"근거 없이 허황된 계획.","example":"“아무 준비도 없이 대기업에 가겠다는 것은 공중누각에 지나지 않는다.”","situation":"현실적인 준비 없이 허황되게만 꿈꾸는 계획을 이르는 사자성어는?","level":"필수","topic":"상황·판단"},{"id":"s54","type":"사자성어","word":"백발백중","hanjaOrOrigin":"百發百中 (백 번 쏘아 백 번 맞힘)","meaning":"솜씨가 매우 뛰어나 하는 일마다 틀리지 않음.","example":"“그 친구의 예상은 늘 백발백중이다.”","situation":"하는 일마다 틀리지 않고 정확하게 해내는 뛰어난 솜씨를 이르는 사자성어는?","level":"기초","topic":"감정·표현"},{"id":"s55","type":"사자성어","word":"구사일생","hanjaOrOrigin":"九死一生 (아홉 번 죽을 고비에서 한 번 살아남)","meaning":"죽을 고비를 여러 번 넘기고 간신히 살아남음.","example":"“사고에서 구사일생으로 목숨을 건졌다.”","situation":"큰 사고를 당한 뒤 가까스로 목숨을 구했을 때 쓰는 사자성어는?","level":"기초","topic":"상황·판단"},{"id":"s56","type":"사자성어","word":"일촉즉발","hanjaOrOrigin":"一觸卽發 (한 번 닿으면 곧 터짐)","meaning":"한 번 닿기만 하면 곧 터질 듯 매우 위급한 순간.","example":"“두 팀의 갈등이 일촉즉발의 상태까지 이르렀다.”","situation":"말 한마디만 잘못해도 싸움이 터질 듯한 긴장된 상황을 이르는 사자성어는?","level":"필수","topic":"상황·판단"},{"id":"s57","type":"사자성어","word":"천균일발","hanjaOrOrigin":"千鈞一髮 (천 근이 한 올의 머리카락에 매달림)","meaning":"아주 작은 일로 결과가 달라질 만큼 몹시 위태로움.","example":"“마지막 순간의 판정 하나로 천균일발의 상황이 이어졌다.”","situation":"작은 실수 하나로 모든 것이 무너질 수 있을 만큼 위태로운 상황을 이르는 사자성어는?","level":"심화","topic":"상황·판단"},{"id":"s58","type":"사자성어","word":"풍전등화","hanjaOrOrigin":"風前燈火 (바람 앞의 등불)","meaning":"매우 위태로운 처지.","example":"“회사 형편이 풍전등화라 내일도 장담할 수 없다.”","situation":"바람이 불면 꺼질 듯 위태로운 형편을 이르는 사자성어는?","level":"필수","topic":"상황·판단"},{"id":"s59","type":"사자성어","word":"격세지감","hanjaOrOrigin":"隔世之感 (세대가 바뀐 듯한 느낌)","meaning":"세태가 크게 바뀌어 마치 다른 세대가 된 듯한 느낌.","example":"“옛날 사진을 보니 격세지감이 든다.”","situation":"어릴 때 다니던 골목이 모두 바뀌어 다른 동네 같다는 느낌을 이르는 사자성어는?","level":"필수","topic":"감정·표현"},{"id":"s60","type":"사자성어","word":"일장춘몽","hanjaOrOrigin":"一場春夢 (한바탕의 봄꿈)","meaning":"덧없이 사라지고 마는 일.","example":"“그의 성공은 일장춘몽처럼 짧고 허무했다.”","situation":"잠깐 좋았다가 순식간에 끝나 버린 일을 이르는 사자성어는?","level":"필수","topic":"감정·표현"},{"id":"g01","type":"관용어","word":"손이 크다","hanjaOrOrigin":"손의 크기로 씀씀이를 빗댄 말","meaning":"씀씀이가 헤프고 크다.","example":"“형은 손이 커서 친구들이 오면 늘 맛있는 것을 사 준다.”","situation":"친구들이 놀러 오면 뭐든 아낌없이 사 주는 형을 두고 하는 말은?","level":"기초","topic":"일상·비유"},{"id":"g02","type":"관용어","word":"손에 땀을 쥐다","hanjaOrOrigin":"긴장하면 손에 땀이 나는 데서 나온 표현","meaning":"몹시 긴장하며 마음을 졸이다.","example":"“마지막 1초까지 손에 땀을 쥐고 경기를 지켜봤다.”","situation":"결승전 마지막 순간까지 마음을 졸이며 지켜보는 상황에 알맞은 관용 표현은?","level":"필수","topic":"감정·표현"},{"id":"g03","type":"관용어","word":"손을 놓다","hanjaOrOrigin":"붙잡고 있던 일에서 손을 떼는 모습에서","meaning":"하던 일을 그만두다.","example":"“시험 기간에는 다른 활동은 잠시 손을 놓기로 했다.”","situation":"공부에 집중하려고 하던 취미 활동을 잠시 중단했을 때 쓰는 표현은?","level":"기초","topic":"태도·노력"},{"id":"g04","type":"관용어","word":"손을 씻다","hanjaOrOrigin":"더러운 것을 씻어 내는 동작에서","meaning":"나쁜 일이나 부정한 일에서 손을 떼다.","example":"“그는 결심하고 그런 일에서 손을 씻었다.”","situation":"잘못된 일을 하다가 다시는 하지 않기로 결심하고 관계를 끊었을 때 쓰는 표현은?","level":"필수","topic":"태도·노력"},{"id":"g05","type":"관용어","word":"손이 맵다","hanjaOrOrigin":"‘맵다’를 ‘야무지고 모질다’는 뜻으로 쓴 표현","meaning":"일하는 솜씨가 빠르고 야무지다.","example":"“새로 온 조장님은 손이 매워서 일이 금방 끝난다.”","situation":"무슨 일이든 빠르고 야무지게 해내는 사람의 솜씨를 이르는 말은?","level":"심화","topic":"태도·노력"},{"id":"g06","type":"관용어","word":"손꼽아 기다리다","hanjaOrOrigin":"손가락을 꼽으며 날을 세는 모습에서","meaning":"몹시 기다리다.","example":"“동생은 생일을 손꼽아 기다리고 있다.”","situation":"여행 날짜를 하루하루 세며 기다리는 모습을 이르는 표현은?","level":"기초","topic":"감정·표현"},{"id":"g07","type":"관용어","word":"손에 잡히지 않다","hanjaOrOrigin":"손으로 잡으려 해도 잡히지 않는 데서","meaning":"마음이 산란해 일이나 공부에 집중되지 않다.","example":"“시험이 끝난 뒤라 그런지 공부가 손에 잡히지 않는다.”","situation":"마음이 어수선해서 책을 펴도 내용이 머리에 들어오지 않는 상태를 이르는 말은?","level":"필수","topic":"감정·표현"},{"id":"g08","type":"관용어","word":"발이 넓다","hanjaOrOrigin":"발이 닿는 곳이 많다는 데서","meaning":"아는 사람이 많고 활동 범위가 넓다.","example":"“지수는 발이 넓어서 어디를 가도 아는 사람이 있다.”","situation":"어디를 가든 아는 사람을 만나는, 인맥이 넓은 친구를 이르는 말은?","level":"기초","topic":"인간관계"},{"id":"g09","type":"관용어","word":"발이 묶이다","hanjaOrOrigin":"발이 묶여 움직이지 못하는 데서","meaning":"사정 때문에 떠나지 못하다.","example":"“갑작스러운 일로 발이 묶여 약속에 늦었다.”","situation":"급한 일이 생겨 예정대로 출발하지 못하고 그 자리에 머무르게 된 상황을 이르는 말은?","level":"필수","topic":"상황·판단"},{"id":"g10","type":"관용어","word":"발을 빼다","hanjaOrOrigin":"들여놓았던 발을 빼는 동작에서","meaning":"관계하던 일이나 모임에서 빠져나오다.","example":"“복잡한 일에 휘말리기 싫어서 그 모임에서 발을 뺐다.”","situation":"여러 사람이 얽힌 일에서 빠져나와 더 이상 관여하지 않기로 했을 때 쓰는 말은?","level":"필수","topic":"인간관계"},{"id":"g11","type":"관용어","word":"발등에 불이 떨어지다","hanjaOrOrigin":"발등에 불이 떨어진 듯한 급한 상황에서","meaning":"매우 급한 일이 닥치다.","example":"“발표 자료를 오늘까지 내야 해서 발등에 불이 떨어졌다.”","situation":"마감이 바로 오늘인데 아직 준비를 못 해 매우 급해진 상황을 이르는 표현은?","level":"기초","topic":"상황·판단"},{"id":"g12","type":"관용어","word":"발목을 잡다","hanjaOrOrigin":"달아나려는 사람의 발목을 붙잡는 데서","meaning":"일이나 사람의 진행을 방해하다.","example":"“계속된 변수들이 발목을 잡아 계획대로 진행되지 않았다.”","situation":"일이 잘 풀려 가는데 예상치 못한 문제가 생겨 진행을 막는 상황을 이르는 말은?","level":"필수","topic":"상황·판단"},{"id":"g13","type":"관용어","word":"발을 구르다","hanjaOrOrigin":"안타까워 발을 구르는 모습에서","meaning":"안타까워 어쩔 줄 몰라 하다.","example":"“동생은 물건을 잃어버리고 발을 구르며 울었다.”","situation":"아끼던 물건을 잃어버려 어쩔 줄 몰라 안타까워하는 모습을 이르는 표현은?","level":"필수","topic":"감정·표현"},{"id":"g14","type":"관용어","word":"발 디딜 틈이 없다","hanjaOrOrigin":"발을 디딜 자리가 없을 만큼 빽빽한 데서","meaning":"사람이 매우 많다.","example":"“축제 첫날이라 광장은 발 디딜 틈이 없었다.”","situation":"행사장에 사람이 너무 많이 몰려 서 있을 자리조차 없는 상황을 이르는 말은?","level":"기초","topic":"일상·비유"},{"id":"g15","type":"관용어","word":"눈코 뜰 새 없다","hanjaOrOrigin":"눈을 뜨고 코를 쉴 겨를도 없다는 데서","meaning":"몹시 바쁘다.","example":"“시험 준비와 동아리 일로 요즘 눈코 뜰 새 없다.”","situation":"해야 할 일이 너무 많아 잠깐 쉴 겨를도 없이 바쁜 상태를 이르는 표현은?","level":"기초","topic":"일상·비유"},{"id":"g16","type":"관용어","word":"눈에 불을 켜다","hanjaOrOrigin":"눈에 불을 밝힌 듯이 보는 데서","meaning":"무엇을 찾거나 얻으려고 몹시 열심히 하다.","example":"“선물할 책을 찾느라 서점을 눈에 불을 켜고 뒤졌다.”","situation":"없어진 열쇠를 찾으려고 온 집 안을 샅샅이 뒤지는 모습을 이르는 말은?","level":"필수","topic":"감정·표현"},{"id":"g17","type":"관용어","word":"눈 밖에 나다","hanjaOrOrigin":"보살펴 주던 눈의 범위에서 벗어난다는 데서","meaning":"미움을 받아 신임을 잃다.","example":"“거짓말을 한 뒤로 선생님 눈 밖에 났다.”","situation":"잘못을 저지른 뒤로 전에는 아껴 주던 사람에게 미움을 받게 된 상황을 이르는 말은?","level":"필수","topic":"인간관계"},{"id":"g18","type":"관용어","word":"눈에 밟히다","hanjaOrOrigin":"눈에 밟혀 떠나지 않는 데서","meaning":"마음에 걸려 잊히지 않다.","example":"“어제 도와주지 못한 친구의 얼굴이 눈에 밟힌다.”","situation":"도와주지 못한 일이 마음에 걸려 계속 생각나는 상태를 이르는 표현은?","level":"필수","topic":"감정·표현"},{"id":"g19","type":"관용어","word":"눈감아 주다","hanjaOrOrigin":"눈을 감고 못 본 척하는 데서","meaning":"잘못을 모른 체하고 봐주다.","example":"“처음 한 실수라 선생님이 눈감아 주셨다.”","situation":"처음 저지른 작은 실수를 모른 척 넘어가 주는 것을 이르는 말은?","level":"필수","topic":"인간관계"},{"id":"g20","type":"관용어","word":"눈이 뒤집히다","hanjaOrOrigin":"눈이 뒤집힐 만큼 흥분한 상태에서","meaning":"이성을 잃고 몹시 흥분하다.","example":"“그 말을 듣자 그는 눈이 뒤집혀 소리를 질렀다.”","situation":"화가 나서 앞뒤를 가리지 못하고 몹시 흥분한 상태를 이르는 표현은?","level":"필수","topic":"감정·표현"},{"id":"g21","type":"관용어","word":"눈앞이 캄캄하다","hanjaOrOrigin":"눈앞이 어두워질 만큼 막막한 데서","meaning":"앞일이 막막해 기가 막히다.","example":"“시험에 떨어졌다는 말을 듣고 눈앞이 캄캄했다.”","situation":"큰 시험에서 떨어졌다는 소식을 듣고 앞이 막막해진 상태를 이르는 말은?","level":"필수","topic":"감정·표현"},{"id":"g22","type":"관용어","word":"입에 침이 마르다","hanjaOrOrigin":"침이 마를 만큼 말을 거듭하는 데서","meaning":"같은 말을 거듭 강조하다.","example":"“엄마는 입에 침이 마르도록 일찍 자라고 하신다.”","situation":"같은 당부를 여러 번 거듭하며 강조하는 모습을 이르는 표현은?","level":"필수","topic":"감정·표현"},{"id":"g23","type":"관용어","word":"입이 무겁다","hanjaOrOrigin":"입이 무거워 쉽게 열리지 않는다는 데서","meaning":"비밀을 잘 지키고 말이 앞서지 않다.","example":"“그 친구는 입이 무거워서 어떤 비밀도 새어 나가지 않는다.”","situation":"무슨 비밀을 말해도 절대 옮기지 않는 믿음직한 사람을 이르는 말은?","level":"기초","topic":"태도·노력"},{"id":"g24","type":"관용어","word":"입을 모으다","hanjaOrOrigin":"여러 사람이 입을 한데 모아 말하는 데서","meaning":"여러 사람이 같은 주장을 하다.","example":"“친구들은 하나같이 그 계획이 좋다고 입을 모았다.”","situation":"모두가 한목소리로 같은 의견을 말하는 상황을 이르는 표현은?","level":"필수","topic":"인간관계"},{"id":"g25","type":"관용어","word":"입이 가볍다","hanjaOrOrigin":"입이 가벼워 말이 쉽게 흘러나오는 데서","meaning":"비밀을 쉽게 옮기다.","example":"“그는 입이 가벼워서 말해 준 비밀이 금방 퍼졌다.”","situation":"비밀을 말해 두었더니 다음 날 모두가 알고 있는 상황을 이르는 말은?","level":"기초","topic":"태도·노력"},{"id":"g26","type":"관용어","word":"입이 떡 벌어지다","hanjaOrOrigin":"입이 크게 벌어질 만큼 놀라운 데서","meaning":"몹시 놀라다.","example":"“그 선수의 묘기를 보고 입이 떡 벌어졌다.”","situation":"상상도 못 한 솜씨를 보고 깜짝 놀라는 모습을 이르는 표현은?","level":"기초","topic":"감정·표현"},{"id":"g27","type":"관용어","word":"귀가 얇다","hanjaOrOrigin":"귀가 얇아 소리가 쉽게 들어간다는 데서","meaning":"남의 말에 쉽게 흔들리다.","example":"“그는 귀가 얇아서 누가 무슨 말을 하면 금방 바뀐다.”","situation":"다른 사람이 하는 말마다 쉽게 믿고 따라 마음이 바뀌는 성격을 이르는 말은?","level":"기초","topic":"태도·노력"},{"id":"g28","type":"관용어","word":"귀에 못이 박히다","hanjaOrOrigin":"같은 말을 거듭 들어 귀에 굳은살이 박인다는 데서","meaning":"같은 말을 여러 번 듣다.","example":"“그 이야기는 귀에 못이 박이도록 들었다.”","situation":"비슷한 잔소리를 몇 번이고 반복해서 들은 상태를 이르는 표현은?","level":"필수","topic":"일상·비유"},{"id":"g29","type":"관용어","word":"귀를 기울이다","hanjaOrOrigin":"귀를 그쪽으로 기울여 듣는 모습에서","meaning":"주의 깊게 듣다.","example":"“친구의 고민 이야기에 귀를 기울여 끝까지 들어 주었다.”","situation":"다른 사람의 이야기를 놓치지 않고 주의 깊게 듣는 모습을 이르는 말은?","level":"기초","topic":"태도·노력"},{"id":"g30","type":"관용어","word":"귀를 의심하다","hanjaOrOrigin":"제 귀로 들은 것을 믿기 어려운 데서","meaning":"들은 것이 믿기지 않다.","example":"“합격했다는 소식에 귀를 의심했다.”","situation":"꿈에도 바라던 좋은 소식을 듣고 믿기지 않아 다시 물어본 상황을 이르는 표현은?","level":"필수","topic":"감정·표현"},{"id":"g31","type":"관용어","word":"코가 꿰이다","hanjaOrOrigin":"소의 코에 꿰는 고삐처럼 붙잡혀 있다는 데서","meaning":"마음에 걸리는 일이 있어 자유롭지 못하다.","example":"“약속을 어긴 일 때문에 코가 꿰여 마음이 편치 않다.”","situation":"잘못한 일이 마음에 걸려 꺼림칙하고 자유롭지 못한 상태를 이르는 말은?","level":"심화","topic":"감정·표현"},{"id":"g32","type":"관용어","word":"코가 높다","hanjaOrOrigin":"코를 높이 세운 모습에서","meaning":"잘난 체하며 건방지다.","example":"“그는 실력은 있지만 코가 높아 함께 일하기 어렵다.”","situation":"자기만 잘난 줄 알고 남을 무시하는 태도를 이르는 말은?","level":"필수","topic":"인간관계"},{"id":"g33","type":"관용어","word":"코앞에 닥치다","hanjaOrOrigin":"코 바로 앞까지 다가온 데서","meaning":"아주 가까이 다가오다.","example":"“방학이 코앞에 닥쳤는데 계획을 세우지 못했다.”","situation":"시험이 바로 다음 주로 다가와 눈앞에 이른 상황을 이르는 표현은?","level":"기초","topic":"상황·판단"},{"id":"g34","type":"관용어","word":"콧노래를 부르다","hanjaOrOrigin":"기분이 좋을 때 콧노래가 나오는 데서","meaning":"기분이 좋아 흥얼거리다.","example":"“좋은 소식을 들은 그는 종일 콧노래를 불렀다.”","situation":"기분이 좋아서 저절로 흥얼거리는 모습을 이르는 말은?","level":"기초","topic":"감정·표현"},{"id":"g35","type":"관용어","word":"간이 콩알만 하다","hanjaOrOrigin":"간이 콩알만큼 줄어든다는 데서","meaning":"몹시 두렵다.","example":"“어두운 골목에서 발소리가 들리자 간이 콩알만 해졌다.”","situation":"무서운 장면을 보고 몹시 겁이 난 상태를 이르는 표현은?","level":"심화","topic":"감정·표현"},{"id":"g36","type":"관용어","word":"애를 태우다","hanjaOrOrigin":"‘애’는 창자를 뜻하는 말로, 속을 태우는 데서","meaning":"걱정으로 마음을 졸이다.","example":"“아이가 늦게 들어와 부모님은 애를 태우셨다.”","situation":"연락이 닿지 않는 가족을 걱정하며 마음을 졸이는 상황을 이르는 말은?","level":"필수","topic":"감정·표현"},{"id":"g37","type":"관용어","word":"애를 먹다","hanjaOrOrigin":"‘애’를 먹는다는 데서","meaning":"힘들고 어렵게 고생하다.","example":"“그 문제를 푸느라 한참 애를 먹었다.”","situation":"어려운 일을 해내느라 진땀을 빼며 고생한 상황을 이르는 표현은?","level":"필수","topic":"상황·판단"},{"id":"g38","type":"관용어","word":"속이 타다","hanjaOrOrigin":"속이 불에 타는 듯 답답한 데서","meaning":"걱정으로 마음이 답답하다.","example":"“결과가 나오지 않아 속이 탄다.”","situation":"결과를 기다리는 동안 걱정으로 마음이 답답한 상태를 이르는 말은?","level":"필수","topic":"감정·표현"},{"id":"g39","type":"관용어","word":"속이 시원하다","hanjaOrOrigin":"막힌 속이 뚫린 듯한 데서","meaning":"답답함이 풀려 후련하다.","example":"“오해가 풀리자 속이 시원했다.”","situation":"오래 쌓였던 오해가 풀려 마음이 후련해진 상태를 이르는 표현은?","level":"기초","topic":"감정·표현"},{"id":"g40","type":"관용어","word":"속을 썩이다","hanjaOrOrigin":"남의 속을 썩게 하는 데서","meaning":"남에게 걱정을 끼치다.","example":"“동생이 매일 늦게 들어와 부모님 속을 썩인다.”","situation":"자식이 자꾸 말썽을 일으켜 부모가 걱정하는 상황을 이르는 말은?","level":"필수","topic":"인간관계"},{"id":"g41","type":"관용어","word":"배가 아프다","hanjaOrOrigin":"시기하는 마음에 배가 아픈 데서","meaning":"남이 잘되는 것을 시기하다.","example":"“친구가 상을 받자 축하하면서도 조금 배가 아팠다.”","situation":"친구가 좋은 결과를 얻었는데 축하하면서도 마음 한구석이 시린 감정을 이르는 표현은?","level":"필수","topic":"감정·표현"},{"id":"g42","type":"관용어","word":"배꼽을 잡다","hanjaOrOrigin":"배꼽이 빠질 만큼 웃는다는 데서","meaning":"몹시 웃다.","example":"“그 친구의 재치에 모두 배꼽을 잡고 웃었다.”","situation":"너무 우스운 이야기에 한참을 웃은 상황을 이르는 말은?","level":"기초","topic":"감정·표현"},{"id":"g43","type":"관용어","word":"어깨가 무겁다","hanjaOrOrigin":"어깨에 짐을 진 듯 무거운 데서","meaning":"맡은 책임이 크다.","example":"“대표로 나가게 되어 어깨가 무겁다.”","situation":"여럿을 이끌어야 하는 자리를 맡아 책임감이 크게 느껴질 때 쓰는 표현은?","level":"필수","topic":"상황·판단"},{"id":"g44","type":"관용어","word":"어깨를 나란히 하다","hanjaOrOrigin":"어깨를 나란히 하고 서는 모습에서","meaning":"서로 대등한 위치에 서다.","example":"“우리 학교는 전국 대회에서 어깨를 나란히 할 만큼 실력이 늘었다.”","situation":"실력이 비슷해져서 서로 견줄 만한 위치에 오른 상황을 이르는 말은?","level":"필수","topic":"인간관계"},{"id":"g45","type":"관용어","word":"어깨가 들썩하다","hanjaOrOrigin":"우쭐해 어깨가 들썩이는 모습에서","meaning":"우쭐대며 기세가 좋다.","example":"“칭찬을 들은 그는 어깨가 들썩해 어쩔 줄 몰랐다.”","situation":"칭찬을 받고 우쭐해져 기세가 오른 모습을 이르는 표현은?","level":"심화","topic":"감정·표현"},{"id":"g46","type":"관용어","word":"가슴을 쓸어내리다","hanjaOrOrigin":"가슴을 쓸어내리며 안도하는 모습에서","meaning":"걱정이 풀려 안도하다.","example":"“무사히 도착했다는 연락에 가슴을 쓸어내렸다.”","situation":"큰 걱정 끝에 무사하다는 소식을 듣고 안도하는 상황을 이르는 말은?","level":"필수","topic":"감정·표현"},{"id":"g47","type":"관용어","word":"가슴에 못을 박다","hanjaOrOrigin":"가슴에 못을 박듯 아프게 하는 데서","meaning":"마음에 큰 상처를 주다.","example":"“친한 친구의 말 한마디가 가슴에 못을 박았다.”","situation":"믿었던 사람의 말에 마음이 크게 다친 상황을 이르는 표현은?","level":"필수","topic":"인간관계"},{"id":"g48","type":"관용어","word":"허리띠를 졸라매다","hanjaOrOrigin":"배고픔을 참으려 허리띠를 조이는 데서","meaning":"씀씀이를 줄이고 아껴 쓰다.","example":"“여행 경비를 모으려고 몇 달째 허리띠를 졸라매고 있다.”","situation":"돈을 모으기 위해 지출을 줄이고 아껴 쓰는 생활을 이르는 말은?","level":"필수","topic":"일상·비유"},{"id":"g49","type":"관용어","word":"손톱만 하다","hanjaOrOrigin":"손톱 크기에 빗댄 말","meaning":"몹시 작다.","example":"“상자 안에는 손톱만 한 구슬이 하나 들어 있었다.”","situation":"반지에 박힌 보석이 눈을 크게 뜨고 봐도 겨우 보일 만큼 작았다. 이렇게 아주 작은 크기를 이르는 표현은?","level":"기초","topic":"일상·비유"},{"id":"g50","type":"관용어","word":"새 발의 피","hanjaOrOrigin":"새의 발에 묻은 피만큼 적다는 데서","meaning":"아주 적은 양.","example":"“그 정도 돈은 새 발의 피에 지나지 않는다.”","situation":"동생이 나눠 준 과자는 고작 손끝만큼도 안 되는 양이었다. 이렇게 아주 적은 양을 이르는 말은?","level":"기초","topic":"일상·비유"},{"id":"g51","type":"관용어","word":"누워서 떡 먹기","hanjaOrOrigin":"누워서도 떡을 먹을 만큼 쉬운 데서","meaning":"일이 아주 쉽다.","example":"“그 친구에게는 이번 시험이 누워서 떡 먹기였다.”","situation":"준비가 잘 되어 있어서 아주 쉽게 해낼 수 있는 일을 이르는 말은?","level":"기초","topic":"일상·비유"},{"id":"g52","type":"관용어","word":"그림의 떡","hanjaOrOrigin":"그림 속의 떡은 먹을 수 없다는 데서","meaning":"보기만 하고 실제로는 차지할 수 없음.","example":"“아무리 좋은 계획이라도 실행하지 않으면 그림의 떡이다.”","situation":"좋아 보이지만 실제로는 가질 수 없는 것을 이르는 표현은?","level":"기초","topic":"일상·비유"},{"id":"g53","type":"관용어","word":"하늘의 별 따기","hanjaOrOrigin":"하늘의 별을 따는 것처럼 어려운 데서","meaning":"몹시 어렵다.","example":"“그 회사에 들어가는 것은 하늘의 별 따기만큼 어렵다.”","situation":"이루기가 거의 불가능할 만큼 어려운 일을 이르는 말은?","level":"기초","topic":"일상·비유"},{"id":"g54","type":"관용어","word":"소귀에 경 읽기","hanjaOrOrigin":"소에게 글을 읽어 줘도 알아듣지 못한다는 데서","meaning":"아무리 타일러도 알아듣지 못함.","example":"“그 친구에게 아무리 설명해도 소귀에 경 읽기다.”","situation":"여러 번 타이르고 설명해도 상대가 전혀 이해하지 못하는 상황을 이르는 표현은?","level":"필수","topic":"일상·비유"},{"id":"g55","type":"관용어","word":"우물 안 개구리","hanjaOrOrigin":"우물 안 개구리는 세상이 우물만 한 줄 안다는 데서","meaning":"견문이 좁아 자기 생각만 옳다고 여기는 사람.","example":"“여행을 다녀온 뒤로는 내가 우물 안 개구리였음을 알았다.”","situation":"넓은 세상을 모른 채 좁은 경험만으로 판단하는 사람을 이르는 말은?","level":"기초","topic":"일상·비유"},{"id":"g56","type":"관용어","word":"고양이 목에 방울 달기","hanjaOrOrigin":"고양이 목에 방울을 다는 일은 어렵다는 데서","meaning":"좋은 생각이지만 실행하려면 위험을 무릅써야 하는 일.","example":"“그 제안은 좋았지만 고양이 목에 방울 달기처럼 아무도 나서지 못했다.”","situation":"좋은 생각이지만 실제로 하려면 누군가 위험을 무릅써야 하는 상황을 이르는 표현은?","level":"필수","topic":"상황·판단"}];</script>
+<script>
+(function(){
+  "use strict";
+
+  var VOCAB = window.__VOCAB__ || [];
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------- 저장소 ---------- */
+  var store = {
+    get: function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+    set: function(k, v){ try{ localStorage.setItem(k, String(v)); }catch(e){} },
+    del: function(k){ try{ localStorage.removeItem(k); }catch(e){} },
+    keys: function(){ try{ return Object.keys(localStorage); }catch(e){ return []; } }
+  };
+  var K = {
+    known: function(id){ return "svn.k." + id; },
+    wrong: function(id){ return "svn.w." + id; },
+    fixed: function(id){ return "svn.f." + id; },
+    today: function(date, id){ return "svn.t." + date + "." + id; }
+  };
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+  function isKnown(id){ return store.get(K.known(id)) === "1"; }
+  function wrongCount(id){ var n = parseInt(store.get(K.wrong(id)) || "0", 10); return isNaN(n) ? 0 : n; }
+  function isFixed(id){ return store.get(K.fixed(id)) === "1"; }
+  function noteItems(){
+    return VOCAB.filter(function(v){ return wrongCount(v.id) > 0 && !isFixed(v.id); });
+  }
+  function dateLabel(){
+    var d = new Date();
+    return d.getMonth() + 1 + "월 " + d.getDate() + "일";
+  }
+
+  function markStudied(id){ store.set(K.today(todayStr(), id), "1"); }
+  function todayStudied(){
+    var prefix = "svn.t." + todayStr() + ".";
+    var n = 0;
+    store.keys().forEach(function(k){ if (k.indexOf(prefix) === 0) n++; });
+    return n;
+  }
+  function recordWrong(id){
+    store.set(K.wrong(id), wrongCount(id) + 1);
+    if (isFixed(id)) store.del(K.fixed(id));
+  }
+
+  /* ---------- 상태 ---------- */
+  var state = {
+    view: "study",
+    type: "사자성어",
+    level: "전체",
+    topic: "전체",
+    conceal: false
+  };
+  var quiz = { screen: "home", qs: [], i: 0, score: 0, wrong: [], answered: false, label: "" };
+
+  var LEVELS = ["전체", "기초", "필수", "심화"];
+  var TOPICS = ["전체", "태도·노력", "인간관계", "상황·판단", "감정·표현", "일상·비유"];
+
+  function esc(s){
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function shuffle(a){
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function shortHanja(v){
+    var s = v.hanjaOrOrigin || "";
+    if (v.type === "관용어") return "관용 표현";
+    var i = s.indexOf(" (");
+    return i > -1 ? s.slice(0, i) : s;
+  }
+  function typeOf(t){ return VOCAB.filter(function(v){ return v.type === t; }); }
+  function countKnown(t){
+    return typeOf(t).filter(function(v){ return isKnown(v.id); }).length;
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var el = $("#toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 1900);
+  }
+
+  /* ---------- 머리말 진도 ---------- */
+  function renderHeader(){
+    var total = VOCAB.length;
+    var known = VOCAB.filter(function(v){ return isKnown(v.id); }).length;
+    var nS = countKnown("사자성어");
+    var nG = countKnown("관용어");
+    $("#knownCount").textContent = known;
+    $("#totalCount").textContent = "/ " + total + " 익힘";
+    $("#todayCount").textContent = todayStudied();
+    $("#progFill").style.width = (total ? Math.round(known / total * 100) : 0) + "%";
+    var bar = $("#progBar");
+    bar.setAttribute("aria-valuenow", String(known));
+    bar.setAttribute("aria-valuemax", String(total));
+    $("#progCap").textContent = "사자성어 " + nS + "/" + typeOf("사자성어").length +
+      " · 관용어 " + nG + "/" + typeOf("관용어").length;
+    var n = noteItems().length;
+    var badge = $("#noteBadge");
+    badge.textContent = n;
+    badge.hidden = n === 0;
+  }
+
+  /* ---------- 필터 ---------- */
+  function renderFilters(){
+    var lv = $("#levelChips");
+    lv.innerHTML = LEVELS.map(function(l){
+      return '<button class="chip' + (state.level === l ? " on" : "") + '" data-level="' + esc(l) + '">' + esc(l) + "</button>";
+    }).join("");
+    var tp = $("#topicChips");
+    tp.innerHTML = TOPICS.map(function(t){
+      return '<button class="chip' + (state.topic === t ? " on" : "") + '" data-topic="' + esc(t) + '">' + esc(t) + "</button>";
+    }).join("");
+  }
+
+  function filtered(){
+    return VOCAB.filter(function(v){
+      if (v.type !== state.type) return false;
+      if (state.level !== "전체" && v.level !== state.level) return false;
+      if (state.topic !== "전체" && v.topic !== state.topic) return false;
+      return true;
+    });
+  }
+
+  /* ---------- 카드 ---------- */
+  function cardHTML(v, idx){
+    var done = isKnown(v.id);
+    var wc = wrongCount(v.id);
+    var hidden = isFixed(v.id);
+    return '<article class="vcard' + (done ? " done" : "") + '" data-id="' + v.id + '">' +
+      '<div class="vhead">' +
+        '<span class="vnum">' + pad2(idx + 1) + "</span>" +
+        '<div class="vword">' +
+          "<h3>" + esc(v.word) + "</h3>" +
+          '<p class="hanja">' + esc(shortHanja(v)) + "</p>" +
+        "</div>" +
+        '<button class="stamp' + (done ? " on" : "") + '" data-stamp="' + v.id + '" aria-pressed="' + (done ? "true" : "false") + '">' +
+          (done ? "익힘 ✓" : "익혔어요") +
+        "</button>" +
+      "</div>" +
+      '<div class="vchips">' +
+        '<span class="tag lv-' + esc(v.level) + '">' + esc(v.level) + "</span>" +
+        "<span class=\"tag\">" + esc(v.topic) + "</span>" +
+        (wc > 0 && !hidden ? '<span class="tag wrongtag">오답 ' + wc + "회</span>" : "") +
+      "</div>" +
+      '<div class="meaning" data-reveal="1">' +
+        '<span class="lbl">뜻</span>' +
+        '<span class="peek">눌러서 뜻 보기</span>' +
+        '<span class="mtxt">' + esc(v.meaning) + "</span>" +
+      "</div>" +
+      '<p class="example">' + esc(v.example) + "</p>" +
+      '<p class="origin"><b>한자·유래</b> ' + esc(v.hanjaOrOrigin) + "</p>" +
+    "</article>";
+  }
+
+  function renderStudy(){
+    var list = filtered();
+    var known = list.filter(function(v){ return isKnown(v.id); }).length;
+    $("#listMeta").innerHTML = "<b>" + list.length + "</b>개 · 익힌 <b>" + known + "</b>개";
+    var box = $("#cardList");
+    box.classList.toggle("conceal", state.conceal);
+    if (!list.length){
+      box.innerHTML = '<div class="empty"><div class="big">?</div><h3>조건에 맞는 어휘가 없어요</h3>' +
+        "<p>난이도나 주제 필터를 ‘전체’로 바꿔 보세요.</p></div>";
+      return;
+    }
+    box.innerHTML = list.map(function(v, i){ return cardHTML(v, i); }).join("");
+  }
+
+  function toggleKnown(id, btn){
+    if (isKnown(id)){
+      store.del(K.known(id));
+      btn.classList.remove("on", "pop");
+      btn.textContent = "익혔어요";
+      btn.setAttribute("aria-pressed", "false");
+      toast("‘익혔어요’를 풀었어요");
+    } else {
+      store.set(K.known(id), "1");
+      markStudied(id);
+      btn.classList.add("on", "pop");
+      btn.textContent = "익힘 ✓";
+      btn.setAttribute("aria-pressed", "true");
+      toast("잘했어요! 익힌 어휘에 담았어요");
+    }
+    var card = btn.closest(".vcard");
+    if (card) card.classList.toggle("done", isKnown(id));
+    renderHeader();
+    var list = filtered();
+    $("#listMeta").innerHTML = "<b>" + list.length + "</b>개 · 익힌 <b>" +
+      list.filter(function(v){ return isKnown(v.id); }).length + "</b>개";
+  }
+
+  /* ---------- 퀴즈 ---------- */
+  function buildOptions(v, kind){
+    var key = kind === "situation" ? "word" : "meaning";
+    var pool = VOCAB.filter(function(o){ return o.type === v.type && o.id !== v.id; });
+    var same = shuffle(pool.filter(function(o){ return o.topic === v.topic; }));
+    var rest = shuffle(pool.filter(function(o){ return o.topic !== v.topic; }));
+    var picked = [];
+    var seen = {};
+    seen[v[key]] = 1;
+    same.concat(rest).forEach(function(o){
+      if (picked.length >= 3) return;
+      if (seen[o[key]]) return;
+      seen[o[key]] = 1;
+      picked.push(o);
+    });
+    return shuffle([v].concat(picked));
+  }
+
+  function buildQuestions(pool, n){
+    var items = shuffle(pool.slice()).slice(0, Math.min(n, pool.length));
+    var start = Math.random() < 0.5 ? 0 : 1;
+    var qs = items.map(function(v, i){
+      var kind = (i + start) % 2 === 0 ? "situation" : "meaning";
+      return { item: v, kind: kind, opts: buildOptions(v, kind) };
+    });
+    return shuffle(qs);
+  }
+
+  function startQuiz(pool, label){
+    if (!pool.length){ toast("출제할 어휘가 없어요"); return; }
+    quiz.qs = buildQuestions(pool, 10);
+    quiz.i = 0;
+    quiz.score = 0;
+    quiz.wrong = [];
+    quiz.answered = false;
+    quiz.label = label || "확인 퀴즈";
+    quiz.screen = "play";
+    renderQuiz();
+  }
+
+  function quizHomeHTML(){
+    var n = noteItems().length;
+    return '<div class="panel">' +
+      "<h2>확인 퀴즈</h2>" +
+      '<p class="desc">10문제가 나와요. 상황에 맞는 말을 고르는 문제와 뜻을 맞히는 문제가 섞여 있습니다.<br>틀린 어휘는 자동으로 <b>오답노트</b>에 담겨요.</p>' +
+      '<div class="modes">' +
+        '<button class="modebtn" data-mode="mix"><span class="modeic">10</span><span>섞어서 풀기<small>사자성어 + 관용어</small></span></button>' +
+        '<button class="modebtn" data-mode="사자성어"><span class="modeic">四</span><span>사자성어만<small>60개 중에서 출제</small></span></button>' +
+        '<button class="modebtn" data-mode="관용어"><span class="modeic">慣</span><span>관용어만<small>56개 중에서 출제</small></span></button>' +
+      "</div>" +
+      (n ? '<div class="quiznote">지금 오답노트에 <b>' + n + "개</b>가 있어요. 아래 버튼으로 그것만 다시 풀 수도 있어요.</div>" +
+           '<div class="actions"><button class="btn alt" data-mode="wrong">오답 ' + n + "개 다시 풀기</button></div>" : "") +
+      '<p class="quiznote" style="background:transparent;padding:0;margin-top:16px">' + dateLabel() + " · 오늘 " + todayStudied() + "개 학습했어요.</p>" +
+    "</div>";
+  }
+
+  function renderQuiz(){
+    var box = $("#view-quiz");
+    if (quiz.screen === "home"){ box.innerHTML = quizHomeHTML(); return; }
+    if (quiz.screen === "done"){ box.innerHTML = resultHTML(); return; }
+
+    var q = quiz.qs[quiz.i];
+    if (!q) { quiz.screen = "home"; renderQuiz(); return; }
+    var total = quiz.qs.length;
+    var isLast = quiz.i === total - 1;
+    var qword = q.kind === "situation"
+      ? esc(q.item.situation)
+      : '<span class="qword">' + esc(q.item.word) + '</span><span class="qsub">이 어휘의 뜻으로 알맞은 것은?</span>';
+    var head = '<div class="panel">' +
+      '<div class="qtop"><span>' + (quiz.i + 1) + " / " + total + "</span>" +
+        '<span class="qkind">' + (q.kind === "situation" ? "상황 고르기" : "뜻 맞추기") + "</span></div>" +
+      '<div class="qbar"><i style="width:' + Math.round(quiz.i / total * 100) + '%"></i></div>' +
+      '<p class="qtext">' + qword + "</p>" +
+      '<div class="opts" id="qOpts">' +
+        q.opts.map(function(o, idx){
+          var txt = q.kind === "situation" ? o.word : o.meaning;
+          var letter = ["A", "B", "C", "D"][idx] || String(idx + 1);
+          return '<button class="opt" data-oid="' + o.id + '">' +
+            '<span class="key">' + letter + "</span>" +
+            '<span class="otxt">' + esc(txt) + "</span></button>";
+        }).join("") +
+      "</div>" +
+      '<div id="explainSlot"></div>' +
+      '<div class="actions" id="nextSlot" hidden>' +
+        '<button class="btn" id="nextBtn">' + (isLast ? "결과 보기" : "다음 문제") + "</button>" +
+      "</div>" +
+    "</div>";
+    box.innerHTML = head;
+  }
+
+  function answer(q, oid, btn){
+    if (quiz.answered) return;
+    quiz.answered = true;
+    var ok = oid === q.item.id;
+    var opts = $$(".opt", $("#qOpts"));
+    opts.forEach(function(b){
+      b.disabled = true;
+      if (b.getAttribute("data-oid") === q.item.id) b.classList.add("correct");
+    });
+    if (!ok){
+      btn.classList.add("wrong");
+      quiz.wrong.push(q.item);
+      recordWrong(q.item.id);
+      markStudied(q.item.id);
+      renderHeader();
+    } else {
+      quiz.score++;
+      markStudied(q.item.id);
+      renderHeader();
+    }
+    var slot = $("#explainSlot");
+    slot.innerHTML = '<div class="explain' + (ok ? "" : " bad") + '">' +
+      '<p class="verdict">' + (ok ? "○ 정답이에요" : "× 아쉬워요, 정답은 ‘" + esc(q.item.word) + "’") + "</p>" +
+      '<p class="eword">' + esc(q.item.word) + "</p>" +
+      '<p class="ehanja">' + esc(q.item.hanjaOrOrigin) + "</p>" +
+      '<p class="eline"><b>뜻</b>' + esc(q.item.meaning) + "</p>" +
+      '<p class="eex">' + esc(q.item.example) + "</p>" +
+      '<p class="enote">' + esc(q.item.level) + " · " + esc(q.item.topic) +
+        (ok ? "" : " · 오답노트에 담았어요") + "</p>" +
+    "</div>";
+    $("#nextSlot").hidden = false;
+    var nb = $("#nextBtn");
+    var ns = $("#nextSlot");
+    if (ns && ns.scrollIntoView) ns.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (nb) nb.focus({ preventScroll: true });
+  }
+
+  function nextQuestion(){
+    if (quiz.i < quiz.qs.length - 1){
+      quiz.i++;
+      quiz.answered = false;
+      renderQuiz();
+      var top = $("#view-quiz");
+      if (top && top.scrollIntoView) top.scrollIntoView({ block: "start", behavior: "smooth" });
+    } else {
+      quiz.screen = "done";
+      renderQuiz();
+      renderHeader();
+    }
+  }
+
+  function resultHTML(){
+    var total = quiz.qs.length;
+    var pct = total ? Math.round(quiz.score / total * 100) : 0;
+    var msg = pct === 100 ? "완벽해요! 오늘의 어휘왕" : pct >= 80 ? "아주 좋아요, 거의 다 맞혔어요" : pct >= 50 ? "절반은 넘었어요. 오답만 다시 보면 돼요" : "괜찮아요, 오답노트부터 다시 익혀 봐요";
+    var wrongHTML = quiz.wrong.length
+      ? '<div class="wrongbox"><h4>틀린 어휘 ' + quiz.wrong.length + "개</h4>" +
+        quiz.wrong.map(function(v){
+          return '<div class="wrow"><span class="w">' + esc(v.word) + "</span>" +
+            '<span class="h">' + esc(shortHanja(v)) + "</span>" +
+            '<span class="t">오답 ' + wrongCount(v.id) + "회</span></div>";
+        }).join("") + "</div>"
+      : '<div class="wrongbox"><h4>틀린 어휘</h4><div class="wrow"><span class="w">없어요 — 모두 맞혔어요</span></div></div>';
+    return '<div class="panel">' +
+      '<div class="score-wrap">' +
+        '<div class="score-ring">' + quiz.score + "/" + total + "</div>" +
+        '<p class="score-cap">' + msg + "</p>" +
+        '<p class="score-sub">' + esc(quiz.label) + " · 정답 " + quiz.score + " · 오답 " + quiz.wrong.length + " · " + dateLabel() + "</p>" +
+      "</div>" +
+      wrongHTML +
+      '<div class="actions">' +
+        (quiz.wrong.length ? '<button class="btn" data-act="retry">틀린 ' + quiz.wrong.length + "개 다시 풀기</button>" : "") +
+        '<button class="btn alt" data-act="home">퀴즈 처음으로</button>' +
+        '<button class="btn alt" data-act="note">오답노트 보기</button>' +
+      "</div>" +
+    "</div>";
+  }
+
+  /* ---------- 오답노트 ---------- */
+  function renderNote(){
+    var items = noteItems().sort(function(a, b){ return wrongCount(b.id) - wrongCount(a.id); });
+    var box = $("#view-note");
+    var head = '<div class="notehead"><h2>오답노트</h2><span class="cnt">' + items.length + "</span></div>" +
+      '<p class="hint">퀴즈에서 틀린 어휘가 자동으로 모여요. ‘복습 완료’를 누르면 목록에서 사라집니다.</p>';
+    if (!items.length){
+      box.innerHTML = head + '<div class="empty"><div class="big">✓</div><h3>오답이 없어요</h3>' +
+        "<p>확인 퀴즈를 풀면 틀린 어휘가 여기에 모여요.<br>모두 익혔다면 정말 잘하고 있어요.</p>" +
+        '<div class="actions"><button class="btn alt" data-act="toquiz">확인 퀴즈 풀러 가기</button></div></div>';
+      return;
+    }
+    box.innerHTML = head + items.map(function(v){
+      var wc = wrongCount(v.id);
+      return '<article class="wcard" data-id="' + v.id + '">' +
+        '<div class="wtop"><h3>' + esc(v.word) + '</h3><span class="h">' + esc(shortHanja(v)) + "</span>" +
+          '<span class="wnum">' + wc + "번 틀림</span></div>" +
+        '<p class="wm">' + esc(v.meaning) + "</p>" +
+        '<p class="we">' + esc(v.example) + "</p>" +
+        '<p class="wo">' + esc(v.hanjaOrOrigin) + " · " + esc(v.level) + " · " + esc(v.topic) + "</p>" +
+        '<div class="wactions">' +
+          '<button class="ok" data-done="' + v.id + '">복습 완료</button>' +
+          '<button data-done-known="' + v.id + '">익혔어요 + 완료</button>' +
+        "</div>" +
+      "</article>";
+    }).join("") +
+    '<div class="actions"><button class="btn" data-act="retrywrong">오답 ' + items.length + "개만 다시 풀기</button></div>";
+  }
+
+  function completeNote(id, alsoKnown){
+    store.set(K.fixed(id), "1");
+    if (alsoKnown && !isKnown(id)) store.set(K.known(id), "1");
+    markStudied(id);
+    renderHeader();
+    renderNote();
+    toast(alsoKnown ? "익힌 어휘로 담았어요" : "복습 완료! 오답노트에서 지웠어요");
+  }
+
+  /* ---------- 화면 전환 ---------- */
+  function showView(name){
+    state.view = name;
+    $$(".tab").forEach(function(t){
+      var on = t.getAttribute("data-view") === name;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    $("#view-study").hidden = name !== "study";
+    $("#view-quiz").hidden = name !== "quiz";
+    $("#view-note").hidden = name !== "note";
+    if (name === "quiz" && quiz.screen === "home") renderQuiz();
+    if (name === "note") renderNote();
+    if (name === "study") renderStudy();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ---------- 이벤트 ---------- */
+  $$(".tab").forEach(function(t){
+    t.addEventListener("click", function(){ showView(t.getAttribute("data-view")); });
+  });
+
+  $$(".seg button").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.type = b.getAttribute("data-type");
+      $$(".seg button").forEach(function(x){ x.classList.toggle("on", x === b); });
+      renderStudy();
+    });
+  });
+
+  $("#levelChips").addEventListener("click", function(e){
+    var b = e.target.closest("[data-level]");
+    if (!b) return;
+    state.level = b.getAttribute("data-level");
+    renderFilters();
+    renderStudy();
+  });
+  $("#topicChips").addEventListener("click", function(e){
+    var b = e.target.closest("[data-topic]");
+    if (!b) return;
+    state.topic = b.getAttribute("data-topic");
+    renderFilters();
+    renderStudy();
+  });
+
+  $("#cardList").addEventListener("click", function(e){
+    var stamp = e.target.closest("[data-stamp]");
+    if (stamp){
+      toggleKnown(stamp.getAttribute("data-stamp"), stamp);
+      return;
+    }
+    if (state.conceal){
+      var m = e.target.closest("[data-reveal]");
+      if (m){
+        var card = m.closest(".vcard");
+        if (card) card.classList.add("revealed");
+      }
+    }
+  });
+
+  $("#concealBtn").addEventListener("click", function(){
+    state.conceal = !state.conceal;
+    this.classList.toggle("on", state.conceal);
+    this.setAttribute("aria-pressed", state.conceal ? "true" : "false");
+    this.textContent = state.conceal ? "뜻 보이기" : "뜻 가리기";
+    $("#cardList").classList.toggle("conceal", state.conceal);
+    if (state.conceal) toast("카드의 뜻을 가렸어요. 눌러서 확인하세요");
+  });
+
+  $("#view-quiz").addEventListener("click", function(e){
+    var mode = e.target.closest("[data-mode]");
+    if (mode){
+      var m = mode.getAttribute("data-mode");
+      if (m === "wrong") startQuiz(noteItems(), "오답 복습");
+      else if (m === "mix") startQuiz(VOCAB.slice(), "섞어서 풀기");
+      else startQuiz(typeOf(m), m === "사자성어" ? "사자성어 퀴즈" : "관용어 퀴즈");
+      return;
+    }
+    var opt = e.target.closest(".opt");
+    if (opt){
+      answer(quiz.qs[quiz.i], opt.getAttribute("data-oid"), opt);
+      return;
+    }
+    if (e.target.closest("#nextBtn")){ nextQuestion(); return; }
+    var act = e.target.closest("[data-act]");
+    if (act){
+      var a = act.getAttribute("data-act");
+      if (a === "retry") startQuiz(quiz.wrong.slice(), "틀린 문제 다시 풀기");
+      else if (a === "home"){ quiz.screen = "home"; renderQuiz(); }
+      else if (a === "note") showView("note");
+    }
+  });
+
+  $("#view-note").addEventListener("click", function(e){
+    var d = e.target.closest("[data-done]");
+    if (d){ completeNote(d.getAttribute("data-done"), false); return; }
+    var dk = e.target.closest("[data-done-known]");
+    if (dk){ completeNote(dk.getAttribute("data-done-known"), true); return; }
+    var act = e.target.closest("[data-act]");
+    if (act){
+      var a = act.getAttribute("data-act");
+      if (a === "retrywrong"){ startQuiz(noteItems(), "오답 복습"); showView("quiz"); }
+      else if (a === "toquiz") showView("quiz");
+    }
+  });
+
+  /* ---------- 시작 ---------- */
+  renderHeader();
+  renderFilters();
+  renderStudy();
+})();
+</script>
+<script>
+/* 오프라인 캐시 등록 (스터디 메이트) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
+</script>
+</body>
+</html>

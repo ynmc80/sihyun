@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F0E6">
+<title>시현이 고전시가 노트</title>
+<script>
+try{
+  var t = localStorage.getItem('sihyun_theme');
+  if(!t){ t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+  document.documentElement.setAttribute('data-theme', t);
+}catch(e){}
+</script>
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --serif:"Hahmlet","Nanum Myeongjo","Apple SD Gothic Neo",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+
+  --bg:#F5F0E6;
+  --card:#FFFCF6;
+  --card-2:#FAF4E8;
+  --glass:rgba(246,241,231,.86);
+  --ink:#2F2A24;
+  --ink-2:#6B6257;
+  --ink-3:#A0968A;
+  --line:#E8DECC;
+  --line-2:#F1E9DB;
+  --line-strong:#D8CBB5;
+  --rose:#B4647A;
+  --rose-deep:#8E4A5E;
+  --rose-soft:#F5E2E5;
+  --sage:#7C9880;
+  --sage-deep:#5F7C66;
+  --sage-soft:#E6EEE3;
+  --gold:#B07A3E;
+  --gold-soft:#F6E9D6;
+  --blue:#5E7FA8;
+  --blue-soft:#E3ECF6;
+  --hero-glow:rgba(244,214,214,.55);
+  --dot:rgba(160,140,110,.16);
+  --shadow:0 1px 1px rgba(83,62,40,.04),0 12px 28px -16px rgba(83,62,40,.28);
+  --danger:#B4553F;
+  --sun:#B8564C;
+  --sat:#52709B;
+}
+[data-theme="dark"]{
+  --bg:#141218;
+  --card:#201D24;
+  --card-2:#1A171E;
+  --glass:rgba(20,18,24,.86);
+  --ink:#EDE6DB;
+  --ink-2:#B4AA9D;
+  --ink-3:#7E7568;
+  --line:#332D3A;
+  --line-2:#2A252F;
+  --line-strong:#473F4F;
+  --rose:#E7A3B2;
+  --rose-deep:#F2C0CB;
+  --rose-soft:#382630;
+  --sage:#9CBBA2;
+  --sage-deep:#B7D2BC;
+  --sage-soft:#26302A;
+  --gold:#DDB183;
+  --gold-soft:#38302A;
+  --blue:#A3C1E4;
+  --blue-soft:#252F3B;
+  --hero-glow:rgba(122,70,86,.28);
+  --dot:rgba(255,255,255,.05);
+  --shadow:0 1px 1px rgba(0,0,0,.25),0 16px 34px -18px rgba(0,0,0,.8);
+  --danger:#E58E77;
+  --sun:#E28C80;
+  --sat:#8FAAD6;
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;
+  font-family:var(--sans);font-size:15px;line-height:1.55;letter-spacing:-.01em;
+  color:var(--ink);
+  background:
+    radial-gradient(90vw 55vh at 50% -14%,var(--hero-glow) 0%,transparent 62%),
+    radial-gradient(70vw 45vh at 105% 105%,var(--sage-soft) 0%,transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+  -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(var(--dot) 1px,transparent 1px);
+  background-size:22px 22px;opacity:.7;
+}
+h1,h2,h3,h4,p,ul,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+button{font-family:inherit;color:inherit}
+button,input{font-family:inherit}
+::selection{background:var(--rose-soft);color:var(--ink)}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px;border-radius:6px}
+svg{display:block}
+.app{position:relative;z-index:1}
+
+/* ---------- header ---------- */
+.app-header{
+  position:sticky;top:0;z-index:30;
+  padding:calc(9px + env(safe-area-inset-top)) 0 9px;
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(16px) saturate(1.15);
+  backdrop-filter:blur(16px) saturate(1.15);
+  border-bottom:1px solid transparent;transition:border-color .2s;
+}
+.app-header.scrolled{border-bottom-color:var(--line-2)}
+.header-inner{max-width:680px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:11px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{
+  width:40px;height:40px;flex:0 0 40px;border-radius:13px;
+  display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--rose-soft),var(--card-2));
+  border:1px solid var(--line);color:var(--rose-deep);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
+}
+[data-theme="dark"] .brand-mark{box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.brand-mark svg{width:21px;height:21px}
+.brand-text{min-width:0}
+.brand-text h1{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;line-height:1.25}
+.brand-text p{font-size:10px;letter-spacing:.14em;color:var(--ink-3);margin-top:2px;white-space:nowrap}
+.icon-btn{
+  margin-left:auto;flex:0 0 44px;width:44px;height:44px;border-radius:14px;
+  border:1px solid var(--line);background:var(--card);display:grid;place-items:center;
+  cursor:pointer;color:var(--ink-2);transition:background .15s,color .15s,transform .12s;
+}
+.icon-btn:active{transform:scale(.95)}
+.icon-btn svg{width:19px;height:19px}
+[data-theme="dark"] .ico-sun{display:none}
+[data-theme="light"] .ico-moon{display:none}
+
+/* ---------- layout ---------- */
+.wrap{max-width:680px;margin:0 auto;padding:16px 16px calc(104px + env(safe-area-inset-bottom))}
+.view{animation:fadein .24s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{
+  position:relative;background:var(--card);border:1px solid var(--line);
+  border-radius:20px;box-shadow:var(--shadow);padding:16px;
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.card-title{display:flex;align-items:baseline;gap:8px;min-width:0}
+.idx{font-family:var(--mono);font-size:10.5px;font-weight:500;color:var(--ink-3);letter-spacing:.08em}
+.card-title h3{font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:-.01em}
+.count-chip{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--rose-deep);background:var(--rose-soft);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.count-chip.sage{color:var(--sage-deep);background:var(--sage-soft)}
+
+/* ---------- hero / progress ---------- */
+.hero{
+  overflow:hidden;padding:18px 18px 15px;
+  background:
+    radial-gradient(120% 90% at 100% 0%,var(--hero-glow) 0%,transparent 58%),
+    linear-gradient(160deg,var(--card) 0%,var(--card-2) 100%);
+}
+.hero::before{
+  content:"";position:absolute;top:18px;left:0;width:4px;height:38px;border-radius:0 4px 4px 0;
+  background:linear-gradient(180deg,var(--rose),var(--rose-deep));opacity:.75;
+}
+.hero-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.eyebrow{font-size:10.5px;letter-spacing:.16em;color:var(--ink-3);font-weight:600}
+.pct{display:flex;align-items:baseline;gap:2px;margin-top:2px}
+.pct strong{font-family:var(--serif);font-size:clamp(34px,11vw,42px);font-weight:700;letter-spacing:-.04em;line-height:1.05}
+.pct span{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--ink-2)}
+.hero-sub{font-size:12px;color:var(--ink-2);margin-top:4px}
+.seal{
+  flex:0 0 58px;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;
+  background:var(--card);border:1px solid var(--line);color:var(--rose-deep);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+}
+.seal svg{width:28px;height:28px}
+.pbar{height:6px;border-radius:3px;background:var(--line-2);overflow:hidden;margin-top:14px}
+.pbar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--rose),var(--rose-deep));transition:width .45s ease}
+.pbar.thin{height:4px;margin-top:0;margin-bottom:12px}
+.breakdown{margin-top:13px;display:flex;flex-direction:column;gap:7px}
+.break-row{display:grid;grid-template-columns:74px 1fr 40px;align-items:center;gap:8px}
+.break-name{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.break-name i{width:6px;height:6px;border-radius:50%;background:var(--gc,var(--rose));flex:0 0 6px}
+.break-bar{height:4px;border-radius:2px;background:var(--line-2);overflow:hidden}
+.break-bar i{display:block;height:100%;border-radius:2px;background:var(--gc,var(--rose));opacity:.85;transition:width .4s}
+.break-num{font-family:var(--mono);font-size:10px;color:var(--ink-3);text-align:right}
+
+/* ---------- section head / chips ---------- */
+.sec-head{margin:22px 2px 10px}
+.sec-head h2{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:-.02em}
+.sec-head p{font-size:11.5px;color:var(--ink-3);margin-top:3px;line-height:1.5}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{
+  height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card-2);color:var(--ink-2);font-size:12.5px;font-weight:600;
+  cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .12s;
+  white-space:nowrap;
+}
+.chip:active{transform:scale(.97)}
+.chip.on{background:var(--rose-soft);border-color:var(--rose);color:var(--rose-deep);box-shadow:inset 0 0 0 1px var(--rose)}
+
+/* ---------- work list ---------- */
+.work-list{display:flex;flex-direction:column;gap:10px}
+.work{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow);overflow:hidden;transition:border-color .2s;
+}
+.work.done{border-color:var(--line-strong)}
+.work-head{
+  width:100%;display:flex;align-items:center;gap:11px;
+  min-height:64px;padding:11px 14px;border:0;background:none;
+  text-align:left;cursor:pointer;
+}
+.wk-num{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);flex:0 0 18px;letter-spacing:.02em}
+.wk-main{flex:1;min-width:0}
+.wk-title{display:block;font-family:var(--serif);font-size:16.5px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.work.done .wk-title{color:var(--sage-deep)}
+.wk-sub{display:block;font-size:10.5px;color:var(--ink-3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk-check{
+  flex:0 0 22px;width:22px;height:22px;border-radius:50%;
+  border:1.5px solid var(--line-strong);display:grid;place-items:center;color:transparent;
+  transition:background .18s,border-color .18s,color .18s;
+}
+.wk-check svg{width:11px;height:11px;stroke:currentColor;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.work.done .wk-check{background:var(--sage);border-color:var(--sage);color:#fff}
+[data-theme="dark"] .work.done .wk-check{color:#15201A}
+.wk-chev{flex:0 0 20px;color:var(--ink-3);transition:transform .2s}
+.wk-chev svg{width:18px;height:18px}
+.work.open .wk-chev{transform:rotate(180deg)}
+.wk-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.tag{font-size:10px;font-weight:600;color:var(--ink-2);background:var(--card-2);border:1px solid var(--line-2);border-radius:999px;padding:4px 9px}
+.tag.g{color:var(--rose-deep);background:var(--rose-soft);border-color:transparent}
+.work-body{padding:0 14px 14px;border-top:1px dashed var(--line-2);padding-top:12px}
+.block{margin-top:2px}
+.block + .block{margin-top:14px}
+.blk-h{
+  display:flex;align-items:center;gap:7px;
+  font-size:10.5px;letter-spacing:.08em;color:var(--rose-deep);font-weight:700;margin-bottom:7px;
+}
+.blk-h::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--rose)}
+.verse{border-left:2px solid var(--rose-soft);padding-left:10px}
+.vrow{padding:3px 0}
+.vrow + .vrow{margin-top:2px}
+.v-orig{font-family:var(--serif);font-size:14.5px;line-height:1.62;color:var(--ink);letter-spacing:-.01em;word-break:keep-all}
+.v-mod{font-size:11.5px;line-height:1.55;color:var(--ink-2);margin-top:1px;word-break:keep-all}
+.v-mod.muted{color:var(--ink-3);font-style:italic}
+.wk-h4{
+  display:flex;align-items:center;gap:7px;margin-top:16px;
+  font-family:var(--serif);font-size:13.5px;font-weight:700;color:var(--ink);
+}
+.wk-h4::before{content:"";width:12px;height:2px;border-radius:2px;background:var(--sage)}
+.theme-line{font-size:12.5px;line-height:1.55;color:var(--ink);background:var(--card-2);border-radius:10px;padding:9px 11px;margin-top:7px}
+.pts li{position:relative;padding-left:14px;font-size:12px;line-height:1.62;color:var(--ink-2);margin-top:6px;word-break:keep-all}
+.pts li::before{content:"";position:absolute;left:2px;top:7px;width:5px;height:5px;border-radius:50%;background:var(--rose);opacity:.75}
+.dev{margin-top:7px;display:flex;flex-direction:column;gap:6px}
+.dev-row{display:grid;grid-template-columns:86px 1fr;gap:8px;align-items:start}
+.dev-k{font-size:10.5px;font-weight:700;color:var(--sage-deep);background:var(--sage-soft);border-radius:6px;padding:3px 6px;text-align:center;line-height:1.4}
+.dev-v{font-size:11.5px;line-height:1.55;color:var(--ink-2);padding-top:2px}
+.tip{margin-top:14px;font-size:11.5px;line-height:1.6;color:var(--ink-2);background:var(--rose-soft);border-radius:11px;padding:10px 12px}
+.tip b{color:var(--rose-deep);font-weight:700}
+.wk-actions{margin-top:15px;display:flex;gap:8px}
+.learn-toggle{
+  flex:1;min-height:48px;border-radius:13px;border:1px solid var(--line-strong);
+  background:var(--card-2);font-weight:700;font-size:13.5px;color:var(--ink-2);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;
+  transition:background .15s,border-color .15s,color .15s,transform .12s;
+}
+.learn-toggle:active{transform:scale(.99)}
+.learn-toggle svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.learn-toggle.on{background:var(--sage);border-color:var(--sage);color:#fff}
+[data-theme="dark"] .learn-toggle.on{color:#15201A}
+.list-empty{padding:26px 14px;text-align:center;font-size:12.5px;color:var(--ink-3);line-height:1.6}
+
+/* ---------- quiz ---------- */
+.lead{font-size:12.5px;color:var(--ink-2);line-height:1.6}
+.field-label{font-size:10.5px;letter-spacing:.1em;color:var(--ink-3);font-weight:600;margin:16px 0 7px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--card-2);border:1px solid var(--line-2);border-radius:15px;padding:4px}
+.seg.seg-2{grid-template-columns:repeat(2,1fr)}
+.seg button{
+  min-height:44px;height:44px;border:0;background:none;border-radius:11px;
+  font-size:12.5px;font-weight:700;color:var(--ink-2);cursor:pointer;
+  transition:background .18s,color .15s,box-shadow .18s;white-space:nowrap;
+}
+.seg button.on{background:var(--card);color:var(--rose-deep);box-shadow:0 1px 3px rgba(60,40,25,.09)}
+[data-theme="dark"] .seg button.on{box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.setup-note{font-size:11.5px;color:var(--ink-3);margin-top:13px;line-height:1.55}
+.inline-msg{margin-top:12px;font-size:12px;line-height:1.5;color:var(--rose-deep);background:var(--rose-soft);border-radius:10px;padding:10px 12px}
+.btn{border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;border-radius:15px;transition:transform .12s,background .15s}
+.btn:active{transform:scale(.99)}
+.btn-primary{min-height:52px;background:linear-gradient(180deg,#BE6C82,#A9586F);color:#fff;font-size:15px;box-shadow:0 9px 18px -10px rgba(150,70,90,.9)}
+[data-theme="dark"] .btn-primary{background:linear-gradient(180deg,#D98EA0,#C1768A);color:#2A1520}
+.btn-primary.wide{width:100%;margin-top:16px}
+.btn-soft{min-height:44px;padding:0 16px;border-radius:12px;background:var(--card-2);border:1px solid var(--line);color:var(--ink-2);font-size:13px}
+.link-btn{border:0;background:none;padding:0 2px;min-height:44px;display:inline-flex;align-items:center;font-size:12px;font-weight:600;color:var(--ink-3);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong)}
+.link-btn:active{color:var(--rose-deep)}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.quiz-count{font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.quiz-score{font-size:11.5px;font-weight:700;color:var(--sage-deep);white-space:nowrap}
+.q-card{padding:17px 16px 16px}
+.q-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:9px}
+.q-work{font-size:10.5px;font-weight:700;color:var(--rose-deep);background:var(--rose-soft);padding:4px 9px;border-radius:999px}
+.q-type{font-size:10px;color:var(--ink-3);border:1px solid var(--line);padding:3px 8px;border-radius:999px}
+.q-text{font-family:var(--serif);font-size:16.5px;line-height:1.55;font-weight:700;letter-spacing:-.01em}
+.opts{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.opt{
+  width:100%;min-height:52px;display:flex;align-items:flex-start;gap:9px;
+  padding:12px 14px;border-radius:14px;border:1px solid var(--line);
+  background:var(--card-2);font-size:13.5px;line-height:1.45;color:var(--ink);
+  text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .12s;
+}
+.opt:active{transform:scale(.995)}
+.opt .num{font-family:var(--mono);font-size:11px;color:var(--ink-3);flex:0 0 13px;padding-top:2px}
+.opt.correct{border-color:var(--sage);background:var(--sage-soft);color:var(--sage-deep);font-weight:700}
+.opt.wrong{border-color:var(--danger);background:rgba(180,85,63,.1);color:var(--danger);font-weight:700}
+[data-theme="dark"] .opt.wrong{background:rgba(229,142,119,.13)}
+.opt.dim{opacity:.5}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;border-radius:14px;padding:12px 13px;font-size:12px;line-height:1.62}
+.fb.ok{background:var(--sage-soft)}
+.fb.no{background:var(--rose-soft)}
+.fb b{display:block;font-size:12.5px;margin-bottom:4px}
+.fb.ok b{color:var(--sage-deep)}
+.fb.no b{color:var(--rose-deep)}
+.fb p{color:var(--ink-2)}
+.result-card{text-align:center;padding:24px 18px 20px}
+.result-eyebrow{font-size:10.5px;letter-spacing:.16em;color:var(--ink-3);font-weight:600}
+.result-num{font-family:var(--serif);font-size:clamp(46px,15vw,58px);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-top:6px}
+.result-num span{font-size:.42em;color:var(--ink-2);margin-left:2px}
+.result-msg{font-size:12.5px;color:var(--ink-2);margin-top:8px;line-height:1.6}
+.result-stats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.stat-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--ink-2);background:var(--card-2);border:1px solid var(--line-2);border-radius:999px;padding:6px 11px;white-space:nowrap}
+.stat-chip i{width:6px;height:6px;border-radius:50%;background:var(--sage);flex:0 0 6px}
+.stat-chip.rose i{background:var(--rose)}
+.result-actions{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+
+/* ---------- wrong note ---------- */
+.wrong-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.wrong-head .cnt{flex:0 0 56px;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--rose-soft);color:var(--rose-deep);font-family:var(--serif);font-size:22px;font-weight:700}
+.wrong-head .txt{flex:1;min-width:0}
+.wrong-head h2{font-family:var(--serif);font-size:16px;font-weight:700}
+.wrong-head p{font-size:11.5px;color:var(--ink-3);margin-top:2px;line-height:1.5}
+.reset-wrap{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.reset-btn{border:0;background:none;color:var(--ink-3);font-size:11.5px;font-weight:600;min-height:44px;padding:0 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong);white-space:nowrap}
+.reset-btn:active{color:var(--danger)}
+.confirm-row{display:flex;gap:6px}
+.confirm-row button{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card-2);font-size:11.5px;font-weight:700;cursor:pointer}
+.confirm-row .yes{background:var(--danger);border-color:var(--danger);color:#fff}
+.wrong-list{display:flex;flex-direction:column;gap:10px}
+.wrong-item{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--rose);border-radius:14px;box-shadow:var(--shadow);padding:14px}
+.wrong-item .w-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+.wrong-item .w-q{font-size:13px;line-height:1.55;font-weight:700;color:var(--ink)}
+.wrong-item .w-ans{margin-top:9px;font-size:11.5px;line-height:1.55;color:var(--ink-2);display:flex;flex-direction:column;gap:3px}
+.wrong-item .w-ans .no{color:var(--danger)}
+.wrong-item .w-ans .ok{color:var(--sage-deep)}
+.wrong-item .w-ex{margin-top:9px;font-size:11.5px;line-height:1.6;color:var(--ink-2);background:var(--card-2);border-radius:10px;padding:9px 11px}
+.w-actions{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}
+.mini-btn{min-height:44px;padding:0 13px;border-radius:11px;border:1px solid var(--line);background:var(--card-2);font-size:11.5px;font-weight:700;color:var(--ink-2);cursor:pointer}
+.mini-btn.rose{background:var(--rose-soft);border-color:transparent;color:var(--rose-deep)}
+.mini-btn.sage{background:var(--sage-soft);border-color:transparent;color:var(--sage-deep)}
+.mini-btn:active{transform:scale(.98)}
+.w-note{margin-top:10px;border-radius:10px;background:var(--card-2);padding:10px 11px;font-size:11.5px;line-height:1.6;color:var(--ink-2)}
+.w-note b{color:var(--ink);font-weight:700}
+.retry{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.retry .opt{min-height:46px;padding:10px 12px;font-size:12.5px}
+.retry-fb{margin-top:8px;font-size:11.5px;font-weight:600;line-height:1.5}
+.retry-fb.ok{color:var(--sage-deep)}
+.retry-fb.no{color:var(--danger)}
+.empty-card{padding:34px 18px;text-align:center}
+.empty-icon{width:60px;height:60px;margin:0 auto 12px;border-radius:20px;display:grid;place-items:center;background:var(--sage-soft);color:var(--sage-deep)}
+.empty-icon svg{width:28px;height:28px}
+.empty-card h2{font-family:var(--serif);font-size:16px;font-weight:700}
+.empty-card p{font-size:12px;color:var(--ink-3);line-height:1.6;margin-top:5px}
+
+/* ---------- tabbar ---------- */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(18px) saturate(1.15);
+  backdrop-filter:blur(18px) saturate(1.15);
+  border-top:1px solid var(--line-2);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.tabbar-inner{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:7px 12px 8px}
+.tab{
+  position:relative;height:54px;border:0;background:none;border-radius:15px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  color:var(--ink-3);font-size:10.5px;font-weight:700;cursor:pointer;
+  transition:background .18s,color .15s;
+}
+.tab svg{width:20px;height:20px}
+.tab.on{background:var(--rose-soft);color:var(--rose-deep)}
+.tab-badge{position:absolute;top:6px;right:calc(50% - 26px);min-width:17px;height:17px;border-radius:9px;background:var(--rose);color:#fff;font-family:var(--mono);font-size:9.5px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+[data-theme="dark"] .tab-badge{color:#2A1520}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  z-index:50;max-width:calc(100vw - 36px);
+  background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;
+  font-size:12.5px;font-weight:600;line-height:1.4;
+  box-shadow:0 14px 34px -12px rgba(0,0,0,.5);
+  animation:pop .22s cubic-bezier(.2,1.2,.5,1);
+}
+@keyframes pop{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* ---------- responsive ---------- */
+@media (max-width:359px){
+  .brand-text h1{font-size:15.5px}
+  .hero{padding:16px 14px 13px}
+  .break-row{grid-template-columns:66px 1fr 34px}
+  .dev-row{grid-template-columns:76px 1fr}
+}
+@media (min-width:900px){
+  .header-inner{max-width:760px;padding:0 26px}
+  .wrap{max-width:760px;padding:24px 26px calc(108px + env(safe-area-inset-bottom))}
+  .tabbar-inner{max-width:760px;grid-template-columns:repeat(3,170px);justify-content:center}
+  .card{padding:19px}
+  .hero{padding:20px 22px 17px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+
+/* ---------- 홈으로 (스터디 메이트 허브 연결용) ---------- */
+.homebar{max-width:680px;margin:0 auto;padding:calc(9px + env(safe-area-inset-top)) 16px 0}
+@media (min-width:820px){.homebar{max-width:760px;padding-left:26px;padding-right:26px}}
+.homeback{display:inline-flex;align-items:center;gap:4px;padding:5px 11px 5px 8px;border-radius:99px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink-2);font-size:11.5px;font-weight:700;
+  letter-spacing:-.01em;text-decoration:none;box-shadow:var(--shadow);-webkit-tap-highlight-color:transparent}
+.homeback svg{width:12px;height:12px;flex:0 0 auto}
+.homeback:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="homebar"><a class="homeback" href="index.html" aria-label="스터디 메이트 홈으로"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span>홈으로</span></a></div>
+  <header class="app-header" id="appHeader">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/>
+            <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19"/>
+            <path d="M8.5 7h6.5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>시현이 고전시가 노트</h1>
+          <p>예비 고1 · 3단계 학습</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+        </svg>
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ① 작품 익히기 -->
+    <section class="view" id="viewLearn" aria-label="작품 익히기">
+      <section class="card hero" aria-label="학습 진도">
+        <div class="hero-top">
+          <div>
+            <p class="eyebrow">오늘의 학습 진도</p>
+            <div class="pct"><strong id="pctNum">0</strong><span>%</span></div>
+            <p class="hero-sub" id="progCount">18작품 가운데 0작품을 익혔어요</p>
+          </div>
+          <div class="seal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s-7-4.3-7-9.3A4.7 4.7 0 0 1 12 8a4.7 4.7 0 0 1 7 3.7c0 5-7 9.3-7 9.3Z"/>
+              <path d="M12 8V3"/>
+              <path d="M12 5.5c1.6 0 2.6-1 2.6-2.3C13.2 3.2 12 4 12 5.5Z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="pbar" role="progressbar" aria-label="전체 학습 진도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progBarWrap"><i id="progBar"></i></div>
+        <div class="breakdown" id="genreBreak"></div>
+      </section>
+
+      <div class="sec-head">
+        <h2>① 작품 익히기</h2>
+        <p>원문과 현대어 풀이를 먼저 읽고, 다 익혔으면 ‘익혔어요’를 눌러 두세요.</p>
+      </div>
+      <div class="chip-row" id="genreChips" role="group" aria-label="장르 선택"></div>
+      <div class="work-list" id="workList"></div>
+    </section>
+
+    <!-- ② 확인 퀴즈 -->
+    <section class="view" id="viewQuiz" aria-label="확인 퀴즈" hidden>
+      <div id="quizSetup">
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="idx">02</span><h3>확인 퀴즈</h3></div>
+            <span class="count-chip" id="qPool">0문항</span>
+          </div>
+          <p class="lead">익힌 작품부터 골라서 풀어 보세요. 틀린 문제는 자동으로 오답노트에 쌓입니다.</p>
+
+          <p class="field-label">출제 범위</p>
+          <div class="seg seg-2" id="scopeSeg" role="group" aria-label="출제 범위">
+            <button type="button" class="on" data-scope="all" aria-pressed="true">전체 작품</button>
+            <button type="button" data-scope="learned" aria-pressed="false">익힌 작품만</button>
+          </div>
+
+          <p class="field-label">장르</p>
+          <div class="chip-row" id="quizGenres" role="group" aria-label="퀴즈 장르"></div>
+
+          <p class="field-label">문항 수</p>
+          <div class="seg" id="countSeg" role="group" aria-label="문항 수">
+            <button type="button" class="on" data-count="10">10문항</button>
+            <button type="button" data-count="20">20문항</button>
+            <button type="button" data-count="all">전체</button>
+          </div>
+
+          <p class="setup-note" id="quizPoolNote">선택한 범위의 문항을 무작위로 출제합니다.</p>
+          <p class="inline-msg" id="quizMsg" hidden></p>
+          <button class="btn btn-primary wide" id="startQuiz" type="button">퀴즈 시작하기</button>
+        </section>
+        <p class="setup-note" style="padding:0 4px">선지를 누르면 바로 정답과 짧은 해설이 나옵니다. 틀린 문제는 ③ 오답노트에서 다시 풀 수 있어요.</p>
+      </div>
+
+      <div id="quizRun" hidden>
+        <div class="quiz-top">
+          <button class="link-btn" id="quitQuiz" type="button">그만두기</button>
+          <span class="quiz-count" id="qCounter">1 / 10</span>
+          <span class="quiz-score" id="qScore">0점</span>
+        </div>
+        <div class="pbar thin"><i id="qBar"></i></div>
+        <section class="card q-card">
+          <div class="q-meta">
+            <span class="q-work" id="qWork"></span>
+            <span class="q-type" id="qType"></span>
+          </div>
+          <h3 class="q-text" id="qText"></h3>
+          <div class="opts" id="qOpts"></div>
+          <div class="fb" id="qFb" hidden></div>
+          <button class="btn btn-primary wide" id="nextQ" type="button" hidden>다음 문제</button>
+        </section>
+      </div>
+
+      <div id="quizResult" hidden></div>
+    </section>
+
+    <!-- ③ 오답노트 -->
+    <section class="view" id="viewWrong" aria-label="오답노트" hidden>
+      <div class="wrong-head">
+        <div class="cnt" id="wrongCnt">0</div>
+        <div class="txt">
+          <h2>③ 오답노트</h2>
+          <p id="wrongDesc">틀린 문제와 작품 해설을 모아 두었어요.</p>
+        </div>
+        <div class="reset-wrap" id="resetWrap"></div>
+      </div>
+      <div class="wrong-list" id="wrongList"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="화면 전환">
+    <div class="tabbar-inner">
+      <button class="tab on" type="button" data-view="learn" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19"/></svg>
+        <span>작품 익히기</span>
+      </button>
+      <button class="tab" type="button" data-view="quiz" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9a3 3 0 1 1 4.5 2.6c-.9.5-1.5 1.2-1.5 2.4"/><circle cx="12" cy="17.5" r=".6" fill="currentColor"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
+        <span>확인 퀴즈</span>
+      </button>
+      <button class="tab" type="button" data-view="wrong" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+        <span>오답노트</span>
+        <span class="tab-badge" id="wrongBadge" hidden>0</span>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+<script>
+/* ==== DATA ==== */
+/* 고전시가 학습 데이터 — 작품 해설 */
+const WORKS = [
+  /* ================= 고대가요 · 향가 ================= */
+  {
+    id: 'gongmu', g: '고대가요·향가', t: '공무도하가', sub: '公無渡河歌',
+    who: '백수광부의 아내', era: '상고 시대', form: '고대 가요 · 4구체 한역가',
+    theme: '임과 사별한 슬픔과 체념', tags: ['최고(最古)의 서정 가요', '물의 상징'],
+    blocks: [
+      { h: '원문 · 현대어 풀이', lines: [
+        ['公無渡河', '임이여, 물을 건너지 마오'],
+        ['公竟渡河', '임은 그예 물을 건너셨네'],
+        ['墮河而死', '물에 빠져 죽으셨네'],
+        ['當奈公何', '임이여, 어찌하면 좋겠소']
+      ]}
+    ],
+    points: [
+      '현전하는 가장 오래된 서정 가요로, 집단 가요에서 개인적 서정시로 넘어가는 과도기 작품이다.',
+      '만류 → 저지 실패 → 죽음 → 체념의 네 단계로 정서가 전개된다. 화려한 수식 없이 절박한 심정을 직접 토로한다.',
+      '물은 임과 화자를 가로막는 경계이자 넘어서는 안 되는 위험, 곧 죽음의 공간으로 기능한다.',
+      '임의 죽음 뒤에도 남은 화자의 사랑과 체념이 짧은 4구 안에 압축되어 있다.'
+    ],
+    devices: [
+      ['물', '사랑과 죽음을 가르는 경계, 넘어서는 안 되는 위험'],
+      ['공무도하 / 공경도하', '같은 구조의 반복으로 만류와 죽음의 대비를 드러냄'],
+      ['當奈公何', '영탄적 어조로 체념과 슬픔을 압축']
+    ],
+    tip: '‘물’의 의미를 묻는 문제가 자주 나온다. 사랑의 충만(1구) → 임의 부재(2구) → 죽음(3구) → 체념(4구)의 흐름으로 외워 두자.'
+  },
+  {
+    id: 'jeongeup', g: '고대가요·향가', t: '정읍사', sub: '井邑詞',
+    who: '작자 미상 (어느 행상인의 아내)', era: '삼국 시대 · 백제', form: '고대 가요 · 여음이 붙은 3장 6구',
+    theme: '행상 나간 남편의 안전을 기원함', tags: ['현존 유일의 백제 문학', '달에게 비는 기원'],
+    blocks: [
+      { h: '원문 · 현대어 풀이', lines: [
+        ['달하 노피곰 도다샤', '달님이시여, 높이높이 돋으시어'],
+        ['어긔야 머리곰 비취오시라', '멀리멀리 비추어 주십시오'],
+        ['어긔야 어강됴리 / 아으 다롱디리', '(여음)'],
+        ['져재 녀러신고요', '저자에 가 계신가요'],
+        ['어긔야 즌대를 드대욜셰라', '진 곳을 디딜까 두렵습니다'],
+        ['어긔야 어강됴리', '(여음)'],
+        ['어느이다 노코시라', '어느 것이나 다 놓으시고'],
+        ['어긔야 내 가논대 점그를셰라', '제가 가는 길(임의 마음)이 저물까 두렵습니다'],
+        ['어긔야 어강됴리 / 아으 다롱디리', '(여음)']
+      ]}
+    ],
+    points: [
+      '백제 가요로 전해지는 작품으로, 삼국속악 가운데 하나로 고려·조선에까지 전승되었다.',
+      '행상을 나간 남편이 돌아오지 않자 달에게 남편의 무사안녕을 비는 기원적 성격을 지닌다.',
+      '‘즌대’(수렁)는 표면적으로는 진 곳이지만, 속뜻으로는 주색(酒色)을 비유한 우회적 표현이다.',
+      '여음을 제외하면 3장 6구의 형식으로, 시조의 기원과 관련지어 설명되기도 한다.'
+    ],
+    devices: [
+      ['달', '멀리서도 모든 것을 내려다보는 존재, 기원의 대상'],
+      ['즌대', '수렁물이 고인 곳 → 주색의 비유 (우회적 표현)'],
+      ['어긔야 · 아으 다롱디리', '뜻보다 가락을 살리는 여음']
+    ],
+    tip: '‘진 곳’의 속뜻(주색)과 달에게 비는 기원의 정서를 함께 기억하자. ‘내 가논대’는 남편의 마음이 저물까 걱정하는 표현으로 풀이된다.'
+  },
+  {
+    id: 'jemang', g: '고대가요·향가', t: '제망매가', sub: '祭亡妹歌',
+    who: '월명사', era: '삼국 시대 · 신라', form: '향가 · 10구체',
+    theme: '죽은 누이를 추모하고 극락에서의 재회를 기약함', tags: ['10구체 향가', '불교적 승화'],
+    blocks: [
+      { h: '원문 · 현대어 풀이', lines: [
+        ['生死길은 예 이시매', '삶과 죽음의 길은 예부터 있으므로'],
+        ['머뭇거리고', '머뭇거리고'],
+        ['나는 간다 말도', '나는 간다는 말도'],
+        ['못다 이르고 어찌 갑니까', '다 이르지 못하고 어찌 갑니까'],
+        ['어느 가을 이른 바람에', '어느 가을 이른 바람에'],
+        ['이에 저에 떨어질 잎처럼', '여기저기 떨어질 잎처럼'],
+        ['한 가지에 나고', '한 가지에 나고서'],
+        ['가는 곳 모르온저', '가는 곳을 모르겠구나'],
+        ['아야 미타찰에서 만날 나', '아아, 극락에서 만날 나는'],
+        ['도 닦아 기다리겠노라', '도를 닦아 기다리겠노라']
+      ]}
+    ],
+    points: [
+      '10구체 향가의 3단 구성: 1~4구는 누이의 죽음 앞에서 느끼는 허무와 안타까움, 5~8구는 인생무상, 9~10구는 불교적 세계관으로 슬픔을 승화한 재회의 기약이다.',
+      '‘어느 가을 이른 바람에 이에 저에 떨어질 잎처럼’은 누이의 요절을 가을 잎에 비유한 직유법으로, 덧없는 죽음을 형상화한다.',
+      '‘한 가지’는 같은 부모에게서 난 혈육, 곧 누이와 화자의 관계를 드러낸다.',
+      '‘미타찰’은 아미타불이 있는 극락정토로, 종교적 위안을 통해 슬픔을 극복하려는 태도가 담겨 있다.'
+    ],
+    devices: [
+      ['떨어질 잎', '누이의 요절과 인생의 무상함 (직유)'],
+      ['한 가지', '같은 부모에게서 난 혈육 관계'],
+      ['미타찰', '아미타불의 극락정토, 재회의 공간']
+    ],
+    tip: '‘잎’은 누이, ‘한 가지’는 혈육의 관계로 읽는다. 9~10구에서 슬픔이 종교적으로 승화된다는 점이 핵심.'
+  },
+
+  /* ================= 고려가요 ================= */
+  {
+    id: 'cheongsan', g: '고려가요', t: '청산별곡', sub: '靑山別曲',
+    who: '작자 미상', era: '고려 시대', form: '고려가요 · 8연 분연체 · 3음보',
+    theme: '삶의 비애와 이상향 동경, 고뇌의 해소', tags: ['8연 분연체', '화자 해석이 갈리는 작품'],
+    blocks: [
+      { h: '원문 · 현대어 풀이', lines: [
+        ['살어리 살어리랏다 쳥산(靑山)애 살어리랏다', '살겠노라 살겠노라, 청산에 살겠노라'],
+        ['멀위랑 ᄃᆞ래랑 먹고 쳥산애 살어리랏다', '머루랑 다래랑 먹고 청산에 살겠노라'],
+        ['얄리얄리 얄랑셩 얄라리 얄라', '(후렴)'],
+
+        ['우러라 우러라 새여 자고 니러 우러라 새여', '우는구나 새야, 자고 일어나 우는구나 새야'],
+        ['널라와 시름 한 나도 자고 니러 우니노라', '너보다 시름 많은 나도 자고 일어나 울고 있노라'],
+        ['얄리얄리 얄라셩 얄라리 얄라', '(후렴)'],
+
+        ['가던 새 가던 새 본다 믈 아래 가던 새 본다', '가는 새, 가는 새를 본다. 물 아래로 날아가는 새를 본다'],
+        ['잉 무든 장글란 가지고 믈 아래 가던 새 본다', '이끼 묻은 쟁기를 가지고 물 아래로 가는 새를 본다'],
+        ['얄리얄리 얄라셩 얄라리 얄라', '(후렴)'],
+
+        ['이링공 뎌링공 ᄒᆞ야 나즈란 디내와손뎌', '이럭저럭 하여 낮은 지내 왔건만'],
+        ['오리도 가리도 업슨 바므란 또 엇디 호리라', '올 사람도 갈 사람도 없는 밤은 또 어찌할 것인가'],
+        ['얄리얄리 얄라셩 얄라리 얄라', '(후렴)'],
+
+        ['어듸라 더디던 돌코 누리라 마치던 돌코', '어디다 던지는 돌인가, 누구를 맞히려는 돌인가'],
+        ['믜리도 괴리도 업시 마자셔 우니노라', '미워할 이도 사랑할 이도 없이 맞아서 울고 있노라'],
+        ['얄리얄리 얄라셩 얄라리 얄라', '(후렴)'],
+
+        ['살어리 살어리랏다 ᄇᆞᄅᆞ래 살어리랏다', '살겠노라 살겠노라, 바다에 살겠노라'],
+        ['ᄂᆞᄆᆞ자기 구조개랑 먹고 ᄇᆞᄅᆞ래 살어리랏다', '나문재, 굴, 조개를 먹고 바다에 살겠노라'],
+        ['얄리얄리 얄라셩 얄라리 얄라', '(후렴)'],
+
+        ['가다가 가다가 드로라 에졍지 가다가 드로라', '가다가 가다가 듣노라. 외딴 부엌을 지나다가 듣노라'],
+        ['사ᄉᆞ미 짒대예 올아셔 ᄒᆡ금을 혀거를 드로라', '사슴이 장대에 올라서 해금을 켜는 것을 듣노라'],
+        ['얄리얄리 얄라셩 얄라리 얄라', '(후렴)'],
+
+        ['가다니 비브른 도긔 셜진 강수를 비조라', '가다 보니 배부른 독에 진한 강술을 빚는구나'],
+        ['조롱곳 누로기 ᄆᆡ와 잡ᄉᆞ와니 내 엇디 ᄒᆞ리잇고', '조롱박꽃 모양 누룩 향내에 잡혀 있으니 내 어찌하리오'],
+        ['얄리얄리 얄라셩 얄라리 얄라', '(후렴)']
+      ]}
+    ],
+    points: [
+      '전 8연이 각각 4구에 후렴구가 붙는 분연체로, 3·3·2조의 3음보 율격을 지닌다. ‘ㄹ·ㅇ’ 음을 반복해 음악성이 뛰어나다.',
+      '1연의 청산과 6연의 바다가 대칭을 이루며, 그 사이 연들에서 삶의 비애·고독·체념이 드러난다.',
+      '화자는 유랑민, 실연한 여인, 좌절한 지식인 등으로 다양하게 해석되며 어느 하나로 확정되지 않는다.',
+      '마지막 연에서 술을 만나 고뇌를 해소하는 것으로 끝나는데, 이를 체념으로 볼지 삶에 대한 의지로 볼지도 갈린다.',
+      '청산과 바다는 농경·정착의 세계 바깥, 곧 현실 도피처인 이상향으로 기능한다.'
+    ],
+    devices: [
+      ['청산 · 바다', '현실과 대비되는 이상향, 도피처'],
+      ['새 (2연)', '화자의 슬픔을 옮겨 담는 감정 이입의 대상'],
+      ['돌 (5연)', '원인 모를 불행, 운명적 고독'],
+      ['사슴과 해금 (7연)', '기적적 상황에 대한 절박한 기대'],
+      ['얄리얄리 얄라셩', '뜻 없이 흥과 가락을 살리는 후렴구']
+    ],
+    tip: '청산(1연) ↔ 바다(6연)의 대칭 구조, 그리고 마지막이 ‘술’로 끝난다는 점을 기억하자. 후렴구는 뜻이 없다.'
+  },
+  {
+    id: 'gasiri', g: '고려가요', t: '가시리', sub: '가시리',
+    who: '작자 미상', era: '고려 시대', form: '고려가요 · 4연 · 3음보',
+    theme: '이별의 정한(情恨)', tags: ['이별가', '체념과 기원'],
+    blocks: [
+      { h: '원문 · 현대어 풀이', lines: [
+        ['가시리 가시리잇고 나ᄂᆞᆫ', '가시렵니까, 가시렵니까'],
+        ['ᄇᆞ리고 가시리잇고 나ᄂᆞᆫ', '버리고 가시렵니까'],
+        ['위 증즐가 大平盛代(대평성대)', '(후렴)'],
+
+        ['날러는 엇디 살라 ᄒᆞ고', '나더러 어찌 살라고 하고'],
+        ['ᄇᆞ리고 가시리잇고 나ᄂᆞᆫ', '버리고 가시렵니까'],
+        ['위 증즐가 大平盛代', '(후렴)'],
+
+        ['잡ᄉᆞ와 두어리마ᄂᆞᄂᆞᆫ', '붙잡아 두고 싶지만'],
+        ['선ᄒᆞ면 아니 올셰라', '서운해하면 아니 올까 봐'],
+        ['위 증즐가 大平盛代', '(후렴)'],
+
+        ['셜온 님 보내ᄋᆞᆸ노니 나ᄂᆞᆫ', '서러운 임 보내옵나니'],
+        ['가시ᄂᆞᆫ ᄃᆞᆺ 도셔 오쇼셔 나ᄂᆞᆫ', '가시는 듯 돌아오소서'],
+        ['위 증즐가 大平盛代', '(후렴)']
+      ]}
+    ],
+    points: [
+      '애원 → 원망 → 절제와 체념 → 재회의 소망으로 정서가 흐른다.',
+      '3연에서 붙잡고 싶은 마음을 누르는 이유가 자기 슬픔이 아니라 상대에 대한 배려라는 점이 중요하다. ‘서운해하면 아니 올까 봐’가 그 근거다.',
+      '4연의 ‘가시는 듯 도셔 오쇼셔’는 떠남을 인정하면서도 곧 돌아오기를 비는 이중적 의미를 담고 있다.',
+      '후렴 ‘위 증즐가 대평성대’는 이별의 내용과 어긋나는데, 민간의 이별 노래가 궁중 속악으로 편입되며 송축의 후렴이 덧붙은 흔적으로 본다.'
+    ],
+    devices: [
+      ['반복법', '같은 구절을 되풀이해 애절함과 음악성을 높임'],
+      ['-ㄹ셰라', '염려·추측의 뜻을 나타내는 종결 어미'],
+      ['위 증즐가 대평성대', '뜻과 어긋나는 송축의 후렴, 궁중 편입의 흔적']
+    ],
+    tip: '‘선하면 아니 올셰라’의 주체를 헷갈리지 말 것. 임이 서운해하면 다시 오지 않을까 봐 붙잡지 못한다는 뜻이다.'
+  },
+  {
+    id: 'seogyeong', g: '고려가요', t: '서경별곡', sub: '西京別曲',
+    who: '작자 미상', era: '고려 시대', form: '고려가요 · 3연 · 3음보',
+    theme: '이별의 정한과 임에 대한 굳은 믿음', tags: ['적극적 여성 화자', '대동강'],
+    blocks: [
+      { h: '원문 · 현대어 풀이', lines: [
+        ['서경(西京)이 아즐가 서경이 셔울히마르는', '서경(평양)이 서울이지마는'],
+        ['닷곤 ᄃᆡ 아즐가 닷곤 ᄃᆡ 쇼셩경 고ᄋᆡ마른', '새로 닦은 곳인 작은 서울을 사랑하지마는'],
+        ['여ᄒᆡ므론 아즐가 여ᄒᆡ므론 질삼뵈 ᄇᆞ리시고', '임과 이별할 것이라면 길쌈하던 베를 버리고서라도'],
+        ['괴시란ᄃᆡ 아즐가 괴시란ᄃᆡ 우러곰 좃니노이다', '사랑해 주신다면 울면서 따라가겠습니다'],
+        ['위 두어렁셩 두어렁셩 다링디리', '(후렴)'],
+
+        ['구스리 아즐가 구스리 바회예 디신ᄃᆞᆯ', '구슬이 바위에 떨어진들'],
+        ['긴힛ᄯᆞᆫ 아즐가 긴힛ᄯᆞᆫ 그츠리잇가 나ᄂᆞᆫ', '끈이야 끊어지겠습니까'],
+        ['즈믄 ᄒᆡ를 아즐가 즈믄 ᄒᆡ를 외오곰 녀신ᄃᆞᆯ', '천 년을 홀로 살아간들'],
+        ['信(신)잇ᄃᆞᆫ 아즐가 信잇ᄃᆞᆫ 그츠리잇가 나ᄂᆞᆫ', '임에 대한 믿음이야 끊기고 변할 리가 있겠습니까'],
+        ['위 두어렁셩 두어렁셩 다링디리', '(후렴)'],
+
+        ['大同江(대동강) 아즐가 大同江 너븐디 몰라셔', '대동강이 넓은 줄을 몰라서'],
+        ['ᄇᆡ 내여 아즐가 ᄇᆡ 내여 노흔다 샤공아', '배를 내어놓았느냐, 사공아'],
+        ['네 가시 아즐가 네 가시 럼난디 몰라셔', '네 아내가 음란한 줄도 몰라서'],
+        ['녈 ᄇᆡ예 아즐가 녈 ᄇᆡ예 연즌다 샤공아', '가는 배에 몸을 실었느냐, 사공아'],
+        ['大同江 아즐가 大同江 건넌편 고즐여', '대동강 건너편 꽃을'],
+        ['ᄇᆡ 타 들면 아즐가 ᄇᆡ 타 들면 것고리이다 나ᄂᆞᆫ', '배를 타고 들어가면 꺾을 것입니다'],
+        ['위 두어렁셩 두어렁셩 다링디리', '(후렴)']
+      ]}
+    ],
+    points: [
+      '1연에서는 정든 서경과 생업인 길쌈을 버리고서라도 임을 따르겠다는 적극적 태도가 드러난다.',
+      '2연은 구슬과 끈의 비유로, 천 년을 헤어져 있어도 임에 대한 믿음은 끊어지지 않는다고 맹세한다.',
+      '3연은 임을 배에 태워 보낸 사공을 원망하고, 임이 건너편의 새로운 여인(‘꽃’)에게 마음을 줄까 봐 불안해하는 장면이다.',
+      '각 연의 내용이 이질적이어서 여러 민요가 오랜 전승 과정에서 적층된 작품으로 본다.',
+      '‘아즐가’와 ‘위 두어렁셩…’은 뜻 없이 흥과 리듬을 살리는 여음·후렴구다.'
+    ],
+    devices: [
+      ['구슬과 끈', '구슬이 떨어져도 끈은 끊어지지 않음 → 임에 대한 변함없는 믿음'],
+      ['꽃 (건넌편)', '임이 새로 만날 여인'],
+      ['사공', '임을 멀리 보낸 대상, 원망의 대상']
+    ],
+    tip: '가시리가 ‘보내는’ 이별이라면 서경별곡은 ‘따라가려는’ 이별이다. 두 작품의 화자 태도를 비교하는 문제가 자주 나온다.'
+  },
+  {
+    id: 'dongdong', g: '고려가요', t: '동동', sub: '動動',
+    who: '작자 미상', era: '고려 시대', form: '고려가요 · 월령체(달거리) · 13연',
+    theme: '임에 대한 송도와 연모, 임 없는 고독과 한', tags: ['월령체', '송도와 연모'],
+    blocks: [
+      { h: '서사 · 현대어 풀이', lines: [
+        ['德(덕)으란 곰배예 받잡고 福(복)으란 림배예 받잡고', '덕은 뒤에(신령님께) 바치옵고 복은 앞에(임에게) 바치오니'],
+        ['德이여 福이라 호날 나ᄉᆞ라 오소이다', '덕이며 복이라 하는 것을 진상하러 오십시오'],
+        ['아으 動動다리', '(후렴)']
+      ]},
+      { h: '정월 ~ 유월', lines: [
+        ['正月ㅅ 나릿므른 아으 어져 녹져 하논대', '정월 냇물은 아아, 얼려 녹으려 하는데'],
+        ['누릿 가온대 나곤 몸하 하올로 녈셔', '세상에 태어나서 이 몸이여, 홀로 살아가는구나'],
+        ['二月ㅅ 보로매 아으 노피 현 燈ㅅ블 다호라', '2월 보름에 아아, 높이 켜 놓은 등불 같구나'],
+        ['萬人 비취실 즈시샷다', '만인을 비추실 모습이시도다'],
+        ['三月 나며 開한 아으 滿春 달욋고지여', '3월 지나며 핀 아아, 늦봄의 진달래꽃이여'],
+        ['나매 브롤 즈슬 디뎌 나샷다', '남이 부러워할 모습을 지니고 태어나셨구나'],
+        ['四月 아니 니저 아으 오실셔 곳고리새여', '4월을 잊지 않고 아아, 오는구나 꾀꼬리 새여'],
+        ['므슴다 綠事니만 녯 나랄 닛고신뎌', '무엇 때문에 녹사님은 옛 나를 잊고 계시는가'],
+        ['五月 五日애 아으 수릿날 아참 藥은', '5월 5일 아아, 단옷날 아침 약은'],
+        ['즈믄 핼 長存하샬 藥이라 받잡노이다', '천 년을 오래 사실 약이기에 바치옵니다'],
+        ['六月ㅅ 보로매 아으 별해 바룐 빗 다호라', '6월 보름에 아아, 벼랑에 버린 빗 같구나'],
+        ['도라보실 니믈 젹곰 좃니노이다', '돌아보실 임을 잠시나마 따르겠습니다'],
+        ['아으 動動다리', '(후렴)']
+      ]},
+      { h: '칠월 ~ 십이월', lines: [
+        ['七月ㅅ 보로매 아으 百種 排하야 두고', '7월 보름에 아아, 여러 제물을 벌여 놓고'],
+        ['니믈 한 ᄃᆡ 녀가져 願을 비삽노이다', '임과 함께 살고자 소원을 비옵니다'],
+        ['八月ㅅ 보로만 아으 嘉俳 나라마란', '8월 보름은 아아, 한가윗날이지마는'],
+        ['니믈 뫼셔 녀곤 오날날 嘉俳샷다', '임을 모시고 지내야만 오늘이 뜻있는 한가윗날입니다'],
+        ['九月 九日애 아으 藥이라 먹논 黃花', '9월 9일 아아, 약이라고 먹는 노란 국화'],
+        ['고지 안해 드니 새셔 가만하얘라', '꽃이 집 안에 피니 초가집이 고요하구나'],
+        ['十月애 아으 져미연 바랏 다호라', '10월에 아아, 잘게 썬 보리수나무 같구나'],
+        ['것거 바리신 後에 디니실 한 부니 업스샷다', '꺾어 버리신 후에 지니실 한 분이 없으시도다'],
+        ['十一月ㅅ 봉당 자리예 아으 汗衫 두퍼 누워', '11월 봉당 자리에 아아, 속적삼을 덮고 누워'],
+        ['슬할사라온뎌 고우닐 스싀옴 녈셔', '슬픈 일이구나. 고운 임과 갈라져 각기 살아가는구나'],
+        ['十二月ㅅ 분디남가로 갓곤 아으 나살 盤잇 져 다호라', '12월에 분디나무로 깎은 아아, 소반 위의 젓가락 같구나'],
+        ['니믜 알패 드러 얼이노니 소니 가재다 므라삽노이다', '임의 앞에 들어 가지런히 놓으니 손님이 가져다 뭅니다'],
+        ['아으 動動다리', '(후렴)']
+      ]}
+    ],
+    points: [
+      '현전하는 가장 오래된 월령체(달거리) 노래로, 서사 한 연에 이어 정월부터 섣달까지 열두 달을 노래한다.',
+      '각 달의 세시 풍속(정월 냇물, 이월 연등, 오월 단오, 유월 유두, 칠월 백중, 팔월 한가위, 구월 중양절 등)을 배경으로 임을 향한 마음을 얹었다.',
+      '서사는 덕과 복을 비는 송도(頌禱)의 언어로, 원래 민간의 애정 노래가 궁중 속악으로 편입되며 덧붙은 것으로 본다.',
+      '화자는 자신의 처지를 등불·진달래꽃·버린 빗·보리수나무·젓가락 등 다양한 사물에 비유해 고독과 한을 드러낸다.',
+      '‘아으 동동다리’의 ‘동동’은 북소리를 흉내 낸 의성어로 보는 견해가 유력하다.'
+    ],
+    devices: [
+      ['등불 (2월)', '만인을 비추는 임의 인품'],
+      ['진달래꽃 (3월)', '남이 부러워할 임의 아름다운 모습'],
+      ['버린 빗 (6월)', '임에게 버림받은 화자 자신'],
+      ['보리수나무 (10월)', '꺾여 버린 화자의 신세'],
+      ['소반 위 젓가락 (12월)', '임과 인연을 맺지 못한 화자의 운명']
+    ],
+    tip: '월령체라는 형식과 ‘사물에 자신을 비유하는 표현’이 핵심이다. 달마다 어떤 세시 풍속이 나오는지 묶어서 외우면 쉽다.'
+  }
+];
+
+/* 고전시가 학습 데이터 — 시조 · 가사 */
+WORKS.push(
+  // ================= 시조 =================
+  {
+    id: 'dansim', g: '시조', t: '단심가', sub: '丹心歌',
+    who: '정몽주', era: '고려 말', form: '평시조',
+    theme: '임금에 대한 변함없는 충절', tags: ['고려 말 충신', '이방원의 하여가와 대비'],
+    blocks: [
+      { h: '원문 · 현대어 풀이', lines: [
+        ['이 몸이 죽고 죽어 일백 번 고쳐 죽어', '이 몸이 죽고 죽어 백 번 다시 죽어'],
+        ['백골이 진토 되어 넋이라도 있고 없고', '뼈가 흙이 되어 넋이 있고 없고를 떠나'],
+        ['임 향한 일편단심이야 가실 줄이 있으랴', '임을 향한 한결같은 마음이 사라질 줄이 있겠는가']
+      ]}
+    ],
+    points: [
+      '죽음과 소멸을 거듭 설정해 어떤 경우에도 충절이 변하지 않는다는 의지를 강조한다.',
+      '‘백골’, ‘진토’, ‘일편단심’ 같은 한자어가 단호하고 장중한 어조를 만든다.',
+      '이방원의 〈하여가〉(이런들 어떠하며 저런들 어떠하리)에 대한 응답으로 알려져 있으며, 새 왕조에 협력하지 않겠다는 뜻을 담았다.'
+    ],
+    devices: [
+      ['죽고 죽어 · 일백 번', '과장과 반복으로 변치 않는 충절을 강조'],
+      ['백골 · 진토', '죽음 이후의 소멸을 뜻하는 시어'],
+      ['설의법', '‘가실 줄이 있으랴’로 당연한 부정을 강조']
+    ],
+    tip: '초장·중장에서 죽음을 거듭 말하고, 종장에서 ‘그럼에도 변하지 않는다’로 매듭짓는 구조를 기억하자.'
+  },
+  {
+    id: 'dongjitdal', g: '시조', t: '동짓달 기나긴 밤을', sub: '冬至ㅅ달 기나긴 밤을',
+    who: '황진이', era: '조선 전기', form: '평시조',
+    theme: '임에 대한 간절한 사랑과 기다림', tags: ['기발한 발상', '여성 화자'],
+    blocks: [
+      { h: '원문 · 현대어 풀이', lines: [
+        ['동짓달 기나긴 밤을 한 허리를 버혀 내어', '동짓달의 기나긴 밤을 한 허리를 베어 내어'],
+        ['춘풍 이불 아래 서리서리 넣었다가', '봄바람 이불 아래 서리서리 넣었다가'],
+        ['어론 님 오신 날 밤이어든 굽이굽이 펴리라', '어른 임이 오신 날 밤이라면 굽이굽이 펴리라']
+      ]}
+    ],
+    points: [
+      '동짓달의 긴 밤을 베어 내어 봄 이불 속에 넣어 두었다가, 임이 오면 펼쳐 함께 지내겠다는 기발한 발상이 돋보인다.',
+      '‘한 허리’, ‘서리서리’, ‘굽이굽이’ 같은 순우리말이 섬세한 정감과 리듬을 만든다.',
+      '계절감(동짓달 → 봄)의 전환으로 기다림의 간절함과 만남의 기쁨을 대비한다.'
+    ],
+    devices: [
+      ['밤을 베어 낸다', '시간을 사물처럼 다루는 오브제화·과장'],
+      ['춘풍 이불', '봄의 따뜻함, 임과의 만남을 상징'],
+      ['서리서리 · 굽이굽이', '첩첩이 쌓인 정과 펼쳐질 밤의 이미지']
+    ],
+    tip: '‘어론 님’은 ‘어른 임(높임)’으로, 임이 오면 베어 둔 밤을 펼쳐 길게 함께 있겠다는 뜻이다.'
+  },
+  {
+    id: 'ouga', g: '시조', t: '오우가', sub: '五友歌',
+    who: '윤선도', era: '조선 후기 · 1642년', form: '연시조 6수',
+    theme: '자연물의 변함없는 덕을 기리며 자연을 벗 삼는 삶', tags: ['수석송죽월', '연시조'],
+    blocks: [
+      { h: '제1수 · 서사', lines: [
+        ['내 벗이 몇이나 하니 수석과 송죽이라', '내 벗이 몇이나 하니, 물과 돌과 소나무와 대나무라'],
+        ['동산에 달 오르니 그 더욱 반갑고야', '동산에 달이 오르니 그것은 더욱 반갑구나'],
+        ['두어라 이 다섯 밖에 또 더하여 무엇 하리', '두어라, 이 다섯 밖에 또 더하여 무엇 하리']
+      ]},
+      { h: '제2수 · 물', lines: [
+        ['구름 빛이 좋다 하나 검기를 자로 한다', '구름 빛이 좋다 하지만 검어지기를 자주 한다'],
+        ['바람 소리 맑다 하나 그칠 적이 하노매라', '바람 소리가 맑다 하지만 그칠 때가 많구나'],
+        ['좋고도 그칠 뉘 없기는 물뿐인가 하노라', '깨끗하고도 그칠 때가 없는 것은 물뿐인가 하노라']
+      ]},
+      { h: '제3수 · 바위', lines: [
+        ['꽃은 무슨 일로 피면서 쉬이 지고', '꽃은 무슨 일로 피면서 쉽게 지고'],
+        ['풀은 어이하여 푸르는 듯 누르나니', '풀은 어찌하여 푸른 듯하다가 누렇게 되는가'],
+        ['아마도 변치 아닐손 바위뿐인가 하노라', '아마도 변하지 않는 것은 바위뿐인가 하노라']
+      ]},
+      { h: '제4수 · 소나무', lines: [
+        ['더우면 꽃 피고 추우면 잎 지거늘', '따뜻하면 꽃이 피고 추우면 잎이 지거늘'],
+        ['솔아 너는 어찌 눈서리를 모르는다', '소나무야, 너는 어찌 눈과 서리를 모르느냐'],
+        ['구천에 뿌리 곧은 줄을 그로 하여 아노라', '땅속 깊이 뿌리가 곧게 뻗은 줄을 그것으로 알겠노라']
+      ]},
+      { h: '제5수 · 대나무', lines: [
+        ['나무도 아닌 것이 풀도 아닌 것이', '나무도 아닌 것이 풀도 아닌 것이'],
+        ['곧기는 뉘 시키며 속은 어이 비었는다', '곧기는 누가 시켰으며 속은 어찌 비었느냐'],
+        ['저렇고 사시에 푸르니 그를 좋아하노라', '저러하고도 사계절 내내 푸르니 그것을 좋아하노라']
+      ]},
+      { h: '제6수 · 달', lines: [
+        ['작은 것이 높이 떠서 만물을 다 비추니', '작은 것이 높이 떠서 온 세상을 다 비추니'],
+        ['밤중의 광명이 너만 한 이 또 있느냐', '한밤중의 밝은 빛이 너만 한 것이 또 있겠느냐'],
+        ['보고도 말 아니 하니 내 벗인가 하노라', '보고도 말하지 않으니 내 벗인가 하노라']
+      ]}
+    ],
+    points: [
+      '제1수는 다섯 벗(물·바위·소나무·대나무·달)을 소개하는 서사이고, 이어지는 다섯 수에서 하나씩 그 덕을 노래한다.',
+      '각 수는 ‘다른 것의 흠 → 그 벗의 덕’의 동일한 짜임을 반복해 자연물의 변함없음을 부각한다.',
+      '다섯 벗의 덕은 그치지 않음(물), 변하지 않음(바위), 꺾이지 않음(소나무), 곧음과 비움(대나무), 말없음(달)으로, 유학자가 중시한 덕목과 맞닿아 있다.',
+      '‘두어라’, ‘아마도’로 시작하는 종장과 ‘~하노라’의 종결은 평시조의 전형적 틀을 보여 준다.'
+    ],
+    devices: [
+      ['설의법', '‘무엇 하리’, ‘또 있느냐’로 당연한 판단을 강조'],
+      ['대구법', '구름 빛/바람 소리, 꽃/풀처럼 짝을 맞춰 대비'],
+      ['의인법', '소나무에게 말을 거는 ‘솔아’']
+    ],
+    tip: '다섯 벗과 각각의 덕을 짝지어 외우자. 물-그치지 않음, 바위-변하지 않음, 소나무-눈서리 모름, 대나무-곧고 비었으며 사시에 푸름, 달-말없이 비춤.'
+  },
+  {
+    id: 'eobusasi', g: '시조', t: '어부사시사', sub: '漁父四時詞',
+    who: '윤선도', era: '조선 후기 · 1651년', form: '연시조 · 춘하추동 각 10수, 총 40수',
+    theme: '사계절 어촌의 풍경과 어부의 한가로운 삶', tags: ['보길도', '지국총 지국총 어사와', '핵심 수 발췌'],
+    blocks: [
+      { h: '춘사 제1수', lines: [
+        ['앞 개에 안개 걷고 뒷산에 해 비친다', '앞 포구에 안개 걷히고 뒷산에 해가 비친다'],
+        ['배 떠라 배 떠라', '배 떠라, 배 떠라'],
+        ['밤물은 거의 지고 낮물이 밀어 온다', '밤물은 거의 빠지고 낮물이 밀려온다'],
+        ['지국총 지국총 어사와', '(후렴)'],
+        ['강촌의 온갖 꽃이 먼 빛이 더욱 좋다', '강촌의 온갖 꽃이 먼 빛이 더욱 좋다']
+      ]},
+      { h: '하사 제1수', lines: [
+        ['궂은 비 멎어 가고 시냇물이 맑아 온다', '궂은 비가 그쳐 가고 시냇물이 맑아 온다'],
+        ['배 떠라 배 떠라', '배 떠라, 배 떠라'],
+        ['낚대를 두러메니 깊은 흥을 금 못할도다', '낚싯대를 둘러메니 깊은 흥을 금할 수 없구나'],
+        ['지국총 지국총 어사와', '(후렴)'],
+        ['연강첩장은 뉘라서 그려 낸고', '안개 강과 겹겹 봉우리를 누가 그려 냈는가']
+      ]},
+      { h: '추사 제1수', lines: [
+        ['물외에 좋은 일이 어부 생애 아니러냐', '물 밖에 좋은 일이 어부의 생애가 아니겠는가'],
+        ['배 떠라 배 떠라', '배 떠라, 배 떠라'],
+        ['어옹을 웃지 마라 그림마다 그렸더라', '어부를 웃지 마라 그림마다 그려져 있다'],
+        ['지국총 지국총 어사와', '(후렴)'],
+        ['사시 흥이 한가지나 추강이 으뜸이라', '사계절 흥이 한가지이나 가을 강이 으뜸이라']
+      ]},
+      { h: '동사 제1수', lines: [
+        ['구름 걷은 후에 햇빛이 두텁거다', '구름 걷은 뒤에 햇빛이 두텁구나'],
+        ['배 떠라 배 떠라', '배 떠라, 배 떠라'],
+        ['천지 폐색하되 바다는 의구하다', '천지가 막혀도 바다는 예와 같구나'],
+        ['지국총 지국총 어사와', '(후렴)'],
+        ['가없은 물결이 깁 편 듯하여 있다', '가없는 물결이 비단을 편 듯하다']
+      ]}
+    ],
+    points: [
+      '이현보의 〈어부사〉를 윤선도가 다시 고쳐, 춘·하·추·동 각 10수씩 모두 40수로 엮은 연시조다.',
+      '각 수는 대개 5구 구성으로, 2구의 ‘배 떠라/닻 들어라/돛 달아라’ 같은 명령형과 4구의 후렴 ‘지국총 지국총 어사와’가 반복된다.',
+      '계절에 따라 달라지는 어촌의 풍경과 어부의 일과를 사실적으로 그리면서, 세속을 떠난 한가로움을 노래한다.',
+      '‘지국총 지국총 어사와’는 노 젓는 소리를 흉내 낸 여음으로, 작품의 흥과 율동감을 만든다.'
+    ],
+    devices: [
+      ['지국총 지국총 어사와', '노 젓는 소리를 나타내는 여음'],
+      ['배 떠라 · 닻 들어라 · 돛 달아라', '어부의 일을 나타내는 명령형 시구'],
+      ['깁 편 듯', '겨울 바다의 잔잔함을 비단에 비유한 직유']
+    ],
+    tip: '40수(각 계절 10수)와 후렴구, 계절별 어부의 일을 기억하자. ‘어사와’는 뜻이 아니라 소리다.'
+  },
+  {
+    id: 'seongsammun', g: '시조', t: '이 몸이 죽어 가서', sub: '이 몸이 죽어 가서',
+    who: '성삼문', era: '조선 전기', form: '평시조',
+    theme: '절개와 충절을 지키겠다는 의지', tags: ['사육신', '낙락장송'],
+    blocks: [
+      { h: '원문 · 현대어 풀이', lines: [
+        ['이 몸이 죽어 가서 무엇이 될꼬 하니', '이 몸이 죽어 가서 무엇이 될까 하니'],
+        ['봉래산 제일봉에 낙락장송 되어 있어', '봉래산 제일봉에 우뚝한 소나무가 되어 있어'],
+        ['백설이 만건곤할 제 독야청청 하리라', '흰 눈이 온 세상에 가득할 때에도 홀로 푸르르리라']
+      ]}
+    ],
+    points: [
+      '죽어서라도 소나무가 되어 절개를 지키겠다는 의지를 드러낸다.',
+      '‘백설’은 세상을 덮치는 어려움이나 시련, ‘독야청청’은 그 속에서도 변하지 않는 절개를 뜻한다.',
+      '‘봉래산 제일봉’, ‘낙락장송’ 같은 웅장한 이미지가 굳센 의지를 뒷받침한다.'
+    ],
+    devices: [
+      ['낙락장송', '굳은 절개를 상징하는 소나무'],
+      ['백설 · 만건곤', '온 세상을 덮는 시련과 어려움'],
+      ['독야청청', '홀로 푸르름 → 변치 않는 절개']
+    ],
+    tip: '‘백설’과 ‘독야청청’의 대비가 핵심. 죽은 뒤의 모습을 설정해 절개를 강조하는 방식은 단심가와 비교된다.'
+  },
+  {
+    id: 'dosan', g: '시조', t: '도산십이곡', sub: '陶山十二曲',
+    who: '이황', era: '조선 전기 · 1565년', form: '연시조 12수 (전6곡 언지 · 후6곡 언학)',
+    theme: '자연 속의 삶과 학문 수양의 다짐', tags: ['퇴계', '언지와 언학', '핵심 수 발췌'],
+    blocks: [
+      { h: '전6곡(언지) 제1수', lines: [
+        ['이런들 엇더하며 저런들 엇더하료', '이런들 어떠하며 저런들 어떠하리'],
+        ['초야우생이 이러타 엇더하료', '시골에 묻혀 사는 어리석은 사람이 이렇게 산들 어떠하리'],
+        ['하믈며 천석고황을 고쳐 므슴 하료', '하물며 자연을 사랑하는 고질병을 고쳐서 무엇 하리']
+      ]},
+      { h: '전6곡 제2수', lines: [
+        ['연하로 집을 삼고 풍월로 벗을 사마', '안개와 노을을 집으로 삼고 맑은 바람과 밝은 달을 벗으로 삼아'],
+        ['태평성대에 병으로 늘거 가뇌', '태평한 시절에 병으로 늙어 가네'],
+        ['이 중에 바라는 일은 허믈이나 업고쟈', '이 가운데 바라는 일은 허물이나 없고자 하는 것이네']
+      ]},
+      { h: '전6곡 제6수', lines: [
+        ['춘풍에 화만산하고 추야에 월만대라', '봄바람에 꽃이 산에 가득하고 가을밤에 달빛이 대에 가득하다'],
+        ['사시가흥이 사람과 한가지라', '사계절의 아름다운 흥취가 사람의 마음과 한가지라'],
+        ['하믈며 어약연비 운영천광이야 어느 그지 이시리', '하물며 물고기 뛰고 솔개 나는 모습, 구름 그림자와 하늘빛이야 어찌 끝이 있으리']
+      ]},
+      { h: '후6곡(언학) 제9수', lines: [
+        ['고인도 날 못 보고 나도 고인 못 뵈', '옛 성현도 나를 못 보고 나도 옛 성현을 뵙지 못하네'],
+        ['고인을 못 봐도 녀던 길 알픠 잇네', '옛 성현을 뵙지 못해도 그분들이 가던 길은 앞에 있네'],
+        ['녀던 길 알픠 잇거든 아니 녀고 엇절고', '가던 길이 앞에 있으니 나도 그 길을 아니 가고 어찌하리']
+      ]},
+      { h: '후6곡 제11수', lines: [
+        ['청산은 엇제하여 만고에 프르르며', '푸른 산은 어찌하여 오랜 세월 늘 푸르며'],
+        ['유수는 엇제하여 주야에 긋지 아니는고', '흐르는 물은 어찌하여 밤낮으로 그치지 않는가'],
+        ['우리도 그치지 마라 만고상청 하리라', '우리도 그치지 말고 오래도록 늘 푸르게 살리라']
+      ]}
+    ],
+    points: [
+      '전6곡은 ‘언지(言志)’, 후6곡은 ‘언학(言學)’으로 이황이 직접 이름 붙였다. 자연 속의 삶과 학문 수양의 다짐이 나뉘어 있다.',
+      '제1수의 ‘천석고황’은 자연을 사랑하는 마음이 몸에 든 고칠 수 없는 병처럼 깊다는 뜻으로, 자연 속 삶에 대한 확신을 드러낸다.',
+      '제9수는 옛 성현을 직접 만나지 못해도 그들이 걸어간 길이 앞에 있으니 그 길을 가겠다는 학문적 다짐이다.',
+      '제11수는 청산과 유수의 영원함에 기대어 배움을 그치지 않겠다는 의지를 노래한다.'
+    ],
+    devices: [
+      ['천석고황', '자연을 사랑하는 마음이 병처럼 깊음'],
+      ['청산 · 유수', '그치지 않는 학문과 수양의 본보기'],
+      ['설의법', '‘고쳐 므슴 하료’, ‘엇절고’로 뜻을 강조']
+    ],
+    tip: '전6곡=언지, 후6곡=언학. 제1수의 천석고황과 제9수의 ‘옛 성현의 길’을 특히 기억하자.'
+  },
+
+  // ================= 가사 =================
+  {
+    id: 'sangchun', g: '가사', t: '상춘곡', sub: '賞春曲',
+    who: '정극인', era: '조선 전기 · 15세기', form: '가사 · 양반가사 · 은일가사',
+    theme: '봄 경치의 완상과 안빈낙도', tags: ['최초의 양반가사', '강호가도의 출발', '핵심 대목 발췌'],
+    blocks: [
+      { h: '서사 · 풍월주인의 자부', lines: [
+        ['홍진에 묻힌 분네 이내 생애 엇더한고', '속세에 묻혀 사는 분들이여, 이내 살아가는 모습이 어떠한가'],
+        ['녯 사람 풍류를 미칠까 못 미칠까', '옛사람들의 풍류를 내가 미칠까 못 미칠까'],
+        ['천지간 남자 몸이 날만한 이 하건마는', '천지간 남자의 몸이 나만 한 이가 많건마는'],
+        ['산림에 묻혀 이셔 지락을 마를 것가', '어찌 그들은 산림에 묻혀 사는 지극한 즐거움을 모른단 말인가'],
+        ['수간모옥을 벽계수 앞에 두고', '몇 칸짜리 초가집을 맑은 시냇물 앞에 두고'],
+        ['송죽 울울리에 풍월주인 되어셔라', '소나무와 대나무 우거진 속에 자연의 주인이 되었구나']
+      ]},
+      { h: '본사 ① · 봄 경치', lines: [
+        ['엇그제 겨을 지나 새봄이 도라오니', '엊그제 겨울이 지나 새봄이 돌아오니'],
+        ['도화행화는 석양리에 퓌여 잇고', '복숭아꽃과 살구꽃은 석양 속에 피어 있고'],
+        ['녹양방초는 세우중에 프르도다', '푸른 버들과 향긋한 풀은 가랑비 속에 푸르도다'],
+        ['칼로 말아 낸가 붓으로 그려 낸가', '칼로 마름질해 냈는가, 붓으로 그려 냈는가'],
+        ['조화신공이 물물마다 헌사롭다', '조물주의 신비한 솜씨가 사물마다 야단스럽다'],
+        ['수풀에 우는 새는 춘기를 못내 계워 소래마다 교태로다', '수풀에 우는 새는 봄기운을 끝내 못 이겨 소리마다 아양을 떠는구나'],
+        ['물아일체어니 흥이야 다를소냐', '자연과 내가 한 몸이 되었으니 흥겨움이야 다르겠는가']
+      ]},
+      { h: '본사 ② · 이웃과 봄나들이', lines: [
+        ['이바 니웃드라 산수 구경 가쟈스라', '여보게 이웃들아, 산수 구경 가자꾸나'],
+        ['답청으란 오날 하고 욕기란 내일 하새', '봄 들길 거닐기는 오늘 하고 냇물에 목욕하기는 내일 하세'],
+        ['아참에 채산하고 나조해 조수하새', '아침에 산나물 캐고 저녁에 낚시질하세'],
+        ['갓 괴여 닉은 술을 갈건으로 밧타 노코', '갓 익은 술을 갈건으로 걸러 놓고'],
+        ['곳나모 가지 것거 수노코 먹으리라', '꽃나무 가지를 꺾어 (잔)수를 세어 가며 먹으리라']
+      ]},
+      { h: '본사 ③ · 무릉도원', lines: [
+        ['화풍이 건듯 부러 녹수를 건너오니', '봄바람이 문득 불어 푸른 물을 건너오니'],
+        ['청향은 잔에 지고 낙홍은 옷새 진다', '맑은 향기는 잔에 지고 떨어지는 꽃잎은 옷에 진다'],
+        ['명사 조한 믈에 잔 시어 부어 들고', '고운 모래 비치는 맑은 물에 잔 씻어 술 부어 들고'],
+        ['청류를 굽어보니 떠오나니 도화ㅣ로다', '맑은 물을 굽어보니 떠내려오는 것이 복숭아꽃이로다'],
+        ['무릉이 갓갑도다 져 매이 긘 거인고', '무릉도원이 가깝구나, 저 들판이 거기인가'],
+        ['송간 세로에 두견화를 부치 들고', '소나무 사이 좁은 길에 진달래꽃을 붙들어 들고'],
+        ['봉두에 급피 올나 구름 소긔 안자 보니', '산봉우리에 급히 올라 구름 속에 앉아 보니'],
+        ['천촌만락이 곳곳이 버려 잇네', '수많은 마을이 곳곳이 벌여 있네'],
+        ['연하일휘는 금수를 재폇는 듯', '안개와 노을과 빛나는 햇살은 비단을 펼쳐 놓은 듯'],
+        ['엇그제 검은 들이 봄빗도 유여할샤', '엊그제까지 검던 들판이 봄빛이 흘러넘치는구나']
+      ]},
+      { h: '결사 · 안빈낙도', lines: [
+        ['공명도 날 꺼리고 부귀도 날 꺼리니', '공명도 나를 꺼리고 부귀도 나를 꺼리니'],
+        ['청풍명월 외예 엇던 벗이 잇사올고', '맑은 바람과 밝은 달 외에 어떤 벗이 있겠는가'],
+        ['단표누항에 흣튼 혜음 아니 하니', '가난한 살림의 누추한 거처에서도 헛된 생각은 아니 하네'],
+        ['아모타 백년행락이 이만한들 엇지하리', '아무튼 한평생 즐겁게 사는 것이 이만하면 어떠하리']
+      ]}
+    ],
+    points: [
+      '현전하는 가장 이른 양반가사이자 은일가사로, 송순의 〈면앙정가〉와 정철의 〈성산별곡〉으로 이어지는 강호가도의 출발점이다.',
+      '서사에서 풍월주인이 된 자부심을 드러내고, 본사에서 봄 경치를 완상하며 이웃과 어울려 봄나들이를 즐기고, 결사에서 안빈낙도로 마무리한다.',
+      '화자의 시선이 집 → 시냇가 → 산봉우리로 이동하며 시상이 전개되는 점이 특징이다.',
+      '‘무릉도원’에 비기는 대목은 자연 속 삶을 이상향으로 끌어올리는 표현이다.',
+      '‘공명도 날 꺼리고 부귀도 날 꺼리니’에는 자연에 묻힌 삶에 대한 자부와 현실 출사에 대한 미련이 함께 읽힌다.'
+    ],
+    devices: [
+      ['설의법', '‘마를 것가’, ‘엇지하리’로 뜻을 강조'],
+      ['대구법', '도화행화/녹양방초, 청향은 잔에/낙홍은 옷새'],
+      ['직유·의인', '칼로 말아 낸 듯, 새가 교태를 부리는 모습'],
+      ['단표누항', '한 그릇 밥과 한 바가지 물의 가난한 삶 (안회 고사)']
+    ],
+    tip: '서사-본사-결사의 구성과 ‘풍월주인’, ‘무릉도원’, ‘단표누항’ 세 표현을 중심으로 정리하면 좋다.'
+  },
+  {
+    id: 'samigok', g: '가사', t: '사미인곡', sub: '思美人曲',
+    who: '정철', era: '조선 전기 · 1585~1589년', form: '가사 · 양반가사 · 충신연주지사',
+    theme: '임금을 그리워하는 연군의 정', tags: ['충신연주지사', '독백체', '핵심 대목 발췌'],
+    blocks: [
+      { h: '서사 · 임과의 이별', lines: [
+        ['이 몸 삼기실 제 님을 조차 삼기시니', '이 몸 태어날 때 임을 따라 태어나니'],
+        ['한생 연분이며 하늘 모를 일이런가', '한평생의 연분임을 하늘이 모를 일이던가'],
+        ['나 하나 졈어 잇고 님 하나 날 괴시니', '나 하나 젊어 있고 임 하나 날 사랑하시니'],
+        ['이 마음 이 사랑 견졸 대 노여 업다', '이 마음 이 사랑 견줄 데가 전혀 없다'],
+        ['평생애 원하요대 한대 녜자 하얏더니', '평생에 원하되 함께 지내자 하였더니'],
+        ['늙거야 므사 일로 외오 두고 글이는고', '늙어서야 무슨 일로 외따로 두고 그리워하는고']
+      ]},
+      { h: '봄 · 매화', lines: [
+        ['동풍이 건듯 부러 적설을 헤텨내니', '동풍이 문득 불어 쌓은 눈을 헤쳐 내니'],
+        ['창 밧긔 심근 매화 두세 가지 픠여셰라', '창밖에 심은 매화 두세 가지 피었구나'],
+        ['갓득 냉담한대 암향은 므사 일고', '가뜩이나 쌀쌀한데 그윽한 향은 무슨 일인고'],
+        ['황혼의 달이 조차 벼마태 빗최니', '황혼의 달이 따라와 베갯머리에 비치니'],
+        ['늣기는 듯 반기는 듯 님이신가 아니신가', '흐느끼는 듯 반기는 듯 임이신가 아니신가'],
+        ['뎌 매화 것거 내여 님 겨신 대 보내오져', '저 매화 꺾어 내어 임 계신 데 보내고 싶구나']
+      ]},
+      { h: '여름 · 임의 옷', lines: [
+        ['원앙금 버혀 노코 오색실 플텨 내여', '원앙 비단을 베어 놓고 오색실 풀어 내어'],
+        ['금자해 견화 이셔 님의 옷 지어 내니', '금으로 만든 자로 재어 임의 옷 지어 내니'],
+        ['수품은 커니와 제도도 가지실시고', '솜씨는 물론이거니와 격식도 갖추었구나'],
+        ['산호수 지게 우해 백옥함의 다마 두고', '보석 지게 위의 백옥함에 담아 두고'],
+        ['님의게 보내오려 님 겨신 대 바라보니', '임에게 보내려고 임 계신 데 바라보니'],
+        ['산인가 구롬인가 머흐도 머흘시고', '산인가 구름인가 험하기도 험구나']
+      ]},
+      { h: '가을 · 달과 기러기', lines: [
+        ['하룻밤 서리김의 기려기 우러 녤 제', '하룻밤 서리 내릴 때 기러기 울며 날 때'],
+        ['위루에 혼자 올나 수정렴 거든 말이', '높은 누각에 혼자 올라 수정발을 걷으니'],
+        ['동산의 달이 나고 북극의 별이 뵈니', '동산에 달이 뜨고 북극성이 보이니'],
+        ['님이신가 반기니 눈믈이 절로 난다', '임이신가 하여 반가워하니 눈물이 절로 난다'],
+        ['청광을 쥐여 내여 봉황루의 븟티고져', '맑은 달빛을 한 움큼 쥐어 내어 봉황루에 부치고 싶다'],
+        ['누 우해 거러 두고 팔황의 다 비최여', '누각 위에 걸어 두고 온 세상 다 비추어'],
+        ['심산궁곡 졈낫같이 맹그쇼서', '깊은 산골짜기도 대낮같이 환하게 만드소서']
+      ]},
+      { h: '겨울 · 눈과 봄기운', lines: [
+        ['건곤이 폐색하야 백설이 한 빗친 제', '천지가 얼어붙어 막히고 흰 눈이 한 빛깔인 때'],
+        ['사람은 커니와 날새도 긋쳐 잇다', '사람은 물론이고 날짐승도 그쳐 있다'],
+        ['쇼상남반도 치오미 이러커든', '소상강 남쪽도 추위가 이렇거든'],
+        ['옥루고쳐야 더욱 닐러 므삼하리', '임 계신 곳이야 더욱 말해 무엇 하리'],
+        ['양춘을 부쳐 내여 님 겨신 대 쏘이고져', '봄기운을 부쳐 내어 임 계신 데 쏘이고 싶다'],
+        ['모쳠 비쵠 해를 옥루의 올리고져', '띠집 처마에 비친 따뜻한 볕을 임 계신 궁궐로 올리고 싶다']
+      ]},
+      { h: '결사 · 범나비', lines: [
+        ['어와 내 병이야 이 님의 타시로다', '아아, 내 병이야 이 임의 탓이로다'],
+        ['차하리 싀어디여 범나븨 되오리라', '차라리 사라져서 범나비가 되리라'],
+        ['곳나모 가지마다 간 대 죡죡 안니다가', '꽃나무 가지마다 간 데마다 앉았다가'],
+        ['향 므든 날애로 님의 옷새 올므리라', '향기 묻은 날개로 임의 옷에 옮으리라'],
+        ['님이야 날인 줄 모르샤도 내 님 조차려 하노라', '임이야 나인 줄 모르셔도 나는 임을 따르려 하노라']
+      ]}
+    ],
+    points: [
+      '임금을 그리워하는 마음을 여인이 남편을 사모하는 마음에 빗댄 충신연주지사다. 화자는 여성이며 독백체로 전개된다.',
+      '계절의 변화에 따라 매화(봄)·임의 옷(여름)·달과 기러기(가을)·눈과 봄기운(겨울)을 소재로 그리움을 드러낸다.',
+      '매화를 임에게 보내고 싶다거나, 달빛을 쥐어 온 세상을 비추고 싶다거나, 봄기운을 임 계신 곳에 쏘이고 싶다는 표현은 간절함이 빚어낸 상상이다.',
+      '결사에서 범나비가 되어 임의 옷에 옮으리라는 표현은 죽어서도 임을 따르겠다는 일편단심을 드러낸다.'
+    ],
+    devices: [
+      ['매화', '임에 대한 변함없는 충정'],
+      ['임의 옷', '임을 향한 정성과 사랑'],
+      ['청광(달빛)', '임의 어진 다스림이 온 세상에 미치기를 바람'],
+      ['범나비', '죽어서도 임을 따르겠다는 소망']
+    ],
+    tip: '계절별 소재를 순서대로 외우자: 봄-매화, 여름-옷, 가을-달·기러기, 겨울-눈·양춘. 결사는 범나비.'
+  },
+  {
+    id: 'sokmi', g: '가사', t: '속미인곡', sub: '續美人曲',
+    who: '정철', era: '조선 전기 · 1585~1589년', form: '가사 · 양반가사 · 대화체',
+    theme: '임에 대한 그리움과 변함없는 충정', tags: ['갑녀와 을녀', '낙월과 궂은비', '핵심 대목 발췌'],
+    blocks: [
+      { h: '서사 · 갑녀의 물음과 을녀의 하소연', lines: [
+        ['뎨 가는 뎌 각시 본 듯도 한뎌이고', '저기 가는 저 각시, 본 듯도 하구나'],
+        ['텬샹 백옥경을 엇디하야 니별하고', '천상의 백옥경(임금 계신 곳)을 어찌하여 이별하고'],
+        ['해 다 뎌 져믄 날의 눌을 보라 가시는고', '해 다 져 저문 날에 누굴 보러 가시는가'],
+        ['어와 네여이고 이내 사셜 드러 보오', '어와 너로구나, 내 이야기를 들어 보오'],
+        ['내 얼굴 이 거동이 님 괴얌즉한가마는', '내 모습 이 거동이 임이 사랑함 직한가마는'],
+        ['엇딘디 날 보시고 네로다 녀기실새', '어쩐지 날 보시고 너로구나 여기시기에'],
+        ['나도 님을 미더 군뜨디 젼혀 업서', '나도 임을 믿어 딴생각이 전혀 없어'],
+        ['이래야 교태야 어즈러이 하돗뎐디', '아양이며 교태며 어지럽게 하였던지'],
+        ['반기시는 낫비치 녜와 엇디 다르신고', '반기시는 얼굴빛이 옛날과 어찌 달라졌는가'],
+        ['누어 생각하고 니러 안자 혜여하니', '누워 생각하고 일어나 앉아 헤아리니'],
+        ['내 몸의 지은 죄 뫼같이 ᄡᅡ혀시니', '내 몸이 지은 죄가 산같이 쌓였으니'],
+        ['하늘히라 원망하며 사람이라 허믈하랴', '하늘을 원망하며 사람을 탓하겠는가'],
+        ['셜워 플텨혜니 조믈의 타시로다', '서러워 생각하니 조물주의 탓이로다']
+      ]},
+      { h: '본사 ① · 임의 안부', lines: [
+        ['글란 생각 마오 매친 일이 이셔이다', '그것일랑 생각 마오, 맺힌 일이 있습니다'],
+        ['님을 모셔 이서 봐서 임의 일을 내 알거니', '임을 모시고 있어 봐서 임의 일을 내 알거니'],
+        ['물 같은 얼굴이 편하실 때가 며칠일까', '물같이 연약한 임의 몸이 편하실 때가 며칠일까'],
+        ['봄추위 여름더위는 엇디 지내시며', '봄추위와 여름 더위는 어떻게 지내시며'],
+        ['가을과 겨울철에는 누가 모셨는가', '가을과 겨울철에는 누가 모셨는가'],
+        ['자릿조반과 아침저녁은 녜와 가지 잡수시는가', '자리 조반과 아침저녁 진지는 예전과 같이 잡수시는가'],
+        ['기나긴 밤에 잠은 엇디 주무실까', '기나긴 밤에 잠은 어찌 주무실까']
+      ]},
+      { h: '본사 ② · 산과 강', lines: [
+        ['잡거니 밀거니 놉흔 뫼에 올라가니', '잡기도 하고 밀기도 하며 높은 산에 올라가니'],
+        ['구롬은 믈론이와 안개까지 므슨 일인가', '구름은 물론이고 안개까지 무슨 일인가'],
+        ['산천이 어두우니 해와 달을 엇디 보며', '산천이 어두우니 해와 달을 어떻게 보며'],
+        ['지쳑을 모르는데 텬리를 바라보랴', '지척을 모르는데 천 리를 바라보겠는가'],
+        ['차하리 물가에 가 뱃길이나 보려 하니', '차라리 물가에 가 뱃길이나 보려 하니'],
+        ['바람이야 믈결이야 어둥졍 된뎌이고', '바람이야 물결이야 어수선하게 되었구나'],
+        ['사공은 어디 가고 빈 배만 걸렸는가', '사공은 어디 가고 빈 배만 걸렸는가'],
+        ['강가에 혼자 서서 지는 해를 굽어보니', '강가에 혼자 서서 지는 해를 굽어보니'],
+        ['임 겨신 대 소식이 더욱 아득하구나', '임 계신 곳의 소식이 더욱 아득하구나']
+      ]},
+      { h: '본사 ③ · 꿈', lines: [
+        ['띠집 처마 차가운 자리에 밤중에야 도라오니', '띠집 처마 차가운 자리에 밤중에야 돌아오니'],
+        ['반벽 청등은 누를 위해 밝아 있는가', '벽 가운데 걸린 등불은 누구를 위해 밝아 있는가'],
+        ['올라갔다 내려갔다 허둥거리며 도라다녔더니', '올라갔다 내려갔다 허둥거리며 돌아다녔더니'],
+        ['어느새 힘이 다해 풋잠을 잠깐 드니', '어느새 힘이 다해 풋잠을 잠깐 드니'],
+        ['정성이 지극하여 꿈에 님을 보니', '정성이 지극하여 꿈에 임을 보니'],
+        ['옥 같은 얼굴이 반 넘게 늙었구나', '옥 같은 얼굴이 반 넘게 늙었구나'],
+        ['마음에 먹은 말을 실컷 아뢰려 했는데', '마음에 먹은 말을 실컷 아뢰려 했는데'],
+        ['눈물이 연달아 흐르니 말인들 엇디 하며', '눈물이 연달아 흐르니 말인들 어찌 하며'],
+        ['정을 다 못 풀어 목조차 메니', '정을 다 못 풀어 목이까지 메니'],
+        ['방정맞은 닭소리에 잠은 엇디 깨었던가', '방정맞은 닭소리에 잠은 어찌 깨었던가'],
+        ['아 헛일이로다 이 임이 어디로 갔는가', '아, 헛일이로다. 이 임이 어디로 갔는가'],
+        ['꿈결에 니러 안자 창을 열고 바라보니', '꿈결에 일어나 앉아 창을 열고 바라보니'],
+        ['불상한 그림재 날 따를 뿐이로다', '가엾은 그림자만이 나를 따를 뿐이로다']
+      ]},
+      { h: '결사 · 낙월과 궂은비', lines: [
+        ['차하리 죽어 지는 달이나 되어서', '차라리 죽어서 지는 달이나 되어'],
+        ['님 겨신 창 안에 번듯하게 비최리라', '임 계신 창 안에 환하게 비치리라'],
+        ['각시님 달은 그만두고 궂은 비나 되십시오', '각시님, 달은 그만두고 궂은 비나 되십시오']
+      ]}
+    ],
+    points: [
+      '〈사미인곡〉의 속편으로, 두 여인 갑녀와 을녀의 대화체로 전개된다. 갑녀는 질문과 위로로 이끄는 보조 화자, 을녀는 사연을 풀어내는 중심 화자다.',
+      '사미인곡이 독백체인 데 비해 속미인곡은 대화체를 써서 인물의 사연을 생생하게 전달한다.',
+      '산에 올라도 구름과 안개가, 물가에 가도 바람과 물결이 가로막아 임의 소식을 알 수 없다. 구름·안개·바람·물결은 임과 화자를 가로막는 장애물이다.',
+      '‘낙월’은 멀리서 잠깐 임을 비추다 사라지는 소극적 사랑, ‘궂은비’는 오래 내리며 임 곁에 적극적으로 다가가려는 의지를 담는다.',
+      '김만중은 〈속미인곡〉을 송강의 작품 가운데 가장 뛰어나다고 평가했다.'
+    ],
+    devices: [
+      ['백옥경', '임금이 계신 궁궐, 화자가 떠나온 신선의 세계'],
+      ['구름 · 안개 · 바람 · 물결', '임과의 만남을 가로막는 장애물'],
+      ['빈 배', '임을 잃고 외로운 화자의 처지'],
+      ['낙월', '잠깐 비추다 사라지는 소극적 사랑'],
+      ['궂은비', '임 곁에 오래 머물고 싶은 적극적 사랑']
+    ],
+    tip: '낙월(을녀, 소극적)과 궂은비(갑녀의 위로, 적극적)의 차이가 가장 많이 출제된다. 대화체라는 점도 사미인곡과 비교해 기억하자.'
+  },
+  {
+    id: 'gwandong', g: '가사', t: '관동별곡', sub: '關東別曲',
+    who: '정철', era: '조선 전기 · 1580년', form: '가사 · 기행가사',
+    theme: '관동의 빼어난 경치, 백성을 아끼고 임금을 그리는 마음', tags: ['기행가사', '금강산·관동팔경', '핵심 대목 발췌'],
+    blocks: [
+      { h: '서사 · 관동 땅을 맡다', lines: [
+        ['강호에 병이 깁퍼 듁님의 누엇더니', '자연을 사랑하는 마음이 병처럼 깊어 대숲에 묻혀 지냈더니'],
+        ['관동팔백리에 방면을 맛디시니', '임금께서 관동 팔백 리 땅을 맡기시니'],
+        ['어와 성은이야 가디록 망극하다', '아, 임금의 은혜야말로 갈수록 끝이 없구나'],
+        ['연추문 드리다라 경회남문 바라보며', '경복궁 연추문으로 달려 들어가 경회루 남문을 바라보며'],
+        ['하직고 믈너나니 옥졀이 알패 셧다', '하직하고 물러나니 관찰사의 표지인 옥절이 앞에 섰다'],
+        ['소양강 나린 믈이 어드러로 든단 말고', '소양강 흘러내린 물은 어디로 흘러간단 말인가 (임금 계신 한강으로 가겠지)'],
+        ['고신거국에 백발도 하도 할샤', '외로운 신하가 서울을 떠나오니 흰머리도 많기도 하구나']
+      ]},
+      { h: '금강산 · 만폭동', lines: [
+        ['영중이 무사하고 시절이 삼월인 제', '감영 안이 일 없이 한가하고 때마침 삼월인데'],
+        ['화천 시내 길히 풍악으로 버더 잇다', '화천 시냇길이 금강산으로 뻗어 있다'],
+        ['행장을 다 떨티고 석경의 막대 디퍼', '행장을 간편히 꾸리고 돌길에 지팡이를 짚고'],
+        ['백천동 겨테 두고 만폭동 드러가니', '백천동을 곁에 두고 만폭동으로 들어가니'],
+        ['은 같은 무지게 옥 같은 용의 초리', '은 같은 무지개, 옥 같은 용의 꼬리 같은 폭포가'],
+        ['섯돌며 뿜는 소리 십리의 자자시니', '섞여 돌며 뿜는 소리가 십 리 밖까지 퍼졌으니'],
+        ['들을 제는 우레러니 보니는 눈이로다', '들을 때는 우레더니 와서 보니 눈이로구나']
+      ]},
+      { h: '금강산 · 진헐대', lines: [
+        ['소향노 대향노 눈 아래 구버보고', '소향로봉과 대향로봉을 눈 아래 굽어보고'],
+        ['정양사 진헐대 고텨 올나 안잔 마리', '정양사 진헐대에 다시 올라앉으니'],
+        ['려산 진면목이 여긔야 다 뵈나다', '여산처럼 이름난 금강산의 참모습이 여기서야 다 보인다'],
+        ['어와 조화옹이 헌사토 헌사할샤', '아, 조물주의 솜씨가 야단스럽기도 하구나'],
+        ['날거든 뛰디 마나 셧거든 솟디 마나', '날 것이면 뛰지를 말든지, 서 있을 것이면 솟지를 말든지'],
+        ['부용을 고잣는닷 백옥을 믓것는닷', '연꽃을 꽂아 놓은 듯, 백옥을 묶어 놓은 듯'],
+        ['동명을 박차는닷 북극을 괴왓는닷', '동해를 박차는 듯, 북극을 괴어 놓은 듯하구나']
+      ]},
+      { h: '관동팔경 · 의상대 해돋이', lines: [
+        ['니화는 벌서 디고 졉동새 슬피 울 제', '배꽃은 벌써 지고 소쩍새가 슬피 울 때'],
+        ['낙산 동반으로 의상대예 올라 안자', '낙산사 동쪽 언덕 의상대에 올라앉아'],
+        ['일출을 보리라 밤중만 니러하니', '해돋이를 보려고 한밤중에 일어나니'],
+        ['상운이 집픠는 동 육룡이 바티는 동', '상서로운 구름이 피어오르는 듯, 여섯 마리 용이 해를 떠받치는 듯'],
+        ['바다해 떠날 제는 만국이 일위더니', '바다에서 해가 떠오를 때는 온 세상이 일렁이더니'],
+        ['천중의 티뜨니 호발을 혜리로다', '하늘 한가운데 높이 뜨니 터럭 하나까지 셀 수 있겠구나'],
+        ['아마도 녈구롬 근쳐의 머믈셰라', '아마도 지나가는 구름이 해 가까이 머물까 두렵구나']
+      ]},
+      { h: '결사 · 신선과 술', lines: [
+        ['류하쥬 가득 부어 달려 무론 말이', '신선의 술 유하주를 가득 부어 달에게 묻는 말이'],
+        ['영웅은 어디 가며 사션은 긔 뉘러니', '영웅은 어디 갔으며 네 신선은 그 누구더냐'],
+        ['져근덧 가지 마오 이 술 한 잔 먹어 보오', '잠깐 가지 말고 이 술 한 잔 먹어 보오'],
+        ['북두성 기우려 창해수 부어 내여', '북두칠성 국자를 기울여 바닷물 같은 술을 부어 내어'],
+        ['이 술 가져다가 사해에 고로 나화', '이 술을 가져다가 온 세상에 고루 나누어'],
+        ['억만창생을 다 취케 맹근 후의', '억만 백성을 다 취하게 만든 뒤에'],
+        ['그제야 고텨 맛나 또 한 잔 하쟛고야', '그때야 다시 만나 또 한 잔 하자꾸나']
+      ]}
+    ],
+    points: [
+      '1580년 강원도 관찰사로 부임해 금강산과 관동팔경을 유람한 뒤 지은 기행가사다. 서사(부임) → 본사(금강산과 동해안) → 결사(꿈속 신선)의 구성을 지닌다.',
+      '경치 묘사 사이사이에 임금을 그리는 마음과 백성을 아끼는 뜻이 투영되어 있다.',
+      '소양강 물을 보며 임금 계신 한강을 떠올리고, 화룡소의 용에게 시든 풀을 살릴 비를 내리라 하며, 해돋이를 보며 구름이 해를 가릴까 걱정하는 대목이 그 예이다.',
+      '‘들을 제는 우레러니 보니는 눈이로다’는 청각적 심상에서 시각적 심상으로 전환해 폭포의 장관을 입체적으로 드러낸다.',
+      '결사에서 신선이 권한 술을 온 백성에게 고루 나누겠다고 하는 데서 관찰사로서의 애민의식이 드러난다.'
+    ],
+    devices: [
+      ['은 같은 무지개 · 옥 같은 용의 꼬리', '폭포의 모습을 비유한 직유'],
+      ['우레 → 눈', '청각에서 시각으로의 심상 전환'],
+      ['구름', '임금 곁을 가리는 간신의 비유로 읽히기도 함'],
+      ['북두성 · 창해수', '과장을 통한 호방한 기상']
+    ],
+    tip: '여정(서울→원주→금강산→동해안)과 경치 속에 담긴 애민·연군의 뜻을 함께 기억하자.'
+  },
+  {
+    id: 'nuhang', g: '가사', t: '누항사', sub: '陋巷詞',
+    who: '박인로', era: '조선 후기 · 1611년', form: '가사 · 양반가사',
+    theme: '가난 속에서도 원망하지 않는 안빈낙도', tags: ['빈이무원', '사실적 생활 묘사', '핵심 대목 발췌'],
+    blocks: [
+      { h: '서사 · 누항의 생활', lines: [
+        ['어리고 우활할산 이내 우해 더니 업다', '어리석고 세상 물정에 어두운 것은 나보다 더한 이가 없다'],
+        ['길흉화복을 하날긔 부쳐 두고', '길흉화복(운명)을 하늘에 맡겨 두고'],
+        ['누항 깁픈 곳의 초막을 지어 두고', '누추한 깊은 곳에 초가를 지어 두고'],
+        ['풍조우석에 석은 딥히 셥히 되야', '비 바람 부는 날씨에 썩은 짚이 땔감이 되어'],
+        ['셔 홉 밥 닷 홉 죽에 연기야 하도 할샤', '서 홉 밥 다섯 홉 죽을 짓는 연기가 많기도 많구나'],
+        ['설 데인 숙냉에 뷘 배 쇡일 뿐이로다', '덜 데운 숭늉으로 빈 배를 속일 뿐이로다'],
+        ['생애 이러하다 장부 뜻을 옴길넌가', '살림이 이러하다고 장부의 뜻을 바꿀 것인가']
+      ]},
+      { h: '본사 ① · 소를 빌리러 감', lines: [
+        ['한기태심하여 시절이 다 늦은 제', '가뭄이 몹시 심하여 농사철이 다 늦은 때에'],
+        ['서주 놉흔 논에 잠깐 갠 녈비예', '서쪽 두둑 높은 논에 잠깐 갠 지나가는 비에'],
+        ['도상무원수를 반만깐 대혀 두고', '길 위에 흐르는 물을 반쯤 대어 두고'],
+        ['쇼 한 젹 듀마 하고 엄섬이 하는 말삼', '소 한 번 빌려 주겠다 하는 엉성한 말을'],
+        ['친절호라 너긴 집의 달 업슨 황혼의 허위허위 다라가셔', '친절하다고 여긴 집에 달도 없는 황혼에 허둥지둥 달려가서'],
+        ['구디 다든 문밧긔 어득히 혼자 셔셔', '굳게 닫은 문 밖에 우두커니 혼자 서서'],
+        ['큰 기참 아함이를 양구토록 하온 후에', '큰 기침으로 에헴을 오래도록 한 후에'],
+        ['어와 긔 뉘신고 염치 업산 내옵노라', '“어, 거기 누구신가?” “염치없는 저옵니다.”'],
+        ['초경도 거읜대 긔 엇지 와 겨신고', '“밤이 깊었는데 그 어찌 와 계십니까?”'],
+        ['쇼 업슨 궁가에 혜염 만하 왓삽노라', '“소 없는 가난한 집에 걱정이 많아 왔습니다.”'],
+        ['내일로 주마 하고 큰 언약 하야거든', '“내일 소를 빌려 주마 하고 굳게 약속하였기에'],
+        ['실약이 미편하니 사셜이 어려왜라', '약속을 어기기 편하지 못하니 말씀하기 어렵구려.”'],
+        ['헌 먼덕 수기 쓰고 측 업슨 집신에', '헌 모자를 숙여 쓰고 축 없는 짚신을 신고'],
+        ['설피설피 물너 오니 풍채 저근 형용에 개 즈칠 뿐이로다', '맥없이 물러나오니 풍채 적은 내 모습에 개만 짖을 뿐이로다']
+      ]},
+      { h: '본사 ② · 봄갈이를 포기함', lines: [
+        ['와실에 드러간들 잠이 와사 누어시랴', '누추한 집에 들어간들 잠이 와서 누워 있겠느냐'],
+        ['북창을 비겨 안자 새배를 기다리니', '북창에 기대 앉아 새벽을 기다리니'],
+        ['무정한 대승은 이내 한을 도우나다', '무정한 오디새는 나의 한을 돕는구나'],
+        ['종조추창하며 먼 들흘 바라보니', '아침이 끝날 때까지 슬퍼하며 먼 들을 바라보니'],
+        ['즐기난 농가도 흥 업서 들리나다', '즐기는 농부들의 노래도 흥 없이 들리는구나'],
+        ['아까온 져 소뷔난 볏보임도 됴할세고', '아까운 저 쟁기는 쟁기 날도 좋구나'],
+        ['가시 엉긴 묵은 밧도 용이케 갈련마난', '가시 엉킨 묵은 밭도 쉽게 갈 수 있으련마는'],
+        ['허당반벽에 슬듸업시 걸려고야', '텅 빈 집 벽 한가운데 쓸데없이 걸려 있구나'],
+        ['춘경도 거의거다 후리쳐 더뎌 두쟈', '봄갈이도 거의 지났다. 팽개쳐 던져 두자']
+      ]},
+      { h: '본사 ③ · 강호의 꿈', lines: [
+        ['강호 한 꿈을 꾸언 지도 오래러니', '자연과 더불어 살겠다는 꿈을 꾼 지도 오래더니'],
+        ['구복이 위루하야 어지버 이져떠다', '먹고사는 일이 누가 되어 아, 잊었구나'],
+        ['첨피기욱혼대 녹죽도 하도 할샤', '저 물가를 보건대 푸른 대나무도 많기도 많구나'],
+        ['유비군자들아 낙대 하나 빌려사라', '교양 있는 선비들아, 낚싯대 하나 빌려다오'],
+        ['노화 깁픈 곳에 명월청풍 벗이 되야', '갈대꽃 깊은 곳에 밝은 달과 맑은 바람이 벗이 되어'],
+        ['님재 업산 풍월강산에 절로절로 늘그리라', '임자 없는 자연 속에서 절로절로 늙으리라'],
+        ['무심한 백구야 오라 하며 말라 하랴', '무심한 갈매기야 오라고 하며 말라고 하겠느냐'],
+        ['다토리 업슬산 다문 인가 너기로다', '다툴 이가 없는 것은 다만 이것뿐인가 하노라']
+      ]},
+      { h: '결사 · 빈이무원', lines: [
+        ['무상한 이 몸애 무슨 지취 이스리마난', '보잘것없는 이 몸에 무슨 소원이 있으랴마는'],
+        ['두세 이렁 밧논를 다 묵겨 더뎌 두고', '두세 이랑 되는 밭과 논을 다 묵혀 던져 두고'],
+        ['이시면 죽이오 업시면 굴물망졍', '있으면 죽이요 없으면 굶을망정'],
+        ['남의 집 남의 거슨 전혀 부러 말렷노라', '남의 집 남의 것은 전혀 부러워하지 않겠노라'],
+        ['내 빈천 슬희 너겨 손을 헤다 물너가며', '나의 빈천함을 싫게 여겨 손을 젓는다고 물러가며'],
+        ['남의 부귀 불리 너겨 손을 치다 나아오랴', '남의 부귀를 부럽게 여겨 손을 친다고 오겠는가'],
+        ['빈이무원을 어렵다 하건마난', '가난해도 원망하지 않음이 어렵다고 하건마는'],
+        ['내 생애 이러호대 설온 뜻은 업노왜라', '내 생활이 이러하되 서러운 뜻은 없노라'],
+        ['단사표음을 이도 족히 너기노라', '한 도시락 밥과 한 표주박 물도 만족스럽게 여기노라']
+      ]}
+    ],
+    points: [
+      '임진왜란 뒤 고향으로 돌아간 박인로가, 친구 이덕형이 두메 생활의 어려움을 묻자 답한 작품이다.',
+      '소를 빌리러 갔다가 이웃이 이미 다른 사람에게 빌려주기로 했다며 거절하는 장면을 대화체로 생생하게 그려, 궁핍한 사대부의 현실을 사실적으로 보여 준다.',
+      '미화된 자연 예찬에서 벗어나 일상의 곤궁을 그대로 드러낸 점에서 조선 후기 가사의 전환점으로 평가된다.',
+      '결사에서 가난해도 원망하지 않는 빈이무원(貧而無怨)과 안빈낙도, 그리고 충효·형제 화목·친구 신의를 삶의 목표로 내세운다.',
+      '‘누항’은 가난한 처지에서도 도를 즐긴다는 뜻을 담은 공간으로, 작품의 제목이자 주제를 압축한다.'
+    ],
+    devices: [
+      ['소', '농사를 짓게 하는 생계 수단이자 사대부의 체면이 걸린 대상'],
+      ['개 짖는 소리', '초라한 처지를 드러내는 청각적 이미지'],
+      ['쟁기', '농사를 포기한 화자의 무력감을 보여 주는 소재'],
+      ['백구', '다툼 없는 자연의 상징']
+    ],
+    tip: '소를 빌리러 간 장면의 대화체와 결사의 ‘빈이무원’이 핵심이다. 상춘곡의 안빈낙도와 비교해 보자.'
+  }
+);
+
+/* 고전시가 학습 데이터 — 확인 퀴즈 (41문항) */
+const QUIZ = [
+  // 공무도하가
+  { id:'q01', w:'gongmu', type:'뜻', q:'‘공무도하(公無渡河)’의 현대어 풀이로 알맞은 것은?',
+    o:['임이여, 물을 건너지 마오','임은 그예 물을 건너셨네','물에 빠져 죽으셨네','임이여, 어찌하면 좋겠소'], a:0,
+    e:'公無渡河는 ‘임이여, 물을 건너지 마오’로, 화자가 임을 만류하는 첫 구절이다. 公竟渡河는 임이 결국 물을 건넌 것, 墮河而死는 죽음, 當奈公何는 체념의 탄식이다.' },
+  { id:'q02', w:'gongmu', type:'정서', q:'이 노래의 정서 전개로 가장 알맞은 것은?',
+    o:['만류 → 저지 실패 → 죽음 → 체념과 슬픔','기대 → 환희 → 감사 → 축복','분노 → 복수 → 승리 → 자부','그리움 → 만남 → 이별 → 재회'], a:0,
+    e:'임을 말리지만 임은 물을 건너고, 결국 물에 빠져 죽는다. 마지막에는 어찌할 수 없다는 체념과 슬픔이 남는다.' },
+  { id:'q03', w:'gongmu', type:'표현', q:'이 작품에서 ‘물’의 상징으로 보기 어려운 것은?',
+    o:['임과 화자를 가르는 경계','넘어서는 안 되는 위험','죽음으로 이어지는 공간','임금의 은혜와 태평성대'], a:3,
+    e:'물은 임과 화자를 가르는 경계이자 넘어서는 안 되는 위험, 죽음의 공간으로 읽힌다. 임금의 은혜와는 관련이 없다.' },
+
+  // 정읍사
+  { id:'q04', w:'jeongeup', type:'뜻', q:'‘즌대를 드대욜셰라’의 속뜻으로 알맞은 것은?',
+    o:['수렁물인 진 곳을 디딜까 두렵다','남편이 주색에 빠질까 걱정된다','달이 구름에 가릴까 걱정된다','장사가 잘될까 기대된다'], a:1,
+    e:'‘즌대’는 표면적으로는 수렁물이 고인 곳이지만, 속뜻으로는 주색(酒色)을 비유한다. 남편이 화류항 같은 곳에 빠질까 걱정하는 우회적 표현이다.' },
+  { id:'q05', w:'jeongeup', type:'정서', q:'이 작품에서 화자가 기원하는 대상과 내용으로 알맞은 것은?',
+    o:['달 — 행상 나간 남편의 무사 귀환','바다 — 풍어와 안전','산신 — 자식의 출세','임금 — 태평성대'], a:0,
+    e:'화자는 높이 떠서 멀리까지 비추는 달에게 남편이 어디서든 무사하기를 빈다. 달은 기원의 대상이자 모든 것을 내려다보는 존재다.' },
+
+  // 제망매가
+  { id:'q06', w:'jemang', type:'표현', q:'‘어느 가을 이른 바람에 이에 저에 떨어질 잎처럼’에 쓰인 표현법과 의미로 알맞은 것은?',
+    o:['직유법 — 누이의 요절을 가을 잎에 비유','은유법 — 자신의 늙음을 비유','의인법 — 바람을 사람처럼 표현','반어법 — 슬픔을 감추어 표현'], a:0,
+    e:'‘잎처럼’이라는 직유로 누이의 죽음을 가을에 떨어지는 잎에 비유했다. 덧없는 죽음과 인생무상을 함께 드러낸다.' },
+  { id:'q07', w:'jemang', type:'정서', q:'이 노래의 3단 구성으로 알맞은 것은?',
+    o:['죽음의 허무와 슬픔 → 인생무상 → 불교적 재회 기약','만남 → 이별 → 원망','자연 예찬 → 안빈낙도 → 결의','임에 대한 사랑 → 배신 → 체념'], a:0,
+    e:'1~4구는 죽음 앞의 허무, 5~8구는 잎에 비유한 인생무상, 9~10구는 미타찰에서의 재회 기약으로 슬픔을 종교적으로 승화한다.' },
+  { id:'q08', w:'jemang', type:'뜻', q:'‘미타찰’의 의미로 알맞은 것은?',
+    o:['아미타불이 있는 극락정토','임금이 계신 궁궐','청산과 바다의 이상향','저승으로 가는 강'], a:0,
+    e:'미타찰은 아미타불의 세계인 극락정토다. 화자는 그곳에서 누이와 다시 만나기 위해 도를 닦겠다고 다짐한다.' },
+
+  // 청산별곡
+  { id:'q09', w:'cheongsan', type:'뜻', q:'‘나문재, 굴, 조개를 먹고’에 해당하는 원문은?',
+    o:['ᄂᆞᄆᆞ자기 구조개랑 먹고','멀위랑 ᄃᆞ래랑 먹고','잉 무든 장글란 가지고','조롱곳 누로기 ᄆᆡ와'], a:0,
+    e:'ᄂᆞᄆᆞ자기는 바다에서 나는 해초 나문재, 구조개는 굴·조개를 뜻한다. 6연에서 바다에서의 삶을 소망하는 대목이다.' },
+  { id:'q10', w:'cheongsan', type:'표현', q:'이 작품에 대한 설명으로 적절하지 않은 것은?',
+    o:['8연으로 된 분연체다','후렴구 ‘얄리얄리’가 매 연 붙는다','화자는 유랑민·실연한 여인·지식인 등으로 해석된다','청산과 바다의 삶을 노래하면서도 현실의 부귀영화를 찬양한다'], a:3,
+    e:'이 작품은 현실을 떠나 청산과 바다에서 살고 싶어 하는 마음을 노래한다. 부귀영화를 찬양하는 내용은 없다.' },
+  { id:'q11', w:'cheongsan', type:'뜻', q:'‘어듸라 더디던 돌코’의 의미로 알맞은 것은?',
+    o:['어디서 던진 돌인가 — 원인 모를 불행','돌을 던져 새를 쫓는다','돌로 집을 쌓는다','강물에 돌을 놓아 길을 만든다'], a:0,
+    e:'누가 어디서 던졌는지 모를 돌에 맞아 우는 장면으로, 외부에서 닥쳐온 원인 모를 불행과 운명적 고독을 드러낸다.' },
+
+  // 가시리
+  { id:'q12', w:'gasiri', type:'뜻', q:'‘선하면 아니 올셰라’의 풀이로 알맞은 것은?',
+    o:['서운해하면 오지 않을까 봐','좋으면 반드시 온다','선하게 살면 온다','서운해도 반드시 온다'], a:0,
+    e:'임을 붙잡아 두고 싶지만, 임이 서운해하면 다시 오지 않을까 봐 붙잡지 못한다는 뜻이다. 상대를 배려하는 절제가 드러난다.' },
+  { id:'q13', w:'gasiri', type:'정서', q:'이 작품의 정서 흐름으로 알맞은 것은?',
+    o:['애원 → 원망 → 절제와 체념 → 재회 소망','기쁨 → 슬픔 → 분노 → 복수','연모 → 고백 → 성취 → 자부','풍자 → 해학 → 반성 → 교훈'], a:0,
+    e:'가시렵니까 하는 애원, 나더러 어찌 살라는 원망, 붙잡지 못하는 절제와 체념, 가시는 듯 돌아오소서 하는 재회 소망으로 이어진다.' },
+
+  // 서경별곡
+  { id:'q14', w:'seogyeong', type:'표현', q:'‘구슬이 바위에 떨어진들 끈이야 끊어지겠습니까’의 의미로 알맞은 것은?',
+    o:['구슬이 떨어져도 끈은 끊어지지 않듯 임에 대한 믿음은 변하지 않는다','구슬을 팔아 돈을 벌겠다','바위에 글을 새겨 남기겠다','이별을 빨리 하자'], a:0,
+    e:'구슬과 끈의 비유로, 천 년을 헤어져 있어도 임에 대한 믿음은 끊어지지 않는다고 맹세하는 대목이다.' },
+  { id:'q15', w:'seogyeong', type:'정서', q:'3연에서 화자가 사공을 원망하는 까닭은?',
+    o:['임을 배에 태워 대동강 건너편으로 보냈기 때문에','배를 저어 가지 않았기 때문에','뱃삯을 많이 받았기 때문에','대동강이 좁아서 배가 못 지나가기 때문에'], a:0,
+    e:'대동강이 넓은 줄 모르고 배를 내놓아 임을 건너편으로 실어 보낸 사공을 원망한다. 건너편의 ‘꽃’은 임이 만날 새로운 여인을 뜻한다.' },
+  { id:'q16', w:'seogyeong', type:'정서', q:'이 작품의 화자 태도로 알맞은 것은?',
+    o:['이별을 거부하고 임을 따라가려는 적극적 태도','체념하고 임을 잊으려는 태도','임을 미워하며 복수하려는 태도','자연에 묻혀 풍류를 즐기는 태도'], a:0,
+    e:'길쌈하던 베를 버리고서라도 임을 따르겠다고 하고, 구슬과 끈의 비유로 믿음을 맹세하는 적극적 여성 화자다.' },
+
+  // 동동
+  { id:'q17', w:'dongdong', type:'표현', q:'2월령에서 임의 모습을 비유한 대상은?',
+    o:['높이 켜 놓은 등불','3월의 진달래꽃','10월의 보리수나무','12월의 젓가락'], a:0,
+    e:'2월 보름의 연등을 임의 인품에 비유해 ‘만인을 비추실 모습’이라고 노래한다. 3월의 진달래꽃은 임의 아름다운 모습이다.' },
+  { id:'q18', w:'dongdong', type:'표현', q:'이 작품의 갈래와 형식으로 알맞은 것은?',
+    o:['고려가요 · 월령체(달거리)','향가 · 10구체','평시조 · 연시조','사설시조 · 장시조'], a:0,
+    e:'서사 한 연에 정월부터 섣달까지 열두 달을 이어 노래하는 월령체 고려가요다. 각 연 끝에 ‘아으 동동다리’가 붙는다.' },
+
+  // 단심가
+  { id:'q19', w:'dansim', type:'표현', q:'‘백골이 진토 되어 넋이라도 있고 없고’라고 한 의도로 알맞은 것은?',
+    o:['죽어 뼈가 흙이 되어도 임을 향한 마음은 변하지 않는다는 단심을 강조하려고','죽음의 두려움을 드러내려고','자연의 순리에 따르려고','임의 안녕을 기원하려고'], a:0,
+    e:'죽음 이후의 소멸까지 설정해, 어떤 경우에도 임금을 향한 일편단심이 사라지지 않는다는 뜻을 강조한다.' },
+  { id:'q20', w:'dansim', type:'정서', q:'이 작품의 갈래와 주제로 알맞은 것은?',
+    o:['평시조 — 임금에 대한 변함없는 충절','사설시조 — 해학과 풍자','가사 — 연군의 정','고려가요 — 이별의 정한'], a:0,
+    e:'3장 6구의 평시조로, 고려 말 새 왕조에 협력하지 않겠다는 충절과 변함없는 마음을 노래한다.' },
+
+  // 황진이
+  { id:'q21', w:'dongjitdal', type:'뜻', q:'‘어론 님 오신 날 밤이어든 굽이굽이 펴리라’의 의미로 알맞은 것은?',
+    o:['임이 오시면 베어 둔 밤을 펼쳐 길게 함께 지내겠다','밤이 길어 지루하다','임이 오지 않아 화가 났다','이불을 새로 장만하겠다'], a:0,
+    e:'동짓달 긴 밤을 베어 봄 이불 속에 넣어 두었다가, 임이 오는 날 펼쳐 함께 밤을 지내겠다는 뜻이다.' },
+  { id:'q22', w:'dongjitdal', type:'표현', q:'‘동짓달’, ‘춘풍’, ‘서리서리’ 등의 시어가 만드는 효과로 알맞은 것은?',
+    o:['계절감과 애정의 간절함을 구체적으로 드러낸다','자연의 위엄을 강조한다','임금에 대한 충절을 드러낸다','인생무상을 강조한다'], a:0,
+    e:'겨울에서 봄으로의 계절 전환과 순우리말의 섬세한 표현이 기다림과 만남의 정감을 구체화한다.' },
+
+  // 오우가
+  { id:'q23', w:'ouga', type:'표현', q:'‘구름 빛이 좋다 하나 검기를 자로 한다 / 바람 소리 맑다 하나 그칠 적이 하노매라’의 표현 방식으로 알맞은 것은?',
+    o:['다른 것의 흠을 들어 물의 변함없음을 부각하는 대구·설의','바람을 사람처럼 표현한 의인','물을 비판하는 반어','자연물을 나열하는 열거'], a:0,
+    e:'구름과 바람의 한계를 말한 뒤, 그치지 않는 것은 물뿐이라고 강조한다. 대구와 설의를 활용해 물의 덕을 부각한다.' },
+  { id:'q24', w:'ouga', type:'표현', q:'다섯 벗과 그 덕의 연결로 알맞지 않은 것은?',
+    o:['물 — 그치지 않음','바위 — 변하지 않음','소나무 — 눈서리를 모름','대나무 — 말이 없음'], a:3,
+    e:'말없이 만물을 비추는 것은 달이다. 대나무의 덕은 곧고 속이 비었으며 사시에 푸른 것이다.' },
+  { id:'q25', w:'ouga', type:'정서', q:'이 작품의 주제로 알맞은 것은?',
+    o:['자연물의 변함없는 덕을 기리며 자연을 벗 삼는 삶','임금에 대한 충절','전쟁의 참상과 백성의 고통','가난한 생활의 고난과 극복'], a:0,
+    e:'물·바위·소나무·대나무·달의 변함없는 덕을 기리고, 그들을 벗 삼아 살아가려는 자연 친화적 삶을 노래한다.' },
+
+  // 어부사시사
+  { id:'q26', w:'eobusasi', type:'표현', q:'‘지국총 지국총 어사와’에 대한 설명으로 알맞은 것은?',
+    o:['노 젓는 소리를 흉내 낸 여음구다','임금을 향한 충절을 담은 구절이다','계절의 변화를 나타내는 시구다','작품의 주제를 압축한 종장이다'], a:0,
+    e:'지국총 지국총 어사와는 노를 젓는 소리와 외침을 흉내 낸 여음구로, 뜻보다 흥과 율동감을 살리는 역할을 한다.' },
+  { id:'q27', w:'eobusasi', type:'표현', q:'이 작품의 구성으로 알맞은 것은?',
+    o:['춘사·하사·추사·동사 각 10수, 모두 40수의 연시조','12수의 연시조','8연으로 된 분연체','3장 6구의 평시조 12수'], a:0,
+    e:'봄·여름·가을·겨울 각 10수씩 모두 40수로, 계절마다 어부의 일과 풍경을 노래한 연시조다.' },
+
+  // 성삼문
+  { id:'q28', w:'seongsammun', type:'표현', q:'‘백설이 만건곤할 제 독야청청 하리라’의 의미로 알맞은 것은?',
+    o:['온 세상이 어려움에 덮여도 홀로 절개를 지키겠다','눈이 많이 와서 경치가 좋다','혼자 노는 것이 즐겁다','봄이 오기를 기다린다'], a:0,
+    e:'백설은 온 세상을 덮는 시련, 독야청청은 그 속에서도 변하지 않는 절개를 뜻한다.' },
+  { id:'q29', w:'seongsammun', type:'뜻', q:'화자가 죽어서 되고자 하는 것은?',
+    o:['봉래산 제일봉의 낙락장송','대나무','갈매기','달'], a:0,
+    e:'봉래산 제일봉에 우뚝한 소나무가 되어 눈이 온 세상에 가득해도 홀로 푸르겠다고 노래한다.' },
+
+  // 도산십이곡
+  { id:'q30', w:'dosan', type:'뜻', q:'‘천석고황(泉石膏肓)’의 뜻으로 알맞은 것은?',
+    o:['자연을 사랑하는 마음이 병처럼 깊어 고칠 수 없음','산에 올라 얻은 병','돌을 쌓아 집을 짓는 일','학문을 게을리하는 태도'], a:0,
+    e:'샘과 돌, 곧 자연을 사랑하는 마음이 몸 깊이 든 병처럼 고칠 수 없다는 뜻으로, 자연 속 삶에 대한 확신을 드러낸다.' },
+  { id:'q31', w:'dosan', type:'표현', q:'도산십이곡 전6곡과 후6곡에 붙은 이름으로 알맞은 것은?',
+    o:['언지(言志)와 언학(言學)','서사(序詞)와 결사(結詞)','언행(言行)과 수신(修身)','입지(立志)와 치국(治國)'], a:0,
+    e:'이황은 앞 6곡을 언지, 뒤 6곡을 언학이라고 했다. 언지는 자연에서의 뜻, 언학은 학문 수양의 다짐이다.' },
+
+  // 상춘곡
+  { id:'q32', w:'sangchun', type:'뜻', q:'‘단표누항(簞瓢陋巷)’의 의미로 알맞은 것은?',
+    o:['한 그릇 밥과 한 바가지 물로 누추한 곳에 사는 가난한 삶','넓은 집과 많은 재물을 누리는 삶','임금이 계신 궁궐','복숭아꽃이 흐르는 무릉도원'], a:0,
+    e:'안회의 고사에서 온 말로, 가난하지만 청빈하게 사는 삶을 뜻한다. 결사에서 안빈낙도의 태도를 압축한다.' },
+  { id:'q33', w:'sangchun', type:'표현', q:'화자의 시선 이동에 따른 구성으로 알맞은 것은?',
+    o:['서사(풍월주인의 자부) → 본사(봄 경치 완상) → 결사(안빈낙도)','서사(임과의 이별) → 본사(그리움) → 결사(재회)','서사(서울 출발) → 본사(관동 여정) → 결사(신선과 대화)','서사(소 빌리러 감) → 본사(수모) → 결사(빈이무원)'], a:0,
+    e:'집 → 시냇가 → 산봉우리로 시선이 이동하며 봄 경치를 완상하고, 마지막에 청풍명월을 벗 삼는 안빈낙도로 마무리한다.' },
+
+  // 사미인곡
+  { id:'q34', w:'samigok', type:'표현', q:'사미인곡에서 계절과 소재의 연결로 알맞은 것은?',
+    o:['봄-매화, 여름-임의 옷, 가을-기러기와 달, 겨울-눈과 양춘','봄-눈, 여름-매화, 가을-옷, 겨울-기러기','봄-달, 여름-비, 가을-꽃, 겨울-바람','봄-옷, 여름-매화, 가을-눈, 겨울-달'], a:0,
+    e:'계절에 따라 매화, 임의 옷, 달과 기러기, 눈과 봄기운을 소재로 임을 향한 그리움을 드러낸다.' },
+  { id:'q35', w:'samigok', type:'정서', q:'결사에서 화자가 되고자 하는 것과 그 뜻으로 알맞은 것은?',
+    o:['범나비가 되어 임의 옷에 앉겠다 — 죽어서도 임을 따르겠다는 충정','달이 되어 임을 비추겠다 — 임을 잊겠다','새가 되어 멀리 날아가겠다 — 자유를 찾겠다','꽃이 되어 피겠다 — 아름다움을 뽐내겠다'], a:0,
+    e:'차라리 범나비가 되어 꽃가지마다 앉았다가 향기 묻은 날개로 임의 옷에 옮으리라고 한다. 죽어서도 임을 따르겠다는 일편단심이다.' },
+
+  // 속미인곡
+  { id:'q36', w:'sokmi', type:'표현', q:'속미인곡이 사미인곡과 다른 점으로 알맞은 것은?',
+    o:['두 여인(갑녀·을녀)의 대화체로 전개된다','독백체로만 전개된다','한자 성어와 전고를 많이 사용한다','자연 경치 묘사가 중심이다'], a:0,
+    e:'사미인곡은 독백체지만, 속미인곡은 갑녀의 물음과 을녀의 하소연이 이어지는 대화체로 전개된다.' },
+  { id:'q37', w:'sokmi', type:'뜻', q:'‘각시님 달은 그만두고 궂은 비나 되십시오’의 의미로 알맞은 것은?',
+    o:['달보다 궂은비가 되어 임 곁에 더 적극적으로 다가가라는 위로','비가 와서 다행이라는 뜻','달이 아름답다는 뜻','이별을 잊으라는 뜻'], a:0,
+    e:'지는 달은 잠깐 비추다 사라지지만, 궂은비는 오래 내리며 임의 옷을 적실 수 있다. 갑녀가 더 적극적인 사랑을 권하는 위로다.' },
+
+  // 관동별곡
+  { id:'q38', w:'gwandong', type:'표현', q:'‘들을 제는 우레러니 보니는 눈이로다’의 표현 효과로 알맞은 것은?',
+    o:['청각적 심상에서 시각적 심상으로 전환해 폭포의 장관을 드러낸다','시간의 흐름을 나타낸다','임금에 대한 충절을 드러낸다','백성의 고통을 드러낸다'], a:0,
+    e:'멀리서 듣는 소리는 우레 같고 가까이서 보니 물보라가 눈 같다는 뜻으로, 청각에서 시각으로 심상을 전환해 폭포를 입체적으로 그린다.' },
+  { id:'q39', w:'gwandong', type:'표현', q:'이 작품의 여정으로 알맞은 것은?',
+    o:['서울 → 원주 → 금강산 → 동해안 관동팔경','서울 → 평양 → 금강산','담양 → 한양 → 경포','보길도 → 금강산 → 서울'], a:0,
+    e:'경복궁에서 하직하고 원주를 거쳐 금강산으로 들어가 만폭동·진헐대 등을 유람한 뒤, 동해안을 따라 관동팔경을 돌아본다.' },
+
+  // 누항사
+  { id:'q40', w:'nuhang', type:'뜻', q:'소를 빌리러 갔다가 거절당한 이유로 알맞은 것은?',
+    o:['다른 집에 이미 소를 빌려주기로 약속했다고 해서','소가 병이 나서','집에 소가 없어서','주인이 자리에 없어서'], a:0,
+    e:'이웃집 주인은 어젯밤 건넛집 사람이 술과 꿩을 대접해 이미 내일 소를 빌려주기로 약속했다며 거절한다.' },
+  { id:'q41', w:'nuhang', type:'정서', q:'결사에서 드러나는 삶의 태도로 알맞은 것은?',
+    o:['가난해도 원망하지 않는 빈이무원과 안빈낙도','부귀영화를 좇는 적극적 삶','자연을 떠나 벼슬을 구하는 삶','이별의 슬픔을 노래하는 삶'], a:0,
+    e:'있으면 죽이요 없으면 굶을망정 남의 것을 부러워하지 않겠다며, 빈이무원과 단사표음의 만족을 드러낸다.' }
+];
+
+
+/* ==== APP ==== */
+(function(){
+  'use strict';
+
+  var GENRES = [
+    { name:'고대가요·향가', color:'var(--rose)' },
+    { name:'고려가요', color:'var(--sage)' },
+    { name:'시조', color:'var(--gold)' },
+    { name:'가사', color:'var(--blue)' }
+  ];
+  var ALL = '전체';
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+    });
+  }
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+  function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+  var learnedKey = function(id){ return 'sihyun_poetry_learned_' + id; };
+  var wrongKey = function(id){ return 'sihyun_poetry_wrong_' + id; };
+  function isLearned(w){ return lsGet(learnedKey(w.id)) === '1'; }
+  function workById(id){ for(var i=0;i<WORKS.length;i++){ if(WORKS[i].id === id) return WORKS[i]; } return null; }
+  function qById(id){ for(var i=0;i<QUIZ.length;i++){ if(QUIZ[i].id === id) return QUIZ[i]; } return null; }
+  function getWrong(id){
+    var raw = lsGet(wrongKey(id));
+    if(!raw) return null;
+    try{
+      var o = JSON.parse(raw);
+      if(o && typeof o === 'object') return o;
+    }catch(e){}
+    return { c: -1, t: 0 };
+  }
+  function setWrong(id, choice){
+    lsSet(wrongKey(id), JSON.stringify({ c: choice, t: Date.now() }));
+  }
+  function clearWrong(id){ lsDel(wrongKey(id)); }
+  function wrongIds(){
+    var out = [];
+    for(var i=0;i<QUIZ.length;i++){ if(getWrong(QUIZ[i].id)) out.push(QUIZ[i].id); }
+    return out;
+  }
+
+  /* ---------- toast ---------- */
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('#toast');
+    el.textContent = msg;
+    el.hidden = false;
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.hidden = true; }, 2200);
+  }
+
+  /* ---------- theme ---------- */
+  function applyThemeLabel(){
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    $('#themeBtn').setAttribute('aria-label', dark ? '밝은 화면으로 전환' : '어두운 화면으로 전환');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute('content', dark ? '#141218' : '#F5F0E6');
+  }
+  $('#themeBtn').addEventListener('click', function(){
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var next = dark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    lsSet('sihyun_theme', next);
+    applyThemeLabel();
+  });
+  applyThemeLabel();
+
+  /* ---------- header shadow ---------- */
+  window.addEventListener('scroll', function(){
+    var h = $('#appHeader');
+    if(window.scrollY > 4) h.classList.add('scrolled'); else h.classList.remove('scrolled');
+  }, { passive:true });
+
+  /* ---------- learn: progress ---------- */
+  function renderProgress(){
+    var total = WORKS.length;
+    var done = 0;
+    for(var i=0;i<WORKS.length;i++){ if(isLearned(WORKS[i])) done++; }
+    var pct = total ? Math.round(done / total * 100) : 0;
+    $('#pctNum').textContent = pct;
+    $('#progCount').textContent = total + '작품 가운데 ' + done + '작품을 익혔어요';
+    $('#progBar').style.width = pct + '%';
+    $('#progBarWrap').setAttribute('aria-valuenow', String(pct));
+
+    var html = '';
+    for(var g=0; g<GENRES.length; g++){
+      var name = GENRES[g].name;
+      var all = 0, got = 0;
+      for(var j=0;j<WORKS.length;j++){
+        if(WORKS[j].g === name){ all++; if(isLearned(WORKS[j])) got++; }
+      }
+      var p = all ? Math.round(got / all * 100) : 0;
+      html += '<div class="break-row" style="--gc:' + GENRES[g].color + '">' +
+        '<span class="break-name"><i></i>' + esc(name) + '</span>' +
+        '<span class="break-bar"><i style="width:' + p + '%"></i></span>' +
+        '<span class="break-num">' + got + '/' + all + '</span>' +
+      '</div>';
+    }
+    $('#genreBreak').innerHTML = html;
+    renderWrongBadge();
+  }
+
+  function renderWrongBadge(){
+    var n = wrongIds().length;
+    var b = $('#wrongBadge');
+    if(n > 0){ b.hidden = false; b.textContent = n > 99 ? '99+' : String(n); }
+    else { b.hidden = true; }
+  }
+
+  /* ---------- learn: work cards ---------- */
+  function blockHtml(b){
+    var rows = '';
+    for(var i=0;i<b.lines.length;i++){
+      var o = b.lines[i][0], m = b.lines[i][1];
+      var muted = m.charAt(0) === '(' ? ' muted' : '';
+      rows += '<div class="vrow"><p class="v-orig">' + esc(o) + '</p>' +
+              '<p class="v-mod' + muted + '">' + esc(m) + '</p></div>';
+    }
+    return '<div class="block">' +
+      (b.h ? '<div class="blk-h">' + esc(b.h) + '</div>' : '') +
+      '<div class="verse">' + rows + '</div></div>';
+  }
+
+  function workCardHtml(w, idx){
+    var blocks = '';
+    for(var i=0;i<w.blocks.length;i++) blocks += blockHtml(w.blocks[i]);
+
+    var pts = '';
+    for(var p=0;p<w.points.length;p++) pts += '<li>' + esc(w.points[p]) + '</li>';
+
+    var dev = '';
+    for(var d=0;d<w.devices.length;d++){
+      dev += '<div class="dev-row"><span class="dev-k">' + esc(w.devices[d][0]) + '</span>' +
+             '<span class="dev-v">' + esc(w.devices[d][1]) + '</span></div>';
+    }
+
+    var tags = '<span class="tag g">' + esc(w.g) + '</span>';
+    for(var t=0;t<w.tags.length;t++) tags += '<span class="tag">' + esc(w.tags[t]) + '</span>';
+
+    var done = isLearned(w);
+    var num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
+
+    return '<article class="work' + (done ? ' done' : '') + '" data-id="' + esc(w.id) + '" data-g="' + esc(w.g) + '">' +
+      '<button class="work-head" type="button" aria-expanded="false" aria-controls="body-' + esc(w.id) + '">' +
+        '<span class="wk-num">' + num + '</span>' +
+        '<span class="wk-main">' +
+          '<span class="wk-title">' + esc(w.t) + '</span>' +
+          '<span class="wk-sub">' + esc(w.who) + ' · ' + esc(w.form) + '</span>' +
+        '</span>' +
+        '<span class="wk-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6"/></svg></span>' +
+        '<span class="wk-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>' +
+      '</button>' +
+      '<div class="work-body" id="body-' + esc(w.id) + '" hidden>' +
+        '<div class="wk-tags">' + tags + '</div>' +
+        blocks +
+        '<h4 class="wk-h4">주제 및 감상 포인트</h4>' +
+        '<p class="theme-line"><b>주제</b> · ' + esc(w.theme) + '</p>' +
+        '<ul class="pts">' + pts + '</ul>' +
+        '<h4 class="wk-h4">핵심 시어 · 표현법</h4>' +
+        '<div class="dev">' + dev + '</div>' +
+        '<p class="tip"><b>한 줄 팁</b> · ' + esc(w.tip) + '</p>' +
+        '<div class="wk-actions">' +
+          '<button class="learn-toggle' + (done ? ' on' : '') + '" type="button" aria-pressed="' + (done ? 'true' : 'false') + '">' +
+            '<svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6"/></svg>' +
+            '<span>' + (done ? '익혔어요 · 완료' : '이 작품 익혔어요') + '</span>' +
+          '</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderWorkList(){
+    var html = '';
+    for(var i=0;i<WORKS.length;i++) html += workCardHtml(WORKS[i], i);
+    $('#workList').innerHTML = html;
+    applyLearnFilter();
+    var first = $('#workList .work');
+    if(first && !first.hidden){
+      first.classList.add('open');
+      var fh = $('.work-head', first);
+      if(fh) fh.setAttribute('aria-expanded', 'true');
+      var fb = $('.work-body', first);
+      if(fb) fb.hidden = false;
+    }
+  }
+
+  var learnGenre = ALL;
+  function applyLearnFilter(){
+    var shown = 0;
+    var cards = $$('#workList .work');
+    for(var i=0;i<cards.length;i++){
+      var ok = (learnGenre === ALL || cards[i].getAttribute('data-g') === learnGenre);
+      cards[i].hidden = !ok;
+      if(ok) shown++;
+    }
+    $$('#genreChips .chip').forEach(function(ch){
+      var on = ch.getAttribute('data-g') === learnGenre;
+      ch.classList.toggle('on', on);
+      ch.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var empty = $('#learnEmpty');
+    if(shown === 0){
+      if(!empty){
+        empty = document.createElement('div');
+        empty.id = 'learnEmpty';
+        empty.className = 'card list-empty';
+        empty.textContent = '이 장르의 작품이 없어요.';
+        $('#workList').appendChild(empty);
+      }
+      empty.hidden = false;
+    } else if(empty){ empty.hidden = true; }
+  }
+
+  function buildChips(box, current, handler){
+    var html = '<button class="chip' + (current === ALL ? ' on' : '') + '" type="button" data-g="' + ALL + '" aria-pressed="' + (current === ALL) + '">전체</button>';
+    for(var i=0;i<GENRES.length;i++){
+      var g = GENRES[i].name;
+      html += '<button class="chip' + (current === g ? ' on' : '') + '" type="button" data-g="' + esc(g) + '" aria-pressed="' + (current === g) + '">' + esc(g) + '</button>';
+    }
+    box.innerHTML = html;
+    box.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.chip') : null;
+      if(!b) return;
+      handler(b.getAttribute('data-g'));
+    });
+  }
+
+  $('#workList').addEventListener('click', function(e){
+    var head = e.target.closest('.work-head');
+    if(head){
+      var card = head.closest('.work');
+      var body = $('.work-body', card);
+      var open = card.classList.toggle('open');
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+      body.hidden = !open;
+      return;
+    }
+    var lbtn = e.target.closest('.learn-toggle');
+    if(lbtn){
+      var wcard = lbtn.closest('.work');
+      var id = wcard.getAttribute('data-id');
+      var now = !wcard.classList.contains('done');
+      if(now){ lsSet(learnedKey(id), '1'); } else { lsDel(learnedKey(id)); }
+      wcard.classList.toggle('done', now);
+      lbtn.classList.toggle('on', now);
+      lbtn.setAttribute('aria-pressed', now ? 'true' : 'false');
+      $('span', lbtn).textContent = now ? '익혔어요 · 완료' : '이 작품 익혔어요';
+      renderProgress();
+      updatePoolNote();
+      toast(now ? '익혔어요! 진도에 반영했어요.' : '익힘 표시를 해제했어요.');
+    }
+  });
+
+  buildChips($('#genreChips'), ALL, function(g){
+    learnGenre = g;
+    applyLearnFilter();
+  });
+
+  /* ---------- views ---------- */
+  function showView(name){
+    var map = { learn:'#viewLearn', quiz:'#viewQuiz', wrong:'#viewWrong' };
+    Object.keys(map).forEach(function(k){
+      var el = $(map[k]);
+      if(k === name) el.hidden = false; else el.hidden = true;
+    });
+    $$('.tab').forEach(function(t){
+      var on = t.getAttribute('data-view') === name;
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    window.scrollTo({ top:0, behavior:'auto' });
+    if(name === 'wrong') renderWrong();
+    if(name === 'quiz') updatePoolNote();
+  }
+  $$('.tab').forEach(function(t){
+    t.addEventListener('click', function(){ showView(t.getAttribute('data-view')); });
+  });
+
+  /* ---------- quiz setup ---------- */
+  var quizCfg = { scope:'all', genre:ALL, count:10 };
+
+  function poolQuestions(){
+    var out = [];
+    for(var i=0;i<QUIZ.length;i++){
+      var q = QUIZ[i];
+      var w = workById(q.w);
+      if(!w) continue;
+      if(quizCfg.genre !== ALL && w.g !== quizCfg.genre) continue;
+      if(quizCfg.scope === 'learned' && !isLearned(w)) continue;
+      out.push(q);
+    }
+    return out;
+  }
+  function updatePoolNote(){
+    var pool = poolQuestions();
+    if(pool.length > 0){ $('#quizMsg').hidden = true; }
+    $('#qPool').textContent = pool.length + '문항';
+    var n = quizCfg.count === 'all' ? pool.length : Math.min(quizCfg.count, pool.length);
+    if(pool.length === 0){
+      $('#quizPoolNote').textContent = quizCfg.scope === 'learned'
+        ? '아직 익힌 작품이 없어요. ①에서 작품을 먼저 익혀 주세요.'
+        : '선택한 장르에 문항이 없습니다.';
+    } else {
+      $('#quizPoolNote').textContent = '이 범위에서 ' + n + '문항을 무작위로 출제합니다. (전체 ' + pool.length + '문항)';
+    }
+  }
+
+  buildChips($('#quizGenres'), ALL, function(g){
+    quizCfg.genre = g;
+    var chips = $$('#quizGenres .chip');
+    for(var i=0;i<chips.length;i++){
+      var on = chips[i].getAttribute('data-g') === g;
+      chips[i].classList.toggle('on', on);
+      chips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    updatePoolNote();
+  });
+
+  $('#scopeSeg').addEventListener('click', function(e){
+    var b = e.target.closest('button');
+    if(!b) return;
+    quizCfg.scope = b.getAttribute('data-scope');
+    $$('#scopeSeg button').forEach(function(x){
+      var on = x === b;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    updatePoolNote();
+  });
+  $('#countSeg').addEventListener('click', function(e){
+    var b = e.target.closest('button');
+    if(!b) return;
+    var v = b.getAttribute('data-count');
+    quizCfg.count = (v === 'all') ? 'all' : parseInt(v, 10);
+    $$('#countSeg button').forEach(function(x){
+      var on = x === b;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    updatePoolNote();
+  });
+
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  var run = { list:[], idx:0, score:0, answered:false, sessionWrong:[] };
+
+  function startQuiz(list){
+    run.list = list;
+    run.idx = 0;
+    run.score = 0;
+    run.answered = false;
+    run.sessionWrong = [];
+    $('#quizSetup').hidden = true;
+    $('#quizResult').hidden = true;
+    $('#quizRun').hidden = false;
+    renderQuestion();
+    window.scrollTo({ top:0, behavior:'auto' });
+  }
+
+  $('#startQuiz').addEventListener('click', function(){
+    var pool = poolQuestions();
+    var msg = $('#quizMsg');
+    if(pool.length === 0){
+      msg.hidden = false;
+      msg.textContent = quizCfg.scope === 'learned'
+        ? '익힌 작품이 아직 없어요. ① 작품 익히기에서 ‘익혔어요’를 먼저 눌러 주세요.'
+        : '선택한 장르에 출제할 문항이 없습니다.';
+      return;
+    }
+    msg.hidden = true;
+    var n = quizCfg.count === 'all' ? pool.length : Math.min(quizCfg.count, pool.length);
+    startQuiz(shuffle(pool).slice(0, n));
+  });
+
+  function renderQuestion(){
+    run.answered = false;
+    var q = run.list[run.idx];
+    var w = workById(q.w);
+    $('#qWork').textContent = w ? w.t : '';
+    $('#qType').textContent = q.type;
+    $('#qText').textContent = q.q;
+    $('#qCounter').textContent = (run.idx + 1) + ' / ' + run.list.length;
+    $('#qScore').textContent = run.score + '점';
+    $('#qBar').style.width = Math.round((run.idx) / run.list.length * 100) + '%';
+    $('#qFb').hidden = true;
+    $('#qFb').className = 'fb';
+    $('#nextQ').hidden = true;
+
+    var opts = '';
+    for(var i=0;i<q.o.length;i++){
+      opts += '<button class="opt" type="button" data-i="' + i + '">' +
+        '<span class="num">' + String.fromCharCode(65 + i) + '</span>' +
+        '<span>' + esc(q.o[i]) + '</span></button>';
+    }
+    var box = $('#qOpts');
+    box.innerHTML = opts;
+    $$('.opt', box).forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(run.answered) return;
+        answer(parseInt(btn.getAttribute('data-i'), 10));
+      });
+    });
+  }
+
+  function answer(choice){
+    run.answered = true;
+    var q = run.list[run.idx];
+    var correct = choice === q.a;
+    var btns = $$('#qOpts .opt');
+
+    for(var i=0;i<btns.length;i++){
+      btns[i].disabled = true;
+      var idx = i;
+      if(idx === q.a) btns[i].classList.add('correct');
+      else if(idx === choice) btns[i].classList.add('wrong');
+      else btns[i].classList.add('dim');
+    }
+
+    var fb = $('#qFb');
+    fb.hidden = false;
+
+    if(correct){
+      run.score++;
+      fb.className = 'fb ok';
+      fb.innerHTML = '<b>정답이에요.</b><p>' + esc(q.e) + '</p>';
+      if(getWrong(q.id)){ clearWrong(q.id); }
+    } else {
+      fb.className = 'fb no';
+      fb.innerHTML = '<b>아쉬워요. 정답은 ' + String.fromCharCode(65 + q.a) + '번이에요.</b><p>' + esc(q.e) + '</p>';
+      setWrong(q.id, choice);
+      run.sessionWrong.push(q.id);
+      renderWrongBadge();
+    }
+    $('#qScore').textContent = run.score + '점';
+    var next = $('#nextQ');
+    next.hidden = false;
+    next.textContent = (run.idx === run.list.length - 1) ? '결과 보기' : '다음 문제';
+  }
+
+  $('#nextQ').addEventListener('click', function(){
+    if(run.idx < run.list.length - 1){
+      run.idx++;
+      renderQuestion();
+      window.scrollTo({ top:0, behavior:'auto' });
+    } else {
+      finishQuiz();
+    }
+  });
+
+  function finishQuiz(){
+    $('#quizRun').hidden = true;
+    var total = run.list.length;
+    var pct = total ? Math.round(run.score / total * 100) : 0;
+    var msg = pct === 100 ? '완벽해요. 이 범위는 다 익혔네요.'
+      : pct >= 80 ? '아주 좋아요. 틀린 문제만 한 번 더 보면 완벽해요.'
+      : pct >= 50 ? '절반 넘게 맞혔어요. 오답노트로 약한 작품을 채워 보세요.'
+      : '괜찮아요. 해설을 다시 읽고 오답노트에서 다시 풀어 보면 금방 늘어요.';
+
+    var wrongCount = run.sessionWrong.length;
+    var html = '<section class="card result-card">' +
+      '<p class="result-eyebrow">퀴즈 결과</p>' +
+      '<p class="result-num">' + run.score + '<span>/ ' + total + '</span></p>' +
+      '<p class="result-msg">' + esc(msg) + '</p>' +
+      '<div class="result-stats">' +
+        '<span class="stat-chip"><i></i>' + pct + '% 정답</span>' +
+        '<span class="stat-chip rose"><i></i>이번에 틀린 문제 ' + wrongCount + '개</span>' +
+      '</div>' +
+      '<div class="result-actions">' +
+        (wrongCount ? '<button class="btn btn-primary wide" type="button" id="retrySession">이번에 틀린 문제 다시 풀기</button>' : '') +
+        '<button class="btn btn-soft" type="button" id="goWrong">오답노트 보기</button>' +
+        '<button class="btn btn-soft" type="button" id="newQuiz">새 퀴즈 풀기</button>' +
+      '</div>' +
+    '</section>';
+
+    var box = $('#quizResult');
+    box.innerHTML = html;
+    box.hidden = false;
+
+    var r = $('#retrySession');
+    if(r){
+      r.addEventListener('click', function(){
+        var list = run.sessionWrong.map(qById).filter(Boolean);
+        startQuiz(list);
+      });
+    }
+    $('#goWrong').addEventListener('click', function(){ showView('wrong'); });
+    $('#newQuiz').addEventListener('click', function(){
+      box.hidden = true;
+      $('#quizSetup').hidden = false;
+      updatePoolNote();
+      window.scrollTo({ top:0, behavior:'auto' });
+    });
+  }
+
+  $('#quitQuiz').addEventListener('click', function(){
+    $('#quizRun').hidden = true;
+    $('#quizSetup').hidden = false;
+    updatePoolNote();
+    toast('퀴즈를 그만두었어요. 푼 문제는 오답노트에 남아 있어요.');
+  });
+
+  /* ---------- wrong note ---------- */
+  var resetAsk = false;
+
+  function renderReset(){
+    var box = $('#resetWrap');
+    if(!resetAsk){
+      box.innerHTML = '<button class="reset-btn" type="button" id="askReset">오답노트 비우기</button>';
+    } else {
+      box.innerHTML = '<div class="confirm-row"><button type="button" id="noReset">취소</button><button type="button" class="yes" id="yesReset">정말 비우기</button></div>';
+    }
+    var a = $('#askReset');
+    if(a) a.addEventListener('click', function(){ resetAsk = true; renderReset(); });
+    var n = $('#noReset');
+    if(n) n.addEventListener('click', function(){ resetAsk = false; renderReset(); });
+    var y = $('#yesReset');
+    if(y) y.addEventListener('click', function(){
+      var ids = wrongIds();
+      for(var i=0;i<ids.length;i++) clearWrong(ids[i]);
+      resetAsk = false;
+      renderReset();
+      renderWrong();
+      renderWrongBadge();
+      toast('오답노트를 비웠어요.');
+    });
+  }
+
+  function renderWrong(){
+    resetAsk = false;
+    renderReset();
+    var ids = wrongIds();
+    $('#wrongCnt').textContent = ids.length;
+    $('#wrongDesc').textContent = ids.length
+      ? '틀린 문제를 다시 풀어 맞히면 오답노트에서 사라져요.'
+      : '아직 틀린 문제가 없어요.';
+
+    var box = $('#wrongList');
+    if(!ids.length){
+      box.innerHTML = '<div class="card empty-card">' +
+        '<div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>' +
+        '<h2>오답노트가 비어 있어요</h2>' +
+        '<p>② 확인 퀴즈에서 틀린 문제가<br>이곳에 자동으로 모입니다.</p>' +
+        '<button class="btn btn-primary wide" type="button" id="emptyGoQuiz">퀴즈 풀러 가기</button>' +
+      '</div>';
+      $('#emptyGoQuiz').addEventListener('click', function(){ showView('quiz'); });
+      return;
+    }
+
+    // newest first
+    ids.sort(function(a, b){
+      var wa = getWrong(a), wb = getWrong(b);
+      return (wb && wb.t ? wb.t : 0) - (wa && wa.t ? wa.t : 0);
+    });
+
+    var html = '';
+    for(var i=0;i<ids.length;i++){
+      var q = qById(ids[i]);
+      if(!q) continue;
+      var w = workById(q.w);
+      var rec = getWrong(q.id) || {};
+      var mine = (typeof rec.c === 'number' && rec.c >= 0 && q.o[rec.c]) ? q.o[rec.c] : '기록 없음';
+      html += '<article class="wrong-item" data-qid="' + esc(q.id) + '">' +
+        '<div class="w-meta">' +
+          '<span class="q-work">' + esc(w ? w.t : '작품') + '</span>' +
+          '<span class="q-type">' + esc(q.type) + '</span>' +
+        '</div>' +
+        '<p class="w-q">' + esc(q.q) + '</p>' +
+        '<div class="w-ans">' +
+          '<span class="no">내가 고른 답 · ' + esc(mine) + '</span>' +
+          '<span class="ok">정답 · ' + esc(q.o[q.a]) + '</span>' +
+        '</div>' +
+        '<p class="w-ex">' + esc(q.e) + '</p>' +
+        '<div class="w-actions">' +
+          '<button class="mini-btn rose" type="button" data-act="retry">다시 풀기</button>' +
+          '<button class="mini-btn" type="button" data-act="note">작품 해설</button>' +
+          '<button class="mini-btn sage" type="button" data-act="solve">해결됨으로</button>' +
+        '</div>' +
+        '<div class="w-note" hidden>' +
+          '<b>' + esc(w ? w.t : '') + '</b> · ' + esc(w ? w.theme : '') +
+          (w && w.points && w.points[0] ? '<br>· ' + esc(w.points[0]) : '') +
+          (w && w.points && w.points[1] ? '<br>· ' + esc(w.points[1]) : '') +
+          (w && w.tip ? '<br><b>팁</b> · ' + esc(w.tip) : '') +
+          '<br><button class="mini-btn rose" type="button" data-act="openwork" style="margin-top:8px">작품 카드 열기</button>' +
+        '</div>' +
+        '<div class="retry" hidden></div>' +
+      '</article>';
+    }
+    box.innerHTML = html;
+  }
+
+  $('#wrongList').addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-act]');
+    var item = e.target.closest('.wrong-item');
+    if(!item) return;
+    var qid = item.getAttribute('data-qid');
+    var q = qById(qid);
+    if(!q) return;
+
+    if(btn){
+      var act = btn.getAttribute('data-act');
+      if(act === 'note'){
+        var note = $('.w-note', item);
+        note.hidden = !note.hidden;
+        btn.textContent = note.hidden ? '작품 해설' : '해설 닫기';
+        return;
+      }
+      if(act === 'openwork'){
+        var wid = q.w;
+        showView('learn');
+        learnGenre = ALL;
+        applyLearnFilter();
+        var target = document.querySelector('.work[data-id="' + wid + '"]');
+        if(target){
+          target.hidden = false;
+          target.classList.add('open');
+          var th = $('.work-head', target);
+          if(th) th.setAttribute('aria-expanded', 'true');
+          var tb = $('.work-body', target);
+          if(tb) tb.hidden = false;
+          setTimeout(function(){ target.scrollIntoView({ block:'start', behavior:'smooth' }); }, 30);
+        }
+        return;
+      }
+      if(act === 'solve'){
+        clearWrong(qid);
+        renderWrong();
+        renderWrongBadge();
+        toast('오답노트에서 지웠어요.');
+        return;
+      }
+      if(act === 'retry'){
+        var retry = $('.retry', item);
+        if(!retry.hidden){ retry.hidden = true; retry.innerHTML = ''; return; }
+        var html = '';
+        for(var i=0;i<q.o.length;i++){
+          html += '<button class="opt" type="button" data-ri="' + i + '">' +
+            '<span class="num">' + String.fromCharCode(65 + i) + '</span>' +
+            '<span>' + esc(q.o[i]) + '</span></button>';
+        }
+        retry.innerHTML = html + '<p class="retry-fb" hidden></p>';
+        retry.hidden = false;
+        $$('button[data-ri]', retry).forEach(function(b){
+          b.addEventListener('click', function(){
+            var pick = parseInt(b.getAttribute('data-ri'), 10);
+            var fb = $('.retry-fb', retry);
+            $$('button[data-ri]', retry).forEach(function(x){ x.disabled = true; });
+            if(pick === q.a){
+              $$('button[data-ri]', retry).forEach(function(x){
+                if(parseInt(x.getAttribute('data-ri'), 10) === q.a) x.classList.add('correct');
+              });
+              fb.hidden = false;
+              fb.className = 'retry-fb ok';
+              fb.textContent = '정답이에요. 오답노트에서 지웠어요.';
+              clearWrong(qid);
+              renderWrongBadge();
+              setTimeout(function(){
+                renderWrong();
+                toast('오답 하나를 해결했어요.');
+              }, 900);
+            } else {
+              b.classList.add('wrong');
+              $$('button[data-ri]', retry).forEach(function(x){
+                if(parseInt(x.getAttribute('data-ri'), 10) === q.a) x.classList.add('correct');
+              });
+              fb.hidden = false;
+              fb.className = 'retry-fb no';
+              fb.textContent = '다시 확인해 보세요. 정답은 ' + String.fromCharCode(65 + q.a) + '번이에요.';
+              setWrong(qid, pick);
+            }
+          });
+        });
+        return;
+      }
+    }
+  });
+
+  /* ---------- init ---------- */
+  renderWorkList();
+  renderProgress();
+  updatePoolNote();
+  renderWrong();
+
+  // keep quiz pool note fresh when returning to quiz tab
+  window.addEventListener('storage', function(e){
+    if(e.key && e.key.indexOf('sihyun_poetry_learned_') === 0){
+      renderProgress();
+      updatePoolNote();
+    }
+  });
+})();
+</script>
+<script>
+/* 오프라인 캐시 등록 (스터디 메이트) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
+</script>
+</body>
+</html>

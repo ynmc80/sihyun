@@ -1,0 +1,38 @@
+{
+  "name": "시현이 스터디 메이트",
+  "short_name": "스터디 메이트",
+  "description": "영단어 · 사자성어·관용어 · 고전시가를 한곳에서. 인터넷이 없어도 열리는 공부 노트.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF8F3",
+  "theme_color": "#FFF7FA",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "영단어", "url": "./eng.html" },
+    { "name": "사자성어·관용어", "url": "./vocab.html" },
+    { "name": "고전시가", "url": "./poetry.html" }
+  ]
+}
