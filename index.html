@@ -317,10 +317,62 @@ textarea#memoInput:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 
 .r-stars{font-size:10.5px;letter-spacing:.5px;color:var(--pink-deep);line-height:1}
 .r-score{font-size:10px;font-weight:800;color:var(--lav-deep)}
 .r-memo{margin-top:2px;font-size:10.5px;line-height:1.5;font-weight:600;color:var(--ink-2);word-break:break-word}
-.recent-empty{padding:12px 2px 4px;font-size:11px;line-height:1.6;font-weight:600;color:var(--ink-3);text-align:center}
+.recent-empty{padding:10px 2px 4px;font-size:10.5px;line-height:1.6;font-weight:600;color:var(--ink-3);text-align:center}
+
+/* ---- compact self evaluation (page bottom) ---- */
+.eval-card{margin-top:14px;padding:14px 15px 12px}
+.eval-card .sec-title{margin-top:1px;font-size:15.5px;letter-spacing:-.03em}
+.eval-card .eyebrow{font-size:8px;letter-spacing:.16em}
+.eval-card .sec-desc{margin-top:4px;font-size:10.5px;line-height:1.5}
+.eval-card .mini-stamp{padding:4px 7px;font-size:8.5px;border-radius:7px}
+.eval-card .mini-stamp svg{width:9px;height:9px}
+.eval-card .field-label{margin-top:10px}
+.eval-card .field-label b{font-size:10.5px}
+.eval-card .field-label small{font-size:9px}
+.eval-card .stars{gap:1px;margin-top:1px}
+.eval-card .star{width:31px;height:31px;border-radius:9px}
+.eval-card .star svg{width:22px;height:22px}
+.eval-card .score-line{margin-top:8px}
+.eval-card .score-out{font-size:19px}
+.eval-card .score-out small{font-size:9px;margin-left:1px}
+.eval-card input[type="range"]{height:21px;margin-top:2px}
+.eval-card .score-scale{margin-top:-7px}
+.eval-card .score-scale span{font-size:8px}
+.eval-card .memo-wrap{margin-top:7px}
+.eval-card textarea#memoInput{min-height:42px;margin-top:4px;padding:7px 10px;border-radius:11px;font-size:12px;line-height:1.55}
+.eval-card textarea#memoInput::placeholder{font-size:10.5px}
+.eval-card #memoInput{resize:none}
+.eval-card .eval-actions{margin-top:8px;gap:8px}
+.eval-card .btn-primary{flex:0 1 auto;min-width:148px;min-height:36px;padding:7px 13px;border-radius:11px;font-size:11.5px;gap:5px}
+.eval-card .btn-primary svg{width:12px;height:12px}
+.eval-card .memo-count{font-size:9px}
+.eval-card .eval-msg{min-height:13px;margin-top:4px;font-size:9.5px}
+
+/* 접히는 최근 기록 */
+.eval-card .recent{margin-top:9px;padding-top:0}
+.eval-card .recent>summary.recent-head{
+  display:flex;align-items:center;gap:7px;padding:7px 0 1px;
+  cursor:pointer;list-style:none;
+}
+.eval-card .recent>summary.recent-head::-webkit-details-marker{display:none}
+.eval-card .recent>summary.recent-head::before{
+  content:"";flex:0 0 5px;width:5px;height:5px;margin-right:-1px;
+  border-right:1.6px solid var(--ink-3);border-bottom:1.6px solid var(--ink-3);
+  transform:rotate(45deg);transition:transform .15s;
+}
+.eval-card .recent[open]>summary.recent-head::before{transform:rotate(-135deg)}
+.eval-card .recent-head h3{font-size:10.5px;font-weight:800;color:var(--ink-2)}
+.eval-card .recent-head span{margin-left:auto;font-size:9px;font-weight:600;color:var(--ink-3)}
+.eval-card .recent .recent-list{margin-top:5px}
+.eval-card .recent .recent-item{gap:8px;padding:6px 1px}
+.eval-card .recent .r-date{flex:0 0 50px;font-size:9.5px}
+.eval-card .recent .r-date i{font-size:8px}
+.eval-card .recent .r-stars{font-size:9.5px}
+.eval-card .recent .r-score{font-size:9px}
+.eval-card .recent .r-memo{margin-top:1px;font-size:9.5px;line-height:1.45}
 
 /* ---------- menu ---------- */
-.menu{margin-top:28px}
+.menu{margin-top:24px}
 .menu-head h2{font-size:20px;font-weight:900;letter-spacing:-.035em;color:var(--ink)}
 .menu-sub{margin-top:4px;font-size:11.5px;font-weight:600;color:var(--ink-2)}
 .menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
@@ -494,71 +546,6 @@ textarea#memoInput:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 
       </div>
     </section>
 
-    <!-- ================= SELF EVALUATION ================= -->
-    <section class="card tape" aria-labelledby="evalTitle">
-      <div class="sec-head">
-        <div>
-          <p class="eyebrow">TODAY SELF CHECK</p>
-          <h2 class="sec-title" id="evalTitle">오늘 나의 셀프 평가</h2>
-        </div>
-        <span class="mini-stamp" id="evalStamp" hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.6L19.5 6.8"/></svg>
-          오늘 기록 완료
-        </span>
-      </div>
-      <p class="sec-desc">공부를 마친 뒤, 오늘의 나에게 별을 하나 선물해 주세요.</p>
-
-      <div class="field-label"><b>오늘의 별점</b><small>1개부터 5개까지</small></div>
-      <div class="stars" id="starRow" role="group" aria-label="오늘 별점 고르기">
-        <button class="star" type="button" data-star="1" aria-pressed="false" aria-label="별 1개">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8L12 3.6Z"/></svg>
-        </button>
-        <button class="star" type="button" data-star="2" aria-pressed="false" aria-label="별 2개">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8L12 3.6Z"/></svg>
-        </button>
-        <button class="star" type="button" data-star="3" aria-pressed="false" aria-label="별 3개">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8L12 3.6Z"/></svg>
-        </button>
-        <button class="star" type="button" data-star="4" aria-pressed="false" aria-label="별 4개">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8L12 3.6Z"/></svg>
-        </button>
-        <button class="star" type="button" data-star="5" aria-pressed="false" aria-label="별 5개">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8L12 3.6Z"/></svg>
-        </button>
-      </div>
-
-      <div class="score-line">
-        <div class="field-label" style="margin:0"><b>오늘 점수</b></div>
-        <output class="score-out" id="scoreOut" for="scoreRange">60<small>점</small></output>
-      </div>
-      <input type="range" id="scoreRange" min="0" max="100" step="5" value="60" aria-label="오늘 점수 0점부터 100점">
-      <div class="score-scale" aria-hidden="true"><span>0</span><span>50</span><span>100</span></div>
-
-      <div class="memo-wrap">
-        <div class="field-label" style="margin:0"><b>한 줄 자기 평가</b><small>선택이에요</small></div>
-        <textarea id="memoInput" rows="2" maxlength="60" placeholder="예: 수학 30분 집중 성공! 내일은 영어 단어 10개 더."></textarea>
-      </div>
-
-      <div class="eval-actions">
-        <span class="memo-count" id="memoCount">0 / 60</span>
-        <button class="btn-primary" id="saveEval" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 20s-7.4-4.4-7.4-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.4 3C19.4 15.6 12 20 12 20Z"/>
-          </svg>
-          오늘의 기록 저장하기
-        </button>
-      </div>
-      <p class="eval-msg" id="evalMsg" role="status"></p>
-
-      <div class="recent">
-        <div class="recent-head">
-          <h3>최근 기록</h3>
-          <span>지난 5일</span>
-        </div>
-        <ul class="recent-list" id="recentList"></ul>
-      </div>
-    </section>
-
     <!-- ================= MENU ================= -->
     <section class="menu" aria-labelledby="menuTitle">
       <div class="menu-head">
@@ -590,7 +577,7 @@ textarea#memoInput:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 
             </svg>
           </span>
           <span class="menu-title">영단어</span>
-          <span class="menu-desc">하루 20개씩 차곡차곡</span>
+          <span class="menu-desc">하루 10개씩 차곡차곡</span>
           <span class="menu-go" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
           </span>
@@ -683,6 +670,71 @@ textarea#memoInput:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 
         </a>
 
       </div>
+    </section>
+
+    <!-- ================= SELF EVALUATION (맨 아래, 작게) ================= -->
+    <section class="card tape eval-card" aria-labelledby="evalTitle">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">TODAY SELF CHECK</p>
+          <h2 class="sec-title" id="evalTitle">오늘 나의 셀프 평가</h2>
+        </div>
+        <span class="mini-stamp" id="evalStamp" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.6L19.5 6.8"/></svg>
+          오늘 기록 완료
+        </span>
+      </div>
+      <p class="sec-desc">공부를 마친 뒤, 오늘의 나에게 별을 하나 선물해 주세요.</p>
+
+      <div class="field-label"><b>오늘의 별점</b><small>1개부터 5개까지</small></div>
+      <div class="stars" id="starRow" role="group" aria-label="오늘 별점 고르기">
+        <button class="star" type="button" data-star="1" aria-pressed="false" aria-label="별 1개">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8L12 3.6Z"/></svg>
+        </button>
+        <button class="star" type="button" data-star="2" aria-pressed="false" aria-label="별 2개">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8L12 3.6Z"/></svg>
+        </button>
+        <button class="star" type="button" data-star="3" aria-pressed="false" aria-label="별 3개">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8L12 3.6Z"/></svg>
+        </button>
+        <button class="star" type="button" data-star="4" aria-pressed="false" aria-label="별 4개">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8L12 3.6Z"/></svg>
+        </button>
+        <button class="star" type="button" data-star="5" aria-pressed="false" aria-label="별 5개">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8L12 3.6Z"/></svg>
+        </button>
+      </div>
+
+      <div class="score-line">
+        <div class="field-label" style="margin:0"><b>오늘 점수</b></div>
+        <output class="score-out" id="scoreOut" for="scoreRange">60<small>점</small></output>
+      </div>
+      <input type="range" id="scoreRange" min="0" max="100" step="5" value="60" aria-label="오늘 점수 0점부터 100점">
+      <div class="score-scale" aria-hidden="true"><span>0</span><span>50</span><span>100</span></div>
+
+      <div class="memo-wrap">
+        <div class="field-label" style="margin:0"><b>한 줄 자기 평가</b><small>선택이에요</small></div>
+        <textarea id="memoInput" rows="2" maxlength="60" placeholder="예: 수학 30분 집중 성공! 내일은 영어 단어 10개 더."></textarea>
+      </div>
+
+      <div class="eval-actions">
+        <span class="memo-count" id="memoCount">0 / 60</span>
+        <button class="btn-primary" id="saveEval" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20s-7.4-4.4-7.4-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.4 3C19.4 15.6 12 20 12 20Z"/>
+          </svg>
+          오늘의 기록 저장하기
+        </button>
+      </div>
+      <p class="eval-msg" id="evalMsg" role="status"></p>
+
+      <details class="recent" id="recentBox">
+        <summary class="recent-head">
+          <h3>최근 기록</h3>
+          <span id="recentHint">지난 5일</span>
+        </summary>
+        <ul class="recent-list" id="recentList"></ul>
+      </details>
     </section>
 
     <footer class="foot">
@@ -832,6 +884,7 @@ textarea#memoInput:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 
   var evalMsg = $('evalMsg');
   var evalStamp = $('evalStamp');
   var recentList = $('recentList');
+  var recentHint = $('recentHint');
 
   function renderStars() {
     for (var i = 0; i < starButtons.length; i++) {
@@ -963,6 +1016,18 @@ textarea#memoInput:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 
 
     found.sort(function (a, b) { return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
     found = found.slice(0, 5);
+
+    if (recentHint) {
+      if (found.length) {
+        var f0 = found[0];
+        var d0 = new Date(f0.date + 'T12:00:00');
+        var s0 = Math.max(0, Math.min(5, parseInt(f0.rec.stars, 10) || 0));
+        var c0 = parseInt(f0.rec.score, 10);
+        recentHint.textContent = (d0.getMonth() + 1) + '.' + pad2(d0.getDate()) + ' · ★' + s0 + ' ' + (isNaN(c0) ? '-' : c0) + '점';
+      } else {
+        recentHint.textContent = '아직 비어 있어요';
+      }
+    }
 
     if (!found.length) {
       var empty = document.createElement('li');
