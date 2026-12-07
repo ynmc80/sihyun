@@ -2358,8 +2358,9 @@ window.__MATH_UNITS__ = [{"id":"u1","group":"중3","name":"곱셈공식·인수�
       if (M.isPass(q.score, q.qs.length) && st.known === st.total && !st.stamp) {
         M.awardStamp(q.day, q.score, q.qs.length);
         q.stamped = true;
-      } else if (!M.isPass(q.score, q.qs.length) && window.SihyunStamp) {
+      } else if (!M.isPass(q.score, q.qs.length)) {
         if (window.SihyunStamp && window.SihyunStamp.fail) { window.SihyunStamp.fail(); }
+        else { toast("70점 이상 통과해야 도장이 찍혀요! 다시 도전해 보세요"); }
       }
     }
     renderHeader();

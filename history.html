@@ -1575,8 +1575,9 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
       if(passed){
         awardStamp(n, pct);
         dayEventList(n).forEach(function(ev){ if(!S.missedEvents[ev.id]) resolveReview(ev.id); });
-      }else if(window.SihyunStamp){
+      }else{
         if (window.SihyunStamp && window.SihyunStamp.fail) { window.SihyunStamp.fail(); }
+        else { toast("70점 이상 통과해야 도장이 찍혀요! 다시 도전해 보세요"); }
       }
       var any = false;
       Object.keys(S.missedEvents).forEach(function(id){ any = true; addReview(id, n); });

@@ -2513,8 +2513,9 @@ function finishDayQuiz(){
   updatePoolNote();
   if(newly){
     celebrateDay(n);
-  } else if(pct < DAY_PASS_SCORE && window.SihyunStamp){
+  } else if(pct < DAY_PASS_SCORE){
     if (window.SihyunStamp && window.SihyunStamp.fail) { window.SihyunStamp.fail(); }
+    else { toast("70점 이상 통과해야 도장이 찍혀요! 다시 도전해 보세요"); }
     renderDayQuiz();
   } else {
     toast(isDayQuizDone(n) ? "오늘의 확인 퀴즈를 마쳤어요." : "퀴즈를 마쳤어요.");

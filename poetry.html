@@ -2505,8 +2505,9 @@ const QUIZ = [
     /* 도장 조건: 확인 퀴즈 70점 이상 */
     if(pct >= 70){
       if(window.SihyunStamp){ window.SihyunStamp.award('poetry'); }
-    }else if(window.SihyunStamp){
+    }else{
       if (window.SihyunStamp && window.SihyunStamp.fail) { window.SihyunStamp.fail(); }
+      else { toast('70점 이상 통과해야 도장이 찍혀요! 다시 도전해 보세요'); }
     }
     var msg = pct === 100 ? '완벽해요. 이 범위는 다 익혔네요.'
       : pct >= 80 ? '아주 좋아요. 틀린 문제만 한 번 더 보면 완벽해요.'
