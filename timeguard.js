@@ -155,11 +155,11 @@
     '@media (prefers-reduced-motion:reduce){.stg-badge{transition:none}}',
 
     /* ---------- 잠금 화면 ---------- */
-    '.stg-lock{position:fixed;inset:0;z-index:2147483001;display:flex;align-items:flex-start;justify-content:center;padding:calc(22px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:' + FONT + ';color:#FFF4F9;background:radial-gradient(120% 80% at 50% 0%,rgba(187,168,228,.55) 0%,rgba(187,168,228,0) 62%),radial-gradient(90% 60% at 98% 100%,rgba(244,169,188,.38) 0%,rgba(244,169,188,0) 60%),linear-gradient(165deg,#332A45 0%,#4B3956 48%,#6E4C64 100%)}',
+    '.stg-lock{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:2147483001;display:flex;align-items:flex-start;justify-content:center;padding:calc(22px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:' + FONT + ';color:#FFF4F9;background:radial-gradient(120% 80% at 50% 0%,rgba(187,168,228,.55) 0%,rgba(187,168,228,0) 62%),radial-gradient(90% 60% at 98% 100%,rgba(244,169,188,.38) 0%,rgba(244,169,188,0) 60%),linear-gradient(165deg,#332A45 0%,#4B3956 48%,#6E4C64 100%)}',
     '.stg-lock[hidden],.stg-lock [hidden],.stg-modal[hidden],.stg-modal [hidden],.stg-toast[hidden]{display:none!important}',
     '.stg-lock:focus,.stg-sheet:focus{outline:none}',
     '.stg-lock,.stg-sheet{overscroll-behavior:contain}',
-    '.stg-lock::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,246,227,.9) 1px,transparent 1.5px),radial-gradient(rgba(255,246,227,.6) 1px,transparent 1.5px);background-size:94px 82px,61px 57px;background-position:7px 11px,32px 41px;opacity:.5}',
+    '.stg-lock::before{content:"";position:absolute;inset:0;top:0;right:0;bottom:0;left:0;pointer-events:none;background-image:radial-gradient(rgba(255,246,227,.9) 1px,transparent 1.5px),radial-gradient(rgba(255,246,227,.6) 1px,transparent 1.5px);background-size:94px 82px,61px 57px;background-position:7px 11px,32px 41px;opacity:.5}',
     '.stg-lock-inner{position:relative;width:100%;max-width:400px;margin:auto;text-align:center}',
     '.stg-moon{width:94px;margin:0 auto 2px}',
     '.stg-moon svg{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 22px rgba(20,10,30,.35))}',
@@ -194,9 +194,9 @@
     '@keyframes stgFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}',
 
     /* ---------- 엄마 설정 시트 ---------- */
-    '.stg-modal{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;font-family:' + FONT + '}',
+    '.stg-modal{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;font-family:' + FONT + '}',
     '.stg-modal[hidden]{display:none!important}',
-    '.stg-backdrop{position:absolute;inset:0;background:rgba(50,30,45,.46);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}',
+    '.stg-backdrop{position:absolute;inset:0;top:0;right:0;bottom:0;left:0;background:rgba(50,30,45,.46);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}',
     '.stg-sheet{position:relative;width:100%;max-width:460px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 18px calc(20px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:#FFFBF8;color:#4B3540;box-shadow:0 -12px 40px rgba(60,30,50,.32);animation:stgUp .28s cubic-bezier(.2,.8,.3,1) both}',
     '@keyframes stgUp{from{transform:translateY(26px);opacity:.6}to{transform:none;opacity:1}}',
     '.stg-grab{width:42px;height:4px;margin:0 auto 10px;border-radius:99px;background:#EBD9DF}',
