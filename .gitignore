@@ -1,0 +1,10 @@
+# Android 빌드 산출물
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/local.properties
+android-app/app/src/main/assets/www/*
+!android-app/app/src/main/assets/www/.gitkeep
+*.apk
+*.keystore
+*.jks
