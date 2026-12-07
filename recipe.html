@@ -968,6 +968,7 @@ svg{display:block}
     $('listView').hidden = true;
     $('detailView').hidden = false;
     $('footNote').hidden = true;
+    try { window.history.pushState({ sihyunRecipe: id }, ''); } catch (e) {}
     try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
   }
 
@@ -982,7 +983,13 @@ svg{display:block}
     try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
   }
 
-  $('detailBack').addEventListener('click', closeDetail);
+  $('detailBack').addEventListener('click', function () {
+    if (window.history.state && window.history.state.sihyunRecipe) {
+      window.history.back();
+    } else {
+      closeDetail();
+    }
+  });
   $('dStar').addEventListener('click', function () {
     if (!currentId) { return; }
     var on = toggleFav(currentId);
@@ -991,7 +998,7 @@ svg{display:block}
     if (r) { $('dStar').setAttribute('aria-label', r.name + (on ? ' 찜 해제' : ' 찜하기')); }
   });
 
-  /* 뒤로 가기(브라우저/앱)는 상세 → 목록으로 */
+  /* 뒤로 가기(안드로이드 앱 버튼 포함)는 상세 → 목록으로 */
   window.addEventListener('popstate', function () {
     if (currentId) { closeDetail(); }
   });
