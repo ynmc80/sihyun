@@ -2,6 +2,8 @@ package com.sihyun.studymate;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -10,6 +12,7 @@ import android.util.Log;
 import android.view.View;
 import android.view.Window;
 import android.webkit.ConsoleMessage;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -103,6 +106,21 @@ public class MainActivity extends Activity {
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
                 return handleNavigation(Uri.parse(url));
             }
+
+            @Override
+            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                // WebView 프로세스가 죽으면 화면이 빈 채로 남는다 → 뷰를 정리하고 앱을 다시 띄운다
+                Log.w(TAG, "render process gone, didCrash=" + detail.didCrash());
+                if (view != null) {
+                    if (view.getParent() instanceof android.view.ViewGroup) {
+                        ((android.view.ViewGroup) view.getParent()).removeView(view);
+                    }
+                    view.destroy();
+                }
+                webView = null;
+                recreate();
+                return true;
+            }
         });
 
         webView.setWebChromeClient(new WebChromeClient() {
@@ -148,12 +166,33 @@ public class MainActivity extends Activity {
                 && path.startsWith(ASSET_PREFIX);
     }
 
-    /** 내부 주소면 false(그대로 이동), 그 밖의 모든 주소는 true(이동 취소 = 차단). */
+    /** 내부 주소면 false(그대로 이동). tel:/sms: 만 시스템 전화·문자 앱으로 넘기고, 나머지는 모두 차단. */
     private boolean handleNavigation(Uri url) {
         if (isInternal(url)) {
             return false;
         }
+        String scheme = url.getScheme() == null ? "" : url.getScheme().toLowerCase();
+        if (scheme.equals("tel") || scheme.equals("sms") || scheme.equals("smsto")) {
+            return openSystemDialer(url, scheme);
+        }
         Log.w(TAG, "blocked navigation: " + url);
+        return true;
+    }
+
+    /** life.html 의 비상연락처 버튼만 쓰인다. 전화를 바로 걸지 않고 다이얼러/문자 앱을 여는 정도. */
+    private boolean openSystemDialer(Uri url, String scheme) {
+        try {
+            Intent intent;
+            if (scheme.equals("tel")) {
+                intent = new Intent(Intent.ACTION_DIAL, url);
+            } else {
+                intent = new Intent(Intent.ACTION_SENDTO, url);
+            }
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+        } catch (ActivityNotFoundException | SecurityException e) {
+            Log.w(TAG, "no handler for " + url + " : " + e);
+        }
         return true;
     }
 
