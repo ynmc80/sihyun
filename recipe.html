@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF1F3">
+<meta name="robots" content="noindex, nofollow">
+<title>시현이 5분 간단 레시피</title>
+<script>
+try{
+  var t = localStorage.getItem('sihyun_theme');
+  if(!t){ t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+  document.documentElement.setAttribute('data-theme', t);
+}catch(e){}
+</script>
+<style>
+/* ==========================================================
+   시현이 5분 간단 레시피 — pastel diary theme
+   ========================================================== */
+:root{
+  --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  --serif:"Hahmlet","Nanum Myeongjo","Apple SD Gothic Neo",Georgia,serif;
+
+  --bg:#FBF1F3;
+  --paper:#FFFBF8;
+  --card:#FFFFFF;
+  --card-2:#FDF4F7;
+  --glass:rgba(251,241,243,.88);
+
+  --ink:#4B3540;
+  --ink-2:#806B77;
+  --ink-3:#B4A2AD;
+
+  --line:#F3E6EA;
+  --line-2:#EBD9DF;
+  --line-strong:#E2C9D3;
+
+  --pink:#F4A9BC;
+  --pink-deep:#D5677F;
+  --pink-soft:#FCE7ED;
+  --lav:#BBA8E4;
+  --lav-deep:#8A70C6;
+  --lav-soft:#EFE9FB;
+  --cream:#F8E7C9;
+  --cream-deep:#9C7630;
+  --cream-soft:#FDF6E7;
+  --mint:#A9D9C8;
+  --mint-deep:#3F8E75;
+  --mint-soft:#E7F6F0;
+
+  --hero-1:rgba(244,169,188,.32);
+  --hero-2:rgba(248,231,201,.4);
+  --dot:rgba(196,150,170,.16);
+  --shadow:0 2px 2px rgba(160,110,130,.05),0 14px 30px -18px rgba(160,110,130,.5);
+  --shadow-soft:0 1px 1px rgba(160,110,130,.04),0 8px 18px -14px rgba(160,110,130,.4);
+  --radius:22px;
+}
+[data-theme="dark"]{
+  --bg:#191520;
+  --paper:#211B27;
+  --card:#261F2D;
+  --card-2:#2C2433;
+  --glass:rgba(25,21,32,.9);
+
+  --ink:#F3E7EF;
+  --ink-2:#C6B4C1;
+  --ink-3:#8C7B88;
+
+  --line:#342B3B;
+  --line-2:#3F3347;
+  --line-strong:#544260;
+
+  --pink:#F0A6BA;
+  --pink-deep:#F7BFCE;
+  --pink-soft:#3B2630;
+  --lav:#C6B4EE;
+  --lav-deep:#D6C7F7;
+  --lav-soft:#2F2742;
+  --cream:#3A3021;
+  --cream-deep:#E7C783;
+  --cream-soft:#2C2418;
+  --mint:#9FD6C4;
+  --mint-deep:#8FD6BF;
+  --mint-soft:#20302B;
+
+  --hero-1:rgba(130,70,95,.28);
+  --hero-2:rgba(120,90,60,.26);
+  --dot:rgba(255,255,255,.05);
+  --shadow:0 2px 2px rgba(0,0,0,.3),0 16px 32px -18px rgba(0,0,0,.85);
+  --shadow-soft:0 1px 1px rgba(0,0,0,.25),0 10px 20px -16px rgba(0,0,0,.8);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;
+  font-family:var(--sans);font-size:15px;line-height:1.6;letter-spacing:-.01em;
+  color:var(--ink);
+  background:
+    radial-gradient(85vw 50vh at 50% -12%,var(--hero-1) 0%,transparent 62%),
+    radial-gradient(70vw 45vh at 104% 102%,var(--hero-2) 0%,transparent 60%),
+    radial-gradient(60vw 40vh at -10% 60%,rgba(187,168,228,.22) 0%,transparent 65%),
+    var(--bg);
+  background-attachment:fixed;
+  -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(var(--dot) 1px,transparent 1px);
+  background-size:22px 22px;opacity:.75;
+}
+h1,h2,h3,h4,p,ul,ol,li,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea,select{font-family:inherit}
+::selection{background:var(--pink-soft);color:var(--ink)}
+:focus-visible{outline:2.5px solid var(--pink-deep);outline-offset:2px;border-radius:8px}
+svg{display:block}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.app{position:relative;z-index:1}
+
+/* ---------- header ---------- */
+.app-header{
+  position:sticky;top:0;z-index:40;
+  padding:calc(9px + env(safe-area-inset-top)) 0 9px;
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(16px) saturate(1.15);
+  backdrop-filter:blur(16px) saturate(1.15);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{max-width:720px;margin:0 auto;padding:0 12px;display:flex;align-items:center;gap:9px}
+.icon-btn{
+  width:42px;height:42px;flex:0 0 42px;border-radius:14px;
+  border:1.5px solid var(--line-2);background:var(--card);
+  display:grid;place-items:center;color:var(--ink-2);text-decoration:none;
+  transition:transform .12s,background .15s,color .15s;
+}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:19px;height:19px}
+.icon-btn.back{color:var(--pink-deep);background:var(--pink-soft);border-color:rgba(244,169,188,.45)}
+[data-theme="dark"] .icon-btn.back{border-color:var(--line-strong)}
+[data-theme="dark"] .ico-sun{display:none}
+[data-theme="light"] .ico-moon{display:none}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.brand-badge{
+  width:40px;height:40px;flex:0 0 40px;border-radius:13px;display:grid;place-items:center;
+  font-size:20px;line-height:1;
+  background:linear-gradient(140deg,#FBE6C6 0%,#F6D6CB 52%,#F3C2D1 100%);
+  box-shadow:0 6px 14px -9px rgba(213,103,127,.85), inset 0 1px 0 rgba(255,255,255,.65);
+}
+.brand-text{min-width:0}
+.brand h1{
+  font-size:16px;font-weight:900;line-height:1.25;letter-spacing:-.03em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);
+}
+.brand-sub{font-size:10px;font-weight:700;color:var(--ink-3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+
+/* ---------- page ---------- */
+.page{max-width:720px;margin:0 auto;padding:14px 12px calc(46px + env(safe-area-inset-bottom))}
+.view{animation:fadein .3s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:10px 4px 12px}
+.hero h2{
+  font-family:var(--serif);font-size:clamp(20px,5.8vw,25px);font-weight:800;
+  line-height:1.35;letter-spacing:-.035em;color:var(--ink);word-break:keep-all;
+}
+.hero h2 em{font-style:normal;color:var(--pink-deep);box-shadow:inset 0 -.42em 0 var(--cream-soft);padding:0 2px}
+.hero p{margin-top:7px;font-size:12px;font-weight:600;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.hero-deco{position:absolute;right:2px;top:0;font-size:27px;opacity:.55;transform:rotate(-8deg);pointer-events:none}
+
+/* ---------- filter chips ---------- */
+.filters{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:0 -2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;min-height:40px;padding:8px 13px;border-radius:999px;
+  font-size:11.5px;font-weight:800;letter-spacing:-.02em;
+  border:1.5px solid var(--line-2);background:var(--card);color:var(--ink-2);
+  transition:background .16s,border-color .16s,color .16s,transform .12s;
+}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed="true"]{background:var(--pink-soft);border-color:var(--pink);color:var(--pink-deep)}
+.chip.fav[aria-pressed="true"]{background:var(--cream-soft);border-color:rgba(248,231,201,.9);color:var(--cream-deep)}
+
+/* ---------- recipe grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
+.rc{
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;
+  padding:13px 12px 12px;border-radius:18px;text-align:left;
+  background:var(--card);border:1.5px solid var(--line);box-shadow:var(--shadow-soft);
+  transition:transform .14s,border-color .18s;
+}
+.rc:active{transform:scale(.975)}
+.rc .emo{font-size:26px;line-height:1;margin-bottom:7px}
+.rc .nm{font-size:13.5px;font-weight:900;letter-spacing:-.03em;color:var(--ink);line-height:1.35;word-break:keep-all;padding-right:22px}
+.rc .meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.rc .mt{font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:999px;background:var(--card-2);color:var(--ink-2);border:1px solid var(--line)}
+.rc .mt.time{background:var(--mint-soft);color:var(--mint-deep);border-color:rgba(169,217,200,.5)}
+.rc .short{margin-top:6px;font-size:10px;line-height:1.5;font-weight:600;color:var(--ink-3);word-break:keep-all}
+.star{
+  position:absolute;top:9px;right:8px;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;color:var(--ink-3);
+  transition:color .15s,background .15s,transform .12s;
+}
+.star svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+.star[aria-pressed="true"] svg{fill:currentColor;stroke:none}
+.star[aria-pressed="true"]{color:#E6A93E;background:var(--cream-soft)}
+.star:active{transform:scale(.9)}
+[data-theme="dark"] .star[aria-pressed="true"]{color:var(--cream-deep)}
+
+.empty{
+  grid-column:1 / -1;padding:26px 10px;text-align:center;
+  font-size:12px;font-weight:700;color:var(--ink-3);line-height:1.7;
+  border:1.5px dashed var(--line-strong);border-radius:var(--radius);background:var(--card);
+}
+
+/* ---------- card ---------- */
+.card{
+  position:relative;margin-top:12px;padding:16px;
+  background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-soft);
+}
+.card-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.card-head .ci{font-size:17px;line-height:1}
+.card-head h3{font-size:14px;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+.card-head .cap{margin-left:auto;font-size:10px;font-weight:800;color:var(--ink-3)}
+.bullets li{position:relative;padding:4px 0 4px 14px;font-size:11.5px;line-height:1.62;font-weight:600;color:var(--ink-2);word-break:keep-all}
+.bullets li::before{content:"";position:absolute;left:2px;top:11px;width:5px;height:5px;border-radius:50%;background:var(--pink)}
+.bullets.b li::before{background:var(--lav)}
+
+/* ---------- detail ---------- */
+.detail-top{display:flex;align-items:flex-start;gap:11px;margin-top:2px}
+.detail-emo{
+  flex:0 0 56px;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;
+  font-size:30px;line-height:1;background:linear-gradient(150deg,var(--cream-soft) 0%,var(--pink-soft) 100%);
+  border:1.5px solid var(--line);
+}
+.detail-emo span{transform:translateY(-1px)}
+.detail-title{font-family:var(--serif);font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.3;color:var(--ink);word-break:keep-all}
+.detail-sub{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.mt2{font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--card-2);color:var(--ink-2);border:1px solid var(--line)}
+.mt2.time{background:var(--mint-soft);color:var(--mint-deep);border-color:rgba(169,217,200,.5)}
+.detail-actions{display:flex;gap:6px;margin-left:auto;flex:0 0 auto;position:relative}
+.detail-actions .star{position:static;width:42px;height:42px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--card);color:var(--ink-3)}
+.detail-actions .star[aria-pressed="true"]{color:#E6A93E;background:var(--cream-soft);border-color:rgba(248,231,201,.9)}
+[data-theme="dark"] .detail-actions .star[aria-pressed="true"]{color:var(--cream-deep);border-color:var(--line-strong)}
+.detail-back{
+  display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:6px 11px;border-radius:11px;
+  border:1.5px solid var(--line-2);background:var(--card);color:var(--ink-2);
+  font-size:11px;font-weight:800;letter-spacing:-.02em;margin-bottom:2px;
+}
+.detail-back svg{width:13px;height:13px}
+.sec-title{display:flex;align-items:center;gap:6px;margin:16px 0 6px;font-size:12px;font-weight:900;letter-spacing:-.02em;color:var(--pink-deep)}
+.sec-title.lav{color:var(--lav-deep)}
+.sec-title.cream{color:var(--cream-deep)}
+.ings{display:flex;flex-wrap:wrap;gap:5px}
+.ing{
+  display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:11px;
+  font-size:11px;font-weight:700;color:var(--ink);
+  background:var(--card-2);border:1px solid var(--line);
+}
+.steps{counter-reset:s}
+.steps li{
+  position:relative;padding:9px 0 9px 30px;font-size:12.5px;line-height:1.62;font-weight:600;color:var(--ink);
+  border-top:1px dashed var(--line-2);word-break:keep-all;
+}
+.steps li:first-child{border-top:0}
+.steps li::before{
+  counter-increment:s;content:counter(s);
+  position:absolute;left:0;top:9px;width:21px;height:21px;border-radius:50%;
+  display:grid;place-items:center;font-size:10px;font-weight:900;
+  background:var(--pink-soft);color:var(--pink-deep);
+}
+.tipbox{
+  margin-top:12px;padding:11px 13px;border-radius:14px;
+  background:var(--cream-soft);border:1px dashed rgba(248,231,201,.95);
+  font-size:11.5px;line-height:1.62;font-weight:700;color:var(--cream-deep);word-break:keep-all;
+}
+[data-theme="dark"] .tipbox{background:var(--cream-soft);border-color:var(--line-strong);color:var(--cream-deep)}
+.safebox{
+  margin-top:8px;padding:11px 13px;border-radius:14px;
+  background:var(--pink-soft);border:1px dashed rgba(244,169,188,.6);
+  font-size:11.5px;line-height:1.62;font-weight:700;color:var(--pink-deep);word-break:keep-all;
+}
+[data-theme="dark"] .safebox{background:var(--pink-soft);border-color:var(--line-strong)}
+
+/* ---------- timer ---------- */
+.timer{
+  margin-top:14px;padding:14px;border-radius:20px;
+  background:linear-gradient(158deg,var(--card-2) 0%,var(--card) 78%);
+  border:1.5px solid var(--line-2);
+}
+.timer-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.timer-label{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:900;color:var(--ink-2);letter-spacing:-.02em}
+.timer-label svg{width:14px;height:14px;color:var(--pink-deep)}
+.dial{font-family:var(--serif);font-size:40px;font-weight:800;line-height:1.05;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;text-align:center;margin:6px 0 2px}
+.dial.is-run{color:var(--pink-deep)}
+.dial.is-done{color:var(--mint-deep);animation:ringPop .5s ease}
+@keyframes ringPop{0%{transform:scale(1)}45%{transform:scale(1.1)}100%{transform:scale(1)}}
+.timer-note{text-align:center;font-size:10px;font-weight:700;color:var(--ink-3);min-height:15px}
+.timer-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+.timer-btns .btn{min-height:44px}
+.quick{display:flex;gap:5px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.quick button{
+  min-height:32px;padding:5px 10px;border-radius:999px;font-size:10.5px;font-weight:800;
+  border:1.5px solid var(--line-2);background:var(--card);color:var(--ink-2);
+}
+.quick button:active{background:var(--pink-soft)}
+
+/* ---------- buttons ---------- */
+.btn{
+  min-height:44px;padding:10px 14px;border-radius:14px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-size:12.5px;font-weight:900;letter-spacing:-.02em;
+  border:1.5px solid var(--line-2);background:var(--card);color:var(--ink-2);
+  transition:transform .12s,background .15s;
+}
+.btn:active{transform:scale(.97)}
+.btn svg{width:15px;height:15px}
+.btn.primary{background:linear-gradient(135deg,#F7B6C7 0%,#E38FA9 55%,#C9A6DF 100%);color:#fff;border-color:transparent;box-shadow:0 8px 16px -12px rgba(213,103,127,.95)}
+.btn.soft{background:var(--pink-soft);color:var(--pink-deep);border-color:rgba(244,169,188,.4)}
+.btn.mint{background:var(--mint-soft);color:var(--mint-deep);border-color:rgba(169,217,200,.55)}
+.btn.ghost{background:transparent}
+.btn.grow{flex:1}
+.btn.sm{min-height:38px;padding:8px 12px;font-size:11.5px;border-radius:12px}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:90;
+  transform:translate(-50%,14px);opacity:0;pointer-events:none;
+  padding:10px 16px;border-radius:999px;max-width:88vw;text-align:center;
+  background:rgba(75,53,64,.94);color:#FFF6F8;font-size:11.5px;font-weight:800;
+  box-shadow:0 12px 24px -14px rgba(0,0,0,.7);
+  transition:opacity .22s,transform .22s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.foot{margin-top:22px;text-align:center}
+.foot p{font-size:10.5px;line-height:1.7;font-weight:700;color:var(--ink-3)}
+
+@media (min-width:640px){
+  .page{padding-left:20px;padding-right:20px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:360px){
+  .page{padding-left:10px;padding-right:10px}
+  .header-inner{padding:0 10px;gap:7px}
+  .brand-badge{width:36px;height:36px;flex:0 0 36px;font-size:18px}
+  .brand h1{font-size:14.5px}
+  .brand-sub{font-size:9.5px}
+  .icon-btn{width:40px;height:40px;flex:0 0 40px}
+  .grid{gap:8px}
+  .rc{padding:11px 10px 10px}
+  .rc .nm{font-size:12.5px}
+  .detail-title{font-size:18px}
+  .dial{font-size:36px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="icon-btn back" href="index.html" aria-label="메인 화면으로 돌아가기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+      </a>
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">🍳</span>
+        <div class="brand-text">
+          <h1>시현이 5분 레시피</h1>
+          <p class="brand-sub">전자레인지·팬 하나로 끝</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btnTheme" type="button" aria-label="다크 모드로 바꾸기">
+          <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.4A8.4 8.4 0 1 1 9.6 4a6.8 6.8 0 0 0 10.4 10.4z"/></svg>
+          <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- ================= LIST ================= -->
+    <div id="listView">
+      <section class="hero">
+        <span class="hero-deco" aria-hidden="true">🥄</span>
+        <h2>불 앞에 <em>5분</em>이면,<br>오늘 간식이 완성돼요</h2>
+        <p>집에 있는 재료로 만드는 12가지. 전자레인지·팬·에어프라이어만 있으면 돼요.</p>
+      </section>
+
+      <div class="filters" role="group" aria-label="레시피 카테고리">
+        <button class="chip" type="button" data-cat="all" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-cat="microwave" aria-pressed="false">📡 전자레인지</button>
+        <button class="chip" type="button" data-cat="pan" aria-pressed="false">🍳 팬·냄비</button>
+        <button class="chip" type="button" data-cat="snack" aria-pressed="false">🍫 간식·음료</button>
+        <button class="chip" type="button" data-cat="night" aria-pressed="false">🌙 야식</button>
+        <button class="chip fav" type="button" data-cat="fav" aria-pressed="false">⭐ 찜한 레시피</button>
+      </div>
+
+      <div class="grid" id="grid"></div>
+
+      <div class="card">
+        <div class="card-head"><span class="ci" aria-hidden="true">🧯</span><h3>요리 전에 꼭 읽어요</h3><span class="cap">안전 수칙</span></div>
+        <ul class="bullets">
+          <li><b>전자레인지</b> — 금속 그릇·은박지·금속 젓가락은 절대 넣지 않아요. 컵은 내용물 2/3까지만.</li>
+          <li><b>팬·냄비</b> — 손잡이는 몸쪽으로 돌려 두고, 기름이 튈 수 있으니 물기부터 닦아요.</li>
+          <li><b>에어프라이어</b> — 사용 후에는 반드시 전원을 빼고, 뜨거운 바구니는 집게로 꺼내요.</li>
+          <li>뜨거운 그릇은 행주나 수건으로. 맨손으로 들지 않아요.</li>
+          <li>요리 후에는 가스 불·전원을 확인하고, 창문을 잠깐 열어 환기해요.</li>
+          <li>기름에 불이 붙으면 물을 붓지 말고 뚜껑을 덮고 어른을 불러요.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ================= DETAIL ================= -->
+    <div id="detailView" hidden>
+      <button class="detail-back" type="button" id="detailBack">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+        레시피 목록
+      </button>
+
+      <div class="detail-top">
+        <span class="detail-emo"><span id="dEmo" aria-hidden="true">🍳</span></span>
+        <div style="min-width:0">
+          <h2 class="detail-title" id="dTitle">레시피</h2>
+          <div class="detail-sub" id="dMeta"></div>
+        </div>
+        <div class="detail-actions">
+          <button class="star" type="button" id="dStar" aria-pressed="false" aria-label="이 레시피 찜하기">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.4l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.7-5 2.7.9-5.6-4-3.9 5.6-.8z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">🧺 재료 <span style="font-weight:700;color:var(--ink-3);font-size:10px" id="dServing">1인분</span></div>
+        <div class="ings" id="dIngs"></div>
+
+        <div class="sec-title">👩‍🍳 만드는 순서</div>
+        <ol class="steps" id="dSteps"></ol>
+
+        <p class="tipbox" id="dTip"></p>
+        <p class="safebox" id="dSafe" hidden></p>
+      </div>
+
+      <!-- TIMER -->
+      <div class="timer" id="timerBox">
+        <div class="timer-top">
+          <span class="timer-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.4" r="7.6"/><path d="M12 10v3.8l2.4 1.5M9.4 3.4h5.2"/></svg>
+            조리 타이머
+          </span>
+          <span class="mt2 time" id="dTimerHint">3:00</span>
+        </div>
+        <p class="dial" id="dial" role="timer" aria-live="off">03:00</p>
+        <p class="timer-note" id="timerNote">준비되면 시작을 눌러요.</p>
+        <div class="timer-btns">
+          <button class="btn primary" type="button" id="tStart">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.4v13.2c0 .9 1 1.4 1.7.9l9.4-6.6c.6-.4.6-1.4 0-1.8L9.7 4.5C9 4 8 4.5 8 5.4z"/></svg>
+            <span id="tStartLabel">시작</span>
+          </button>
+          <button class="btn soft" type="button" id="tReset">초기화</button>
+        </div>
+        <div class="quick">
+          <button type="button" data-add="-30">−30초</button>
+          <button type="button" data-add="30">+30초</button>
+          <button type="button" data-add="60">+1분</button>
+          <button type="button" data-set="60">1분</button>
+          <button type="button" data-set="300">5분</button>
+        </div>
+        <p class="sr-only" role="status" aria-live="polite" id="timerLive"></p>
+      </div>
+    </div>
+
+    <p class="foot" id="footNote">불을 쓰기 전엔 어른께 한마디, 요리 후엔 정리까지.</p>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  function $(id) { return document.getElementById(id); }
+
+  var store = {
+    get: function (k, fallback) {
+      try {
+        var v = window.localStorage.getItem(k);
+        return v === null ? fallback : JSON.parse(v);
+      } catch (e) { return fallback; }
+    },
+    set: function (k, v) {
+      try { window.localStorage.setItem(k, JSON.stringify(v)); return true; }
+      catch (e) { return false; }
+    }
+  };
+
+  /* ---------------- theme ---------------- */
+  var btnTheme = $('btnTheme');
+  function applyTheme(theme, persist) {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (persist) { try { window.localStorage.setItem('sihyun_theme', theme); } catch (e) {} }
+    if (btnTheme) { btnTheme.setAttribute('aria-label', theme === 'dark' ? '라이트 모드로 바꾸기' : '다크 모드로 바꾸기'); }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) { meta.setAttribute('content', theme === 'dark' ? '#191520' : '#FBF1F3'); }
+  }
+  if (btnTheme) {
+    btnTheme.addEventListener('click', function () {
+      var now = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(now, true);
+    });
+  }
+
+  /* ---------------- toast ---------------- */
+  var toastEl = $('toast');
+  var toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) { return; }
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toastEl.classList.remove('show'); }, 1900);
+  }
+
+  /* ==========================================================
+     레시피 데이터 (12종)
+     ========================================================== */
+  var CATS = {
+    microwave: { label: '전자레인지', emoji: '📡' },
+    pan: { label: '팬·냄비', emoji: '🍳' },
+    snack: { label: '간식·음료', emoji: '🍫' },
+    night: { label: '야식', emoji: '🌙' }
+  };
+
+  var RECIPES = [
+    {
+      id: 'cup-egg', emoji: '🥚', name: '3분 컵계란찜', cat: 'microwave', tool: '전자레인지',
+      time: '4분', timer: 180, serving: '1인분',
+      short: '폭신하고 따뜻한 한 그릇',
+      ings: ['계란 2개', '물 6큰술(90ml)', '소금 한 꼬집', '대파 조금(선택)', '참기름 2~3방울'],
+      steps: [
+        '전자레인지용 컵에 계란을 풀고 물·소금을 넣어 잘 섞어요.',
+        '거품이 생기면 숟가락으로 걷어 내요. 그래야 매끈해져요.',
+        '전자레인지에 1분 30초 → 꺼내서 한 번 젓고 → 다시 1분 30초.',
+        '대파와 참기름을 올리고 30초만 더 돌려요.'
+      ],
+      tip: '계란 1개에 물 3큰술 비율이 딱 좋아요. 컵은 내용물을 70%까지만 채워요.',
+      safe: '컵이 아주 뜨거워요. 반드시 수건으로 잡고, 금속 젓가락은 넣지 않아요.'
+    },
+    {
+      id: 'sweet-potato', emoji: '🍠', name: '고구마 치즈구이', cat: 'microwave', tool: '전자레인지',
+      time: '7분', timer: 300, serving: '1인분',
+      short: '달콤 + 짭짤 조합',
+      ings: ['고구마 1개', '슬라이스 치즈 1장', '우유 2큰술', '소금 한 꼬집', '버터 조금(선택)'],
+      steps: [
+        '고구마를 씻어 포크로 곳곳을 콕콕 찔러요.',
+        '물에 적신 키친타월로 싸서 4분 돌리고, 뒤집어 2분 더 돌려요.',
+        '반으로 갈라 속을 숟가락으로 으깨고 우유·소금·버터를 섞어요.',
+        '치즈를 올려 40초 돌려 녹여요.'
+      ],
+      tip: '큰 고구마는 1분씩 더 돌려요. 젓가락이 쑥 들어가면 다 익은 거예요.',
+      safe: '껍질 안쪽에 김이 아주 뜨거워요. 숟가락으로 확인한 뒤 먹어요.'
+    },
+    {
+      id: 'cup-tteok', emoji: '🌶️', name: '전자레인지 컵떡볶이', cat: 'microwave', tool: '전자레인지',
+      time: '5분', timer: 180, serving: '1인분',
+      short: '냄비 없이 매콤달콤',
+      ings: ['떡볶이 떡 한 줌', '어묵 2장', '고추장 1큰술', '설탕 1작은술', '물 4큰술', '대파 조금', '참기름'],
+      steps: [
+        '컵에 떡과 물 4큰술을 넣고 1분 돌려요.',
+        '고추장·설탕·어묵을 넣고 섞어서 1분 30초 더 돌려요.',
+        '대파를 넣고 30초. 떡이 딱딱하면 물을 조금 더해 30초씩.',
+        '참기름을 한 방울 떨어뜨려 마무리해요.'
+      ],
+      tip: '떡이 겹치지 않게 한 겹으로 깔아야 고르게 익어요.',
+      safe: '고추장이 튈 수 있어요. 꺼낼 때 얼굴을 가까이 대지 않아요.'
+    },
+    {
+      id: 'kimchi-rice', emoji: '🍚', name: '5분 김치볶음밥', cat: 'pan', tool: '팬',
+      time: '8분', timer: 300, serving: '1인분',
+      short: '냉장고 김치로 한 끼',
+      ings: ['밥 1공기', '김치 반 컵(잘게)', '계란 1개', '식용유 1큰술', '간장 반 큰술', '참기름', '김가루'],
+      steps: [
+        '팬을 중불로 달구고 기름을 두른 뒤 김치를 2분 볶아요.',
+        '밥을 넣고 주걱으로 눌러 펴 가며 2분 볶아요.',
+        '간장과 참기름을 넣고 30초 더 섞어요.',
+        '그릇에 담고 계란 프라이와 김가루를 올려요.'
+      ],
+      tip: '김치가 시면 설탕 반 작은술을 넣으면 맛이 잡혀요.',
+      safe: '기름이 튀니 밥은 물기를 살짝 빼고 넣어요. 팬 손잡이는 안쪽으로.'
+    },
+    {
+      id: 'ganjang-egg', emoji: '🍳', name: '간장 계란밥', cat: 'pan', tool: '팬',
+      time: '5분', timer: 180, serving: '1인분',
+      short: '제일 빠른 든든 한 끼',
+      ings: ['밥 1공기', '계란 1~2개', '간장 1큰술', '참기름 1작은술', '버터 조금(선택)', '김가루'],
+      steps: [
+        '팬에 기름을 살짝 두르고 계란을 깨 넣어 반숙 프라이를 만들어요.',
+        '밥에 간장·참기름·버터를 넣고 섞어요.',
+        '계란을 올리고 김가루를 뿌려요.',
+        '노른자를 터뜨려 비벼 먹어요.'
+      ],
+      tip: '간장은 밥에 바로 붓기보다 숟가락으로 가장자리에 돌려 넣으면 짜지 않아요.',
+      safe: '반숙을 좋아해도 흰자가 다 익었는지 확인해요. 임신 중이거나 몸이 안 좋을 땐 완숙으로.'
+    },
+    {
+      id: 'rabokki', emoji: '🍜', name: '5분 라볶이', cat: 'pan', tool: '냄비',
+      time: '10분', timer: 420, serving: '1~2인분',
+      short: '라면 + 떡, 실패 없는 조합',
+      ings: ['라면 1봉', '떡볶이 떡 한 줌', '어묵 2장', '고추장 1큰술', '고춧가루 1작은술', '설탕 1큰술', '물 400ml', '대파'],
+      steps: [
+        '냄비에 물 400ml를 넣고 센 불로 끓여요.',
+        '고추장·고춧가루·설탕을 풀어 넣어요.',
+        '떡과 어묵을 넣고 3분 끓여요.',
+        '라면과 스프를 넣고 3분 더, 마지막에 대파를 넣어요.'
+      ],
+      tip: '국물을 조금 남기면 떡이 굳지 않아요. 라면 스프는 절반만 넣어도 충분해요.',
+      safe: '끓는 물이 넘칠 수 있어요. 냄비를 200ml 넘게 채우지 않아요.'
+    },
+    {
+      id: 'mug-cake', emoji: '🍫', name: '초코 머그케이크', cat: 'snack', tool: '전자레인지',
+      time: '5분', timer: 120, serving: '1인분',
+      short: '오븐 없이 2분 완성',
+      ings: ['머그컵 1개', '박력분 4큰술', '코코아 가루 2큰술', '설탕 2큰술', '우유 3큰술', '식용유 2큰술', '베이킹파우더 1/4작은술(선택)', '초코칩'],
+      steps: [
+        '머그컵에 가루 재료를 모두 넣고 숟가락으로 섞어요.',
+        '우유와 식용유를 넣고 덩어리 없이 섞어요.',
+        '전자레인지에 1분 30초. 부족하면 20초씩 추가해요.',
+        '초코칩을 올리고 살짝 식혀서 먹어요.'
+      ],
+      tip: '반죽은 컵의 2/3까지만. 넘치면 전자레인지 안에서 부풀어요.',
+      safe: '금속 장식이 있는 컵은 절대 넣지 않아요. 꺼낼 때 컵이 뜨거워요.'
+    },
+    {
+      id: 'airfryer-potato', emoji: '🥔', name: '에어프라이어 버터 감자', cat: 'snack', tool: '에어프라이어',
+      time: '10분', timer: 480, serving: '1~2인분',
+      short: '겉바속촉 감자 간식',
+      ings: ['알감자 8개(또는 감자 1개)', '버터 1조각', '소금', '파슬리 가루(선택)'],
+      steps: [
+        '감자를 씻어 물기를 완전히 닦고, 알감자는 반으로 갈라요.',
+        '에어프라이어 바구니에 겹치지 않게 넣고 180도 8분.',
+        '버터를 올려 2분 더 돌려요.',
+        '소금과 파슬리를 뿌려 마무리해요.'
+      ],
+      tip: '물기를 닦아야 바삭해져요. 감자가 크면 3~4등분 하고 2분 더.',
+      safe: '바구니가 뜨거워요. 집게로 꺼내고, 사용 후엔 전원을 빼요.'
+    },
+    {
+      id: 'milktea', emoji: '🧋', name: '얼그레이 밀크티', cat: 'snack', tool: '전자레인지',
+      time: '5분', timer: 120, serving: '1잔',
+      short: '카페 부럽지 않은 한 잔',
+      ings: ['얼그레이 티백 1개', '우유 200ml', '뜨거운 물 50ml', '꿀 또는 설탕 1큰술', '얼음(선택)'],
+      steps: [
+        '컵에 뜨거운 물 50ml를 붓고 티백을 2분 우려요.',
+        '우유를 전자레인지에 1분 돌려 따뜻하게 해요.',
+        '티와 우유를 섞고 꿀을 넣어 저어요.',
+        '얼음을 넣으면 아이스 밀크티가 돼요.'
+      ],
+      tip: '티백을 너무 오래 우리면 쓴맛이 나요. 2분이면 충분해요.',
+      safe: '뜨거운 물을 다룰 땐 컵을 흔들지 않아요. 전자레인지에서 꺼낼 때 뜨거워요.'
+    },
+    {
+      id: 'cheese-toast', emoji: '🥪', name: '치즈 계란 토스트', cat: 'night', tool: '팬',
+      time: '8분', timer: 300, serving: '1인분',
+      short: '밤에 자꾸 생각나는 맛',
+      ings: ['식빵 2장', '계란 1개', '슬라이스 치즈 1장', '버터 조금', '설탕 반 작은술(선택)', '케첩'],
+      steps: [
+        '팬을 약불로 달구고 버터를 녹여 식빵 한 면씩 노릇하게 구워요.',
+        '같은 팬에 계란 프라이를 만들어요.',
+        '식빵 위에 치즈와 계란을 올리고 뚜껑을 덮어 1분.',
+        '반으로 접고 케첩을 뿌려요.'
+      ],
+      tip: '치즈는 가장자리에 살짝 걸치게 올려야 흘러내리지 않아요.',
+      safe: '약불로만 구워요. 센 불이면 금방 타고 연기가 나요.'
+    },
+    {
+      id: 'tuna-riceball', emoji: '🍙', name: '참치마요 주먹밥', cat: 'night', tool: '불 없이',
+      time: '5분', timer: 0, serving: '2~3개',
+      short: '손에 묻히지 않고 뭉치기',
+      ings: ['밥 1공기', '참치 1캔', '마요네즈 1큰술', '소금 한 꼬집', '참기름 1작은술', '김', '비닐봉지'],
+      steps: [
+        '참치는 기름을 꽉 짜서 빼고 마요네즈와 섞어요.',
+        '따뜻한 밥에 소금·참기름을 넣고 섞어요.',
+        '비닐봉지에 밥을 펴고 참치를 넣어 동그랗게 뭉쳐요.',
+        '김을 두르고 한입 크기로 마무리해요.'
+      ],
+      tip: '밥이 뜨거울 때 뭉치면 모양이 잘 잡혀요. 장갑이나 비닐봉지를 꼭 써요.',
+      safe: '생으로 먹는 참치는 개봉 후 바로, 남으면 냉장 보관하고 다음 날 안에 먹어요.'
+    },
+    {
+      id: 'ramen-up', emoji: '🍲', name: '5분 라면 업그레이드', cat: 'night', tool: '냄비',
+      time: '7분', timer: 240, serving: '1인분',
+      short: '한 끗 차이로 맛집 라면',
+      ings: ['라면 1봉', '물 550ml', '계란 1개', '대파', '슬라이스 치즈 반 장', '마늘 반 쪽(선택)'],
+      steps: [
+        '물이 끓기 시작하면 스프와 다진 마늘을 넣어요.',
+        '면을 넣고 3분 끓여요.',
+        '계란을 풀어 넣고 30초만 더 끓여요.',
+        '불을 끄고 치즈와 대파를 올려 30초 두었다가 먹어요.'
+      ],
+      tip: '치즈는 불을 끈 뒤에 올려야 국물이 뽀얗고 부드러워져요.',
+      safe: '냄비가 넘치지 않게 물 양을 지켜요. 먹고 나면 꼭 양치하고 물 한 잔.'
+    }
+  ];
+
+  /* ---------------- 찜 ---------------- */
+  var FAV_KEY = 'sihyun_recipe_favs';
+  var favs = store.get(FAV_KEY, []);
+  if (!Array.isArray(favs)) { favs = []; }
+
+  function isFav(id) { return favs.indexOf(id) !== -1; }
+  function toggleFav(id) {
+    var i = favs.indexOf(id);
+    if (i === -1) { favs.push(id); } else { favs.splice(i, 1); }
+    store.set(FAV_KEY, favs);
+    var r = findRecipe(id);
+    toast(i === -1 ? ((r ? r.name : '레시피') + ' 찜했어요 ⭐') : '찜을 풀었어요.');
+    return i === -1;
+  }
+  function findRecipe(id) {
+    for (var i = 0; i < RECIPES.length; i++) { if (RECIPES[i].id === id) { return RECIPES[i]; } }
+    return null;
+  }
+
+  /* ---------------- 목록 ---------------- */
+  var grid = $('grid');
+  var filter = 'all';
+
+  function renderGrid() {
+    grid.innerHTML = '';
+    var list = RECIPES.filter(function (r) {
+      if (filter === 'all') { return true; }
+      if (filter === 'fav') { return isFav(r.id); }
+      return r.cat === filter;
+    });
+
+    if (!list.length) {
+      var em = document.createElement('div');
+      em.className = 'empty';
+      em.innerHTML = filter === 'fav'
+        ? '아직 찜한 레시피가 없어요.<br>카드 오른쪽 ⭐를 눌러 모아 봐요.'
+        : '이 카테고리에는 아직 레시피가 없어요.';
+      grid.appendChild(em);
+      return;
+    }
+
+    list.forEach(function (r) {
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'rc';
+      card.setAttribute('aria-label', r.name + ', ' + r.time + ', ' + r.tool + ' — 눌러서 레시피 보기');
+
+      var fav = isFav(r.id);
+      card.innerHTML =
+        '<span class="emo" aria-hidden="true">' + r.emoji + '</span>' +
+        '<span class="nm">' + r.name + '</span>' +
+        '<span class="meta">' +
+          '<span class="mt time">⏱ ' + r.time + '</span>' +
+          '<span class="mt">' + r.tool + '</span>' +
+        '</span>' +
+        '<span class="short">' + r.short + '</span>' +
+        '<span class="star" role="button" tabindex="0" aria-pressed="' + (fav ? 'true' : 'false') + '" aria-label="' + r.name + ' 찜하기" style="position:absolute">' +
+          '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.4l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.7-5 2.7.9-5.6-4-3.9 5.6-.8z"/></svg>' +
+        '</span>';
+
+      card.addEventListener('click', function (e) {
+        var star = e.target.closest ? e.target.closest('.star') : null;
+        if (star) {
+          e.preventDefault();
+          e.stopPropagation();
+          var on = toggleFav(r.id);
+          star.setAttribute('aria-pressed', on ? 'true' : 'false');
+          if (filter === 'fav') { renderGrid(); }
+          return;
+        }
+        openDetail(r.id);
+      });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          var star = e.target.closest ? e.target.closest('.star') : null;
+          if (star) { e.preventDefault(); var on = toggleFav(r.id); star.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+        }
+      });
+
+      grid.appendChild(card);
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (c) {
+    c.addEventListener('click', function () {
+      filter = c.getAttribute('data-cat');
+      Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (x) {
+        x.setAttribute('aria-pressed', x === c ? 'true' : 'false');
+      });
+      renderGrid();
+    });
+  });
+
+  renderGrid();
+
+  /* ==========================================================
+     타이머
+     ========================================================== */
+  var timer = { total: 0, left: 0, base: 0, running: false, handle: null, done: false };
+
+  function fmt(sec) {
+    sec = Math.max(0, Math.round(sec));
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function renderTimer() {
+    var dial = $('dial');
+    dial.textContent = fmt(timer.left);
+    dial.classList.toggle('is-run', timer.running && !timer.done);
+    dial.classList.toggle('is-done', timer.done);
+    $('tStartLabel').textContent = timer.running ? '일시정지' : (timer.left === timer.total && !timer.done ? '시작' : '계속');
+    $('timerNote').textContent = timer.done
+      ? '다 됐어요! 불 끄고 확인해요 🔔'
+      : (timer.running ? '타이머가 돌아가고 있어요.' : (timer.left === timer.total ? '준비되면 시작을 눌러요.' : '잠깐 멈췄어요.'));
+  }
+
+  function stopTick() {
+    if (timer.handle) { window.clearInterval(timer.handle); timer.handle = null; }
+  }
+
+  function tick() {
+    timer.left -= 1;
+    if (timer.left <= 0) {
+      timer.left = 0;
+      timer.running = false;
+      timer.done = true;
+      stopTick();
+      renderTimer();
+      $('timerLive').textContent = '타이머 종료. 이제 불을 끄고 확인해요.';
+      toast('시간 다 됐어요! 🔔 불 끄고 확인해요.');
+      beep();
+      try { if (navigator.vibrate) { navigator.vibrate([180, 90, 180]); } } catch (e) {}
+      return;
+    }
+    renderTimer();
+  }
+
+  function startPause() {
+    if (timer.running) {
+      timer.running = false;
+      stopTick();
+      renderTimer();
+      return;
+    }
+    if (timer.left <= 0) { timer.left = timer.total || 60; timer.done = false; }
+    if (!timer.total) { timer.total = timer.left; }
+    timer.done = false;
+    timer.running = true;
+    stopTick();
+    timer.handle = window.setInterval(tick, 1000);
+    renderTimer();
+  }
+
+  function resetTimer() {
+    stopTick();
+    timer.running = false;
+    timer.done = false;
+    timer.total = timer.base;
+    timer.left = timer.base;
+    renderTimer();
+  }
+
+  function setTimer(sec) {
+    stopTick();
+    timer.running = false;
+    timer.done = false;
+    timer.total = sec;
+    timer.left = sec;
+    timer.base = sec;
+    renderTimer();
+  }
+
+  function addTimer(delta) {
+    if (timer.done) { timer.done = false; }
+    timer.left = Math.max(0, timer.left + delta);
+    if (timer.total < timer.left) { timer.total = timer.left; }
+    renderTimer();
+  }
+
+  var audioCtx = null;
+  function beep() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { return; }
+      if (!audioCtx) { audioCtx = new AC(); }
+      if (audioCtx.state === 'suspended' && audioCtx.resume) { audioCtx.resume(); }
+      var now = audioCtx.currentTime;
+      [0, 0.28, 0.56].forEach(function (offset) {
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, now + offset);
+        gain.gain.setValueAtTime(0, now + offset);
+        gain.gain.linearRampToValueAtTime(0.12, now + offset + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.22);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + offset);
+        osc.stop(now + offset + 0.24);
+      });
+    } catch (e) {}
+  }
+
+  $('tStart').addEventListener('click', startPause);
+  $('tReset').addEventListener('click', resetTimer);
+  Array.prototype.forEach.call(document.querySelectorAll('.quick button'), function (b) {
+    b.addEventListener('click', function () {
+      var add = b.getAttribute('data-add');
+      var set = b.getAttribute('data-set');
+      if (add) { addTimer(parseInt(add, 10)); }
+      if (set) { setTimer(parseInt(set, 10)); }
+    });
+  });
+
+  /* ==========================================================
+     상세 보기
+     ========================================================== */
+  var currentId = null;
+
+  function openDetail(id) {
+    var r = findRecipe(id);
+    if (!r) { return; }
+    currentId = id;
+
+    $('dEmo').textContent = r.emoji;
+    $('dTitle').textContent = r.name;
+    var catLabel = CATS[r.cat].label;
+    $('dMeta').innerHTML =
+      '<span class="mt2 time">⏱ ' + r.time + '</span>' +
+      '<span class="mt2">' + r.tool + '</span>' +
+      (catLabel === r.tool ? '' : '<span class="mt2">' + CATS[r.cat].emoji + ' ' + catLabel + '</span>');
+    $('dServing').textContent = r.serving;
+    $('dIngs').innerHTML = r.ings.map(function (x) { return '<span class="ing">' + x + '</span>'; }).join('');
+    $('dSteps').innerHTML = r.steps.map(function (x) { return '<li>' + x + '</li>'; }).join('');
+    $('dTip').innerHTML = '<b>💡 팁</b> — ' + r.tip;
+    var safeEl = $('dSafe');
+    if (r.safe) { safeEl.hidden = false; safeEl.innerHTML = '<b>⚠️ 조심</b> — ' + r.safe; }
+    else { safeEl.hidden = true; safeEl.innerHTML = ''; }
+
+    $('dStar').setAttribute('aria-pressed', isFav(id) ? 'true' : 'false');
+    $('dStar').setAttribute('aria-label', r.name + (isFav(id) ? ' 찜 해제' : ' 찜하기'));
+
+    // 타이머: 레시피 기본 시간 (0이면 3분)
+    var sec = r.timer || 180;
+    $('dTimerHint').textContent = fmt(sec) + ' 기준';
+    setTimer(sec);
+
+    $('listView').hidden = true;
+    $('detailView').hidden = false;
+    $('footNote').hidden = true;
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
+  }
+
+  function closeDetail() {
+    stopTick();
+    timer.running = false;
+    currentId = null;
+    $('detailView').hidden = true;
+    $('listView').hidden = false;
+    $('footNote').hidden = false;
+    renderGrid();
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
+  }
+
+  $('detailBack').addEventListener('click', closeDetail);
+  $('dStar').addEventListener('click', function () {
+    if (!currentId) { return; }
+    var on = toggleFav(currentId);
+    $('dStar').setAttribute('aria-pressed', on ? 'true' : 'false');
+    var r = findRecipe(currentId);
+    if (r) { $('dStar').setAttribute('aria-label', r.name + (on ? ' 찜 해제' : ' 찜하기')); }
+  });
+
+  /* 뒤로 가기(브라우저/앱)는 상세 → 목록으로 */
+  window.addEventListener('popstate', function () {
+    if (currentId) { closeDetail(); }
+  });
+
+  /* ---------------- init ---------------- */
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+  renderTimer();
+})();
+</script>
+<script src="timeguard.js"></script>
+</body>
+</html>

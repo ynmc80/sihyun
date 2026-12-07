@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF1F3">
+<meta name="robots" content="noindex, nofollow">
+<title>시현이 뷰티 파우치</title>
+<script>
+try{
+  var t = localStorage.getItem('sihyun_theme');
+  if(!t){ t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+  document.documentElement.setAttribute('data-theme', t);
+}catch(e){}
+</script>
+<style>
+/* ==========================================================
+   시현이 뷰티 파우치 — pastel diary theme
+   ========================================================== */
+:root{
+  --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  --serif:"Hahmlet","Nanum Myeongjo","Apple SD Gothic Neo",Georgia,serif;
+
+  --bg:#FBF1F3;
+  --paper:#FFFBF8;
+  --card:#FFFFFF;
+  --card-2:#FDF4F7;
+  --glass:rgba(251,241,243,.88);
+
+  --ink:#4B3540;
+  --ink-2:#806B77;
+  --ink-3:#B4A2AD;
+
+  --line:#F3E6EA;
+  --line-2:#EBD9DF;
+  --line-strong:#E2C9D3;
+
+  --pink:#F4A9BC;
+  --pink-deep:#D5677F;
+  --pink-soft:#FCE7ED;
+  --lav:#BBA8E4;
+  --lav-deep:#8A70C6;
+  --lav-soft:#EFE9FB;
+  --cream:#F8E7C9;
+  --cream-deep:#9C7630;
+  --cream-soft:#FDF6E7;
+  --mint:#A9D9C8;
+  --mint-deep:#3F8E75;
+  --mint-soft:#E7F6F0;
+
+  --hero-1:rgba(244,169,188,.35);
+  --hero-2:rgba(187,168,228,.28);
+  --dot:rgba(196,150,170,.16);
+  --shadow:0 2px 2px rgba(160,110,130,.05),0 14px 30px -18px rgba(160,110,130,.5);
+  --shadow-soft:0 1px 1px rgba(160,110,130,.04),0 8px 18px -14px rgba(160,110,130,.4);
+  --radius:22px;
+}
+[data-theme="dark"]{
+  --bg:#191520;
+  --paper:#211B27;
+  --card:#261F2D;
+  --card-2:#2C2433;
+  --glass:rgba(25,21,32,.9);
+
+  --ink:#F3E7EF;
+  --ink-2:#C6B4C1;
+  --ink-3:#8C7B88;
+
+  --line:#342B3B;
+  --line-2:#3F3347;
+  --line-strong:#544260;
+
+  --pink:#F0A6BA;
+  --pink-deep:#F7BFCE;
+  --pink-soft:#3B2630;
+  --lav:#C6B4EE;
+  --lav-deep:#D6C7F7;
+  --lav-soft:#2F2742;
+  --cream:#3A3021;
+  --cream-deep:#E7C783;
+  --cream-soft:#2C2418;
+  --mint:#9FD6C4;
+  --mint-deep:#8FD6BF;
+  --mint-soft:#20302B;
+
+  --hero-1:rgba(130,70,95,.30);
+  --hero-2:rgba(90,70,140,.28);
+  --dot:rgba(255,255,255,.05);
+  --shadow:0 2px 2px rgba(0,0,0,.3),0 16px 32px -18px rgba(0,0,0,.85);
+  --shadow-soft:0 1px 1px rgba(0,0,0,.25),0 10px 20px -16px rgba(0,0,0,.8);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;
+  font-family:var(--sans);font-size:15px;line-height:1.6;letter-spacing:-.01em;
+  color:var(--ink);
+  background:
+    radial-gradient(85vw 50vh at 50% -12%,var(--hero-1) 0%,transparent 62%),
+    radial-gradient(70vw 45vh at 104% 102%,var(--hero-2) 0%,transparent 60%),
+    radial-gradient(60vw 40vh at -10% 60%,rgba(248,231,201,.5) 0%,transparent 65%),
+    var(--bg);
+  background-attachment:fixed;
+  -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(var(--dot) 1px,transparent 1px);
+  background-size:22px 22px;opacity:.75;
+}
+h1,h2,h3,h4,p,ul,ol,li,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea,select{font-family:inherit}
+::selection{background:var(--pink-soft);color:var(--ink)}
+:focus-visible{outline:2.5px solid var(--pink-deep);outline-offset:2px;border-radius:8px}
+svg{display:block}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.app{position:relative;z-index:1}
+
+/* ---------- header ---------- */
+.app-header{
+  position:sticky;top:0;z-index:40;
+  padding:calc(9px + env(safe-area-inset-top)) 0 9px;
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(16px) saturate(1.15);
+  backdrop-filter:blur(16px) saturate(1.15);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{max-width:720px;margin:0 auto;padding:0 12px;display:flex;align-items:center;gap:9px}
+.icon-btn{
+  width:42px;height:42px;flex:0 0 42px;border-radius:14px;
+  border:1.5px solid var(--line-2);background:var(--card);
+  display:grid;place-items:center;color:var(--ink-2);text-decoration:none;
+  transition:transform .12s,background .15s,color .15s;
+}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:19px;height:19px}
+.icon-btn.back{color:var(--pink-deep);background:var(--pink-soft);border-color:rgba(244,169,188,.45)}
+[data-theme="dark"] .icon-btn.back{background:var(--pink-soft);border-color:var(--line-strong)}
+[data-theme="dark"] .ico-sun{display:none}
+[data-theme="light"] .ico-moon{display:none}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.brand-badge{
+  width:40px;height:40px;flex:0 0 40px;border-radius:13px;display:grid;place-items:center;
+  font-size:20px;line-height:1;
+  background:linear-gradient(140deg,#F9CFDB 0%,#F0B6CC 52%,#DDC7F2 100%);
+  box-shadow:0 6px 14px -9px rgba(213,103,127,.9), inset 0 1px 0 rgba(255,255,255,.65);
+}
+.brand-text{min-width:0}
+.brand h1{
+  font-size:16px;font-weight:900;line-height:1.25;letter-spacing:-.03em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);
+}
+.brand-sub{font-size:10px;font-weight:700;color:var(--ink-3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+
+/* ---------- page ---------- */
+.page{max-width:720px;margin:0 auto;padding:14px 12px calc(46px + env(safe-area-inset-bottom))}
+.view{animation:fadein .3s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:10px 4px 14px}
+.hero h2{
+  font-family:var(--serif);font-size:clamp(20px,5.8vw,25px);font-weight:800;
+  line-height:1.35;letter-spacing:-.035em;color:var(--ink);word-break:keep-all;
+}
+.hero h2 em{font-style:normal;color:var(--pink-deep);box-shadow:inset 0 -.42em 0 var(--pink-soft);padding:0 2px}
+.hero p{margin-top:7px;font-size:12px;font-weight:600;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.hero-deco{position:absolute;right:2px;top:2px;font-size:26px;opacity:.5;transform:rotate(12deg);pointer-events:none}
+
+/* ---------- tabs ---------- */
+.tabs{
+  display:flex;gap:6px;margin:2px 0 14px;padding:4px;
+  border-radius:18px;background:var(--card);border:1.5px solid var(--line);
+  box-shadow:var(--shadow-soft);
+}
+.tab{
+  flex:1 1 0;min-width:0;min-height:44px;padding:7px 3px;border-radius:13px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:11px;font-weight:900;letter-spacing:-.03em;color:var(--ink-2);
+  transition:background .18s,color .18s,transform .12s;
+}
+.tab .tab-emoji{font-size:15px;line-height:1}
+.tab[aria-selected="true"]{
+  background:linear-gradient(150deg,var(--pink-soft) 0%,var(--card-2) 100%);
+  color:var(--pink-deep);box-shadow:inset 0 0 0 1.5px rgba(244,169,188,.55);
+}
+.tab:active{transform:scale(.97)}
+
+/* ---------- card ---------- */
+.card{
+  position:relative;margin-top:12px;padding:16px;
+  background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-soft);
+}
+.card + .card{margin-top:12px}
+.card-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.card-head .ci{font-size:17px;line-height:1}
+.card-head h3{font-size:14px;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+.card-head .cap{margin-left:auto;font-size:10px;font-weight:800;color:var(--ink-3);letter-spacing:.02em}
+.card-note{margin-top:10px;padding:10px 12px;border-radius:13px;background:var(--card-2);border:1px dashed var(--line-strong);font-size:11px;line-height:1.65;font-weight:600;color:var(--ink-2);word-break:keep-all}
+.card-note b{color:var(--ink)}
+.card-note.cream{background:var(--cream-soft);border-color:rgba(248,231,201,.85);color:var(--cream-deep)}
+[data-theme="dark"] .card-note.cream{border-color:var(--line-strong);color:var(--cream-deep)}
+.card-note.mint{background:var(--mint-soft);border-color:rgba(169,217,200,.55);color:var(--mint-deep)}
+[data-theme="dark"] .card-note.mint{border-color:var(--line-strong);color:var(--mint-deep)}
+
+/* ---------- segmented ---------- */
+.seg{
+  display:flex;gap:4px;padding:4px;border-radius:15px;
+  background:var(--card-2);border:1.5px solid var(--line);margin-bottom:12px;
+}
+.seg button{
+  flex:1;min-height:40px;border-radius:11px;font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink-2);
+  transition:background .18s,color .18s;
+}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--pink-deep);box-shadow:0 1px 2px rgba(160,110,130,.14)}
+
+/* ---------- progress ---------- */
+.prog{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.bar{position:relative;flex:1;height:9px;border-radius:999px;background:var(--card-2);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--pink) 0%,var(--lav) 100%);transition:width .35s ease}
+.prog .pnum{font-size:11px;font-weight:900;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.prog .pnum b{font-family:var(--serif);font-size:15px;color:var(--pink-deep)}
+
+/* ---------- routine steps ---------- */
+.routine{margin-top:4px}
+.step{
+  display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;
+  padding:11px 2px;border-top:1px dashed var(--line-2);
+}
+.step:first-child{border-top:0}
+.step:active .step-tex{transform:scale(.995)}
+.step-num{
+  flex:0 0 26px;width:26px;height:26px;margin-top:1px;border-radius:50%;
+  display:grid;place-items:center;font-size:11px;font-weight:900;
+  background:var(--card-2);color:var(--ink-3);border:1.5px solid var(--line-2);
+  transition:background .2s,color .2s,border-color .2s;
+}
+.step-tex{flex:1;min-width:0;transition:opacity .2s}
+.step-name{display:flex;align-items:center;gap:5px;font-size:13.5px;font-weight:900;letter-spacing:-.025em;color:var(--ink)}
+.step-name .opt{font-size:9px;font-weight:800;padding:2px 6px;border-radius:999px;background:var(--lav-soft);color:var(--lav-deep)}
+.step-desc{margin-top:2px;font-size:11px;line-height:1.55;font-weight:600;color:var(--ink-2);word-break:keep-all}
+.step-tip{margin-top:3px;font-size:10.5px;line-height:1.5;font-weight:700;color:var(--pink-deep);word-break:keep-all}
+.step-check{
+  flex:0 0 28px;width:28px;height:28px;margin-top:1px;border-radius:50%;
+  border:2px solid var(--line-strong);background:var(--card);
+  display:grid;place-items:center;color:transparent;
+  transition:background .2s,border-color .2s,color .2s,transform .15s;
+}
+.step-check svg{width:14px;height:14px}
+.step.is-done .step-check{background:var(--pink);border-color:var(--pink);color:#fff;transform:scale(1.04)}
+.step.is-done .step-num{background:var(--pink-soft);color:var(--pink-deep);border-color:rgba(244,169,188,.5)}
+.step.is-done .step-name{color:var(--ink-2)}
+.step.is-done .step-name span.txt{text-decoration:line-through;text-decoration-color:var(--pink);text-decoration-thickness:1.6px}
+.step.is-done .step-desc,.step.is-done .step-tip{opacity:.72}
+
+/* ---------- buttons ---------- */
+.btn-row{display:flex;gap:7px;margin-top:12px}
+.btn{
+  min-height:44px;padding:10px 14px;border-radius:14px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-size:12.5px;font-weight:900;letter-spacing:-.02em;
+  border:1.5px solid var(--line-2);background:var(--card);color:var(--ink-2);
+  transition:transform .12s,background .15s;
+}
+.btn:active{transform:scale(.97)}
+.btn svg{width:15px;height:15px}
+.btn.primary{background:linear-gradient(135deg,#F7B6C7 0%,#E38FA9 55%,#C9A6DF 100%);color:#fff;border-color:transparent;box-shadow:0 8px 16px -12px rgba(213,103,127,.95)}
+.btn.soft{background:var(--pink-soft);color:var(--pink-deep);border-color:rgba(244,169,188,.4)}
+.btn.lav{background:var(--lav-soft);color:var(--lav-deep);border-color:rgba(187,168,228,.42)}
+.btn.ghost{background:transparent}
+.btn.grow{flex:1}
+.btn.sm{min-height:38px;padding:8px 12px;font-size:11.5px;border-radius:12px}
+
+/* ---------- makeup step tabs ---------- */
+.steprail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:2px 0 6px}
+.steprail button{
+  min-width:0;min-height:50px;padding:7px 9px;border-radius:13px;
+  border:1.5px solid var(--line-2);background:var(--card);
+  display:flex;flex-direction:column;align-items:flex-start;gap:1px;
+  transition:background .18s,border-color .18s,color .18s;
+}
+.steprail .n{font-size:9px;font-weight:900;letter-spacing:.06em;color:var(--ink-3)}
+.steprail .l{font-size:11.5px;font-weight:900;letter-spacing:-.03em;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.steprail button[aria-selected="true"]{background:var(--pink-soft);border-color:var(--pink)}
+.steprail button[aria-selected="true"] .n{color:var(--pink-deep)}
+.steprail button[aria-selected="true"] .l{color:var(--pink-deep)}
+.mk-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.mk-big{font-size:30px;line-height:1}
+.mk-title{font-size:16px;font-weight:900;letter-spacing:-.03em}
+.mk-goal{font-size:11px;font-weight:700;color:var(--ink-3);margin-top:1px}
+.mk-kit{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 2px}
+.tag{
+  display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border-radius:999px;
+  font-size:10.5px;font-weight:800;letter-spacing:-.02em;
+  background:var(--card-2);border:1px solid var(--line);color:var(--ink-2);
+}
+.tag.pink{background:var(--pink-soft);border-color:rgba(244,169,188,.4);color:var(--pink-deep)}
+.tag.lav{background:var(--lav-soft);border-color:rgba(187,168,228,.4);color:var(--lav-deep)}
+.tag.cream{background:var(--cream-soft);border-color:rgba(248,231,201,.8);color:var(--cream-deep)}
+.tag.mint{background:var(--mint-soft);border-color:rgba(169,217,200,.5);color:var(--mint-deep)}
+.howto{margin-top:10px;counter-reset:h}
+.howto li{
+  position:relative;padding:7px 0 7px 27px;font-size:12px;line-height:1.62;font-weight:600;color:var(--ink);
+  border-top:1px dashed var(--line-2);word-break:keep-all;
+}
+.howto li:first-child{border-top:0}
+.howto li::before{
+  counter-increment:h;content:counter(h);
+  position:absolute;left:0;top:8px;width:18px;height:18px;border-radius:50%;
+  display:grid;place-items:center;font-size:9.5px;font-weight:900;
+  background:var(--pink-soft);color:var(--pink-deep);
+}
+.mini-title{display:flex;align-items:center;gap:5px;margin:14px 0 4px;font-size:11.5px;font-weight:900;letter-spacing:-.02em;color:var(--pink-deep)}
+.mini-title.lav{color:var(--lav-deep)}
+.mini-title.cream{color:var(--cream-deep)}
+body[data-theme="dark"] .mini-title{color:var(--pink-deep)}
+.bullets li{position:relative;padding:4px 0 4px 14px;font-size:11.5px;line-height:1.6;font-weight:600;color:var(--ink-2);word-break:keep-all}
+.bullets li::before{content:"";position:absolute;left:2px;top:11px;width:5px;height:5px;border-radius:50%;background:var(--pink)}
+.bullets.mint li::before{background:var(--mint)}
+.bullets.lav li::before{background:var(--lav)}
+
+/* ---------- personal color ---------- */
+.pc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.pc-card{
+  position:relative;text-align:left;padding:12px;border-radius:17px;
+  border:1.5px solid var(--line);background:var(--card);box-shadow:var(--shadow-soft);
+  transition:transform .14s,border-color .18s;
+}
+.pc-card:active{transform:scale(.98)}
+.pc-card.is-mine{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink-soft)}
+.pc-card .pc-name{display:block;margin-top:1px;font-size:13px;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+.pc-card .pc-en{display:block;font-size:9px;font-weight:800;letter-spacing:.08em;color:var(--ink-3);line-height:1.2}
+.sw{display:flex;gap:3px;margin:8px 0 2px}
+.sw i{flex:1;height:22px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(120,90,105,.1)}
+.mine-badge{
+  position:absolute;top:-8px;right:-4px;padding:3px 8px;border-radius:999px;
+  font-size:9px;font-weight:900;background:var(--pink);color:#fff;
+  box-shadow:0 3px 8px -4px rgba(213,103,127,.9);
+}
+.pc-detail{margin-top:10px;padding:12px 13px;border-radius:15px;background:var(--card-2);border:1px solid var(--line)}
+.pc-detail h4{font-size:12px;font-weight:900;color:var(--ink);margin-bottom:6px}
+.pc-detail .row{display:flex;gap:7px;padding:4px 0;font-size:11px;line-height:1.5;font-weight:600;color:var(--ink-2);word-break:keep-all}
+.pc-detail .row b{flex:0 0 52px;color:var(--ink-3);font-weight:800;font-size:10px;letter-spacing:.02em;padding-top:1px}
+.q-box{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line-2)}
+.q{margin-top:10px}
+.q p{font-size:12px;font-weight:800;color:var(--ink);margin-bottom:6px;letter-spacing:-.02em}
+.q .opts{display:flex;gap:6px;flex-wrap:wrap}
+.opt-btn{
+  min-height:40px;padding:8px 12px;border-radius:12px;font-size:11.5px;font-weight:800;
+  border:1.5px solid var(--line-2);background:var(--card);color:var(--ink-2);
+  transition:background .16s,border-color .16s,color .16s;
+}
+.opt-btn[aria-pressed="true"]{background:var(--lav-soft);border-color:var(--lav);color:var(--lav-deep)}
+.q-result{
+  margin-top:12px;padding:13px 14px;border-radius:15px;
+  background:linear-gradient(150deg,var(--pink-soft) 0%,var(--card) 80%);
+  border:1.5px solid rgba(244,169,188,.45);
+  font-size:12px;font-weight:700;line-height:1.6;color:var(--ink);
+  word-break:keep-all;
+}
+.q-result b{color:var(--pink-deep);font-weight:900}
+
+/* ---------- pouch ---------- */
+.pouch-add{display:flex;gap:6px;margin-top:10px}
+.pouch-add input{
+  flex:1;min-width:0;min-height:44px;padding:10px 13px;border-radius:13px;
+  border:1.5px solid var(--line-2);background:var(--paper);color:var(--ink);
+  font-size:13px;font-weight:700;letter-spacing:-.02em;
+}
+.pouch-add input::placeholder{color:var(--ink-3);font-weight:600}
+.pouch-add .btn{flex:0 0 auto;padding:10px 16px}
+.items{margin-top:8px}
+.item{
+  display:flex;align-items:center;gap:9px;padding:9px 2px;border-top:1px dashed var(--line-2);
+}
+.item:first-child{border-top:0}
+.item .chk{
+  flex:0 0 26px;width:26px;height:26px;border-radius:9px;
+  border:2px solid var(--line-strong);display:grid;place-items:center;color:transparent;
+  transition:background .18s,border-color .18s,color .18s;
+}
+.item .chk svg{width:13px;height:13px}
+.item.done .chk{background:var(--mint);border-color:var(--mint);color:#fff}
+.item .nm{flex:1;min-width:0;font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.02em;overflow-wrap:anywhere}
+.item.done .nm{color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1.4px}
+.item .del{
+  flex:0 0 32px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+  color:var(--ink-3);border:1px solid transparent;
+}
+.item .del:hover,.item .del:active{background:var(--pink-soft);color:var(--pink-deep);border-color:rgba(244,169,188,.4)}
+.item .del svg{width:14px;height:14px}
+.empty{padding:16px 8px;text-align:center;font-size:11.5px;font-weight:700;color:var(--ink-3);line-height:1.6}
+.pouch-stat{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+.pouch-stat .st{font-size:11px;font-weight:800;color:var(--ink-2)}
+.pouch-stat .st b{font-family:var(--serif);font-size:16px;color:var(--mint-deep)}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:90;
+  transform:translate(-50%,14px);opacity:0;pointer-events:none;
+  padding:10px 16px;border-radius:999px;max-width:88vw;
+  background:rgba(75,53,64,.94);color:#FFF6F8;font-size:11.5px;font-weight:800;letter-spacing:-.01em;
+  box-shadow:0 12px 24px -14px rgba(0,0,0,.7);
+  transition:opacity .22s,transform .22s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.foot{margin-top:24px;text-align:center}
+.foot p{font-size:10.5px;line-height:1.7;font-weight:700;color:var(--ink-3)}
+
+@media (min-width:560px){
+  .steprail{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media (min-width:640px){
+  .page{padding-left:20px;padding-right:20px}
+  .tabs{max-width:520px}
+  .pc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .menu-grid{}
+}
+@media (max-width:360px){
+  .page{padding-left:10px;padding-right:10px}
+  .card{padding:14px}
+  .header-inner{padding:0 10px;gap:7px}
+  .brand-badge{width:36px;height:36px;flex:0 0 36px;font-size:18px}
+  .brand h1{font-size:14.5px}
+  .brand-sub{font-size:9.5px}
+  .icon-btn{width:40px;height:40px;flex:0 0 40px}
+  .tab{font-size:10px}
+  .tab .tab-emoji{font-size:14px}
+  .step-name{font-size:12.5px}
+  .pc-card{padding:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="icon-btn back" href="index.html" aria-label="메인 화면으로 돌아가기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+      </a>
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">💄</span>
+        <div class="brand-text">
+          <h1>시현이 뷰티 파우치</h1>
+          <p class="brand-sub">처음 시작하는 데일리 뷰티</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btnTheme" type="button" aria-label="다크 모드로 바꾸기">
+          <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.4A8.4 8.4 0 1 1 9.6 4a6.8 6.8 0 0 0 10.4 10.4z"/></svg>
+          <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <span class="hero-deco" aria-hidden="true">🎀</span>
+      <h2>피부도 마음도,<br><em>조금씩 다정하게</em> 돌보는 시간</h2>
+      <p>어려운 화장보다 매일 지키는 작은 순서가 더 예뻐요. 오늘 필요한 만큼만.</p>
+    </section>
+
+    <!-- ================= TABS ================= -->
+    <div class="tabs" role="tablist" aria-label="뷰티 파우치 메뉴">
+      <button class="tab" type="button" role="tab" id="tab-skin" aria-controls="panel-skin" aria-selected="true">
+        <span class="tab-emoji" aria-hidden="true">🧴</span><span>스킨케어</span>
+      </button>
+      <button class="tab" type="button" role="tab" id="tab-makeup" aria-controls="panel-makeup" aria-selected="false">
+        <span class="tab-emoji" aria-hidden="true">✨</span><span>메이크업</span>
+      </button>
+      <button class="tab" type="button" role="tab" id="tab-color" aria-controls="panel-color" aria-selected="false">
+        <span class="tab-emoji" aria-hidden="true">🎨</span><span>퍼스널컬러</span>
+      </button>
+      <button class="tab" type="button" role="tab" id="tab-pouch" aria-controls="panel-pouch" aria-selected="false">
+        <span class="tab-emoji" aria-hidden="true">👜</span><span>내 파우치</span>
+      </button>
+    </div>
+
+    <!-- ================= PANEL 1 · SKIN ================= -->
+    <section class="view" id="panel-skin" role="tabpanel" aria-labelledby="tab-skin">
+
+      <div class="seg" role="group" aria-label="아침 저녁 루틴 선택">
+        <button type="button" id="segAm" aria-pressed="true">🌤 아침 루틴</button>
+        <button type="button" id="segPm" aria-pressed="false">🌙 저녁 루틴</button>
+      </div>
+
+      <div class="card" id="skinCard">
+        <div class="prog">
+          <span class="pnum"><b id="skinDone">0</b> / <span id="skinTotal">5</span></span>
+          <span class="bar" aria-hidden="true"><i id="skinBar"></i></span>
+        </div>
+        <p class="card-note" id="skinMsg" style="margin:6px 0 2px">순서대로 하나씩 눌러 체크해 봐요.</p>
+        <ul class="routine" id="skinList"></ul>
+        <div class="btn-row">
+          <button class="btn soft grow" type="button" id="skinReset">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.4 4.6v4.2h4.2"/></svg>
+            오늘 체크 비우기
+          </button>
+        </div>
+        <p class="sr-only" role="status" aria-live="polite" id="skinLive"></p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="ci" aria-hidden="true">🌿</span><h3>꼭 기억할 다섯 가지</h3></div>
+        <ul class="bullets">
+          <li>세안은 하루 두 번이면 충분해요. 여러 번 씻으면 피부가 더 건조해져요.</li>
+          <li>뜨거운 물 대신 미지근한 물. 수건은 문지르지 말고 눌러서 닦아요.</li>
+          <li>여드름은 손으로 짜지 않기. 짜면 자국이 오래 남아요.</li>
+          <li>새 화장품은 팔 안쪽에 발라 보고 하루 지나서 사용해요.</li>
+          <li>잠 7시간과 물 한 잔이 제일 좋은 스킨케어예요.</li>
+        </ul>
+        <p class="card-note cream" style="margin-top:10px">선크림은 흐린 날·실내에서도 발라요. 창가 자리는 햇빛이 꽤 강하거든요.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="ci" aria-hidden="true">🧺</span><h3>내 피부 타입 힌트</h3></div>
+        <ul class="bullets lav">
+          <li><b>건성</b> — 세안 후 당김이 오래가요. 수분크림을 넉넉히, 보습 위주로.</li>
+          <li><b>지성</b> — 오후가 되면 T존이 번들거려요. 가벼운 젤 타입으로.</li>
+          <li><b>복합성</b> — 코·이마는 기름지고 볼은 건조해요. 부위별로 다르게.</li>
+          <li><b>민감성</b> — 새 제품에 붉어짐이 잘 생겨요. 향·알코올 없는 제품으로.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= PANEL 2 · MAKEUP ================= -->
+    <section class="view" id="panel-makeup" role="tabpanel" aria-labelledby="tab-makeup" hidden>
+
+      <div class="card" style="margin-top:0;padding:14px 14px 6px">
+        <div class="card-head" style="margin-bottom:6px"><span class="ci" aria-hidden="true">🪞</span><h3>초보 메이크업 5단계</h3><span class="cap">학생 데일리</span></div>
+        <div class="steprail" id="mkRail" role="tablist" aria-label="메이크업 단계"></div>
+      </div>
+
+      <div class="card" id="mkCard">
+        <div class="mk-top">
+          <span class="mk-big" id="mkEmoji" aria-hidden="true">🧴</span>
+          <div style="min-width:0">
+            <h3 class="mk-title" id="mkTitle">선크림 · 톤업</h3>
+            <p class="mk-goal" id="mkGoal">자외선 막고 피부톤 정돈하기</p>
+          </div>
+        </div>
+        <div class="mk-kit" id="mkKit"></div>
+        <ol class="howto" id="mkHow"></ol>
+        <p class="mini-title">💡 선생님 팁</p>
+        <ul class="bullets" id="mkTips"></ul>
+        <p class="mini-title cream">⚠️ 조심할 점</p>
+        <ul class="bullets mint" id="mkCare"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="ci" aria-hidden="true">🎒</span><h3>등교 전, 이건 꼭</h3></div>
+        <ul class="bullets">
+          <li>학교 화장 규정은 학교마다 달라요. 먼저 확인하고, 규정이 있으면 지켜요.</li>
+          <li>얇게 바르는 게 요령이에요. 두껍게 바르면 들뜨고 눈에 띄어요.</li>
+          <li>친구와 화장품을 돌려 쓰지 않기 — 눈병·피부 트러블이 옮아요.</li>
+          <li>유통기한을 확인해요. 개봉 후 1년이 지난 립·쿠션은 버려요.</li>
+          <li>집에 오면 제일 먼저 지우기. 자고 나면 다음 날 피부가 힘들어해요.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="ci" aria-hidden="true">🧽</span><h3>지우는 순서</h3></div>
+        <ol class="howto">
+          <li>손을 먼저 씻어요. 손이 깨끗해야 얼굴도 깨끗해져요.</li>
+          <li>클렌징 폼을 거품 내어 30초, 코 옆·턱 아래를 특히 꼼꼼히.</li>
+          <li>미지근한 물로 20번 정도 헹구고, 수건으로 눌러 물기를 빼요.</li>
+          <li>토너 → 수분크림 순서로 마무리. 눈가에는 크림을 조금만.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= PANEL 3 · PERSONAL COLOR ================= -->
+    <section class="view" id="panel-color" role="tabpanel" aria-labelledby="tab-color" hidden>
+
+      <div class="card" style="margin-top:0">
+        <div class="card-head"><span class="ci" aria-hidden="true">🎨</span><h3>퍼스널컬러별 추천 톤</h3><span class="cap">4가지 타입</span></div>
+        <p class="card-note" style="margin-top:0">카드를 누르면 어울리는 색과 피해야 할 색을 볼 수 있어요.</p>
+        <div class="pc-grid" id="pcGrid"></div>
+        <div class="pc-detail" id="pcDetail"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="ci" aria-hidden="true">🔍</span><h3>내 퍼스널컬러 찾기</h3><span class="cap">4문항</span></div>
+        <div class="q-box" style="border-top:0;padding-top:0;margin-top:0">
+          <div class="q" id="qWrap"></div>
+          <div class="btn-row">
+            <button class="btn primary grow" type="button" id="pcRun">결과 보기</button>
+            <button class="btn ghost" type="button" id="pcClear">다시</button>
+          </div>
+          <div class="q-result" id="pcResult" hidden></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="ci" aria-hidden="true">📝</span><h3>색 고르는 작은 규칙</h3></div>
+        <ul class="bullets">
+          <li>한 코디에 색은 2~3개까지만. 나머지는 화이트·베이지·데님으로 채워요.</li>
+          <li>얼굴 가까이 오는 색(상의·목도리)이 얼굴빛을 좌우해요.</li>
+          <li>잘 모르겠으면 손등에 대 보기. 피부가 화사해 보이는 쪽이 정답이에요.</li>
+          <li>새 립 색은 조명이 아니라 창가 자연광에서 확인해요.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= PANEL 4 · POUCH ================= -->
+    <section class="view" id="panel-pouch" role="tabpanel" aria-labelledby="tab-pouch" hidden>
+
+      <div class="card" style="margin-top:0">
+        <div class="card-head"><span class="ci" aria-hidden="true">👜</span><h3>내 파우치 체크리스트</h3><span class="cap" id="pouchCap">0 / 0</span></div>
+        <p class="pouch-stat" style="margin:0">
+          <span class="st">오늘 챙긴 것 <b id="pouchDone">0</b>개</span>
+          <span class="st" id="pouchLeft" style="color:var(--ink-3)">남은 것 0개</span>
+        </p>
+        <div class="pouch-add">
+          <input type="text" id="pouchInput" maxlength="24" placeholder="챙길 것 추가 (예: 립밤)" aria-label="파우치에 넣을 것 입력">
+          <button class="btn soft" type="button" id="pouchAdd">추가</button>
+        </div>
+        <ul class="items" id="pouchList"></ul>
+        <div class="btn-row">
+          <button class="btn ghost grow sm" type="button" id="pouchReset">기본 목록으로 되돌리기</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="ci" aria-hidden="true">🎒</span><h3>가방엔 이 정도만</h3></div>
+        <ul class="bullets">
+          <li><b>매일</b> — 립밤, 선크림(휴대용), 미니 거울, 눈썹 브러시.</li>
+          <li><b>있으면 좋아요</b> — 틴트, 블러셔, 뷰러, 미니 핸드크림.</li>
+          <li><b>집에 두기</b> — 쿠션·파데, 큰 팔레트. 무겁고 들고 다니며 상해요.</li>
+          <li>물티슈 한 장이면 손도, 화장도 금방 정리돼요.</li>
+        </ul>
+        <p class="card-note mint">파우치는 1~2주에 한 번 물티슈로 안쪽을 닦고, 다 쓴 제품은 바로 빼 주세요.</p>
+      </div>
+    </section>
+
+    <p class="foot">피부가 붉어지거나 가려우면 바로 사용을 멈추고 어른께 알려요.</p>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  function $(id) { return document.getElementById(id); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+
+  var store = {
+    get: function (k, fallback) {
+      try {
+        var v = window.localStorage.getItem(k);
+        return v === null ? fallback : JSON.parse(v);
+      } catch (e) { return fallback; }
+    },
+    set: function (k, v) {
+      try { window.localStorage.setItem(k, JSON.stringify(v)); return true; }
+      catch (e) { return false; }
+    },
+    del: function (k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  /* ---------------- theme ---------------- */
+  var btnTheme = $('btnTheme');
+  function applyTheme(theme, persist) {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (persist) { try { window.localStorage.setItem('sihyun_theme', theme); } catch (e) {} }
+    if (btnTheme) { btnTheme.setAttribute('aria-label', theme === 'dark' ? '라이트 모드로 바꾸기' : '다크 모드로 바꾸기'); }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) { meta.setAttribute('content', theme === 'dark' ? '#191520' : '#FBF1F3'); }
+  }
+  if (btnTheme) {
+    btnTheme.addEventListener('click', function () {
+      var now = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(now, true);
+    });
+  }
+
+  /* ---------------- toast ---------------- */
+  var toastEl = $('toast');
+  var toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) { return; }
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toastEl.classList.remove('show'); }, 1900);
+  }
+
+  /* ---------------- tabs ---------------- */
+  var TABS = [
+    { tab: 'tab-skin', panel: 'panel-skin' },
+    { tab: 'tab-makeup', panel: 'panel-makeup' },
+    { tab: 'tab-color', panel: 'panel-color' },
+    { tab: 'tab-pouch', panel: 'panel-pouch' }
+  ];
+
+  function selectTab(id) {
+    TABS.forEach(function (t) {
+      var btn = $(t.tab);
+      var panel = $(t.panel);
+      var on = t.tab === id;
+      if (btn) { btn.setAttribute('aria-selected', on ? 'true' : 'false'); }
+      if (panel) {
+        panel.hidden = !on;
+        if (on) {
+          panel.classList.remove('view');
+          void panel.offsetWidth;
+          panel.classList.add('view');
+        }
+      }
+    });
+    try { window.sessionStorage.setItem('sihyun_beauty_tab', id); } catch (e) {}
+  }
+
+  TABS.forEach(function (t) {
+    var btn = $(t.tab);
+    if (btn) { btn.addEventListener('click', function () { selectTab(t.tab); }); }
+  });
+
+  var startTab = 'tab-skin';
+  try {
+    var savedTab = window.sessionStorage.getItem('sihyun_beauty_tab');
+    if (savedTab) {
+      for (var i = 0; i < TABS.length; i++) { if (TABS[i].tab === savedTab) { startTab = savedTab; } }
+    }
+  } catch (e) {}
+  selectTab(startTab);
+
+  /* ==========================================================
+     1) 스킨케어 루틴
+     ========================================================== */
+  var ROUTINES = {
+    am: {
+      label: '아침 루틴',
+      steps: [
+        { n: '미지근한 물로 세안', d: '찬물은 피하고, 거품은 20초만 부드럽게.', t: '세안 후엔 물기를 살짝만 남겨 두면 다음 단계가 잘 흡수돼요.' },
+        { n: '토너 한 번', d: '화장솜보다 손바닥으로 눌러서 흡수.', t: '토너는 닦아내는 것이 아니라 눌러 넣는 느낌으로.' },
+        { n: '수분크림', d: '콩알 하나 정도, 볼·이마·턱 순서로.', t: '손으로 얼굴을 감싸 온기로 흡수시키면 좋아요.' },
+        { n: '선크림 (SPF30 이상)', d: '얼굴 전체에 손가락 두 마디 길이만큼.', t: '귀·목 뒤도 잊지 마세요. 흐린 날도 똑같이.' },
+        { n: '립밤', d: '입술이 갈라지기 전에 미리.', t: '', opt: true }
+      ]
+    },
+    pm: {
+      label: '저녁 루틴',
+      steps: [
+        { n: '손 씻고 클렌징', d: '선크림·톤업은 꼭 지워야 해요.', t: '클렌징만 하고 세안을 건너뛰면 잔여물이 남아요.' },
+        { n: '세안 (30초)', d: '미온수로 거품을 헹궈요.', t: '수건으로 문지르지 말고 눌러서 물기를 빼요.' },
+        { n: '토너', d: '손바닥으로 한 번만.', t: '화장솜으로 여러 번 닦으면 자극이 될 수 있어요.' },
+        { n: '수분크림 · 수면팩', d: '건조한 날엔 수면팩을 얇게.', t: '수면팩은 주 1~2회만. 매일은 과해요.', opt: true },
+        { n: '립밤 · 핸드크림', d: '자기 전 마지막 보습.', t: '' }
+      ]
+    }
+  };
+
+  var skinMode = 'am';
+  var skinKey = function (mode) { return 'sihyun_beauty_skin_' + todayKey() + '_' + mode; };
+  var skinDone = store.get(skinKey('am'), []);
+  if (!Array.isArray(skinDone)) { skinDone = []; }
+
+  var skinListEl = $('skinList');
+  var skinLive = $('skinLive');
+
+  function renderSkin() {
+    var r = ROUTINES[skinMode];
+    var done = store.get(skinKey(skinMode), []);
+    if (!Array.isArray(done)) { done = []; }
+
+    skinListEl.innerHTML = '';
+    r.steps.forEach(function (s, idx) {
+      var on = done.indexOf(idx) !== -1;
+      var li = document.createElement('li');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'step' + (on ? ' is-done' : '');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', s.n + (on ? ' 완료, 다시 누르면 취소' : ' 체크하기'));
+      btn.innerHTML =
+        '<span class="step-num">' + (idx + 1) + '</span>' +
+        '<span class="step-tex">' +
+          '<span class="step-name"><span class="txt">' + s.n + '</span>' + (s.opt ? '<span class="opt">선택</span>' : '') + '</span>' +
+          '<span class="step-desc">' + s.d + '</span>' +
+          (s.t ? '<span class="step-tip">' + s.t + '</span>' : '') +
+        '</span>' +
+        '<span class="step-check" aria-hidden="true">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.8 9.6 17.4 19 7.6"/></svg>' +
+        '</span>';
+      btn.addEventListener('click', function () { toggleSkin(idx); });
+      li.appendChild(btn);
+      skinListEl.appendChild(li);
+    });
+
+    $('skinTotal').textContent = r.steps.length;
+    updateSkinProgress(done);
+  }
+
+  function updateSkinProgress(done) {
+    var total = ROUTINES[skinMode].steps.length;
+    var n = done.length;
+    $('skinDone').textContent = n;
+    $('skinBar').style.width = Math.round((n / total) * 100) + '%';
+    var msg = $('skinMsg');
+    if (n === 0) { msg.textContent = ROUTINES[skinMode].label + ' — 순서대로 하나씩 눌러 체크해 봐요.'; }
+    else if (n < total) { msg.textContent = n + '단계 완료! 남은 ' + (total - n) + '단계도 천천히.'; }
+    else { msg.textContent = '오늘 ' + ROUTINES[skinMode].label + ' 완주! 피부가 고마워할 거예요 🎀'; }
+  }
+
+  function toggleSkin(idx) {
+    var done = store.get(skinKey(skinMode), []);
+    if (!Array.isArray(done)) { done = []; }
+    var pos = done.indexOf(idx);
+    if (pos === -1) { done.push(idx); } else { done.splice(pos, 1); }
+    store.set(skinKey(skinMode), done);
+    renderSkin();
+    if (skinLive) {
+      skinLive.textContent = done.indexOf(idx) !== -1
+        ? (ROUTINES[skinMode].steps[idx].n + ' 완료. ' + done.length + '단계 했어요.')
+        : (ROUTINES[skinMode].steps[idx].n + ' 취소. ' + done.length + '단계 했어요.');
+    }
+  }
+
+  function setSkinMode(mode) {
+    skinMode = mode;
+    $('segAm').setAttribute('aria-pressed', mode === 'am' ? 'true' : 'false');
+    $('segPm').setAttribute('aria-pressed', mode === 'pm' ? 'true' : 'false');
+    renderSkin();
+  }
+  $('segAm').addEventListener('click', function () { setSkinMode('am'); });
+  $('segPm').addEventListener('click', function () { setSkinMode('pm'); });
+  $('skinReset').addEventListener('click', function () {
+    store.del(skinKey(skinMode));
+    renderSkin();
+    toast('오늘 체크를 비웠어요.');
+  });
+
+  renderSkin();
+
+  /* ==========================================================
+     2) 메이크업 5단계
+     ========================================================== */
+  var MAKEUP = [
+    {
+      key: 'sun', rail: '선크림·톤업', emoji: '🧴',
+      title: '선크림 · 톤업', goal: '자외선 막고 피부톤 정돈하기',
+      kit: ['선크림 SPF30+', '톤업 크림(선택)', '손바닥'],
+      how: [
+        '손등에 선크림을 손가락 두 마디 길이만큼 덜어요.',
+        '볼 → 이마 → 코 → 턱 순서로 점을 찍고, 안쪽에서 바깥쪽으로 펴 발라요.',
+        '귀와 목 뒤까지 남은 것을 얇게 펴요.',
+        '톤업 크림은 얼굴 전체가 아니라 붉은기 도는 볼·코 주변에만 소량.'
+      ],
+      tips: [
+        '외출 20분 전에 바르면 더 좋아요.',
+        '톤업은 한 번에 많이 말고, 얇게 두 번 나눠 발라요.'
+      ],
+      care: [
+        '눈에 들어가면 바로 물로 씻어요.',
+        '선크림은 씻지 않고 자면 다음 날 트러블이 생길 수 있어요.'
+      ]
+    },
+    {
+      key: 'base', rail: '쿠션·파데', emoji: '🫧',
+      title: '쿠션 · 파데 얇게', goal: '피부 결만 살짝 정돈하기',
+      kit: ['쿠션 또는 파데', '퍼프', '물티슈'],
+      how: [
+        '퍼프에 제품을 두세 번만 톡톡 눌러 덜어요.',
+        '얼굴 가운데(볼 안쪽·코·이마 중앙)부터 바깥으로 톡톡.',
+        '얇게 한 겹만. 부족한 곳은 조금씩 더해요.',
+        '퍼프에 남은 것은 물티슈로 닦아 내고 보관해요.'
+      ],
+      tips: [
+        '학생 피부는 얇게가 훨씬 자연스러워요.',
+        '쿠션은 퍼프를 매주 한 번 비누로 씻어요.'
+      ],
+      care: [
+        '두껍게 바르면 오후에 들떠서 주름이 보여요.',
+        '상처나 트러블 위에는 바르지 않아요.'
+      ]
+    },
+    {
+      key: 'brow', rail: '눈썹', emoji: '🖌️',
+      title: '눈썹', goal: '인상이 또렷해 보이게 정리하기',
+      kit: ['눈썹 브러시', '눈썹 펜슬(라이트 브라운)', '눈썹 칼(선택)'],
+      how: [
+        '브러시로 눈썹 결을 위로 정리해요.',
+        '눈썹 아래쪽 라인만 살짝 그려요.',
+        '빈 곳을 짧게 짧게 채워요.',
+        '마지막에 브러시로 다시 빗어 자연스럽게.'
+      ],
+      tips: [
+        '처음엔 펜슬보다 브러시+파우더가 실패가 적어요.',
+        '머리색보다 한 톤 밝은 색이 자연스러워요.'
+      ],
+      care: [
+        '눈썹을 너무 많이 뽑으면 다시 자라기 느려요.',
+        '눈썹 칼은 손이 익숙해진 뒤에, 어른과 함께 사용해요.'
+      ]
+    },
+    {
+      key: 'eye', rail: '섀도우·뷰러', emoji: '👁️',
+      title: '섀도우 · 뷰러', goal: '눈가를 부드럽게, 속눈썹은 위로',
+      kit: ['눈꺼풀 프라이머(선택)', '브라운 섀도우', '뷰러', '작은 브러시'],
+      how: [
+        '아이보리·베이지 한 색을 눈두덩 전체에 얇게 발라요.',
+        '브라운을 쌍꺼풀 라인에 가깝게, 바깥쪽만 살짝.',
+        '뷰러를 속눈썹 뿌리에 넣고 세 번에 나눠 천천히 집어 올려요.',
+        '아래 눈썹 뼈에는 섀도우를 남기지 않아요.'
+      ],
+      tips: [
+        '섀도우는 두 색이면 충분해요. 많을수록 어려워져요.',
+        '뷰러는 누르지 말고 3초씩, 세 번.'
+      ],
+      care: [
+        '눈에 가까운 제품은 유통기한을 꼭 확인해요.',
+        '눈이 붓거나 가려우면 바로 지우고 사용을 멈춰요.'
+      ]
+    },
+    {
+      key: 'lip', rail: '립·블러셔', emoji: '🍑',
+      title: '립 · 블러셔', goal: '혈색만 살짝 더하기',
+      kit: ['틴트 또는 립밤', '크림 블러셔', '손가락'],
+      how: [
+        '립밤을 먼저 발라 입술을 부드럽게 해요.',
+        '틴트는 입술 안쪽에만 바르고 바깥으로 퍼뜨려요.',
+        '블러셔는 볼에 점 세 개를 찍고 손으로 둥글게 펴요.',
+        '마지막으로 입술을 살짝 오물오물해 자연스럽게.'
+      ],
+      tips: [
+        '볼은 웃었을 때 가장 볼록한 곳보다 조금 위에.',
+        '립과 볼은 같은 계열 색으로 맞추면 깔끔해요.'
+      ],
+      care: [
+        '틴트를 너무 많이 바르면 입술이 건조해져요.',
+        '친구와 립 제품은 절대 돌려 쓰지 않아요.'
+      ]
+    }
+  ];
+
+  var mkRail = $('mkRail');
+  var mkIndex = 0;
+
+  MAKEUP.forEach(function (m, idx) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+    b.innerHTML = '<span class="n">STEP ' + (idx + 1) + '</span><span class="l">' + m.rail + '</span>';
+    b.addEventListener('click', function () { setMakeup(idx); });
+    mkRail.appendChild(b);
+  });
+
+  function setMakeup(idx) {
+    mkIndex = idx;
+    var m = MAKEUP[idx];
+    Array.prototype.forEach.call(mkRail.children, function (b, i) {
+      b.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+    });
+    $('mkEmoji').textContent = m.emoji;
+    $('mkTitle').textContent = m.title;
+    $('mkGoal').textContent = m.goal;
+    $('mkKit').innerHTML = m.kit.map(function (k) { return '<span class="tag pink">' + k + '</span>'; }).join('');
+    $('mkHow').innerHTML = m.how.map(function (h) { return '<li>' + h + '</li>'; }).join('');
+    $('mkTips').innerHTML = m.tips.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+    $('mkCare').innerHTML = m.care.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+
+    var active = mkRail.children[idx];
+    if (active && mkRail.scrollWidth > mkRail.clientWidth) {
+      var left = active.offsetLeft - (mkRail.clientWidth - active.offsetWidth) / 2;
+      try { mkRail.scrollTo({ left: Math.max(0, left), behavior: 'smooth' }); } catch (e) { mkRail.scrollLeft = left; }
+    }
+  }
+  setMakeup(0);
+
+  /* ==========================================================
+     3) 퍼스널컬러
+     ========================================================== */
+  var PC = [
+    {
+      id: 'spring',
+      name: '봄 웜', en: 'SPRING WARM',
+      tones: ['#FFE3C4', '#FFC9A3', '#FF9E7A', '#F2B36B', '#E9805E'],
+      lip: '코랄 · 피치 · 살구', eye: '골드 브라운 · 살구', blush: '피치 · 코랄', cloth: '아이보리 · 카멜 · 라이트 그린',
+      avoid: '차가운 회색·보라·선명한 형광',
+      point: '밝고 따뜻한 색이 얼굴을 화사하게 만들어요.'
+    },
+    {
+      id: 'summer',
+      name: '여름 쿨', en: 'SUMMER COOL',
+      tones: ['#F4DDE8', '#E3C7DE', '#C9AEDB', '#A9BFE0', '#8FB4C9'],
+      lip: '로즈 · 모브 · 베리', eye: '라벤더 브라운 · 토프', blush: '라일락 · 로즈', cloth: '스카이 · 라벤더 · 소프트 화이트',
+      avoid: '주황기 강한 코랄·브라운·카키',
+      point: '회색기가 섞인 부드러운 색이 잘 어울려요.'
+    },
+    {
+      id: 'autumn',
+      name: '가을 웜', en: 'AUTUMN WARM',
+      tones: ['#E8C9A0', '#C99A6B', '#A9703F', '#8A6A3F', '#7A7A45'],
+      lip: '브릭 · 테라코타 · 누드', eye: '카키 브라운 · 구리', blush: '브라운 · 애프리콧', cloth: '베이지 · 카멜 · 올리브',
+      avoid: '파스텔 핑크·차가운 민트·형광',
+      point: '깊고 따뜻한 가을 색이 차분하게 어울려요.'
+    },
+    {
+      id: 'winter',
+      name: '겨울 쿨', en: 'WINTER COOL',
+      tones: ['#FFFFFF', '#E3E6F0', '#B9C3DE', '#6E7FA8', '#3B3F55'],
+      lip: '체리 · 플럼 · 레드', eye: '차콜 · 실버 · 플럼', blush: '쿨 핑크 · 베리', cloth: '블랙 · 네이비 · 아이시 블루',
+      avoid: '노랑기 도는 베이지·카멜·코랄',
+      point: '선명하고 차가운 색이 또렷하게 살아나요.'
+    }
+  ];
+
+  var myType = store.get('sihyun_beauty_pc', '');
+  var pcGrid = $('pcGrid');
+  var pcDetail = $('pcDetail');
+  var pcSelected = myType || '';
+
+  function renderPC() {
+    pcGrid.innerHTML = '';
+    PC.forEach(function (p) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pc-card' + (p.id === pcSelected ? ' is-mine' : '');
+      b.setAttribute('aria-pressed', p.id === pcSelected ? 'true' : 'false');
+      b.innerHTML =
+        (p.id === myType ? '<span class="mine-badge">MY</span>' : '') +
+        '<span class="pc-en">' + p.en + '</span>' +
+        '<span class="pc-name">' + p.name + '</span>' +
+        '<span class="sw" aria-hidden="true">' + p.tones.map(function (c) {
+          return '<i style="background:' + c + '"></i>';
+        }).join('') + '</span>';
+      b.addEventListener('click', function () {
+        pcSelected = p.id;
+        renderPC();
+        renderPCDetail();
+      });
+      pcGrid.appendChild(b);
+    });
+    renderPCDetail();
+  }
+
+  function renderPCDetail() {
+    var p = null;
+    for (var i = 0; i < PC.length; i++) { if (PC[i].id === pcSelected) { p = PC[i]; } }
+    if (!p) {
+      pcDetail.innerHTML = '<p class="empty" style="padding:6px 2px">위 카드를 누르면 자세한 추천 색이 보여요.</p>';
+      return;
+    }
+    pcDetail.innerHTML =
+      '<h4>' + p.name + ' 추천 팔레트</h4>' +
+      '<div class="row"><b>립</b><span>' + p.lip + '</span></div>' +
+      '<div class="row"><b>섀도우</b><span>' + p.eye + '</span></div>' +
+      '<div class="row"><b>블러셔</b><span>' + p.blush + '</span></div>' +
+      '<div class="row"><b>옷</b><span>' + p.cloth + '</span></div>' +
+      '<div class="row"><b>피하기</b><span>' + p.avoid + '</span></div>' +
+      '<div class="row"><b>포인트</b><span>' + p.point + '</span></div>';
+  }
+
+  renderPC();
+
+  var QUESTIONS = [
+    {
+      q: '손목 안쪽 혈관 색은?',
+      opts: [
+        { label: '초록빛이 돌아요', v: 'warm' },
+        { label: '파란빛이 돌아요', v: 'cool' },
+        { label: '잘 모르겠어요', v: 'neutral' }
+      ]
+    },
+    {
+      q: '금·은 액세서리 중 더 잘 어울리는 쪽은?',
+      opts: [
+        { label: '금', v: 'warm' },
+        { label: '은', v: 'cool' },
+        { label: '둘 다 괜찮아요', v: 'neutral' }
+      ]
+    },
+    {
+      q: '햇볕에 오래 있으면?',
+      opts: [
+        { label: '붉게 익고 금방 하얗게 돌아와요', v: 'cool' },
+        { label: '갈색으로 고르게 타요', v: 'warm' },
+        { label: '붉다가 갈색으로 변해요', v: 'neutral' }
+      ]
+    },
+    {
+      q: '얼굴에 올렸을 때 편한 색은?',
+      opts: [
+        { label: '아이보리·코랄·카멜', v: 'warm' },
+        { label: '화이트·라벤더·스카이', v: 'cool' },
+        { label: '무채색(검정·회색·흰색)', v: 'neutral' }
+      ]
+    }
+  ];
+
+  var answers = [];
+  var qWrap = $('qWrap');
+
+  function renderQuestions() {
+    qWrap.innerHTML = '';
+    QUESTIONS.forEach(function (item, qi) {
+      var box = document.createElement('div');
+      box.className = 'q';
+      var p = document.createElement('p');
+      p.textContent = (qi + 1) + '. ' + item.q;
+      box.appendChild(p);
+      var opts = document.createElement('div');
+      opts.className = 'opts';
+      item.opts.forEach(function (o) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt-btn';
+        b.textContent = o.label;
+        b.setAttribute('aria-pressed', answers[qi] === o.v ? 'true' : 'false');
+        b.addEventListener('click', function () {
+          answers[qi] = o.v;
+          Array.prototype.forEach.call(opts.children, function (x) { x.setAttribute('aria-pressed', 'false'); });
+          b.setAttribute('aria-pressed', 'true');
+        });
+        opts.appendChild(b);
+      });
+      box.appendChild(opts);
+      qWrap.appendChild(box);
+    });
+  }
+  renderQuestions();
+
+  $('pcRun').addEventListener('click', function () {
+    var warm = 0, cool = 0, answered = 0;
+    answers.forEach(function (a) {
+      if (!a) { return; }
+      answered++;
+      if (a === 'warm') { warm++; }
+      if (a === 'cool') { cool++; }
+    });
+    if (answered < QUESTIONS.length) {
+      toast('아직 답하지 않은 질문이 있어요 (' + answered + '/' + QUESTIONS.length + ')');
+      return;
+    }
+    var type;
+    if (warm > cool) { type = 'spring'; }
+    else if (cool > warm) { type = 'summer'; }
+    else { type = (answers[3] === 'cool' ? 'winter' : 'autumn'); }
+
+    // 봄/가을 구분: 따뜻한 쪽이면 밝기로 나눠요
+    if (type === 'spring') {
+      var warmCount = warm;
+      type = warmCount >= 3 ? 'spring' : 'autumn';
+    } else if (type === 'summer') {
+      var coolCount = cool;
+      type = coolCount >= 3 ? 'winter' : 'summer';
+    }
+
+    var picked = null;
+    PC.forEach(function (p) { if (p.id === type) { picked = p; } });
+    myType = type;
+    pcSelected = type;
+    store.set('sihyun_beauty_pc', type);
+    renderPC();
+
+    var res = $('pcResult');
+    res.hidden = false;
+    res.innerHTML =
+      '시현이 퍼스널컬러는 <b>' + picked.name + '</b> 쪽이에요.<br>' +
+      picked.point + '<br><span style="font-size:11px;color:var(--ink-3)">' +
+      '립 ' + picked.lip + ' · 옷 ' + picked.cloth + '. 참고용이니 편하게 시험해 봐요.</span>';
+    toast('내 컬러를 ' + picked.name + '(으)로 저장했어요.');
+    try { res.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+  });
+
+  $('pcClear').addEventListener('click', function () {
+    answers = [];
+    renderQuestions();
+    $('pcResult').hidden = true;
+    $('pcResult').innerHTML = '';
+  });
+
+  /* ==========================================================
+     4) 내 파우치
+     ========================================================== */
+  var POUCH_KEY = 'sihyun_beauty_pouch';
+  var DEFAULT_POUCH = [
+    { name: '선크림', done: false },
+    { name: '립밤', done: false },
+    { name: '틴트', done: false },
+    { name: '쿠션', done: false },
+    { name: '눈썹 브러시', done: false },
+    { name: '뷰러', done: false },
+    { name: '블러셔', done: false },
+    { name: '미니 거울', done: false },
+    { name: '핸드크림', done: false }
+  ];
+
+  var pouch = store.get(POUCH_KEY, null);
+  if (!Array.isArray(pouch)) { pouch = JSON.parse(JSON.stringify(DEFAULT_POUCH)); }
+
+  var pouchList = $('pouchList');
+
+  function savePouch() { store.set(POUCH_KEY, pouch); }
+
+  function renderPouch() {
+    pouchList.innerHTML = '';
+    if (!pouch.length) {
+      var empty = document.createElement('li');
+      empty.className = 'empty';
+      empty.textContent = '아직 비어 있어요. 챙길 것을 하나 추가해 봐요.';
+      pouchList.appendChild(empty);
+    }
+    pouch.forEach(function (it, idx) {
+      var li = document.createElement('li');
+      li.className = 'item' + (it.done ? ' done' : '');
+
+      var chk = document.createElement('button');
+      chk.type = 'button';
+      chk.className = 'chk';
+      chk.setAttribute('aria-pressed', it.done ? 'true' : 'false');
+      chk.setAttribute('aria-label', it.name + (it.done ? ' 챙김 취소' : ' 챙김 표시'));
+      chk.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.8 9.6 17.4 19 7.6"/></svg>';
+      chk.addEventListener('click', function () {
+        pouch[idx].done = !pouch[idx].done;
+        savePouch();
+        renderPouch();
+      });
+
+      var nm = document.createElement('button');
+      nm.type = 'button';
+      nm.className = 'nm';
+      nm.style.textAlign = 'left';
+      nm.style.padding = '2px 0';
+      nm.textContent = it.name;
+      nm.setAttribute('aria-label', it.name + ' 챙김 표시');
+      nm.addEventListener('click', function () {
+        pouch[idx].done = !pouch[idx].done;
+        savePouch();
+        renderPouch();
+      });
+
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'del';
+      del.setAttribute('aria-label', it.name + ' 목록에서 빼기');
+      del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
+      del.addEventListener('click', function () {
+        pouch.splice(idx, 1);
+        savePouch();
+        renderPouch();
+        toast(it.name + '을(를) 뺐어요.');
+      });
+
+      li.appendChild(chk);
+      li.appendChild(nm);
+      li.appendChild(del);
+      pouchList.appendChild(li);
+    });
+
+    var total = pouch.length;
+    var done = pouch.filter(function (x) { return x.done; }).length;
+    $('pouchCap').textContent = done + ' / ' + total;
+    $('pouchDone').textContent = done;
+    $('pouchLeft').textContent = '남은 것 ' + (total - done) + '개';
+  }
+
+  function addPouchItem() {
+    var input = $('pouchInput');
+    var v = (input.value || '').trim();
+    if (!v) { input.focus(); return; }
+    var dup = pouch.some(function (x) { return x.name === v; });
+    if (dup) { toast('이미 목록에 있어요.'); input.select(); return; }
+    pouch.push({ name: v, done: false });
+    savePouch();
+    renderPouch();
+    input.value = '';
+    input.focus();
+    toast(v + ' 추가했어요.');
+  }
+
+  $('pouchAdd').addEventListener('click', addPouchItem);
+  $('pouchInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); addPouchItem(); }
+  });
+  $('pouchReset').addEventListener('click', function () {
+    pouch = JSON.parse(JSON.stringify(DEFAULT_POUCH));
+    savePouch();
+    renderPouch();
+    toast('기본 목록으로 되돌렸어요.');
+  });
+
+  renderPouch();
+
+  /* ---------------- init ---------------- */
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+})();
+</script>
+<script src="timeguard.js"></script>
+</body>
+</html>
