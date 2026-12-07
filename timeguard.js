@@ -1,17 +1,58 @@
 /*!
- * 시현이 스터디 메이트 — timeguard.js
- * 하루 60분 시간 지킴이 (허브 + 서브 페이지 공통)
+ * 시현이 스터디 메이트 — timeguard_clear.js
+ * 하루 60분 시간 지킴이 + 공통 가독성('글씨 또렷하게') 보정
+ * (허브 + 서브 페이지 공통)
  *
  * 사용법: 페이지 맨 아래에 아래 한 줄만 넣으면 됩니다.
- *   <script src="timeguard.js"></script>
+ *   <script src="timeguard_clear.js"></script>
  *
  * - 날짜별 누적 사용 시간을 localStorage 에 초 단위로 저장합니다.
  * - 하루 60분(3,600초)을 다 쓰면 잠금 화면이 뜹니다.
  * - 잠금 화면에서 엄마 비밀번호(기본 1234)를 넣으면 30분 더 쓰기 또는 오늘 무제한을 고를 수 있습니다.
+ * - 페이지 로드 시 라이트 모드 전용 가독성 <style> 을 함께 넣습니다.
+ *   본문은 진한 차콜(#1e1a24), 보조 설명은 #463d4f 이상, 작은 설명은 13px 이상,
+ *   폰트 렌더링(antialiased)과 본문 줄간격을 보정합니다.
+ * - 다크 테마([data-theme="dark"], .dark)에서는 글자색·크기를 건드리지 않습니다.
  * - 외부 CDN, 외부 폰트, 외부 이미지, 네트워크 요청을 쓰지 않습니다.
  */
 (function () {
   'use strict';
+
+
+  /* ------------------------------------------------------------------
+     공통 가독성 보정 ('글씨 또렷하게') — 라이트 모드 전용
+     · 다크 테마(html[data-theme="dark"], html.dark)에는 아무 규칙도 적용하지 않습니다.
+     · timeguard 자체 UI(.stg-*)는 클래스 선택자만 쓰므로 이 규칙의 영향을 받지 않습니다.
+     ------------------------------------------------------------------ */
+  var CLEAR_CSS = [
+    /* 폰트 렌더링 */
+    'html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}',
+    'body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}',
+
+    /* 라이트 모드 글자색 토큰: 본문 진한 차콜, 보조 최소 #463d4f */
+    'html:not([data-theme="dark"]):not(.dark){--ink:#1e1a24;--ink-2:#463d4f;--ink-3:#463d4f;--muted:#463d4f;--text-sub:#463d4f;--ink-soft:#463d4f;--sub:#463d4f;--text-muted:#463d4f}',
+    ':where(html:not([data-theme="dark"]):not(.dark)) :is(p,li,dd,blockquote){color:#1e1a24}',
+    ':where(html:not([data-theme="dark"]):not(.dark)) :is(.sub,.desc,.hint,.meta,.caption){color:#463d4f}',
+
+    /* 작은 본문·설명 글씨 13px 이상 + 줄간격 */
+    'html:not([data-theme="dark"]):not(.dark) :is(.hero-sub,.sub,.desc,.hint,.day-note,.quote-cap,.menu-sub,.menu-desc,.stamp-lead,.foot p,.small,.sec-head p,.wk-sub,.v-mod,.theme-line,.pts li,.dev-v,.tip,.lead,.story-body p,.ex-v,.flow-step p,.person-v,.wrong-item .w-ans,.wrong-item .w-ex,.w-note,.fb,.fb b,.fb p,.result-msg,.inline-msg,.empty-card p,.list-empty,.setup-note,.wrong-head p,.retry-fb,.retry .opt,.g-sub,.trap p,.ex-ko,.cta-txt p,.w-ex,.w-ans span,.star-box p,.card-sub,.view-sub,.brand-sub,.unlock-sub,.tone-desc,.step-d,.note-soft,.ex-tip,.ex-cue,.done-msg,.done-reward,.stamp-note,.coupon-msg,.coupon-hint,.next-up,.sheet-note,.progress-note,.preview-banner,.switch-label,.save-state,.dday-body,.dday-body small,.up-body small,.bk-progress p,.bk-note,.snd-body small,.timer-note,.audio-warn,.memo-saved,.bus-name p,.bus-note-line,.bus-via,.bus-basis,.bus-foot,.bus-note,.empty,.dday-empty,.ev-main small),html:not([data-theme="dark"]):not(.dark) p:not([class]){font-size:13px!important;line-height:1.7!important}',
+    /* 수식·한 줄 설명은 크기만 보정 (줄간격은 원래 값 유지) */
+    'html:not([data-theme="dark"]):not(.dark) :is(.f-line){font-size:13px!important}',
+    /* 카드 오른쪽 아래 화살표(.menu-go)와 설명 글씨가 겹치지 않도록 자리 비움 */
+    'html:not([data-theme="dark"]):not(.dark) .menu-desc{padding-right:26px}'
+  ].join('\n');
+
+  function injectClearStyle() {
+    if (document.getElementById('stgClearStyle')) { return; }
+    var style = document.createElement('style');
+    style.id = 'stgClearStyle';
+    style.appendChild(document.createTextNode(CLEAR_CSS));
+    (document.head || document.documentElement).appendChild(style);
+  }
+
+
+  /* timeguard 가 이미 로드된 페이지에서도 가독성 보정은 먼저 적용합니다. */
+  injectClearStyle();
 
   if (window.__sihyunTimeGuard) { return; }
   window.__sihyunTimeGuard = true;
