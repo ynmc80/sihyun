@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F0E6">
+<title>시현이 고전소설 노트 · 자유 읽기</title>
+<script>
+try{
+  var t = localStorage.getItem('sihyun_theme');
+  if(!t){ t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+  document.documentElement.setAttribute('data-theme', t);
+}catch(e){}
+</script>
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --serif:"Hahmlet","Nanum Myeongjo","Apple SD Gothic Neo",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+
+  --bg:#F5F0E6;
+  --card:#FFFCF6;
+  --card-2:#FAF4E8;
+  --glass:rgba(246,241,231,.86);
+  --ink:#2F2A24;
+  --ink-2:#6B6257;
+  --ink-3:#A0968A;
+  --line:#E8DECC;
+  --line-2:#F1E9DB;
+  --line-strong:#D8CBB5;
+  --rose:#B4647A;
+  --rose-deep:#8E4A5E;
+  --rose-soft:#F5E2E5;
+  --sage:#7C9880;
+  --sage-deep:#5F7C66;
+  --sage-soft:#E6EEE3;
+  --gold:#B07A3E;
+  --gold-soft:#F6E9D6;
+  --blue:#5E7FA8;
+  --blue-soft:#E3ECF6;
+  --hero-glow:rgba(244,214,214,.55);
+  --dot:rgba(160,140,110,.16);
+  --shadow:0 1px 1px rgba(83,62,40,.04),0 12px 28px -16px rgba(83,62,40,.28);
+  --danger:#B4553F;
+}
+[data-theme="dark"]{
+  --bg:#141218;
+  --card:#201D24;
+  --card-2:#1A171E;
+  --glass:rgba(20,18,24,.86);
+  --ink:#EDE6DB;
+  --ink-2:#B4AA9D;
+  --ink-3:#7E7568;
+  --line:#332D3A;
+  --line-2:#2A252F;
+  --line-strong:#473F4F;
+  --rose:#E7A3B2;
+  --rose-deep:#F2C0CB;
+  --rose-soft:#382630;
+  --sage:#9CBBA2;
+  --sage-deep:#B7D2BC;
+  --sage-soft:#26302A;
+  --gold:#DDB183;
+  --gold-soft:#38302A;
+  --blue:#A3C1E4;
+  --blue-soft:#252F3B;
+  --hero-glow:rgba(122,70,86,.28);
+  --dot:rgba(255,255,255,.05);
+  --shadow:0 1px 1px rgba(0,0,0,.25),0 16px 34px -18px rgba(0,0,0,.8);
+  --danger:#E58E77;
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;
+  font-family:var(--sans);font-size:15px;line-height:1.55;letter-spacing:-.01em;
+  color:var(--ink);
+  background:
+    radial-gradient(90vw 55vh at 50% -14%,var(--hero-glow) 0%,transparent 62%),
+    radial-gradient(70vw 45vh at 105% 105%,var(--sage-soft) 0%,transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+  -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(var(--dot) 1px,transparent 1px);
+  background-size:22px 22px;opacity:.7;
+}
+h1,h2,h3,h4,p,ul,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+button{font-family:inherit;color:inherit}
+button,input{font-family:inherit}
+::selection{background:var(--rose-soft);color:var(--ink)}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px;border-radius:6px}
+svg{display:block}
+.app{position:relative;z-index:1}
+
+/* ---------- header ---------- */
+.app-header{
+  position:sticky;top:0;z-index:30;
+  padding:calc(9px + env(safe-area-inset-top)) 0 9px;
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(16px) saturate(1.15);
+  backdrop-filter:blur(16px) saturate(1.15);
+  border-bottom:1px solid transparent;transition:border-color .2s;
+}
+.app-header.scrolled{border-bottom-color:var(--line-2)}
+.header-inner{max-width:680px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:11px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{
+  width:40px;height:40px;flex:0 0 40px;border-radius:13px;
+  display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--rose-soft),var(--card-2));
+  border:1px solid var(--line);color:var(--rose-deep);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
+}
+[data-theme="dark"] .brand-mark{box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.brand-mark svg{width:21px;height:21px}
+.brand-text{min-width:0}
+.brand-text h1{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;line-height:1.25}
+.brand-text p{font-size:10px;letter-spacing:.14em;color:var(--ink-3);margin-top:2px;white-space:nowrap}
+.icon-btn{
+  margin-left:auto;flex:0 0 44px;width:44px;height:44px;border-radius:14px;
+  border:1px solid var(--line);background:var(--card);display:grid;place-items:center;
+  cursor:pointer;color:var(--ink-2);transition:background .15s,color .15s,transform .12s;
+}
+.icon-btn:active{transform:scale(.95)}
+.icon-btn svg{width:19px;height:19px}
+[data-theme="dark"] .ico-sun{display:none}
+[data-theme="light"] .ico-moon{display:none}
+
+/* ---------- layout ---------- */
+.wrap{max-width:680px;margin:0 auto;padding:16px 16px calc(104px + env(safe-area-inset-bottom))}
+.view{animation:fadein .24s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{
+  position:relative;background:var(--card);border:1px solid var(--line);
+  border-radius:20px;box-shadow:var(--shadow);padding:16px;
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.card-title{display:flex;align-items:baseline;gap:8px;min-width:0}
+.idx{font-family:var(--mono);font-size:10.5px;font-weight:500;color:var(--ink-3);letter-spacing:.08em}
+.card-title h3{font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:-.01em}
+.count-chip{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--rose-deep);background:var(--rose-soft);border-radius:999px;padding:4px 10px;white-space:nowrap}
+
+/* ---------- hero / progress ---------- */
+.hero{
+  overflow:hidden;padding:18px 18px 15px;
+  background:
+    radial-gradient(120% 90% at 100% 0%,var(--hero-glow) 0%,transparent 58%),
+    linear-gradient(160deg,var(--card) 0%,var(--card-2) 100%);
+}
+.hero::before{
+  content:"";position:absolute;top:18px;left:0;width:4px;height:38px;border-radius:0 4px 4px 0;
+  background:linear-gradient(180deg,var(--rose),var(--rose-deep));opacity:.75;
+}
+.hero-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.eyebrow{font-size:10.5px;letter-spacing:.16em;color:var(--ink-3);font-weight:600}
+.pct{display:flex;align-items:baseline;gap:2px;margin-top:2px}
+.pct strong{font-family:var(--serif);font-size:clamp(34px,11vw,42px);font-weight:700;letter-spacing:-.04em;line-height:1.05}
+.pct span{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--ink-2)}
+.hero-sub{font-size:12px;color:var(--ink-2);margin-top:4px}
+.hero-star{
+  display:inline-flex;align-items:center;gap:5px;margin-top:9px;min-height:44px;padding:0 13px;
+  border-radius:999px;border:1px solid var(--line);background:var(--card);
+  font-size:12px;font-weight:700;color:var(--ink-2);cursor:pointer;white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s,transform .12s;
+}
+.hero-star:active{transform:scale(.98)}
+.hero-star svg{width:15px;height:15px;flex:0 0 15px;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linejoin:round}
+.hero-star b{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--gold)}
+.hero-star.has{border-color:var(--gold);background:var(--gold-soft);color:var(--ink)}
+.hero-star.has svg{fill:var(--gold)}
+.seal{
+  flex:0 0 58px;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;
+  background:var(--card);border:1px solid var(--line);color:var(--rose-deep);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+}
+.seal svg{width:28px;height:28px}
+.pbar{height:6px;border-radius:3px;background:var(--line-2);overflow:hidden;margin-top:14px}
+.pbar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--rose),var(--rose-deep));transition:width .45s ease}
+.pbar.thin{height:4px;margin-top:0;margin-bottom:12px}
+.breakdown{margin-top:13px;display:flex;flex-direction:column;gap:7px}
+.break-row{display:grid;grid-template-columns:84px 1fr 40px;align-items:center;gap:8px}
+.break-name{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:var(--ink-2);white-space:nowrap;letter-spacing:-.02em}
+.break-name i{width:6px;height:6px;border-radius:50%;background:var(--gc,var(--rose));flex:0 0 6px}
+.break-bar{height:4px;border-radius:2px;background:var(--line-2);overflow:hidden}
+.break-bar i{display:block;height:100%;border-radius:2px;background:var(--gc,var(--rose));opacity:.85;transition:width .4s}
+.break-num{font-family:var(--mono);font-size:10px;color:var(--ink-3);text-align:right}
+
+/* ---------- section head / chips ---------- */
+.sec-head{margin:22px 2px 10px}
+.sec-head h2{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:-.02em}
+.sec-head p{font-size:11.5px;color:var(--ink-3);margin-top:3px;line-height:1.55;word-break:keep-all}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{
+  height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card-2);color:var(--ink-2);font-size:12.5px;font-weight:600;
+  cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .12s;
+  white-space:nowrap;
+}
+.chip:active{transform:scale(.97)}
+.chip.on{background:var(--rose-soft);border-color:var(--rose);color:var(--rose-deep);box-shadow:inset 0 0 0 1px var(--rose)}
+.chip-star{display:inline-flex;align-items:center;gap:5px}
+.chip-star .st{font-size:13px;line-height:1;color:var(--gold)}
+.chip-star .chip-n{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--ink-3);background:var(--card);border-radius:999px;padding:2px 6px}
+.chip-star.on{background:var(--gold-soft);border-color:var(--gold);color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.chip-star.on .st{color:var(--gold)}
+.chip-star.on .chip-n{color:var(--gold)}
+
+/* ---------- work list ---------- */
+.work-list{display:flex;flex-direction:column;gap:10px}
+.work{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow);overflow:hidden;transition:border-color .2s;
+}
+.work.done{border-color:var(--line-strong)}
+.work-top{display:flex;align-items:center;padding-right:8px}
+.work-head{
+  flex:1;min-width:0;display:flex;align-items:center;gap:11px;
+  min-height:64px;padding:11px 2px 11px 14px;border:0;background:none;
+  text-align:left;cursor:pointer;border-radius:18px;
+}
+.star-btn{
+  flex:0 0 44px;width:44px;height:44px;border-radius:14px;
+  border:1px solid transparent;background:none;color:var(--ink-3);
+  display:grid;place-items:center;cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s,transform .12s;
+}
+.star-btn:active{transform:scale(.94)}
+.star-btn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.star-btn:hover{background:var(--card-2);color:var(--ink-2)}
+.star-btn.on{color:var(--gold);background:var(--gold-soft)}
+.star-btn.on svg{fill:currentColor}
+.wk-num{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);flex:0 0 18px;letter-spacing:.02em}
+.wk-main{flex:1;min-width:0}
+.wk-title{display:block;font-family:var(--serif);font-size:16.5px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.work.done .wk-title{color:var(--sage-deep)}
+.wk-sub{display:block;font-size:10.5px;color:var(--ink-3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk-check{
+  flex:0 0 22px;width:22px;height:22px;border-radius:50%;
+  border:1.5px solid var(--line-strong);display:grid;place-items:center;color:transparent;
+  transition:background .18s,border-color .18s,color .18s;
+}
+.wk-check svg{width:11px;height:11px;stroke:currentColor;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.work.done .wk-check{background:var(--sage);border-color:var(--sage);color:#fff}
+[data-theme="dark"] .work.done .wk-check{color:#15201A}
+.wk-chev{flex:0 0 20px;color:var(--ink-3);transition:transform .2s}
+.wk-chev svg{width:18px;height:18px}
+.work.open .wk-chev{transform:rotate(180deg)}
+.wk-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.tag{font-size:10px;font-weight:600;color:var(--ink-2);background:var(--card-2);border:1px solid var(--line-2);border-radius:999px;padding:4px 9px}
+.tag.g{color:var(--rose-deep);background:var(--rose-soft);border-color:transparent}
+.work-body{padding:0 14px 14px;border-top:1px dashed var(--line-2);padding-top:12px}
+
+/* ---------- story / people / exam ---------- */
+.story-card{
+  margin-top:2px;padding:12px 13px;border-radius:14px;
+  background:linear-gradient(165deg,var(--blue-soft) 0%,var(--card-2) 82%);
+  border:1px solid var(--line-2);
+}
+[data-theme="dark"] .story-card{background:linear-gradient(165deg,var(--blue-soft) 0%,var(--card-2) 88%);border-color:var(--line)}
+.story-h{
+  display:flex;align-items:center;gap:6px;margin:0;
+  font-family:var(--serif);font-size:12.5px;font-weight:700;color:var(--ink);
+  letter-spacing:-.01em;line-height:1.4;word-break:keep-all;
+}
+.story-h .em{flex:0 0 auto;font-size:13px;line-height:1}
+.flow{margin-top:9px}
+.flow-step{display:grid;grid-template-columns:21px minmax(0,1fr);gap:9px;align-items:start;padding:3.5px 0}
+.fs-n{
+  width:21px;height:21px;border-radius:50%;margin-top:1px;
+  display:grid;place-items:center;flex:0 0 21px;
+  background:var(--card);border:1px solid var(--line);
+  font-family:var(--mono);font-size:9.5px;font-weight:700;color:var(--blue);
+}
+.flow-step p{font-size:12px;line-height:1.68;color:var(--ink-2);word-break:keep-all}
+.flow-step:first-child p{color:var(--ink)}
+
+.people-card{
+  margin-top:10px;padding:12px 13px;border-radius:14px;
+  background:linear-gradient(165deg,var(--sage-soft) 0%,var(--card-2) 84%);
+  border:1px solid var(--line-2);
+}
+[data-theme="dark"] .people-card{background:linear-gradient(165deg,var(--sage-soft) 0%,var(--card-2) 88%);border-color:var(--line)}
+.people-rows{margin-top:9px;display:flex;flex-direction:column;gap:7px}
+.person-row{display:grid;grid-template-columns:68px minmax(0,1fr);gap:8px;align-items:start}
+.person-k{
+  font-size:10.5px;font-weight:700;line-height:1.4;letter-spacing:-.02em;
+  color:var(--sage-deep);background:var(--card);border:1px solid var(--line-2);
+  border-radius:7px;padding:3px 2px;text-align:center;word-break:keep-all;
+}
+.person-v{margin:0;font-size:11.5px;line-height:1.6;color:var(--ink-2);padding-top:2px;word-break:keep-all}
+
+.exam-card{
+  margin-top:10px;padding:12px 13px;border-radius:14px;
+  background:var(--card-2);border:1px solid var(--line-2);
+}
+[data-theme="dark"] .exam-card{border-color:var(--line)}
+.ex-rows{margin-top:9px;display:flex;flex-direction:column;gap:7px}
+.ex-row{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;align-items:start}
+.ex-k{
+  font-size:10px;font-weight:700;letter-spacing:-.01em;line-height:1.4;
+  color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:3px 2px;
+  text-align:center;word-break:keep-all;
+}
+.ex-v{margin:0;font-size:11.5px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.ex-v b{color:var(--ink);font-weight:700}
+.exam-card .ex-rows{margin-top:9px}
+.tip{margin-top:12px;font-size:11.5px;line-height:1.6;color:var(--ink-2);background:var(--rose-soft);border-radius:11px;padding:10px 12px;word-break:keep-all}
+.tip b{color:var(--rose-deep);font-weight:700}
+.wk-actions{margin-top:14px;display:flex;gap:8px}
+.learn-toggle{
+  flex:1;min-height:48px;border-radius:13px;border:1px solid var(--line-strong);
+  background:var(--card-2);font-weight:700;font-size:13.5px;color:var(--ink-2);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;
+  transition:background .15s,border-color .15s,color .15s,transform .12s;
+}
+.learn-toggle:active{transform:scale(.99)}
+.learn-toggle svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.learn-toggle.on{background:var(--sage);border-color:var(--sage);color:#fff}
+[data-theme="dark"] .learn-toggle.on{color:#15201A}
+.star-toggle{
+  flex:0 0 auto;min-height:48px;padding:0 14px;border-radius:13px;border:1px solid var(--line);
+  background:var(--card-2);font-weight:700;font-size:12.5px;color:var(--ink-2);
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  white-space:nowrap;transition:background .15s,border-color .15s,color .15s,transform .12s;
+}
+.star-toggle:active{transform:scale(.99)}
+.star-toggle svg{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.star-toggle.on{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
+.star-toggle.on svg{fill:currentColor}
+.list-empty{padding:26px 14px;text-align:center;font-size:12.5px;color:var(--ink-3);line-height:1.6}
+.list-empty p{word-break:keep-all}
+.list-empty b{color:var(--ink);font-weight:700}
+.list-empty .btn-soft{margin-top:13px}
+.empty-star-ico{width:48px;height:48px;margin:0 auto 11px;border-radius:16px;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold)}
+.empty-star-ico svg{width:24px;height:24px;fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+
+/* ---------- quiz ---------- */
+.lead{font-size:12.5px;color:var(--ink-2);line-height:1.6;word-break:keep-all}
+.field-label{font-size:10.5px;letter-spacing:.1em;color:var(--ink-3);font-weight:600;margin:16px 0 7px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--card-2);border:1px solid var(--line-2);border-radius:15px;padding:4px}
+.seg.seg-3 button{font-size:12px;padding:0 4px}
+.seg button{
+  min-height:44px;height:44px;border:0;background:none;border-radius:11px;
+  font-size:12.5px;font-weight:700;color:var(--ink-2);cursor:pointer;
+  transition:background .18s,color .15s,box-shadow .18s;white-space:nowrap;
+}
+.seg button.on{background:var(--card);color:var(--rose-deep);box-shadow:0 1px 3px rgba(60,40,25,.09)}
+[data-theme="dark"] .seg button.on{box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.setup-note{font-size:11.5px;color:var(--ink-3);margin-top:13px;line-height:1.55;word-break:keep-all}
+.inline-msg{margin-top:12px;font-size:12px;line-height:1.5;color:var(--rose-deep);background:var(--rose-soft);border-radius:10px;padding:10px 12px}
+.btn{border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;border-radius:15px;transition:transform .12s,background .15s}
+.btn:active{transform:scale(.99)}
+.btn-primary{min-height:52px;background:linear-gradient(180deg,#BE6C82,#A9586F);color:#fff;font-size:15px;box-shadow:0 9px 18px -10px rgba(150,70,90,.9)}
+[data-theme="dark"] .btn-primary{background:linear-gradient(180deg,#D98EA0,#C1768A);color:#2A1520}
+.btn-primary.wide{width:100%;margin-top:16px}
+.btn-soft{min-height:44px;padding:0 16px;border-radius:12px;background:var(--card-2);border:1px solid var(--line);color:var(--ink-2);font-size:13px}
+.link-btn{border:0;background:none;padding:0 2px;min-height:44px;display:inline-flex;align-items:center;font-size:12px;font-weight:600;color:var(--ink-3);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong)}
+.link-btn:active{color:var(--rose-deep)}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.quiz-count{font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.quiz-score{font-size:11.5px;font-weight:700;color:var(--sage-deep);white-space:nowrap}
+.q-card{padding:17px 16px 16px}
+.q-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:9px}
+.q-work{font-size:10.5px;font-weight:700;color:var(--rose-deep);background:var(--rose-soft);padding:4px 9px;border-radius:999px}
+.q-type{font-size:10px;color:var(--ink-3);border:1px solid var(--line);padding:3px 8px;border-radius:999px}
+.q-text{font-family:var(--serif);font-size:16.5px;line-height:1.55;font-weight:700;letter-spacing:-.01em;word-break:keep-all}
+.opts{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.opt{
+  width:100%;min-height:52px;display:flex;align-items:flex-start;gap:9px;
+  padding:12px 14px;border-radius:14px;border:1px solid var(--line);
+  background:var(--card-2);font-size:13.5px;line-height:1.45;color:var(--ink);
+  text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .12s;
+}
+.opt:active{transform:scale(.995)}
+.opt .num{font-family:var(--mono);font-size:11px;color:var(--ink-3);flex:0 0 13px;padding-top:2px}
+.opt span:last-child{word-break:keep-all}
+.opt.correct{border-color:var(--sage);background:var(--sage-soft);color:var(--sage-deep);font-weight:700}
+.opt.wrong{border-color:var(--danger);background:rgba(180,85,63,.1);color:var(--danger);font-weight:700}
+[data-theme="dark"] .opt.wrong{background:rgba(229,142,119,.13)}
+.opt.dim{opacity:.5}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;border-radius:14px;padding:12px 13px;font-size:12px;line-height:1.62;word-break:keep-all}
+.fb.ok{background:var(--sage-soft)}
+.fb.no{background:var(--rose-soft)}
+.fb b{display:block;font-size:12.5px;margin-bottom:4px}
+.fb.ok b{color:var(--sage-deep)}
+.fb.no b{color:var(--rose-deep)}
+.fb p{color:var(--ink-2)}
+.result-card{text-align:center;padding:24px 18px 20px}
+.result-eyebrow{font-size:10.5px;letter-spacing:.16em;color:var(--ink-3);font-weight:600}
+.result-num{font-family:var(--serif);font-size:clamp(46px,15vw,58px);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-top:6px}
+.result-num span{font-size:.42em;color:var(--ink-2);margin-left:2px}
+.result-msg{font-size:12.5px;color:var(--ink-2);margin-top:8px;line-height:1.6;word-break:keep-all}
+.result-stats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.stat-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--ink-2);background:var(--card-2);border:1px solid var(--line-2);border-radius:999px;padding:6px 11px;white-space:nowrap}
+.stat-chip i{width:6px;height:6px;border-radius:50%;background:var(--sage);flex:0 0 6px}
+.stat-chip.rose i{background:var(--rose)}
+.result-actions{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+
+/* ---------- wrong note ---------- */
+.wrong-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.wrong-head .cnt{flex:0 0 56px;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--rose-soft);color:var(--rose-deep);font-family:var(--serif);font-size:22px;font-weight:700}
+.wrong-head .txt{flex:1;min-width:0}
+.wrong-head h2{font-family:var(--serif);font-size:16px;font-weight:700}
+.wrong-head p{font-size:11.5px;color:var(--ink-3);margin-top:2px;line-height:1.5}
+.reset-wrap{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.reset-btn{border:0;background:none;color:var(--ink-3);font-size:11.5px;font-weight:600;min-height:44px;padding:0 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong);white-space:nowrap}
+.reset-btn:active{color:var(--danger)}
+.confirm-row{display:flex;gap:6px}
+.confirm-row button{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card-2);font-size:11.5px;font-weight:700;cursor:pointer}
+.confirm-row .yes{background:var(--danger);border-color:var(--danger);color:#fff}
+.wrong-list{display:flex;flex-direction:column;gap:10px}
+.wrong-item{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--rose);border-radius:14px;box-shadow:var(--shadow);padding:14px}
+.wrong-item .w-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+.wrong-item .w-q{font-size:13px;line-height:1.55;font-weight:700;color:var(--ink);word-break:keep-all}
+.wrong-item .w-ans{margin-top:9px;font-size:11.5px;line-height:1.55;color:var(--ink-2);display:flex;flex-direction:column;gap:3px;word-break:keep-all}
+.wrong-item .w-ans .no{color:var(--danger)}
+.wrong-item .w-ans .ok{color:var(--sage-deep)}
+.wrong-item .w-ex{margin-top:9px;font-size:11.5px;line-height:1.6;color:var(--ink-2);background:var(--card-2);border-radius:10px;padding:9px 11px;word-break:keep-all}
+.w-actions{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}
+.mini-btn{min-height:44px;padding:0 13px;border-radius:11px;border:1px solid var(--line);background:var(--card-2);font-size:11.5px;font-weight:700;color:var(--ink-2);cursor:pointer}
+.mini-btn.rose{background:var(--rose-soft);border-color:transparent;color:var(--rose-deep)}
+.mini-btn.sage{background:var(--sage-soft);border-color:transparent;color:var(--sage-deep)}
+.mini-btn:active{transform:scale(.98)}
+.w-note{margin-top:10px;border-radius:10px;background:var(--card-2);padding:10px 11px;font-size:11.5px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.w-note b{color:var(--ink);font-weight:700}
+.retry{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.retry .opt{min-height:46px;padding:10px 12px;font-size:12.5px}
+.retry-fb{margin-top:8px;font-size:11.5px;font-weight:600;line-height:1.5}
+.retry-fb.ok{color:var(--sage-deep)}
+.retry-fb.no{color:var(--danger)}
+.empty-card{padding:34px 18px;text-align:center}
+.empty-icon{width:60px;height:60px;margin:0 auto 12px;border-radius:20px;display:grid;place-items:center;background:var(--sage-soft);color:var(--sage-deep)}
+.empty-icon svg{width:28px;height:28px}
+.empty-card h2{font-family:var(--serif);font-size:16px;font-weight:700}
+.empty-card p{font-size:12px;color:var(--ink-3);line-height:1.6;margin-top:5px}
+
+/* ---------- tabbar ---------- */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(18px) saturate(1.15);
+  backdrop-filter:blur(18px) saturate(1.15);
+  border-top:1px solid var(--line-2);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.tabbar-inner{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:7px 8px 8px}
+.tab{
+  position:relative;height:54px;border:0;background:none;border-radius:15px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  color:var(--ink-3);font-size:10.5px;font-weight:700;cursor:pointer;
+  transition:background .18s,color .15s;
+}
+.tab svg{width:20px;height:20px}
+.tab.on{background:var(--rose-soft);color:var(--rose-deep)}
+.tab-badge{position:absolute;top:6px;right:calc(50% - 26px);min-width:17px;height:17px;border-radius:9px;background:var(--rose);color:#fff;font-family:var(--mono);font-size:9.5px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+[data-theme="dark"] .tab-badge{color:#2A1520}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  z-index:50;max-width:calc(100vw - 36px);
+  background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;
+  font-size:12.5px;font-weight:600;line-height:1.4;
+  box-shadow:0 14px 34px -12px rgba(0,0,0,.5);
+  animation:pop .22s cubic-bezier(.2,1.2,.5,1);
+}
+@keyframes pop{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* ---------- responsive ---------- */
+@media (max-width:359px){
+  .ex-row{grid-template-columns:56px minmax(0,1fr);gap:7px}
+  .person-row{grid-template-columns:60px minmax(0,1fr);gap:7px}
+  .flow-step p{font-size:11.5px}
+  .brand-text h1{font-size:15.5px}
+  .hero{padding:16px 14px 13px}
+  .break-row{grid-template-columns:74px 1fr 34px}
+}
+@media (min-width:900px){
+  .header-inner{max-width:760px;padding:0 26px}
+  .wrap{max-width:760px;padding:24px 26px calc(108px + env(safe-area-inset-bottom))}
+  .tabbar-inner{max-width:760px;grid-template-columns:repeat(3,150px);justify-content:center}
+  .card{padding:19px}
+  .hero{padding:20px 22px 17px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+</style>
+<style id="sh-home-style">
+/* ── 홈으로 가는 작은 버튼 (통합) ── */
+.sh-home{display:inline-flex;align-items:center;gap:2px;padding:5px 11px 5px 8px;border-radius:999px;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:-.01em;line-height:1.15;white-space:nowrap;text-decoration:none;color:#7a6470;background:rgba(255,255,255,.72);border:1px solid rgba(150,120,135,.24);-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .2s ease}
+.sh-home:active{transform:scale(.95)}
+.sh-home .sh-home-ar{font-size:14px;line-height:1;margin-top:-1.5px;opacity:.75}
+.sh-home-bar{display:flex;justify-content:flex-start;max-width:820px;margin:0 auto;padding:calc(9px + env(safe-area-inset-top)) 14px 2px}
+html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18);color:#E9DAE5}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .sh-home{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18);color:#E9DAE5}}
+</style>
+<style id="sh-tabs-style">
+/* ── 고전작품 전환 탭: 고전시가 ↔ 고전소설 ── */
+.sh-tabs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;max-width:820px;margin:10px auto 0;padding:0 14px}
+.sh-tab{display:flex;align-items:center;justify-content:center;gap:4px;min-height:42px;padding:9px 6px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink-2);font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;text-decoration:none;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 1px rgba(83,62,40,.03);transition:transform .12s ease,background .2s ease,border-color .2s ease,color .2s ease}
+.sh-tab:active{transform:scale(.97)}
+.sh-tab .sh-tab-em{font-size:14px;line-height:1}
+.sh-tab b{font-weight:900;font-size:12px;opacity:.85}
+.sh-tab[aria-current="page"]{background:var(--rose-soft);border-color:var(--rose);color:var(--rose-deep);box-shadow:0 6px 16px -10px rgba(140,80,95,.55)}
+.sh-tab[aria-current="page"] b{opacity:1}
+.sh-tab-sep{display:none}
+@media (max-width:359px){.sh-tab{font-size:11.5px;min-height:40px;padding:8px 3px;gap:3px}.sh-tab .sh-tab-em{font-size:13px}.sh-tab b{font-size:11px}}
+@media (min-width:640px){.sh-tabs{padding:0 20px;margin-top:12px}}
+</style>
+</head>
+<body>
+<div class="sh-home-bar"><a class="sh-home" href="index.html" aria-label="스터디 메이트 홈으로"><span class="sh-home-ar" aria-hidden="true">‹</span>홈으로</a></div>
+<div class="app">
+  <header class="app-header" id="appHeader">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/>
+            <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19"/>
+            <path d="M8.5 7h6.5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>시현이 고전소설 노트</h1>
+          <p>예비 고1 · 고전소설 18편</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+        </svg>
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="sh-tabs" aria-label="고전작품 갈래 바꾸기">
+    <a class="sh-tab" href="poetry.html"><span class="sh-tab-em" aria-hidden="true">📜</span>고전시가 <b>18편</b></a>
+    <a class="sh-tab" aria-current="page" href="novel.html"><span class="sh-tab-em" aria-hidden="true">📖</span>고전소설 <b>18편</b></a>
+  </nav>
+
+
+  <main class="wrap">
+    <!-- 18편 자유 읽기 -->
+    <section class="view" id="viewLearn" aria-label="작품 읽기">
+      <section class="card hero" aria-label="읽기 진도">
+        <div class="hero-top">
+          <div>
+            <p class="eyebrow">읽은 작품</p>
+            <div class="pct"><strong id="pctNum">0</strong><span>%</span></div>
+            <p class="hero-sub" id="progCount">18작품 가운데 0작품을 읽었어요</p>
+            <button class="hero-star" id="heroStarBtn" type="button" aria-pressed="false" aria-label="어려운 작품에 별표하고 모아 보기">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.63 5.33 5.88.86-4.25 4.14 1 5.86L12 17.03l-5.26 2.76 1-5.86L3.49 9.79l5.88-.86L12 3.6Z"/></svg>
+              <span id="heroStarLabel">어려운 작품 표시하고 모아 보기</span>
+            </button>
+          </div>
+          <div class="seal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s-7-4.3-7-9.3A4.7 4.7 0 0 1 12 8a4.7 4.7 0 0 1 7 3.7c0 5-7 9.3-7 9.3Z"/>
+              <path d="M12 8V3"/>
+              <path d="M12 5.5c1.6 0 2.6-1 2.6-2.3C13.2 3.2 12 4 12 5.5Z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="pbar" role="progressbar" aria-label="전체 읽기 진도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progBarWrap"><i id="progBar"></i></div>
+        <div class="breakdown" id="genreBreak"></div>
+      </section>
+
+      <div class="sec-head">
+        <h2>18편 전체 목록</h2>
+        <p>하고 싶을 때 펼쳐 보는 고전소설 읽기방이에요. 읽고 싶은 작품을 골라 펼치면 전체 줄거리·등장인물·개념과 출제 포인트가 한 번에 보여요. 하루 할당량도, 숙제도 없어요.</p>
+      </div>
+      <div class="chip-row" id="genreChips" role="group" aria-label="유형 선택"></div>
+      <div class="work-list" id="workList"></div>
+    </section>
+
+    <!-- ② 확인 퀴즈 -->
+    <section class="view" id="viewQuiz" aria-label="확인 퀴즈" hidden>
+      <div id="quizSetup">
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="idx">02</span><h3>확인 퀴즈</h3></div>
+            <span class="count-chip" id="qPool">0문항</span>
+          </div>
+          <p class="lead">읽은 작품부터 골라서 가볍게 풀어 보세요. 선지를 누르면 바로 채점되고, 틀린 문제는 자동으로 오답노트에 쌓입니다.</p>
+
+          <p class="field-label">출제 범위</p>
+          <div class="seg seg-3" id="scopeSeg" role="group" aria-label="출제 범위">
+            <button type="button" class="on" data-scope="all" aria-pressed="true">전체 작품</button>
+            <button type="button" data-scope="learned" aria-pressed="false">읽은 작품만</button>
+            <button type="button" data-scope="star" aria-pressed="false">★ 어려워요</button>
+          </div>
+
+          <p class="field-label">유형</p>
+          <div class="chip-row" id="quizGenres" role="group" aria-label="퀴즈 유형"></div>
+
+          <p class="field-label">문항 수</p>
+          <div class="seg" id="countSeg" role="group" aria-label="문항 수">
+            <button type="button" class="on" data-count="10">10문항</button>
+            <button type="button" data-count="20">20문항</button>
+            <button type="button" data-count="all">전체</button>
+          </div>
+
+          <p class="setup-note" id="quizPoolNote">선택한 범위의 문항을 무작위로 출제합니다.</p>
+          <p class="inline-msg" id="quizMsg" hidden></p>
+          <button class="btn btn-primary wide" id="startQuiz" type="button">퀴즈 시작하기</button>
+        </section>
+        <p class="setup-note" style="padding:0 4px">문항은 작품마다 2개 이상씩 들어 있어요. 틀린 문제는 오답노트에서 다시 풀 수 있습니다.</p>
+      </div>
+
+      <div id="quizRun" hidden>
+        <div class="quiz-top">
+          <button class="link-btn" id="quitQuiz" type="button">그만두기</button>
+          <span class="quiz-count" id="qCounter">1 / 10</span>
+          <span class="quiz-score" id="qScore">0점</span>
+        </div>
+        <div class="pbar thin"><i id="qBar"></i></div>
+        <section class="card q-card">
+          <div class="q-meta">
+            <span class="q-work" id="qWork"></span>
+            <span class="q-type" id="qType"></span>
+          </div>
+          <h3 class="q-text" id="qText"></h3>
+          <div class="opts" id="qOpts"></div>
+          <div class="fb" id="qFb" hidden></div>
+          <button class="btn btn-primary wide" id="nextQ" type="button" hidden>다음 문제</button>
+        </section>
+      </div>
+
+      <div id="quizResult" hidden></div>
+    </section>
+
+    <!-- ③ 오답노트 -->
+    <section class="view" id="viewWrong" aria-label="오답노트" hidden>
+      <div class="wrong-head">
+        <div class="cnt" id="wrongCnt">0</div>
+        <div class="txt">
+          <h2>오답노트</h2>
+          <p id="wrongDesc">틀린 문제와 작품 해설을 모아 두었어요.</p>
+        </div>
+        <div class="reset-wrap" id="resetWrap"></div>
+      </div>
+      <div class="wrong-list" id="wrongList"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="화면 전환">
+    <div class="tabbar-inner">
+      <button class="tab on" type="button" data-view="learn" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19"/></svg>
+        <span>작품 읽기</span>
+      </button>
+      <button class="tab" type="button" data-view="quiz" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9a3 3 0 1 1 4.5 2.6c-.9.5-1.5 1.2-1.5 2.4"/><circle cx="12" cy="17.5" r=".6" fill="currentColor"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
+        <span>확인 퀴즈</span>
+      </button>
+      <button class="tab" type="button" data-view="wrong" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+        <span>오답노트</span>
+        <span class="tab-badge" id="wrongBadge" hidden>0</span>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+<script>
+/* ==== DATA ==== */
+/* 고전소설 학습 데이터 — 작품 해설 */
+const WORKS = [
+  /* ================= 판소리 · 풍자 ================= */
+  {
+    id: 'heungbu', g: '판소리·풍자', t: '흥부전', sub: '興夫傳',
+    who: '작자 미상', form: '판소리계 소설 · 조선 후기',
+    theme: '형제간 우애와 권선징악, 가난한 백성의 삶',
+    feat: '해학과 풍자, 과장된 표현, 판소리 사설의 문체',
+    tags: ['착한 동생과 욕심 많은 형', '박에서 나온 복과 벌'],
+    story: [
+      '놀부와 흥부 형제가 부모를 여의고 유산을 나눴는데, 욕심 많은 놀부가 재산을 혼자 차지하고 흥부를 내쫓았습니다.',
+      '흥부는 가난했지만 마음이 착해서 움막에서 아내와 아이들과 살며 형을 원망하지 않았습니다.',
+      '어느 봄, 제비가 새끼를 치다가 다리를 다치자 흥부가 정성껏 치료해 주었고, 제비는 가을에 남쪽으로 날아갔습니다.',
+      '이듬해 봄, 제비가 박씨 하나를 물고 돌아왔고 흥부는 그 씨를 심어 정성껏 가꾸었습니다.',
+      '박이 익자 흥부가 톱으로 박을 타자 박 속에서 금은보화와 쌀, 새 집이 쏟아져 나와 하루아침에 부자가 되었습니다.',
+      '이를 부러워한 놀부는 일부러 제비 다리를 부러뜨려 박씨를 얻었습니다.',
+      '그러나 놀부의 박에서는 도깨비와 재앙이 나와 재산을 모두 잃고 거지가 되었습니다.',
+      '결국 놀부가 흥부를 찾아가 용서를 빌자 흥부는 기꺼이 받아 주었고, 형제는 다시 화목하게 살았습니다.'
+    ],
+    people: [
+      ['놀부', '욕심 많고 심술궂은 형. 재산을 독차지하고 동생을 내쫓지만 박에서 나온 재앙으로 파산한다.'],
+      ['흥부', '착하고 우애 깊은 동생. 가난 속에서도 형을 원망하지 않고 제비를 도와 복을 받는다.'],
+      ['놀부 처', '남편 못지않게 욕심이 많아 놀부의 심술을 부추기는 인물.'],
+      ['흥부 처', '가난을 견디며 남편을 따르는 착한 아내. 흥부의 선행을 함께한다.'],
+      ['제비', '은혜를 갚는 존재. 다친 다리를 고쳐 준 흥부에게 박씨를 물어다 준다.']
+    ],
+    exam: [
+      '박에서 나오는 보물과 재앙은 착한 행동에는 복, 악한 행동에는 벌이 따른다는 권선징악의 상징이다.',
+      '흥부와 놀부의 대조, 박 타는 장면의 의성어·의태어와 과장된 표현이 판소리계 소설의 해학과 흥을 만든다.',
+      '흥부가 가난해진 직접 원인은 놀부의 횡포이며, 제비는 흥부의 착함을 보상하는 매개 역할을 한다.'
+    ],
+    tip: '박 타는 장면의 과장된 표현을 소리 내어 읽어 보자. 형과 동생의 대조가 이 작품의 주제를 그대로 보여 준다.'
+  },
+  {
+    id: 'bakssi', g: '영웅·군담', t: '박씨전', sub: '朴氏傳',
+    who: '작자 미상', form: '역사 군담소설 · 조선 후기',
+    theme: '외모로 사람을 판단하는 세태 비판과 나라를 구하는 여성 영웅',
+    feat: '적강 화소, 전지적 작가 시점, 역사적 사건을 배경으로 한 군담',
+    tags: ['병자호란 배경', '여성 영웅의 활약'],
+    story: [
+      '박씨는 얼굴이 못생겨 늦도록 시집을 가지 못했지만, 뛰어난 재주와 덕을 인정받아 이시백과 혼인했습니다.',
+      '그러나 이시백은 박씨의 못생긴 얼굴에 실망해 좀처럼 마음을 열지 않았습니다.',
+      '박씨는 남편의 냉대를 원망하지 않고 시부모를 정성껏 모시며 살았습니다.',
+      '어느 날 박씨가 얼굴의 껍질을 벗기자 절세미인의 본모습이 드러났고, 이시백은 비로소 아내를 사랑하게 되었습니다.',
+      '얼마 뒤 병자호란이 일어나 나라가 위태로워졌습니다.',
+      '박씨는 남편에게 적을 이기는 계책을 알려 주고, 자신도 신비한 능력으로 전쟁을 도왔습니다.',
+      '박씨의 활약으로 나라는 위기를 넘겼고, 박씨 부부는 큰 영예를 누렸습니다.',
+      '임무를 마친 박씨는 하늘로 돌아가고, 이시백은 아내를 그리워하며 살았습니다.'
+    ],
+    people: [
+      ['박씨', '못생긴 얼굴 속에 미모와 신비한 능력을 감춘 여성 영웅. 나라를 구하고 하늘로 돌아간다.'],
+      ['이시백', '박씨의 남편. 처음에는 외모만 보고 아내를 외면하지만 뒤에 진심으로 사랑하게 된다.'],
+      ['시부모', '박씨의 덕을 알아보고 아껴 주는 인물. 이시백과 박씨의 갈등을 중재한다.'],
+      ['적장', '전쟁에서 박씨 부부와 맞서는 상대. 박씨의 계책에 무너진다.']
+    ],
+    exam: [
+      '박씨의 추한 겉모습과 아름다운 본모습의 대비는 외모로 사람을 판단하는 세태에 대한 비판이다.',
+      '병자호란을 배경으로 나라를 구하는 여성 영웅을 등장시켜, 전쟁의 패배를 소설 속에서 극복하려는 소망을 담았다.',
+      '박씨가 하늘로 돌아가는 결말은 천상에서 내려온 존재가 임무를 마쳤다는 적강 화소의 마무리이다.'
+    ],
+    tip: '박씨가 얼굴을 벗기기 전과 후의 대접 변화를 비교하면 주제가 보인다. 병자호란이라는 실제 역사가 배경임도 기억하자.'
+  },
+  {
+    id: 'chunhyang', g: '판소리·풍자', t: '춘향전', sub: '春香傳',
+    who: '작자 미상', form: '판소리계 소설 · 조선 후기',
+    theme: '신분을 넘은 사랑과 정절, 탐관오리에 맞선 인간의 존엄',
+    feat: '판소리계 소설, 해학적 문체, 극적인 장면 구성, 전지적 작가 시점',
+    tags: ['기생의 딸과 양반 아들', '암행어사'],
+    story: [
+      '한 고을 원님의 아들 이몽룡이 누각에서 봄 경치를 즐기다가, 그네를 뛰는 기생의 딸 춘향을 보고 첫눈에 반했습니다.',
+      '몽룡은 글을 보내 마음을 전했고, 두 사람은 신분 차이를 넘어 인연을 맺어 사랑을 키웠습니다.',
+      '그러나 몽룡의 아버지가 수도로 전근 가게 되면서 두 사람은 이별하게 되었습니다.',
+      '몽룡은 반드시 과거에 급제해 돌아오겠다고 약속했고, 춘향은 그 약속을 믿고 기다렸습니다.',
+      '새로 부임한 변 사또가 춘향에게 수청을 들라고 요구했지만, 춘향은 정절을 지키며 거절했습니다.',
+      '화가 난 변 사또는 춘향을 매질하고 옥에 가두었습니다.',
+      '그때 과거에 급제한 몽룡이 암행어사가 되어 내려와 변 사또의 횡포를 밝혀내고 춘향을 구했습니다.',
+      '두 사람은 다시 만나 사랑을 이루었고, 춘향의 정절은 오래도록 칭송받았습니다.'
+    ],
+    people: [
+      ['성춘향', '기생의 딸. 신분의 벽과 탐관오리의 위협 앞에서도 정절과 사랑을 지킨다.'],
+      ['이몽룡', '양반가의 아들. 춘향과 사랑을 맺고 암행어사가 되어 돌아와 춘향을 구한다.'],
+      ['변 사또', '새로 부임한 탐욕스러운 원님. 춘향에게 수청을 요구하며 갈등을 만든다.'],
+      ['월매', '춘향의 어머니. 기생 출신으로 딸의 처지를 누구보다 잘 안다.'],
+      ['방자', '몽룡의 하인. 익살스러운 말투로 두 사람의 만남을 돕고 작품에 웃음을 더한다.']
+    ],
+    exam: [
+      '신분 차이를 넘은 사랑과 춘향의 정절은 당시 신분 질서에 대한 비판과 인간의 존엄을 드러낸다.',
+      '변 사또의 수청 요구를 거절하는 춘향의 태도는 권력 앞에서도 굴하지 않는 의지의 표현으로 출제된다.',
+      '암행어사 이몽룡의 등장은 백성의 원한을 풀고 권선징악을 완성하는 장치이며, 판소리계 소설의 극적 구성을 보여 준다.'
+    ],
+    tip: '춘향이 거절한 것은 사랑이 아니라 권력의 요구다. 변 사또와 암행어사의 대비를 중심으로 읽으면 정리가 쉽다.'
+  },
+  {
+    id: 'simcheong', g: '판소리·풍자', t: '심청전', sub: '沈淸傳',
+    who: '작자 미상', form: '판소리계 소설 · 조선 후기',
+    theme: '아버지를 위한 효와 인과응보, 고난을 위로하는 환상성',
+    feat: '판소리계 소설, 용궁과 연꽃의 환상적 요소, 비장미와 해학의 공존',
+    tags: ['효녀 심청', '인당수와 용궁'],
+    story: [
+      '심청은 눈먼 아버지 심 봉사를 모시고 가난하게 살았습니다.',
+      '아버지의 눈을 뜨게 하려면 공양미 삼백 석을 시주해야 한다는 말을 듣고, 심청은 자신을 뱃사람들에게 팔아 그 쌀을 마련했습니다.',
+      '눈앞이 보이지 않는 아버지가 딸을 찾아 헤매는 사이, 심청은 제물이 되어 인당수에 몸을 던졌습니다.',
+      '그러나 심청은 물속에서 용궁으로 들어가 왕후가 되었고, 다시 인간 세상으로 나와 연꽃 속에서 환생했습니다.',
+      '꽃을 바친 임금이 연꽃에서 나온 심청을 왕후로 맞이했습니다.',
+      '심청은 아버지를 찾기 위해 잔치를 열었고, 마침내 눈먼 아버지를 만났습니다.',
+      '아버지는 딸을 다시 만나자 눈을 떠 세상을 보게 되었습니다.',
+      '심청은 왕후가 되어 아버지를 정성껏 모시고 행복하게 살았습니다.'
+    ],
+    people: [
+      ['심청', '아버지의 눈을 뜨게 하려고 자신을 팔아 인당수에 몸을 던지는 효녀. 뒤에 왕후가 된다.'],
+      ['심 봉사', '심청의 아버지. 눈이 멀었지만 딸을 잃은 슬픔 속에서도 딸을 찾는다.'],
+      ['뱃사람들', '인당수 제물로 심청을 사 가는 인물들. 심청의 희생이 시작되는 계기다.'],
+      ['용왕', '심청을 용궁으로 받아들여 왕후로 삼는 존재. 환상적 세계를 연다.'],
+      ['임금', '연꽃에서 나온 심청을 왕후로 맞이하고, 심청이 아버지를 찾도록 돕는다.']
+    ],
+    exam: [
+      '효를 위해 자신을 희생하는 심청의 선택은 유교적 가치와 민중의 소망이 결합된 모습으로 출제된다.',
+      '인당수 투신과 용궁·연꽃 환생은 현실의 고통을 환상으로 위로하는 장치이며, 인과응보의 결말을 이끈다.',
+      '판소리계 소설로서 슬픈 장면(비장)과 익살스러운 장면(해학)이 번갈아 나타나 극적 재미를 더한다.'
+    ],
+    tip: '심청의 희생이 ‘효’만이 아니라 집안의 가난과 무력함에서 비롯된 선택임을 함께 보자. 환생 장면은 상징으로 읽는다.'
+  },
+  {
+    id: 'honggildong', g: '영웅·군담', t: '홍길동전', sub: '洪吉童傳',
+    who: '허균', form: '영웅소설 · 조선 중기',
+    theme: '서자 차별에 대한 비판과 평등한 세상에 대한 꿈',
+    feat: '영웅소설, 최초의 한글 소설, 비현실적 능력과 전지적 작가 시점',
+    tags: ['서자 출신 영웅', '율도국'],
+    story: [
+      '홍길동은 고관 홍판서의 서자로 태어났지만, 첩의 자식이라는 이유로 집안에서 멸시를 받았습니다.',
+      '아버지는 길동에게 글과 무예를 가르쳤지만 끝내 정식 자식으로 인정하지 않았습니다.',
+      '길동은 사람이 사람을 차별하는 세상은 잘못되었다고 생각하며 집을 떠났습니다.',
+      '그는 활빈당을 만들어 탐관오리와 부자들의 재물을 빼앗아 가난한 백성에게 나눠 주었습니다.',
+      '나라에서는 길동을 잡으려 했지만, 그는 신출귀몰한 재주로 번번이 빠져나갔습니다.',
+      '결국 임금은 길동을 붙잡지 못했고, 길동은 바다 건너 새로운 나라를 세웠습니다.',
+      '그는 그 나라를 율도국이라 하고 백성을 차별 없이 다스렸습니다.',
+      '오늘날 홍길동전은 신분 차별을 비판하고 평등을 꿈꾼 최초의 한글 소설로 평가받습니다.'
+    ],
+    people: [
+      ['홍길동', '서자 출신 영웅. 차별에 맞서 집을 떠나 활빈당을 만들고 새 나라를 세운다.'],
+      ['홍판서', '길동의 아버지. 재능은 알아보지만 신분 질서를 벗어나지 못한다.'],
+      ['길동의 어머니', '첩으로 들어와 아들을 낳았지만 신분 차별의 피해자가 된다.'],
+      ['활빈당', '길동이 이끄는 무리. 탐관오리를 벌하고 백성을 돕는다.'],
+      ['임금', '길동을 나라의 위협으로 여겨 잡으려 하지만 끝내 실패한다.']
+    ],
+    exam: [
+      '서자라는 이유로 능력을 인정받지 못하는 현실을 고발하고, 신분 차별 없는 세상을 꿈꾼 작품이다.',
+      '도술과 신출귀몰 같은 비현실적 능력은 영웅소설의 특징이며, 길동의 활약을 극적으로 만든다.',
+      '율도국 건설은 현실에서 이루지 못한 이상 사회를 소설 속에서 실현한 결말로, 허균의 개혁 사상을 보여 준다.'
+    ],
+    tip: '길동이 집을 떠난 이유와 율도국을 세운 이유를 한 줄로 정리해 보자. 최초의 한글 소설이라는 문학사적 의의도 자주 나온다.'
+  },
+  {
+    id: 'guunmong', g: '가정·몽자류', t: '구운몽', sub: '九雲夢',
+    who: '김만중', form: '몽자류 소설 · 조선 후기',
+    theme: '인생무상과 부귀영화의 덧없음, 꿈을 통한 깨달음',
+    feat: '몽자류 소설, 액자식·환몽 구조, 전지적 작가 시점, 불교적 세계관',
+    tags: ['꿈속의 한평생', '성진과 양소유'],
+    story: [
+      '신선의 제자가 된 성진은 어느 날 바위 위에서 잠이 들었습니다.',
+      '꿈속에서 성진은 양소유라는 청년이 되어 과거에 급제하고 이름을 떨쳤습니다.',
+      '양소유는 여덟 명의 아름다운 여인과 인연을 맺고, 관직을 오르며 부귀영화를 누렸습니다.',
+      '그러나 오랜 세월이 지나 모든 것이 덧없음을 깨닫고 깊은 회한에 잠겼습니다.',
+      '그때 꿈에서 깨어난 성진은 겨우 짧은 겨울잠을 잤을 뿐임을 알았습니다.',
+      '꿈속의 한평생 부귀도 한낱 꿈이었음을 깨달은 성진은 세상의 허무함을 느꼈습니다.',
+      '스승 육관 대사는 그에게 인생도 꿈과 같다는 가르침을 주었습니다.',
+      '성진은 그 깨달음으로 다시 불도를 닦아 더 높은 경지에 이르렀습니다.'
+    ],
+    people: [
+      ['성진', '불도를 닦는 승려. 꿈속에서 양소유가 되어 부귀영화를 겪은 뒤 깨달음에 이른다.'],
+      ['양소유', '꿈속에서 성진이 변신한 인물. 여덟 여인과 인연을 맺고 최고의 부귀를 누린다.'],
+      ['육관 대사', '성진의 스승. 꿈을 통해 인생의 덧없음을 가르치는 인물.'],
+      ['여덟 여인', '양소유와 인연을 맺는 여인들. 천상의 선녀가 인간 세상에 내려온 존재로 설정된다.']
+    ],
+    exam: [
+      '꿈속에서 누린 부귀영화가 깨어나면 사라진다는 설정은 인생무상과 부귀의 덧없음을 보여 준다.',
+      '현실 → 꿈 → 현실로 돌아오는 액자식·환몽 구조가 이 작품의 가장 중요한 서술상 특징이다.',
+      '성진이 꿈을 통해 깨달음에 이르는 과정은 불교적 세계관을 바탕으로 한 김만중의 사상을 드러낸다.'
+    ],
+    tip: '꿈속 이야기가 길어도 결국 현실로 돌아온다는 틀을 놓치지 말자. ‘몽자류 소설’의 대표작으로 자주 출제된다.'
+  },
+  {
+    id: 'sassi', g: '가정·몽자류', t: '사씨남정기', sub: '謝氏南征記',
+    who: '김만중', form: '가정소설 · 조선 후기',
+    theme: '처첩 갈등 속에서도 지켜지는 어진 아내의 덕과 가정의 회복',
+    feat: '가정소설, 권선징악, 한문 소설, 전지적 작가 시점',
+    tags: ['아내와 첩의 갈등', '억울한 누명'],
+    story: [
+      '유한림의 아내 사씨는 어진 성품으로 집안을 잘 돌보았습니다.',
+      '그러나 유한림이 첩 교씨를 들이면서 사씨와 교씨 사이에 갈등이 시작되었습니다.',
+      '교씨는 겉으로는 사씨를 공경하는 척하면서 뒤로는 여러 가지 계략을 꾸몄습니다.',
+      '교씨의 모함으로 유한림은 사씨를 내쫓았고, 사씨는 억울하게 집을 떠났습니다.',
+      '사씨는 남편을 원망하지 않고 홀로 어렵게 살면서 자신의 결백을 믿었습니다.',
+      '유한림은 뒤늦게 교씨의 거짓을 깨닫고 사씨를 다시 찾았습니다.',
+      '사씨는 용서하고 집으로 돌아와 가정을 다시 일으켰습니다.',
+      '착한 사람은 결국 복을 받고 악한 사람은 벌을 받는다는 권선징악의 결말로 끝납니다.'
+    ],
+    people: [
+      ['사씨', '어진 아내. 억울한 누명을 쓰고 쫓겨나도 남편을 원망하지 않고 결백을 지킨다.'],
+      ['유한림', '사씨의 남편. 교씨의 모함에 속아 아내를 내쫓지만 뒤에 진실을 깨닫는다.'],
+      ['교씨', '욕심 많은 첩. 사씨를 모함해 집안의 갈등을 일으키는 악인이다.'],
+      ['시부모', '사씨의 덕을 알아보는 인물. 사씨의 억울함을 안타까워한다.']
+    ],
+    exam: [
+      '처첩 갈등과 가정의 위기를 다룬 가정소설로, 일부다처제 아래 여성의 고통을 보여 준다.',
+      '교씨가 꾸민 모함과 사씨가 누명을 견디는 태도가 갈등의 핵심이며, 권선징악으로 마무리된다.',
+      '김만중이 한문으로 쓴 소설로, 유교적 가치와 가정의 질서를 회복하려는 의도가 담겨 있다.'
+    ],
+    tip: '사씨를 쫓아낸 직접 원인은 교씨의 모함이라는 점을 기억하자. 가정소설의 갈등 구조(아내 대 첩)가 기본 틀이다.'
+  },
+  {
+    id: 'heosaeng', g: '판소리·풍자', t: '허생전', sub: '許生傳',
+    who: '박지원', form: '한문 단편소설 · 조선 후기',
+    theme: '상업을 통한 지혜와 실학 정신, 사회 모순에 대한 풍자',
+    feat: '풍자와 역설, 한문 단편, 서술자의 평가가 개입하는 문체',
+    tags: ['과일 독점과 큰돈', '실학 사상'],
+    story: [
+      '가난한 선비 허생은 글만 읽고 살았지만, 아내에게 장사해 보라는 재촉을 받았습니다.',
+      '허생은 매일 과일을 사러 다니는 사람들을 보고, 과일을 미리 사 모았습니다.',
+      '나중에 과일이 귀해지자 비싸게 팔아 큰돈을 벌었습니다.',
+      '허생은 그 돈으로 장사에 나서 큰 부자가 되었습니다.',
+      '그러나 그는 부를 쌓는 데 만족하지 않고 나라의 폐단을 고치려 했습니다.',
+      '허생은 이완 장군을 찾아가 백성을 살리고 나라를 바로잡을 방도를 말했습니다.',
+      '그러나 뜻을 펼칠 수 없자 섬으로 들어가 은거했습니다.',
+      '이 작품은 허생의 이야기를 통해 당시 사회의 모순과 실학 정신을 드러냅니다.'
+    ],
+    people: [
+      ['허생', '가난하지만 지혜로운 선비. 장사로 부자가 된 뒤에도 나라를 걱정한다.'],
+      ['허생의 아내', '남편에게 장사를 권하는 현실적인 인물. 이야기를 시작하게 만든다.'],
+      ['이완 장군', '허생의 지혜를 인정하는 무관. 허생이 개혁의 뜻을 펼쳐 보려는 상대다.'],
+      ['과일 장수들', '허생의 예측을 확인해 주는 인물들. 시장의 변화를 보여 준다.']
+    ],
+    exam: [
+      '허생이 과일을 미리 사 모아 큰 이익을 낸 과정은 상업과 정보의 힘을 보여 주는 대목이다.',
+      '이완 장군과의 대화에서 허생은 관리의 탐욕과 백성의 고통을 지적하며 나라를 바로잡으려 한다.',
+      '뜻을 이루지 못하고 섬으로 떠나는 결말은 당시 사회가 개혁을 받아들이지 못했음을 풍자한다.'
+    ],
+    tip: '허생전은 ‘장사’ 이야기로 시작하지만 핵심은 사회 비판이다. 허생이 왜 섬으로 갔는지에 주목하자.'
+  },
+  {
+    id: 'yangban', g: '판소리·풍자', t: '양반전', sub: '兩班傳',
+    who: '박지원', form: '한문 단편소설 · 조선 후기',
+    theme: '양반 신분의 허구성과 위선에 대한 풍자',
+    feat: '풍자 소설, 한문 단편, 역설과 반어, 웃음을 통한 비판',
+    tags: ['양반 문서를 사고팔다', '신분의 허구'],
+    story: [
+      '한 고을의 양반이 가난해지자, 그는 양반의 체면을 지키려 애쓰며 살았습니다.',
+      '새로 부임한 젊은 원님이 그 양반을 불러 양반의 문서를 팔겠느냐고 물었습니다.',
+      '양반은 처음에 화를 냈지만, 돈이 궁해 결국 양반임을 증명하는 문서를 팔기로 했습니다.',
+      '원님은 양반의 문서를 사고 나서 그에게 이제 너는 양반이 아니라고 선언했습니다.',
+      '양반은 자신의 신분이 돈으로 사고팔리는 것임을 깨달았습니다.',
+      '이후 그는 양반의 허세를 버리고 소박하게 살았습니다.',
+      '이 이야기는 양반의 허위의식과 신분 질서의 허구성을 풍자합니다.',
+      '박지원은 양반 사회의 위선을 웃음으로 비판했습니다.'
+    ],
+    people: [
+      ['가난한 양반', '체면을 지키려 애쓰지만 결국 양반 문서를 팔아 신분을 잃는 인물.'],
+      ['원님', '상황을 이용해 양반의 허세를 조롱하고 신분의 허구를 드러내는 인물.'],
+      ['양반의 아내', '가난을 걱정하며 남편의 체면을 못마땅해하는 인물.'],
+      ['마을 사람들', '양반의 몰락을 지켜보며 신분 질서의 허약함을 드러내는 인물들.']
+    ],
+    exam: [
+      '양반임을 증명하는 문서가 돈으로 거래된다는 설정은 신분 질서의 허구성을 날카롭게 풍자한다.',
+      '원님이 문서를 산 뒤 양반에게 한 선언은 양반의 특권이 스스로의 힘과 무관함을 보여 준다.',
+      '박지원은 웃음과 역설을 통해 양반의 위선을 비판하며, 이는 실학적 문제의식과 이어진다.'
+    ],
+    tip: '제목은 양반전이지만 양반을 칭송하는 작품이 아니다. 문서를 사고파는 우스운 상황이 곧 풍자의 핵심이다.'
+  },
+  {
+    id: 'hojil', g: '판소리·풍자', t: '호질', sub: '虎叱',
+    who: '박지원', form: '한문 단편소설 · 조선 후기',
+    theme: '겉으로만 도덕을 내세우는 위선자에 대한 꾸짖음',
+    feat: '풍자 소설, 호랑이를 의인화한 우화적 구성, 반어',
+    tags: ['호랑이의 꾸짖음', '위선자 북곽 선생'],
+    story: [
+      '한 고을에 덕망이 높다는 북곽 선생이 살았습니다.',
+      '그는 자신을 유학자라 자처하며 예법과 도덕을 앞세웠습니다.',
+      '그러나 그는 겉으로만 예법을 내세울 뿐 속마음은 탐욕스러웠습니다.',
+      '어느 날 북곽 선생이 남의 집을 찾아가 몰래 욕심을 부리다가 들켰습니다.',
+      '그때 큰 호랑이가 나타나 북곽 선생을 붙잡았습니다.',
+      '호랑이는 선생의 위선을 하나하나 꾸짖으며, 도덕을 입에 올리는 네가 어찌 이런 짓을 하느냐고 다그쳤습니다.',
+      '선생은 할 말을 잃었고, 호랑이는 그를 놓아주며 진짜 도덕이 무엇인지 되새기게 했습니다.',
+      '이 작품은 위선적인 양반을 호랑이의 입을 빌려 꾸짖는 풍자 소설입니다.'
+    ],
+    people: [
+      ['북곽 선생', '겉으로는 도덕적인 유학자지만 실제로는 탐욕스러운 위선자. 풍자의 대상이다.'],
+      ['호랑이', '인간의 위선을 꾸짖는 초월적 존재. 작가의 목소리를 대신한다.'],
+      ['동리자', '북곽 선생이 찾아간 집의 주인. 선생의 위선이 드러나는 계기를 만든다.'],
+      ['마을 사람들', '북곽 선생을 덕망 있는 인물로 믿고 따르는 사람들.']
+    ],
+    exam: [
+      '도덕을 입에 올리던 북곽 선생의 실제 행동이 드러나는 순간이 이 작품의 핵심 장면이다.',
+      '호랑이는 사람의 말을 하고 선비를 꾸짖는 존재로, 작가의 비판 의식을 대신 전하는 역할을 한다.',
+      '제목 호질은 호랑이의 꾸짖음이라는 뜻으로, 위선을 향한 준엄한 비판을 담고 있다.'
+    ],
+    tip: '호랑이가 왜 등장하는지(작가의 대변자)를 먼저 생각하자. 풍자의 대상은 북곽 선생 개인이 아니라 당시 양반 사회다.'
+  },
+
+  /* ================= 애정 · 전기 ================= */
+  {
+    id: 'isaeng', g: '애정·전기', t: '이생규장전', sub: '李生窺牆傳',
+    who: '김시습', form: '애정 전기소설 · 조선 전기',
+    theme: '죽음을 넘어 이어지는 사랑과 비극적 정한',
+    feat: '전기소설, 혼령의 등장, 비장미, 홍건적의 난을 배경으로 한 비극',
+    tags: ['담장 너머의 사랑', '죽은 아내의 혼'],
+    story: [
+      '이생은 어느 날 담장 너머로 아름다운 처녀 최랑을 보고 마음을 빼앗겼습니다.',
+      '두 사람은 서로 마음을 확인하고 혼인하여 행복하게 살았습니다.',
+      '그러나 나라에 전쟁(홍건적의 난)이 일어나고, 최랑은 난리를 피하지 못해 목숨을 잃었습니다.',
+      '이생은 최랑을 잊지 못하고 슬퍼하며 지냈습니다.',
+      '어느 날 죽은 최랑의 혼이 이생 앞에 나타나 다시 만나기를 청했습니다.',
+      '두 사람은 잠시 다시 함께 살며 지난날의 정을 나누었습니다.',
+      '그러나 혼령은 오래 머물 수 없어 결국 이별해야 했습니다.',
+      '최랑은 이생에게 다시 만날 것을 기약하고 사라졌습니다.'
+    ],
+    people: [
+      ['이생', '최랑을 사랑한 청년. 아내를 잃은 뒤에도 그리움을 놓지 않는다.'],
+      ['최랑', '이생의 아내. 전쟁 중에 죽지만 혼령이 되어 남편을 찾아온다.'],
+      ['최랑의 부모', '두 사람의 혼인을 허락하는 인물. 젊은 남녀의 사랑을 인정한다.'],
+      ['이생의 부모', '아들의 혼인을 결정하는 인물. 당시 혼인 풍속을 보여 준다.']
+    ],
+    exam: [
+      '최랑이 죽은 뒤 혼령으로 나타나 남편과 다시 만나는 장면은 죽음을 넘어선 사랑을 형상화한다.',
+      '전쟁으로 사랑이 끊기는 비극적 전개는 개인의 사랑이 시대의 재난 앞에서 무력함을 보여 준다.',
+      '혼령과의 만남과 이별이라는 환상적 요소가 전기소설 특유의 비장미를 만든다.'
+    ],
+    tip: '‘전기소설’은 기이한 일을 다루는 소설이다. 혼령과의 재회가 현실의 이별을 위로하는 장치임을 기억하자.'
+  },
+  {
+    id: 'manboksa', g: '애정·전기', t: '만복사저포기', sub: '滿福寺擲布記',
+    who: '김시습', form: '애정 전기소설 · 조선 전기',
+    theme: '혼령과의 사랑을 통해 드러나는 죽음과 사랑의 경계',
+    feat: '전기소설, 환상적 요소, 비극적 분위기, 전지적 작가 시점',
+    tags: ['저포 놀이의 기도', '억울하게 죽은 여인'],
+    story: [
+      '양생은 외로움을 달래려고 절에서 지내며 저포 놀이를 하였습니다.',
+      '그는 놀이에서 이기면 아름다운 여인을 만나게 해 달라고 빌었습니다.',
+      '기도가 이루어져 양생은 한 여인을 만나 사랑을 나누었습니다.',
+      '여인은 매일 밤 찾아왔지만, 이상하게도 낮에는 모습을 보이지 않았습니다.',
+      '양생은 여인의 정체를 의심하다가 그녀가 죽은 사람의 혼령임을 알게 되었습니다.',
+      '여인은 자신이 억울하게 죽은 사연을 털어놓았습니다.',
+      '양생은 여인의 원한을 풀어 주기 위해 정성껏 장례를 치러 주었습니다.',
+      '고마워한 여인은 양생에게 고마움을 전하고 편안히 떠났습니다.'
+    ],
+    people: [
+      ['양생', '외로운 청년. 여인의 혼령임을 알고도 사연을 들어 주고 원한을 풀어 준다.'],
+      ['여인', '억울하게 죽은 뒤 혼령이 되어 양생을 찾아온 인물. 자신의 사연을 털어놓는다.'],
+      ['승려', '절에서 양생을 지켜보며 사연을 듣는 인물. 환상적 사건의 분위기를 만든다.'],
+      ['여인의 가족', '여인이 억울하게 죽게 된 사연의 원인과 연결된 인물들.']
+    ],
+    exam: [
+      '저포 놀이에서 이기면 여인을 만나게 해 달라는 기도가 이루어지는 장면이 이야기의 출발점이다.',
+      '여인이 혼령임을 알게 되는 장면은 두려움이 아니라 연민과 이해로 이어져 사랑의 깊이를 보여 준다.',
+      '양생이 여인의 장례를 치러 원한을 풀어 주는 결말은 산 자와 죽은 자의 관계를 따뜻하게 마무리한다.'
+    ],
+    tip: '이생규장전과 함께 김시습의 전기소설로 묶여 출제된다. 두 작품 모두 ‘혼령과의 만남’이라는 공통점을 가진다.'
+  },
+  {
+    id: 'unyeong', g: '애정·전기', t: '운영전', sub: '雲英傳',
+    who: '작자 미상', form: '애정 전기소설 · 조선 시대',
+    theme: '궁중의 규율과 신분에 짓눌린 사랑의 비극',
+    feat: '애정 전기소설, 비장미, 한문 소설, 전지적 작가 시점',
+    tags: ['궁녀와 선비의 사랑', '이루지 못한 사랑'],
+    story: [
+      '선비 김진사는 궁궐 근처를 거닐다가 궁녀 운영을 만나 사랑에 빠졌습니다.',
+      '두 사람은 몰래 만나 사랑을 나누었지만, 궁녀가 궁을 벗어나는 것은 큰 죄였습니다.',
+      '운영의 친구들이 두 사람의 만남을 도와주었습니다.',
+      '그러나 결국 궁궐 사람들에게 발각되었습니다.',
+      '운영은 궁에서 쫓겨나고, 김진사도 벌을 받게 되었습니다.',
+      '두 사람은 다시 만나지 못한 채 서로를 그리워했습니다.',
+      '운영은 끝내 세상을 떠났고, 김진사도 그 슬픔을 이기지 못하고 세상을 떠났습니다.',
+      '이 작품은 신분과 규율에 짓눌린 사랑의 비극을 그립니다.'
+    ],
+    people: [
+      ['운영', '궁녀. 사랑을 위해 궁중의 규율을 어기고 비극적 결말을 맞는다.'],
+      ['김진사', '운영을 사랑하는 선비. 운영을 잃은 슬픔을 견디지 못한다.'],
+      ['운영의 친구들', '두 사람의 만남을 돕는 궁녀들. 우정과 연민을 보여 준다.'],
+      ['궁궐 관리', '궁중의 규율을 집행하는 인물. 두 사람의 사랑을 가로막는다.']
+    ],
+    exam: [
+      '운영이 궁을 벗어나려 한 것은 사랑을 위해서였고, 이는 궁중 규율과 정면으로 충돌한다.',
+      '두 사람을 갈라놓는 힘은 개인의 악의가 아니라 신분과 규율이라는 사회 구조이다.',
+      '두 사람이 모두 세상을 떠나는 비극적 결말은 당시 사회에서 개인의 사랑이 얼마나 무력했는지를 보여 준다.'
+    ],
+    tip: '비극의 원인을 인물의 성격이 아니라 궁중의 규율에서 찾아야 한다. 같은 애정 전기소설인 이생규장전과 비교해 보자.'
+  },
+
+  /* ================= 영웅 · 군담 ================= */
+  {
+    id: 'yuchungnyeol', g: '영웅·군담', t: '유충렬전', sub: '劉忠烈傳',
+    who: '작자 미상', form: '영웅 군담소설 · 조선 후기',
+    theme: '고난을 이겨 내고 영웅으로 성장하는 인물의 일대기',
+    feat: '영웅소설, 군담소설, 전지적 작가 시점, 비현실적 능력과 우연적 사건',
+    tags: ['어린 영웅의 고난', '전쟁에서의 활약'],
+    story: [
+      '유충렬은 태어날 때부터 남다른 기운을 지녔지만, 어릴 때 아버지를 잃고 어머니와 고생했습니다.',
+      '그는 어려서부터 무예와 글을 익혀 뛰어난 재주를 보였습니다.',
+      '집안이 몰락하자 유충렬은 어머니를 모시고 떠돌아다녔습니다.',
+      '가는 곳마다 도적과 위협이 닥쳤지만, 그는 지혜와 용기로 위기를 넘겼습니다.',
+      '나라에 전쟁이 일어나자 유충렬은 군사를 이끌고 나가 적을 물리쳤습니다.',
+      '여러 번의 싸움에서 큰 공을 세운 그는 나라의 영웅이 되었습니다.',
+      '마침내 그는 잃어버린 가족을 찾고 높은 벼슬에 올랐습니다.',
+      '이 작품은 고난을 이겨 낸 영웅의 일대기를 그린 군담소설입니다.'
+    ],
+    people: [
+      ['유충렬', '어려서 고난을 겪고 전쟁에서 공을 세워 영웅이 되는 주인공.'],
+      ['유충렬의 어머니', '아들을 지키며 고난을 함께 견디는 인물.'],
+      ['적장', '전쟁에서 충렬과 맞서는 상대. 충렬의 활약을 부각한다.'],
+      ['임금', '충렬의 공을 인정하고 그를 높은 자리에 오르게 한다.'],
+      ['도적들', '충렬이 떠도는 동안 만나는 위협. 고난의 연속을 보여 준다.']
+    ],
+    exam: [
+      '아버지를 잃고 떠도는 어린 시절의 고난은 영웅이 성장하는 과정을 보여 주는 장치이다.',
+      '전쟁에서의 활약과 승리는 군담소설의 핵심으로, 영웅의 능력을 극대화해 그린다.',
+      '가족 재회와 높은 벼슬이라는 결말은 영웅소설의 전형적인 행복한 마무리 구조를 따른다.'
+    ],
+    tip: '영웅소설의 공통 구조(고난 → 시련 → 전쟁 → 성공 → 가족 재회)를 이 작품에 그대로 대입해 보자.'
+  },
+  {
+    id: 'sukhang', g: '영웅·군담', t: '숙향전', sub: '淑香傳',
+    who: '작자 미상', form: '영웅소설 · 조선 후기',
+    theme: '적강한 존재의 고난 극복과 가족 재회',
+    feat: '영웅소설, 적강 화소, 환상성, 가족 재회의 구조',
+    tags: ['천상에서 내려온 여인', '고난과 재회'],
+    story: [
+      '숙향은 어린 나이에 부모를 잃고 남의 집에서 자랐습니다.',
+      '그녀는 뛰어난 미모와 재주를 지녔지만, 양어머니의 미움을 받아 집을 떠나야 했습니다.',
+      '숙향은 가는 길에 여러 번 위험에 빠졌지만, 신비한 힘과 착한 마음으로 위기를 넘겼습니다.',
+      '어느 날 그녀는 큰 부잣집의 도움을 받아 살아가게 되었습니다.',
+      '그 집 아들 이선은 숙향을 사랑하게 되었습니다.',
+      '그러나 두 사람의 사랑도 여러 시련을 겪었습니다.',
+      '결국 숙향은 잃어버린 부모를 찾고 이선과 행복하게 살았습니다.',
+      '이 작품은 고난을 이겨 낸 여성 영웅의 이야기입니다.'
+    ],
+    people: [
+      ['숙향', '천상에서 내려온 여인. 어린 시절의 고난을 이겨 내고 가족을 찾는 주인공.'],
+      ['이선', '숙향을 사랑하는 남자. 여러 시련을 함께 견딘다.'],
+      ['양어머니', '숙향을 미워해 집에서 내쫓는 인물. 고난을 만드는 갈등의 상대다.'],
+      ['숙향의 부모', '잃어버린 가족. 결말에서 숙향과 다시 만난다.'],
+      ['신비한 조력자', '숙향이 위기를 넘길 수 있도록 돕는 존재. 환상적 요소를 담당한다.']
+    ],
+    exam: [
+      '숙향이 겪는 고난은 영웅이 시련을 이겨 내고 성장하는 과정을 보여 준다.',
+      '천상의 존재가 죄를 지어 인간 세상에 내려온다는 적강 화소가 작품의 바탕을 이룬다.',
+      '가족 재회의 결말은 영웅소설과 가정소설의 요소가 함께 나타나는 특징으로 출제된다.'
+    ],
+    tip: '숙향전은 영웅소설이면서 가족 이야기이기도 하다. ‘적강’이라는 말의 뜻을 꼭 정리해 두자.'
+  },
+  {
+    id: 'joung', g: '영웅·군담', t: '조웅전', sub: '趙雄傳',
+    who: '작자 미상', form: '영웅 군담소설 · 조선 후기',
+    theme: '충성과 효를 함께 지닌 영웅의 활약과 원수의 응징',
+    feat: '영웅소설, 군담소설, 전지적 작가 시점, 비현실적 능력과 우연',
+    tags: ['간신의 모함', '외적을 물리친 영웅'],
+    story: [
+      '조웅의 아버지는 간신의 모함을 받아 억울하게 죽었습니다.',
+      '조웅은 어머니와 함께 피난해 숨어 지내며 자랐습니다.',
+      '그는 어릴 때부터 무예와 학문을 익혀 뛰어난 재주를 갖추었습니다.',
+      '어른이 된 조웅은 과거에 나가 이름을 알리고 장수가 되었습니다.',
+      '나라에 외적이 침입하자 조웅은 군사를 이끌고 나가 적을 물리쳤습니다.',
+      '큰 공을 세운 그는 공주와 혼인하고 높은 벼슬에 올랐습니다.',
+      '마침내 아버지를 모함한 간신의 죄를 밝혀 원수를 갚았습니다.',
+      '조웅은 충성과 효를 다하며 나라를 지키는 영웅이 되었습니다.'
+    ],
+    people: [
+      ['조웅', '간신의 모함으로 아버지를 잃고 영웅으로 성장하는 주인공. 충과 효를 함께 지닌다.'],
+      ['조웅의 어머니', '아들을 가르치며 고난을 함께 견디는 인물.'],
+      ['간신', '조웅의 아버지를 모함한 악인. 조웅이 응징하는 대상이다.'],
+      ['임금', '조웅의 공을 인정하고 그를 높은 자리에 오르게 한다.'],
+      ['적장', '나라를 위협하는 외적의 장수. 조웅의 활약으로 물러난다.']
+    ],
+    exam: [
+      '아버지의 억울한 죽음과 간신의 모함이 조웅이 영웅으로 성장하는 동기를 만든다.',
+      '외적을 물리치고 공주와 혼인하는 전개는 영웅소설의 전형적인 성공 구조를 따른다.',
+      '충성과 효가 갈등하지 않고 함께 이루어지는 결말은 유교적 이념을 바탕으로 한 영웅상이다.'
+    ],
+    tip: '조웅이 싸우는 상대가 외적과 간신으로 나뉜다는 점을 기억하자. 나라를 구하는 공과 가족의 원수를 갚는 일이 함께 이루어진다.'
+  },
+  {
+    id: 'tokki', g: '판소리·풍자', t: '토끼전', sub: '水宮歌',
+    who: '작자 미상', form: '판소리계 소설 · 조선 후기',
+    theme: '약자의 지혜와 권력의 어리석음에 대한 풍자',
+    feat: '판소리계 소설, 동물 우화, 풍자와 해학, 대화체',
+    tags: ['토끼의 간', '용왕과 별주부'],
+    story: [
+      '용왕이 병이 들어 온갖 약을 써도 낫지 않았습니다.',
+      '신하들은 토끼의 간을 먹으면 병이 낫는다고 말했습니다.',
+      '용왕은 거북에게 토끼를 데려오라고 명했습니다.',
+      '거북은 땅으로 올라가 토끼를 꾀어 용궁으로 데려갔습니다.',
+      '용궁에 도착한 토끼는 자신이 잡아먹히려는 것을 알고 지혜를 발휘했습니다.',
+      '토끼는 간을 꺼내 두고 왔다고 거짓말해 목숨을 구하고 다시 땅으로 돌아왔습니다.',
+      '속은 용왕과 거북은 어리석게 되었고, 토끼는 지혜로 위기를 넘겼습니다.',
+      '이 작품은 권력의 어리석음과 약자의 지혜를 풍자합니다.'
+    ],
+    people: [
+      ['토끼', '지혜로 위기를 넘기는 약자. 거짓말로 용왕을 속이고 살아 돌아간다.'],
+      ['거북(별주부)', '용왕의 명을 따라 토끼를 꾀어 데려오는 인물. 충성과 우둔함을 함께 보여 준다.'],
+      ['용왕', '병을 고치려는 권력자. 약에 대한 집착으로 쉽게 속는다.'],
+      ['신하들', '용왕에게 토끼의 간을 권하는 인물들. 권력의 어리석음을 부추긴다.']
+    ],
+    exam: [
+      '토끼가 간을 꺼내 두고 왔다고 한 거짓말은 죽을 위기를 벗어나는 지혜의 핵심이다.',
+      '용왕과 거북이 쉽게 속는 까닭은 권력과 충성이 상황을 판단하지 못하게 만들기 때문이다.',
+      '동물을 의인화한 우화적 구성으로 당시 사회의 권력 관계를 풍자한다.'
+    ],
+    tip: '토끼전과 수궁가는 같은 이야기다. 약한 토끼가 권력자를 이기는 역설이 풍자의 핵심이다.'
+  },
+  {
+    id: 'janghwa', g: '가정·몽자류', t: '장화홍련전', sub: '薔花紅蓮傳',
+    who: '작자 미상', form: '가정소설 · 조선 후기',
+    theme: '계모와의 갈등, 억울한 죽음과 원혼의 한풀이',
+    feat: '가정소설, 원혼과 초월적 요소, 권선징악, 전지적 작가 시점',
+    tags: ['계모 허씨', '원혼의 한풀이'],
+    story: [
+      '아버지가 새어머니 허씨를 맞이하면서 장화와 홍련 자매의 삶이 뒤바뀌었습니다.',
+      '허씨는 겉으로는 자매를 돌보는 척했지만 속으로는 미워했습니다.',
+      '허씨는 자매를 모함하고 괴롭혔습니다.',
+      '결국 자매는 억울하게 죽임을 당했습니다.',
+      '죽은 자매의 혼은 원한을 품고 나타나 사람들을 괴롭혔습니다.',
+      '새로 부임한 원님이 자매의 원혼을 만나 사연을 들었습니다.',
+      '원님은 허씨의 죄를 밝혀내고 자매의 억울함을 풀어 주었습니다.',
+      '자매는 원한을 풀고 편안히 잠들었습니다.'
+    ],
+    people: [
+      ['장화', '자매의 언니. 계모의 미움을 받아 억울하게 죽는다.'],
+      ['홍련', '자매의 동생. 언니와 함께 죽임을 당하고 원혼이 되어 한을 푼다.'],
+      ['허씨', '자매를 미워한 계모. 갈등을 일으키고 결국 죄를 밝혀진다.'],
+      ['아버지', '자매의 아버지. 새 아내를 맞이한 뒤 딸들의 고통을 알아차리지 못한다.'],
+      ['원님', '자매의 원혼에게서 사연을 듣고 억울함을 풀어 주는 인물.']
+    ],
+    exam: [
+      '계모 허씨가 자매를 미워하고 모함하는 것이 이 작품 갈등의 출발점이다.',
+      '죽은 자매의 원혼이 나타나 원한을 푸는 구조는 초월적 요소로 억울함을 해결하는 장치이다.',
+      '가정 안의 불화가 비극으로 번지는 과정을 다룬 가정소설로, 권선징악의 결말을 보인다.'
+    ],
+    tip: '원혼이 등장하는 까닭은 현실에서 억울함을 풀 수 없었기 때문이다. 가정소설과 원혼 소설의 요소가 결합된 작품으로 정리하자.'
+  }
+];
+</script>
+<script>
+/* 고전소설 학습 데이터 — 확인 퀴즈 (41문항) */
+const QUIZ = [
+  /* 흥부전 */
+  { id:'q01', w:'heungbu', type:'줄거리', q:'흥부가 부자가 된 계기로 알맞은 것은?',
+    o:['제비가 물어온 박씨를 심어 박에서 보물이 나왔다','놀부가 재산을 나누어 주었다','과거에 급제해 벼슬을 얻었다','장사를 해서 큰돈을 벌었다'], a:0,
+    e:'흥부가 다친 제비를 고쳐 주자 제비가 박씨를 물어다 주었고, 박을 타자 금은보화와 쌀, 새 집이 나왔다. 착한 행동이 복으로 돌아오는 권선징악의 대표 장면이다.' },
+  { id:'q02', w:'heungbu', type:'줄거리', q:'놀부의 박에서 나온 것으로 알맞은 것은?',
+    o:['금은보화와 쌀','도깨비와 재앙','예쁜 신부','왕의 상'], a:1,
+    e:'놀부는 일부러 제비 다리를 부러뜨려 박씨를 얻었지만, 그의 박에서는 도깨비와 재앙이 나와 재산을 잃고 거지가 되었다.' },
+  { id:'q03', w:'heungbu', type:'특징', q:'흥부전의 갈래와 특징으로 알맞은 것은?',
+    o:['고전시가 — 3음보 율격','몽자류 소설 — 꿈속 이야기','판소리계 소설 — 해학과 풍자','전기소설 — 혼령의 등장'], a:2,
+    e:'흥부전은 판소리 사설에서 나온 판소리계 소설이다. 과장된 표현과 해학, 형제의 대조를 통한 풍자가 특징이다.' },
+
+  /* 박씨전 */
+  { id:'q04', w:'bakssi', type:'인물', q:'박씨가 시집에서 냉대를 받은 이유로 알맞은 것은?',
+    o:['집안이 가난했기 때문에','글을 몰랐기 때문에','병이 있었기 때문에','얼굴이 못생겼기 때문에'], a:3,
+    e:'박씨는 얼굴이 못생겨 이시백과 시부모에게 외면받았다. 뒤에 껍질을 벗기자 절세미인의 본모습이 드러나 외모로 사람을 판단하는 세태가 비판된다.' },
+  { id:'q05', w:'bakssi', type:'배경', q:'박씨전의 배경이 된 전쟁은?',
+    o:['임진왜란','병자호란','홍건적의 난','정묘호란'], a:1,
+    e:'박씨전은 병자호란을 배경으로 한다. 나라가 패배한 역사적 사건을 소설 속에서 박씨의 활약으로 극복하려는 소망이 담겨 있다.' },
+  { id:'q06', w:'bakssi', type:'결말', q:'박씨의 정체와 결말로 알맞은 것은?',
+    o:['평범한 농민의 딸로 행복하게 살았다','궁녀 출신으로 왕후가 되었다','죽어서 혼령이 되어 남편을 찾아왔다','천상에서 내려온 존재로 임무를 마치고 하늘로 돌아갔다'], a:3,
+    e:'박씨는 천상에서 내려온 존재로 설정된다. 나라를 구하는 임무를 마친 뒤 하늘로 돌아가고, 이시백은 아내를 그리워하며 살았다.' },
+
+  /* 춘향전 */
+  { id:'q07', w:'chunhyang', type:'인물', q:'춘향이 변 사또의 수청 요구를 거절한 까닭은?',
+    o:['부모가 반대해서','몸이 아파서','이몽룡과의 약속과 정절을 지키려고','다른 남자를 사랑해서'], a:2,
+    e:'춘향은 이몽룡과의 약속을 믿고 정절을 지켰다. 권력의 요구에 굴하지 않는 태도가 이 작품의 핵심 갈등이다.' },
+  { id:'q08', w:'chunhyang', type:'인물', q:'춘향을 구한 이몽룡의 신분은?',
+    o:['암행어사','새 원님','포교','장군'], a:0,
+    e:'이몽룡은 과거에 급제해 암행어사가 되어 내려와 변 사또의 횡포를 밝혀내고 춘향을 구한다. 권선징악을 완성하는 장치다.' },
+  { id:'q09', w:'chunhyang', type:'특징', q:'춘향전의 갈래로 알맞은 것은?',
+    o:['몽자류 소설','전기소설','가정소설','판소리계 소설'], a:3,
+    e:'춘향전은 판소리 사설에서 발전한 판소리계 소설이다. 해학적 문체와 극적인 장면 구성, 신분을 넘은 사랑이 특징이다.' },
+
+  /* 심청전 */
+  { id:'q10', w:'simcheong', type:'줄거리', q:'심청이 자신을 팔아 마련한 것은?',
+    o:['배 한 척','공양미 삼백 석','약초','집 한 채'], a:1,
+    e:'아버지의 눈을 뜨게 하려면 공양미 삼백 석을 시주해야 한다는 말을 듣고, 심청은 자신을 뱃사람들에게 팔아 그 쌀을 마련했다.' },
+  { id:'q11', w:'simcheong', type:'줄거리', q:'심청이 인간 세상으로 돌아와 다시 태어난 곳은?',
+    o:['연꽃','용궁','박','돌'], a:0,
+    e:'심청은 인당수에 몸을 던진 뒤 용궁에서 지내다가 연꽃 속에서 환생했고, 임금이 그 꽃을 바쳐 왕후로 맞이했다.' },
+  { id:'q12', w:'simcheong', type:'주제', q:'심청전의 주제로 가장 알맞은 것은?',
+    o:['신분 차별 비판','전쟁의 참상','효와 인과응보','양반의 위선 풍자'], a:2,
+    e:'심청전은 아버지를 위한 효와, 착한 행동이 복으로 돌아온다는 인과응보를 담고 있다. 용궁과 연꽃의 환상적 요소가 이를 돕는다.' },
+
+  /* 홍길동전 */
+  { id:'q13', w:'honggildong', type:'줄거리', q:'홍길동이 집을 떠난 까닭은?',
+    o:['아버지가 죽어서','서자라는 이유로 차별을 받아서','나라에서 쫓겨서','형과 재산 다툼 끝에'], a:1,
+    e:'길동은 첩의 자식이라는 이유로 집안에서 멸시받았다. 신분 차별에 맞서 집을 떠난 것이 활빈당을 만들고 율도국을 세우는 출발점이 된다.' },
+  { id:'q14', w:'honggildong', type:'줄거리', q:'홍길동이 바다 건너 세운 나라의 이름은?',
+    o:['고구려','발해','탐라국','율도국'], a:3,
+    e:'길동은 바다 건너 율도국을 세우고 백성을 차별 없이 다스렸다. 현실에서 이루지 못한 이상 사회를 실현한 결말이다.' },
+  { id:'q15', w:'honggildong', type:'특징', q:'홍길동전의 문학사적 의의로 알맞은 것은?',
+    o:['최초의 한글 소설로 평가된다','최초의 한문 소설이다','최초의 판소리 사설이다','최초의 몽자류 소설이다'], a:0,
+    e:'홍길동전은 허균이 지은 것으로 전해지며 최초의 한글 소설로 평가받는다. 서자 차별 비판과 평등 사상이 담겨 있다.' },
+
+  /* 구운몽 */
+  { id:'q16', w:'guunmong', type:'인물', q:'꿈속에서 성진이 변신한 인물은?',
+    o:['이시백','유한림','양소유','홍길동'], a:2,
+    e:'성진은 꿈속에서 양소유가 되어 과거에 급제하고 여덟 여인과 인연을 맺으며 부귀영화를 누린다.' },
+  { id:'q17', w:'guunmong', type:'특징', q:'구운몽의 서술상 특징으로 알맞은 것은?',
+    o:['동물을 의인화한 우화','현실-꿈-현실로 이어지는 액자식·환몽 구조','서간체 편지 형식','두 여인의 대화체'], a:1,
+    e:'현실에서 잠든 성진이 꿈속에서 양소유의 일생을 살고 다시 현실로 돌아오는 액자식·환몽 구조가 구운몽의 핵심 특징이다.' },
+
+  /* 사씨남정기 */
+  { id:'q18', w:'sassi', type:'인물', q:'사씨를 모함해 내쫓기게 만든 인물은?',
+    o:['월매','허씨','운영','교씨'], a:3,
+    e:'첩 교씨가 겉으로는 사씨를 공경하는 척하며 계략을 꾸며 사씨를 모함했고, 유한림이 속아 아내를 내쫓았다.' },
+  { id:'q19', w:'sassi', type:'특징', q:'사씨남정기의 갈래로 알맞은 것은?',
+    o:['가정소설','군담소설','전기소설','몽자류 소설'], a:0,
+    e:'사씨남정기는 아내와 첩의 갈등, 가정의 위기와 회복을 다룬 가정소설이다. 김만중이 한문으로 지었고 권선징악으로 끝난다.' },
+
+  /* 허생전 */
+  { id:'q20', w:'heosaeng', type:'줄거리', q:'허생이 큰돈을 번 방법은?',
+    o:['벼슬을 사서 돈을 받았다','금을 캐서 팔았다','과일을 미리 사 모아 비싸게 팔았다','농사를 지어 곡식을 모았다'], a:2,
+    e:'허생은 과일을 사러 다니는 사람들을 보고 미리 과일을 사 모았다가, 과일이 귀해지자 비싸게 팔아 큰 이익을 얻었다.' },
+  { id:'q21', w:'heosaeng', type:'주제', q:'허생전에 담긴 사상으로 알맞은 것은?',
+    o:['불교 사상','실학 사상','유교적 효 사상','도교적 신선 사상'], a:1,
+    e:'허생전은 상업과 정보의 힘을 인정하고 사회의 모순을 고치려는 실학 사상을 담고 있다. 박지원의 대표작이다.' },
+
+  /* 양반전 */
+  { id:'q22', w:'yangban', type:'줄거리', q:'원님이 가난한 양반에게서 산 것은?',
+    o:['논밭','소 한 마리','과거 합격증','양반임을 증명하는 문서'], a:3,
+    e:'원님은 양반임을 증명하는 문서를 사고, 그 뒤 양반에게 이제 너는 양반이 아니라고 선언했다. 신분이 돈으로 사고팔리는 우스운 상황이 풍자의 핵심이다.' },
+  { id:'q23', w:'yangban', type:'주제', q:'양반전이 풍자하는 대상은?',
+    o:['양반의 허위의식과 신분 질서','전쟁의 참상','계모의 악행','권력자의 어리석음'], a:0,
+    e:'양반전은 체면만 앞세우는 양반의 허위의식과, 돈으로 거래되는 신분 질서의 허구성을 웃음으로 비판한다.' },
+
+  /* 호질 */
+  { id:'q24', w:'hojil', type:'인물', q:'호질에서 호랑이가 꾸짖은 인물은?',
+    o:['양소유','이몽룡','북곽 선생','허생'], a:2,
+    e:'겉으로는 덕망 높은 유학자로 불리던 북곽 선생이 호랑이에게 위선을 꾸짖긴다. 호랑이는 작가의 목소리를 대신한다.' },
+  { id:'q25', w:'hojil', type:'개념', q:'제목 호질의 뜻으로 알맞은 것은?',
+    o:['호랑이의 노래','호랑이의 꾸짖음','호랑이의 잠','호랑이의 사랑'], a:1,
+    e:'호질은 호랑이의 꾸짖음이라는 뜻이다. 위선적인 양반을 향한 준엄한 비판이 제목에 그대로 담겨 있다.' },
+
+  /* 이생규장전 */
+  { id:'q26', w:'isaeng', type:'줄거리', q:'최랑이 죽은 뒤 이생과 다시 만난 방식은?',
+    o:['편지로 만나자고 했다','다른 사람으로 환생했다','꿈에서만 말을 걸었다','혼령이 되어 나타났다'], a:3,
+    e:'전쟁 중에 죽은 최랑은 혼령이 되어 이생 앞에 나타나 다시 함께 살다가, 오래 머물 수 없어 이별하고 사라진다.' },
+  { id:'q27', w:'isaeng', type:'특징', q:'이생규장전의 갈래로 알맞은 것은?',
+    o:['애정 전기소설','가정소설','영웅 군담소설','판소리계 소설'], a:0,
+    e:'이생규장전은 김시습이 지은 애정 전기소설이다. 죽은 아내의 혼령이 나타나는 기이한 사건을 통해 사랑과 이별을 그린다.' },
+
+  /* 만복사저포기 */
+  { id:'q28', w:'manboksa', type:'인물', q:'양생이 만난 여인의 정체는?',
+    o:['용왕의 딸','궁녀','억울하게 죽은 여인의 혼령','양반의 딸'], a:2,
+    e:'양생이 만난 여인은 억울하게 죽은 혼령이었다. 양생은 그녀의 사연을 듣고 장례를 치러 원한을 풀어 준다.' },
+  { id:'q29', w:'manboksa', type:'줄거리', q:'양생이 여인을 만나게 된 계기는?',
+    o:['길에서 우연히 만나서','저포 놀이에서 이기면 여인을 만나게 해 달라고 빌어서','친구가 소개해 줘서','꿈에서 예언을 들어서'], a:1,
+    e:'양생은 절에서 저포 놀이를 하며 이기면 아름다운 여인을 만나게 해 달라고 빌었고, 그 기도가 이루어져 여인을 만났다.' },
+
+  /* 운영전 */
+  { id:'q30', w:'unyeong', type:'인물', q:'운영의 신분은?',
+    o:['기생','무당','농민','궁녀'], a:3,
+    e:'운영은 궁궐의 궁녀였다. 궁녀가 궁을 벗어나 사랑을 나누는 것은 큰 죄였고, 이것이 비극의 원인이 된다.' },
+  { id:'q31', w:'unyeong', type:'주제', q:'운영과 김진사의 사랑이 비극이 된 까닭은?',
+    o:['궁중의 규율과 신분이 사랑을 가로막았기 때문에','두 사람이 서로 미워했기 때문에','부모가 재산을 탐했기 때문에','전쟁이 일어났기 때문에'], a:0,
+    e:'두 사람을 갈라놓은 것은 개인의 악의가 아니라 궁중의 규율과 신분 질서였다. 개인의 사랑이 사회 구조 앞에서 무너지는 비극이다.' },
+
+  /* 유충렬전 */
+  { id:'q32', w:'yuchungnyeol', type:'줄거리', q:'유충렬이 어린 시절 겪은 일로 알맞은 것은?',
+    o:['왕의 아들로 태어났다','부잣집에서 편하게 자랐다','외국에서 교육을 받았다','아버지를 잃고 어머니와 고생했다'], a:3,
+    e:'유충렬은 어릴 때 아버지를 잃고 어머니와 떠돌며 고난을 겪었다. 이 고난이 영웅으로 성장하는 과정의 출발점이다.' },
+  { id:'q33', w:'yuchungnyeol', type:'특징', q:'유충렬전의 갈래로 알맞은 것은?',
+    o:['가정소설','전기소설','영웅 군담소설','몽자류 소설'], a:2,
+    e:'유충렬전은 고난을 이겨 낸 영웅의 일대기와 전쟁에서의 활약을 그린 영웅 군담소설이다.' },
+
+  /* 숙향전 */
+  { id:'q34', w:'sukhang', type:'인물', q:'숙향을 미워해 집에서 내쫓은 인물은?',
+    o:['친어머니','양어머니','이선','원님'], a:1,
+    e:'숙향은 부모를 잃고 남의 집에서 자랐지만 양어머니의 미움을 받아 집을 떠나야 했다. 이후 여러 고난을 겪는다.' },
+  { id:'q35', w:'sukhang', type:'특징', q:'숙향전의 특징으로 알맞은 것은?',
+    o:['천상에서 내려온 존재의 고난 극복과 가족 재회','동물 우화로 권력을 풍자','궁녀의 비극적 사랑','양반 문서를 사고파는 이야기'], a:0,
+    e:'숙향전은 천상의 존재가 인간 세상에 내려와 고난을 겪고 가족을 찾는다는 적강 화소를 바탕으로 한 영웅소설이다.' },
+
+  /* 토끼전 */
+  { id:'q36', w:'tokki', type:'줄거리', q:'토끼가 목숨을 구한 방법은?',
+    o:['용왕을 설득했다','거북과 싸워 이겼다','간을 꺼내 두고 왔다고 거짓말했다','도망쳐 숨었다'], a:2,
+    e:'토끼는 간을 꺼내 두고 왔다고 거짓말해 다시 땅으로 가겠다고 했고, 용왕이 속아 놓아주는 바람에 목숨을 구했다.' },
+  { id:'q37', w:'tokki', type:'특징', q:'토끼전의 갈래와 특징으로 알맞은 것은?',
+    o:['판소리계 소설 — 동물 우화와 풍자','영웅소설 — 전쟁 이야기','전기소설 — 혼령 이야기','가정소설 — 계모 갈등'], a:0,
+    e:'토끼전은 판소리계 소설로, 동물을 의인화한 우화 형식으로 권력의 어리석음과 약자의 지혜를 풍자한다.' },
+
+  /* 장화홍련전 */
+  { id:'q38', w:'janghwa', type:'인물', q:'장화와 홍련 자매를 미워한 인물은?',
+    o:['월매','교씨','운영','계모 허씨'], a:3,
+    e:'계모 허씨가 겉으로는 자매를 돌보는 척하면서 속으로는 미워해 모함하고 괴롭혔다. 자매의 비극이 여기서 시작된다.' },
+  { id:'q39', w:'janghwa', type:'줄거리', q:'자매의 원한을 풀어 준 인물은?',
+    o:['이몽룡','새로 부임한 원님','허생','조웅'], a:1,
+    e:'새로 부임한 원님이 자매의 원혼에게서 사연을 듣고 허씨의 죄를 밝혀 자매의 억울함을 풀어 주었다.' },
+
+  /* 조웅전 */
+  { id:'q40', w:'joung', type:'줄거리', q:'조웅의 아버지가 죽은 까닭은?',
+    o:['전쟁에서 싸우다가','병이 들어서','간신의 모함을 받아','사고를 당해서'], a:2,
+    e:'조웅의 아버지는 간신의 모함으로 억울하게 죽었다. 조웅이 영웅으로 성장해 원수를 갚는 동기가 된다.' },
+  { id:'q41', w:'joung', type:'줄거리', q:'조웅이 나라를 구한 일은?',
+    o:['외적을 물리쳤다','홍수를 막았다','가뭄을 해결했다','역병을 치료했다'], a:0,
+    e:'나라에 외적이 침입하자 조웅은 군사를 이끌고 적을 물리쳐 큰 공을 세웠고, 뒤에 간신의 죄를 밝혀 아버지의 원수를 갚았다.' }
+];
+
+/* ==== APP ==== */
+(function(){
+  'use strict';
+
+  var GENRES = [
+    { name:'판소리·풍자', color:'var(--rose)' },
+    { name:'영웅·군담', color:'var(--blue)' },
+    { name:'애정·전기', color:'var(--gold)' },
+    { name:'가정·몽자류', color:'var(--sage)' }
+  ];
+  var ALL = '전체';
+  var STAR = 'star';
+  var STAR_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.63 5.33 5.88.86-4.25 4.14 1 5.86L12 17.03l-5.26 2.76 1-5.86L3.49 9.79l5.88-.86L12 3.6Z"/></svg>';
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+    });
+  }
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+  function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+  var learnedKey = function(id){ return 'sihyun_novel_learned_' + id; };
+  var starKey = function(id){ return 'sihyun_novel_star_' + id; };
+  var wrongKey = function(id){ return 'sihyun_novel_wrong_' + id; };
+
+  function isStarredById(id){ return lsGet(starKey(id)) === '1'; }
+  function isStarred(w){ return isStarredById(w.id); }
+  function starCount(){
+    var c = 0;
+    for(var i=0;i<WORKS.length;i++){ if(isStarred(WORKS[i])) c++; }
+    return c;
+  }
+  function isLearned(w){ return lsGet(learnedKey(w.id)) === '1'; }
+  function workById(id){ for(var i=0;i<WORKS.length;i++){ if(WORKS[i].id === id) return WORKS[i]; } return null; }
+  function qById(id){ for(var i=0;i<QUIZ.length;i++){ if(QUIZ[i].id === id) return QUIZ[i]; } return null; }
+  function getWrong(id){
+    var raw = lsGet(wrongKey(id));
+    if(!raw) return null;
+    try{
+      var o = JSON.parse(raw);
+      if(o && typeof o === 'object') return o;
+    }catch(e){}
+    return { c: -1, t: 0 };
+  }
+  function setWrong(id, choice){
+    lsSet(wrongKey(id), JSON.stringify({ c: choice, t: Date.now() }));
+  }
+  function clearWrong(id){ lsDel(wrongKey(id)); }
+  function wrongIds(){
+    var out = [];
+    for(var i=0;i<QUIZ.length;i++){ if(getWrong(QUIZ[i].id)) out.push(QUIZ[i].id); }
+    return out;
+  }
+
+  /* ---------- toast ---------- */
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('#toast');
+    el.textContent = msg;
+    el.hidden = false;
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.hidden = true; }, 2200);
+  }
+
+  /* ---------- theme ---------- */
+  function applyThemeLabel(){
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    $('#themeBtn').setAttribute('aria-label', dark ? '밝은 화면으로 전환' : '어두운 화면으로 전환');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute('content', dark ? '#141218' : '#F5F0E6');
+  }
+  $('#themeBtn').addEventListener('click', function(){
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var next = dark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    lsSet('sihyun_theme', next);
+    applyThemeLabel();
+  });
+  applyThemeLabel();
+
+  /* ---------- header shadow ---------- */
+  window.addEventListener('scroll', function(){
+    var h = $('#appHeader');
+    if(window.scrollY > 4) h.classList.add('scrolled'); else h.classList.remove('scrolled');
+  }, { passive:true });
+
+  /* ---------- learn: progress ---------- */
+  function renderProgress(){
+    var total = WORKS.length;
+    var done = 0;
+    for(var i=0;i<WORKS.length;i++){ if(isLearned(WORKS[i])) done++; }
+    var pct = total ? Math.round(done / total * 100) : 0;
+    $('#pctNum').textContent = pct;
+    $('#progCount').textContent = total + '작품 가운데 ' + done + '작품을 읽었어요';
+    $('#progBar').style.width = pct + '%';
+    $('#progBarWrap').setAttribute('aria-valuenow', String(pct));
+
+    var html = '';
+    for(var g=0; g<GENRES.length; g++){
+      var name = GENRES[g].name;
+      var all = 0, got = 0;
+      for(var j=0;j<WORKS.length;j++){
+        if(WORKS[j].g === name){ all++; if(isLearned(WORKS[j])) got++; }
+      }
+      var p = all ? Math.round(got / all * 100) : 0;
+      html += '<div class="break-row" style="--gc:' + GENRES[g].color + '">' +
+        '<span class="break-name"><i></i>' + esc(name) + '</span>' +
+        '<span class="break-bar"><i style="width:' + p + '%"></i></span>' +
+        '<span class="break-num">' + got + '/' + all + '</span>' +
+      '</div>';
+    }
+    $('#genreBreak').innerHTML = html;
+    renderWrongBadge();
+  }
+
+  function renderWrongBadge(){
+    var n = wrongIds().length;
+    var b = $('#wrongBadge');
+    if(n > 0){ b.hidden = false; b.textContent = n > 99 ? '99+' : String(n); }
+    else { b.hidden = true; }
+  }
+
+  /* ---------- star (어려워요) ---------- */
+  function renderStarMeta(){
+    var n = starCount();
+    var hero = $('#heroStarBtn');
+    if(hero){
+      var lbl = $('#heroStarLabel');
+      if(lbl) lbl.innerHTML = n ? '어려워요 <b>' + n + '</b>작품 모아 보기' : '어려운 작품 표시하고 모아 보기';
+      hero.classList.toggle('has', n > 0);
+      hero.setAttribute('aria-label', n ? '어려워요로 표시한 ' + n + '작품만 모아 보기' : '어려운 작품에 별표하고 모아 보기');
+    }
+    var cn = $('#starChipN');
+    if(cn) cn.textContent = String(n);
+    var chip = $('#genreChips .chip-star');
+    if(chip) chip.setAttribute('aria-label', n ? '어려워요로 표시한 ' + n + '작품 모아 보기' : '어려워요로 표시한 작품이 없습니다');
+  }
+  function applyStarUI(card, on){
+    card.classList.toggle('starred', on);
+    var btns = $$('[data-act="star"]', card);
+    for(var i=0;i<btns.length;i++){
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var hb = $('.star-btn', card);
+    if(hb){
+      var titleEl = $('.wk-title', card);
+      var t = titleEl ? titleEl.textContent : '';
+      hb.setAttribute('aria-label', (on ? '어려워요 표시 해제 · ' : '어려워요로 표시 · ') + t);
+    }
+    var tb = $('.star-toggle span', card);
+    if(tb) tb.textContent = on ? '어려워요 표시됨' : '어려워요';
+  }
+
+  /* ---------- learn: work cards ---------- */
+  function workCardHtml(w, idx){
+    var story = '';
+    for(var s=0;s<w.story.length;s++){
+      story += '<div class="flow-step"><span class="fs-n">' + (s + 1) + '</span><p>' + esc(w.story[s]) + '</p></div>';
+    }
+    var people = '';
+    for(var p=0;p<w.people.length;p++){
+      people += '<div class="person-row"><span class="person-k">' + esc(w.people[p][0]) + '</span>' +
+                '<p class="person-v">' + esc(w.people[p][1]) + '</p></div>';
+    }
+    var exam = '';
+    for(var e=0;e<w.exam.length;e++){
+      exam += '<div class="ex-row"><span class="ex-k">포인트 ' + (e + 1) + '</span>' +
+              '<p class="ex-v">' + esc(w.exam[e]) + '</p></div>';
+    }
+
+    var tags = '<span class="tag g">' + esc(w.g) + '</span><span class="tag">' + esc(w.sub) + '</span>';
+    for(var t=0;t<w.tags.length;t++) tags += '<span class="tag">' + esc(w.tags[t]) + '</span>';
+
+    var intro = '<div class="story-card">' +
+        '<p class="story-h"><span class="em" aria-hidden="true">📖</span>전체 줄거리</p>' +
+        '<div class="flow">' + story + '</div>' +
+      '</div>' +
+      '<div class="people-card">' +
+        '<p class="story-h"><span class="em" aria-hidden="true">👥</span>주요 등장인물</p>' +
+        '<div class="people-rows">' + people + '</div>' +
+      '</div>' +
+      '<div class="exam-card">' +
+        '<p class="story-h"><span class="em" aria-hidden="true">📌</span>중요한 개념 · 출제 포인트</p>' +
+        '<div class="ex-rows">' +
+          '<div class="ex-row"><span class="ex-k">주제</span><p class="ex-v">' + esc(w.theme) + '</p></div>' +
+          '<div class="ex-row"><span class="ex-k">서술 특징</span><p class="ex-v">' + esc(w.feat) + '</p></div>' +
+          exam +
+        '</div>' +
+      '</div>';
+
+    var done = isLearned(w);
+    var starred = isStarred(w);
+    var num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
+
+    return '<article class="work' + (done ? ' done' : '') + (starred ? ' starred' : '') + '" data-id="' + esc(w.id) + '" data-g="' + esc(w.g) + '">' +
+      '<div class="work-top">' +
+      '<button class="work-head" type="button" aria-expanded="false" aria-controls="body-' + esc(w.id) + '">' +
+        '<span class="wk-num">' + num + '</span>' +
+        '<span class="wk-main">' +
+          '<span class="wk-title">' + esc(w.t) + '</span>' +
+          '<span class="wk-sub">' + esc(w.who) + ' · ' + esc(w.form) + '</span>' +
+        '</span>' +
+        '<span class="wk-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6"/></svg></span>' +
+        '<span class="wk-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>' +
+      '</button>' +
+      '<button class="star-btn' + (starred ? ' on' : '') + '" type="button" data-act="star" aria-pressed="' + (starred ? 'true' : 'false') + '" aria-label="' + esc((starred ? '어려워요 표시 해제 · ' : '어려워요로 표시 · ') + w.t) + '">' +
+        STAR_ICON +
+      '</button>' +
+      '</div>' +
+      '<div class="work-body" id="body-' + esc(w.id) + '" hidden>' +
+        '<div class="wk-tags">' + tags + '</div>' +
+        intro +
+        '<p class="tip"><b>한 줄 팁</b> · ' + esc(w.tip) + '</p>' +
+        '<div class="wk-actions">' +
+          '<button class="learn-toggle' + (done ? ' on' : '') + '" type="button" aria-pressed="' + (done ? 'true' : 'false') + '">' +
+            '<svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6"/></svg>' +
+            '<span>' + (done ? '읽음 · 완료' : '다 읽었어요') + '</span>' +
+          '</button>' +
+          '<button class="star-toggle' + (starred ? ' on' : '') + '" type="button" data-act="star" aria-pressed="' + (starred ? 'true' : 'false') + '">' +
+            STAR_ICON +
+            '<span>' + (starred ? '어려워요 표시됨' : '어려워요') + '</span>' +
+          '</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderWorkList(){
+    var html = '';
+    for(var i=0;i<WORKS.length;i++) html += workCardHtml(WORKS[i], i);
+    $('#workList').innerHTML = html;
+    applyLearnFilter();
+  }
+
+  var learnGenre = ALL;
+
+  function cardMatchesFilter(card){
+    if(learnGenre === ALL) return true;
+    if(learnGenre === STAR) return isStarredById(card.getAttribute('data-id'));
+    return card.getAttribute('data-g') === learnGenre;
+  }
+  function applyLearnFilter(){
+    var shown = 0;
+    var cards = $$('#workList .work');
+    for(var i=0;i<cards.length;i++){
+      var ok = cardMatchesFilter(cards[i]);
+      cards[i].hidden = !ok;
+      if(ok) shown++;
+    }
+    $$('#genreChips .chip').forEach(function(ch){
+      var on = ch.getAttribute('data-g') === learnGenre;
+      ch.classList.toggle('on', on);
+      ch.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var heroBtn = $('#heroStarBtn');
+    if(heroBtn) heroBtn.setAttribute('aria-pressed', learnGenre === STAR ? 'true' : 'false');
+    var empty = $('#learnEmpty');
+    if(!empty){
+      empty = document.createElement('div');
+      empty.id = 'learnEmpty';
+      empty.className = 'card list-empty';
+      $('#workList').appendChild(empty);
+    }
+    if(shown === 0){
+      if(learnGenre === STAR){
+        empty.innerHTML = '<div class="empty-star-ico">' + STAR_ICON + '</div>' +
+          '<p><b>아직 ★ 어려워요 작품이 없어요</b><br>어려운 작품 카드의 별표를 눌러 두면<br>이곳에 모아서 바로 복습할 수 있어요.</p>' +
+          '<button class="btn btn-soft" type="button" id="emptyShowAll">전체 작품 보기</button>';
+      } else {
+        empty.innerHTML = '<p>이 유형의 작품이 없어요.</p>';
+      }
+      empty.hidden = false;
+    } else { empty.hidden = true; }
+  }
+
+  function buildChips(box, current, handler, withStar){
+    var html = '<button class="chip' + (current === ALL ? ' on' : '') + '" type="button" data-g="' + ALL + '" aria-pressed="' + (current === ALL) + '">전체</button>';
+    for(var i=0;i<GENRES.length;i++){
+      var g = GENRES[i].name;
+      html += '<button class="chip' + (current === g ? ' on' : '') + '" type="button" data-g="' + esc(g) + '" aria-pressed="' + (current === g) + '">' + esc(g) + '</button>';
+    }
+    if(withStar){
+      html += '<button class="chip chip-star' + (current === STAR ? ' on' : '') + '" type="button" data-g="' + STAR + '" aria-pressed="' + (current === STAR) + '" aria-label="어려워요로 표시한 작품 모아 보기">' +
+        '<span class="st" aria-hidden="true">★</span><span>어려워요</span>' +
+        '<i class="chip-n" id="starChipN">' + starCount() + '</i>' +
+      '</button>';
+    }
+    box.innerHTML = html;
+    box.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.chip') : null;
+      if(!b) return;
+      handler(b.getAttribute('data-g'));
+    });
+  }
+
+  $('#workList').addEventListener('click', function(e){
+    if(e.target.closest('#emptyShowAll')){
+      learnGenre = ALL;
+      applyLearnFilter();
+      return;
+    }
+    var sbtn = e.target.closest('[data-act="star"]');
+    if(sbtn){
+      var scard = sbtn.closest('.work');
+      if(scard){
+        var sid = scard.getAttribute('data-id');
+        var nowStar = !isStarredById(sid);
+        if(nowStar){ lsSet(starKey(sid), '1'); } else { lsDel(starKey(sid)); }
+        applyStarUI(scard, nowStar);
+        renderStarMeta();
+        updatePoolNote();
+        if(learnGenre === STAR){ applyLearnFilter(); }
+        toast(nowStar ? '★ 어려워요에 담았어요. 별표 작품에서 모아 볼 수 있어요.' : '어려워요 표시를 풀었어요.');
+      }
+      return;
+    }
+    var head = e.target.closest('.work-head');
+    if(head){
+      var card = head.closest('.work');
+      var body = $('.work-body', card);
+      var open = card.classList.toggle('open');
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+      body.hidden = !open;
+      if(open){
+        var hr = card.getBoundingClientRect();
+        var hh = $('#appHeader') ? $('#appHeader').offsetHeight : 58;
+        var off = hh + 8;
+        if(hr.top < off - 2 || hr.top > off + 20){
+          window.scrollBy({ top: hr.top - off, behavior: 'smooth' });
+        }
+      }
+      return;
+    }
+    var lbtn = e.target.closest('.learn-toggle');
+    if(lbtn){
+      var wcard = lbtn.closest('.work');
+      var id = wcard.getAttribute('data-id');
+      var now = !wcard.classList.contains('done');
+      if(now){ lsSet(learnedKey(id), '1'); } else { lsDel(learnedKey(id)); }
+      wcard.classList.toggle('done', now);
+      lbtn.classList.toggle('on', now);
+      lbtn.setAttribute('aria-pressed', now ? 'true' : 'false');
+      $('span', lbtn).textContent = now ? '읽음 · 완료' : '다 읽었어요';
+      renderProgress();
+      updatePoolNote();
+      toast(now ? '읽음으로 표시했어요. 진도에 반영됩니다.' : '읽음 표시를 해제했어요.');
+    }
+  });
+
+  buildChips($('#genreChips'), ALL, function(g){
+    learnGenre = g;
+    applyLearnFilter();
+  }, true);
+  renderStarMeta();
+
+  $('#heroStarBtn').addEventListener('click', function(){
+    learnGenre = (learnGenre === STAR) ? ALL : STAR;
+    applyLearnFilter();
+    var sh = document.querySelector('#viewLearn .sec-head');
+    if(sh) sh.scrollIntoView({ block:'start', behavior:'smooth' });
+  });
+
+  /* ---------- views ---------- */
+  function showView(name){
+    var map = { learn:'#viewLearn', quiz:'#viewQuiz', wrong:'#viewWrong' };
+    Object.keys(map).forEach(function(k){
+      var el = $(map[k]);
+      if(k === name) el.hidden = false; else el.hidden = true;
+    });
+    $$('.tab').forEach(function(t){
+      var on = t.getAttribute('data-view') === name;
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    window.scrollTo({ top:0, behavior:'auto' });
+    if(name === 'wrong') renderWrong();
+    if(name === 'quiz') updatePoolNote();
+  }
+  $$('.tab').forEach(function(t){
+    t.addEventListener('click', function(){ showView(t.getAttribute('data-view')); });
+  });
+
+  /* ---------- quiz setup ---------- */
+  var quizCfg = { scope:'all', genre:ALL, count:10 };
+
+  function poolQuestions(){
+    var out = [];
+    for(var i=0;i<QUIZ.length;i++){
+      var q = QUIZ[i];
+      var w = workById(q.w);
+      if(!w) continue;
+      if(quizCfg.genre !== ALL && w.g !== quizCfg.genre) continue;
+      if(quizCfg.scope === 'learned' && !isLearned(w)) continue;
+      if(quizCfg.scope === 'star' && !isStarred(w)) continue;
+      out.push(q);
+    }
+    return out;
+  }
+  function poolEmptyMsg(){
+    if(quizCfg.scope === 'star'){
+      if(starCount() === 0) return '★ 어려워요로 표시한 작품이 아직 없어요. 작품 읽기에서 어려운 작품의 별표를 먼저 눌러 주세요.';
+      return '★ 어려워요 작품 가운데 이 유형에는 문항이 없어요. 유형을 전체로 바꿔 보세요.';
+    }
+    if(quizCfg.scope === 'learned') return '읽음으로 표시한 작품이 아직 없어요. 작품 읽기에서 읽고 싶은 작품을 펼쳐 보세요.';
+    return '선택한 유형에 문항이 없습니다.';
+  }
+  function updatePoolNote(){
+    var pool = poolQuestions();
+    if(pool.length > 0){ $('#quizMsg').hidden = true; }
+    $('#qPool').textContent = pool.length + '문항';
+    var n = quizCfg.count === 'all' ? pool.length : Math.min(quizCfg.count, pool.length);
+    if(pool.length === 0){
+      $('#quizPoolNote').textContent = poolEmptyMsg();
+    } else {
+      var base = quizCfg.scope === 'star' ? '★ 어려워요 ' + starCount() + '작품에서 ' : '이 범위에서 ';
+      $('#quizPoolNote').textContent = base + n + '문항을 무작위로 출제합니다. (전체 ' + pool.length + '문항)';
+    }
+  }
+
+  buildChips($('#quizGenres'), ALL, function(g){
+    quizCfg.genre = g;
+    var chips = $$('#quizGenres .chip');
+    for(var i=0;i<chips.length;i++){
+      var on = chips[i].getAttribute('data-g') === g;
+      chips[i].classList.toggle('on', on);
+      chips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    updatePoolNote();
+  });
+
+  $('#scopeSeg').addEventListener('click', function(e){
+    var b = e.target.closest('button');
+    if(!b) return;
+    quizCfg.scope = b.getAttribute('data-scope');
+    $$('#scopeSeg button').forEach(function(x){
+      var on = x === b;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    updatePoolNote();
+  });
+  $('#countSeg').addEventListener('click', function(e){
+    var b = e.target.closest('button');
+    if(!b) return;
+    var v = b.getAttribute('data-count');
+    quizCfg.count = (v === 'all') ? 'all' : parseInt(v, 10);
+    $$('#countSeg button').forEach(function(x){
+      var on = x === b;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    updatePoolNote();
+  });
+
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  var run = { list:[], idx:0, score:0, answered:false, sessionWrong:[] };
+
+  function startQuiz(list){
+    run.list = list;
+    run.idx = 0;
+    run.score = 0;
+    run.answered = false;
+    run.sessionWrong = [];
+    $('#quizSetup').hidden = true;
+    $('#quizResult').hidden = true;
+    $('#quizRun').hidden = false;
+    renderQuestion();
+    window.scrollTo({ top:0, behavior:'auto' });
+  }
+
+  $('#startQuiz').addEventListener('click', function(){
+    var pool = poolQuestions();
+    var msg = $('#quizMsg');
+    if(pool.length === 0){
+      msg.hidden = false;
+      msg.textContent = poolEmptyMsg();
+      return;
+    }
+    msg.hidden = true;
+    var n = quizCfg.count === 'all' ? pool.length : Math.min(quizCfg.count, pool.length);
+    startQuiz(shuffle(pool).slice(0, n));
+  });
+
+  function renderQuestion(){
+    run.answered = false;
+    var q = run.list[run.idx];
+    var w = workById(q.w);
+    $('#qWork').textContent = w ? w.t : '';
+    $('#qType').textContent = q.type;
+    $('#qText').textContent = q.q;
+    $('#qCounter').textContent = (run.idx + 1) + ' / ' + run.list.length;
+    $('#qScore').textContent = run.score + '점';
+    $('#qBar').style.width = Math.round((run.idx) / run.list.length * 100) + '%';
+    $('#qFb').hidden = true;
+    $('#qFb').className = 'fb';
+    $('#nextQ').hidden = true;
+
+    var opts = '';
+    for(var i=0;i<q.o.length;i++){
+      opts += '<button class="opt" type="button" data-i="' + i + '">' +
+        '<span class="num">' + String.fromCharCode(65 + i) + '</span>' +
+        '<span>' + esc(q.o[i]) + '</span></button>';
+    }
+    var box = $('#qOpts');
+    box.innerHTML = opts;
+    $$('.opt', box).forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(run.answered) return;
+        answer(parseInt(btn.getAttribute('data-i'), 10));
+      });
+    });
+  }
+
+  function answer(choice){
+    run.answered = true;
+    var q = run.list[run.idx];
+    var correct = choice === q.a;
+    var btns = $$('#qOpts .opt');
+
+    for(var i=0;i<btns.length;i++){
+      btns[i].disabled = true;
+      var idx = i;
+      if(idx === q.a) btns[i].classList.add('correct');
+      else if(idx === choice) btns[i].classList.add('wrong');
+      else btns[i].classList.add('dim');
+    }
+
+    var fb = $('#qFb');
+    fb.hidden = false;
+
+    if(correct){
+      run.score++;
+      fb.className = 'fb ok';
+      fb.innerHTML = '<b>정답이에요.</b><p>' + esc(q.e) + '</p>';
+      if(getWrong(q.id)){ clearWrong(q.id); }
+    } else {
+      fb.className = 'fb no';
+      fb.innerHTML = '<b>아쉬워요. 정답은 ' + String.fromCharCode(65 + q.a) + '번이에요.</b><p>' + esc(q.e) + '</p>';
+      setWrong(q.id, choice);
+      run.sessionWrong.push(q.id);
+      renderWrongBadge();
+    }
+    $('#qScore').textContent = run.score + '점';
+    var next = $('#nextQ');
+    next.hidden = false;
+    next.textContent = (run.idx === run.list.length - 1) ? '결과 보기' : '다음 문제';
+  }
+
+  $('#nextQ').addEventListener('click', function(){
+    if(run.idx < run.list.length - 1){
+      run.idx++;
+      renderQuestion();
+      window.scrollTo({ top:0, behavior:'auto' });
+    } else {
+      finishQuiz();
+    }
+  });
+
+  function finishQuiz(){
+    $('#quizRun').hidden = true;
+    var total = run.list.length;
+    var pct = total ? Math.round(run.score / total * 100) : 0;
+    var msg = pct === 100 ? '완벽해요. 이 범위는 다 익혔네요.'
+      : pct >= 80 ? '아주 좋아요. 틀린 문제만 한 번 더 보면 완벽해요.'
+      : pct >= 50 ? '절반 넘게 맞혔어요. 오답노트로 약한 작품을 채워 보세요.'
+      : '괜찮아요. 해설을 다시 읽고 오답노트에서 다시 풀어 보면 금방 늘어요.';
+
+    var wrongCount = run.sessionWrong.length;
+    var html = '<section class="card result-card">' +
+      '<p class="result-eyebrow">퀴즈 결과</p>' +
+      '<p class="result-num">' + run.score + '<span>/ ' + total + '</span></p>' +
+      '<p class="result-msg">' + esc(msg) + '</p>' +
+      '<div class="result-stats">' +
+        '<span class="stat-chip"><i></i>' + pct + '% 정답</span>' +
+        '<span class="stat-chip rose"><i></i>이번에 틀린 문제 ' + wrongCount + '개</span>' +
+      '</div>' +
+      '<div class="result-actions">' +
+        (wrongCount ? '<button class="btn btn-primary wide" type="button" id="retrySession">이번에 틀린 문제 다시 풀기</button>' : '') +
+        '<button class="btn btn-soft" type="button" id="goWrong">오답노트 보기</button>' +
+        '<button class="btn btn-soft" type="button" id="newQuiz">새 퀴즈 풀기</button>' +
+      '</div>' +
+    '</section>';
+
+    var box = $('#quizResult');
+    box.innerHTML = html;
+    box.hidden = false;
+
+    var r = $('#retrySession');
+    if(r){
+      r.addEventListener('click', function(){
+        var list = run.sessionWrong.map(qById).filter(Boolean);
+        startQuiz(list);
+      });
+    }
+    $('#goWrong').addEventListener('click', function(){ showView('wrong'); });
+    $('#newQuiz').addEventListener('click', function(){
+      box.hidden = true;
+      $('#quizSetup').hidden = false;
+      updatePoolNote();
+      window.scrollTo({ top:0, behavior:'auto' });
+    });
+  }
+
+  $('#quitQuiz').addEventListener('click', function(){
+    $('#quizRun').hidden = true;
+    $('#quizSetup').hidden = false;
+    updatePoolNote();
+    toast('퀴즈를 그만두었어요. 푼 문제는 오답노트에 남아 있어요.');
+  });
+
+  /* ---------- wrong note ---------- */
+  var resetAsk = false;
+
+  function renderReset(){
+    var box = $('#resetWrap');
+    if(!resetAsk){
+      box.innerHTML = '<button class="reset-btn" type="button" id="askReset">오답노트 비우기</button>';
+    } else {
+      box.innerHTML = '<div class="confirm-row"><button type="button" id="noReset">취소</button><button type="button" class="yes" id="yesReset">정말 비우기</button></div>';
+    }
+    var a = $('#askReset');
+    if(a) a.addEventListener('click', function(){ resetAsk = true; renderReset(); });
+    var n = $('#noReset');
+    if(n) n.addEventListener('click', function(){ resetAsk = false; renderReset(); });
+    var y = $('#yesReset');
+    if(y) y.addEventListener('click', function(){
+      var ids = wrongIds();
+      for(var i=0;i<ids.length;i++) clearWrong(ids[i]);
+      resetAsk = false;
+      renderReset();
+      renderWrong();
+      renderWrongBadge();
+      toast('오답노트를 비웠어요.');
+    });
+  }
+
+  function renderWrong(){
+    resetAsk = false;
+    renderReset();
+    var ids = wrongIds();
+    $('#wrongCnt').textContent = ids.length;
+    $('#wrongDesc').textContent = ids.length
+      ? '틀린 문제를 다시 풀어 맞히면 오답노트에서 사라져요.'
+      : '아직 틀린 문제가 없어요.';
+
+    var box = $('#wrongList');
+    if(!ids.length){
+      box.innerHTML = '<div class="card empty-card">' +
+        '<div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>' +
+        '<h2>오답노트가 비어 있어요</h2>' +
+        '<p>확인 퀴즈에서 틀린 문제가<br>이곳에 자동으로 모입니다.</p>' +
+        '<button class="btn btn-primary wide" type="button" id="emptyGoQuiz">퀴즈 풀러 가기</button>' +
+      '</div>';
+      $('#emptyGoQuiz').addEventListener('click', function(){ showView('quiz'); });
+      return;
+    }
+
+    ids.sort(function(a, b){
+      var wa = getWrong(a), wb = getWrong(b);
+      return (wb && wb.t ? wb.t : 0) - (wa && wa.t ? wa.t : 0);
+    });
+
+    var html = '';
+    for(var i=0;i<ids.length;i++){
+      var q = qById(ids[i]);
+      if(!q) continue;
+      var w = workById(q.w);
+      var rec = getWrong(q.id) || {};
+      var mine = (typeof rec.c === 'number' && rec.c >= 0 && q.o[rec.c]) ? q.o[rec.c] : '기록 없음';
+      html += '<article class="wrong-item" data-qid="' + esc(q.id) + '">' +
+        '<div class="w-meta">' +
+          '<span class="q-work">' + esc(w ? w.t : '작품') + '</span>' +
+          '<span class="q-type">' + esc(q.type) + '</span>' +
+        '</div>' +
+        '<p class="w-q">' + esc(q.q) + '</p>' +
+        '<div class="w-ans">' +
+          '<span class="no">내가 고른 답 · ' + esc(mine) + '</span>' +
+          '<span class="ok">정답 · ' + esc(q.o[q.a]) + '</span>' +
+        '</div>' +
+        '<p class="w-ex">' + esc(q.e) + '</p>' +
+        '<div class="w-actions">' +
+          '<button class="mini-btn rose" type="button" data-act="retry">다시 풀기</button>' +
+          '<button class="mini-btn" type="button" data-act="note">작품 해설</button>' +
+          '<button class="mini-btn sage" type="button" data-act="solve">해결됨으로</button>' +
+        '</div>' +
+        '<div class="w-note" hidden>' +
+          '<b>' + esc(w ? w.t : '') + '</b> · ' + esc(w ? w.theme : '') +
+          (w && w.feat ? '<br>· 서술 특징 · ' + esc(w.feat) : '') +
+          (w && w.exam && w.exam[0] ? '<br>· ' + esc(w.exam[0]) : '') +
+          (w && w.tip ? '<br><b>팁</b> · ' + esc(w.tip) : '') +
+          '<br><button class="mini-btn rose" type="button" data-act="openwork" style="margin-top:8px">작품 카드 열기</button>' +
+        '</div>' +
+        '<div class="retry" hidden></div>' +
+      '</article>';
+    }
+    box.innerHTML = html;
+  }
+
+  $('#wrongList').addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-act]');
+    var item = e.target.closest('.wrong-item');
+    if(!item) return;
+    var qid = item.getAttribute('data-qid');
+    var q = qById(qid);
+    if(!q) return;
+
+    if(btn){
+      var act = btn.getAttribute('data-act');
+      if(act === 'note'){
+        var note = $('.w-note', item);
+        note.hidden = !note.hidden;
+        btn.textContent = note.hidden ? '작품 해설' : '해설 닫기';
+        return;
+      }
+      if(act === 'openwork'){
+        var wid = q.w;
+        showView('learn');
+        learnGenre = ALL;
+        applyLearnFilter();
+        var target = $('#workList .work[data-id="' + wid + '"]');
+        if(target){
+          target.hidden = false;
+          target.classList.add('open');
+          var th = $('.work-head', target);
+          if(th) th.setAttribute('aria-expanded', 'true');
+          var tb = $('.work-body', target);
+          if(tb) tb.hidden = false;
+          setTimeout(function(){ target.scrollIntoView({ block:'start', behavior:'smooth' }); }, 30);
+        }
+        return;
+      }
+      if(act === 'solve'){
+        clearWrong(qid);
+        renderWrong();
+        renderWrongBadge();
+        toast('오답노트에서 지웠어요.');
+        return;
+      }
+      if(act === 'retry'){
+        var retry = $('.retry', item);
+        if(!retry.hidden){ retry.hidden = true; retry.innerHTML = ''; return; }
+        var html = '';
+        for(var i=0;i<q.o.length;i++){
+          html += '<button class="opt" type="button" data-ri="' + i + '">' +
+            '<span class="num">' + String.fromCharCode(65 + i) + '</span>' +
+            '<span>' + esc(q.o[i]) + '</span></button>';
+        }
+        retry.innerHTML = html + '<p class="retry-fb" hidden></p>';
+        retry.hidden = false;
+        $$('button[data-ri]', retry).forEach(function(b){
+          b.addEventListener('click', function(){
+            var pick = parseInt(b.getAttribute('data-ri'), 10);
+            var fb = $('.retry-fb', retry);
+            $$('button[data-ri]', retry).forEach(function(x){ x.disabled = true; });
+            if(pick === q.a){
+              $$('button[data-ri]', retry).forEach(function(x){
+                if(parseInt(x.getAttribute('data-ri'), 10) === q.a) x.classList.add('correct');
+              });
+              fb.hidden = false;
+              fb.className = 'retry-fb ok';
+              fb.textContent = '정답이에요. 오답노트에서 지웠어요.';
+              clearWrong(qid);
+              renderWrongBadge();
+              setTimeout(function(){
+                renderWrong();
+                toast('오답 하나를 해결했어요.');
+              }, 900);
+            } else {
+              b.classList.add('wrong');
+              $$('button[data-ri]', retry).forEach(function(x){
+                if(parseInt(x.getAttribute('data-ri'), 10) === q.a) x.classList.add('correct');
+              });
+              fb.hidden = false;
+              fb.className = 'retry-fb no';
+              fb.textContent = '다시 확인해 보세요. 정답은 ' + String.fromCharCode(65 + q.a) + '번이에요.';
+              setWrong(qid, pick);
+            }
+          });
+        });
+        return;
+      }
+    }
+  });
+
+  /* ---------- init ---------- */
+  renderWorkList();
+  renderProgress();
+  renderStarMeta();
+  updatePoolNote();
+  renderWrong();
+  showView('learn');
+
+  // keep quiz pool note fresh when returning to quiz tab
+  window.addEventListener('storage', function(e){
+    if(!e.key) return;
+    if(e.key.indexOf('sihyun_novel_learned_') === 0){
+      renderProgress();
+      updatePoolNote();
+    } else if(e.key.indexOf('sihyun_novel_star_') === 0){
+      renderWorkList();
+      renderStarMeta();
+      updatePoolNote();
+    }
+  });
+})();
+</script>
+<script>
+/* 오프라인 PWA — 서비스 워커 등록 */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+<script src="timeguard.js"></script>
+</body>
+</html>
