@@ -1,0 +1,81 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.sihyun.studymate'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.sihyun.studymate"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        // 저장소에 함께 두는 고정 debug 키 — 다시 빌드해도 서명이 같아서 덮어쓰기 설치가 된다.
+        // (배포용 키가 아니라 사이드로드 설치용. 비밀값 아님)
+        debug {
+            storeFile rootProject.file('keystore/debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        debug {
+            // 폰에서 바로 설치할 수 있는 서명된 APK
+            signingConfig signingConfigs.debug
+        }
+        release {
+            minifyEnabled false
+            // 서명 키를 두지 않고, 배포는 debug APK 로 한다 (사이드로드 전용 앱)
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+// 저장소 루트의 최신 웹 자산을 앱 assets/ 로 그대로 복사한다.
+// (index.html 토끼 마스코트 v4, 모든 학습 페이지, timeguard.js, songs/*.mp3, 아이콘)
+def webSource = rootProject.projectDir.parentFile
+def webAssetsDir = layout.buildDirectory.dir("generated/webAssets").get().asFile
+
+tasks.register("copyWebAssets", Copy) {
+    from(webSource) {
+        include "*.html"
+        include "*.js"
+        include "*.webmanifest"
+        include "*.png"
+        include "*.svg"
+        include "songs/*.mp3"
+    }
+    into webAssetsDir
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+}
+
+tasks.configureEach { task ->
+    if (task.name.startsWith("merge") && task.name.endsWith("Assets")) {
+        task.dependsOn("copyWebAssets")
+    }
+    if (task.name.startsWith("pre") && task.name.endsWith("Build")) {
+        task.dependsOn("copyWebAssets")
+    }
+}
+
+android.sourceSets.main.assets.srcDirs += [webAssetsDir]
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+}
