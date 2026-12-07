@@ -1329,7 +1329,7 @@ window.__MATH_UNITS__ = [{"id":"u1","group":"중3","name":"곱셈공식·인수�
   /* ---------------- Day 1~18 (하루 3개념) ---------------- */
   var DAY_SIZE = 3;
   var DAYS_TOTAL = DATA.length / DAY_SIZE; /* 54 / 3 = 18 */
-  var PASS_RATE = 0.8;
+  var PASS_RATE = 0.7;
   var DAYS = [];
   var DAY_OF = {};
   var PART_MARK = ["①", "②", "③", "④"];
@@ -2146,7 +2146,7 @@ window.__MATH_UNITS__ = [{"id":"u1","group":"중3","name":"곱셈공식·인수�
             (st.total - st.known) + "개에 ‘익혔어요’를 누르면 도장이 와요.</div>"
           : '<button type="button" class="btn" data-act="dayq">' +
             (st.best ? "Day " + S.day + " 퀴즈 다시 풀기" : "Day " + S.day + " 확인 퀴즈 (3문제)") + "</button>")) +
-      '<p class="finish-note">통과 기준은 80% 이상이에요. 3문제라서 모두 맞혀야 해요.</p>';
+      '<p class="finish-note">통과 기준은 70% 이상이에요. 3문제라서 모두 맞혀야 해요.</p>';
   }
 
   /* ================================================================ 확인 퀴즈 */
@@ -2169,7 +2169,7 @@ window.__MATH_UNITS__ = [{"id":"u1","group":"중3","name":"곱셈공식·인수�
 
     return '<div class="panel quizhome">' +
       "<h2>확인 퀴즈</h2>" +
-      '<p class="desc">Day 퀴즈는 <b>3문제</b>. <b>80% 이상</b>이면 통과예요(3문제라서 모두 맞혀야 해요). ' +
+      '<p class="desc">Day 퀴즈는 <b>3문제</b>. <b>70% 이상</b>이면 통과예요(3문제라서 모두 맞혀야 해요). ' +
         "틀린 문제는 <b>내일 복습 카드</b>로 넘어갑니다.</p>" +
       '<div class="dayquiz">' +
         '<div class="dq-top"><span class="dq-badge">DAY ' + S.day + "</span>" +
@@ -2358,6 +2358,8 @@ window.__MATH_UNITS__ = [{"id":"u1","group":"중3","name":"곱셈공식·인수�
       if (M.isPass(q.score, q.qs.length) && st.known === st.total && !st.stamp) {
         M.awardStamp(q.day, q.score, q.qs.length);
         q.stamped = true;
+      } else if (!M.isPass(q.score, q.qs.length) && window.SihyunStamp) {
+        window.SihyunStamp.fail();
       }
     }
     renderHeader();
@@ -2391,7 +2393,7 @@ window.__MATH_UNITS__ = [{"id":"u1","group":"중3","name":"곱셈공식·인수�
         extra = '<div class="resultstamp">' + M.stampSVG(q.day, 104) +
           "<p>Day " + q.day + " 도장을 받았어요!</p></div>";
       } else if (pass) {
-        extra = '<div class="passnote"><p>80% 기준을 넘었어요! 남은 개념에 <b>‘익혔어요’</b>를 누르면 도장이 와요.</p>' +
+        extra = '<div class="passnote"><p>70% 기준을 넘었어요! 남은 개념에 <b>‘익혔어요’</b>를 누르면 도장이 와요.</p>' +
           '<button type="button" class="btn soft" data-act="tostudy">오늘 학습으로 가서 마무리</button></div>';
       } else {
         extra = '<div class="failnote">아쉬워요. 틀린 문제는 <b>내일 복습 카드</b>에 담아 두었어요. ' +
@@ -2407,7 +2409,7 @@ window.__MATH_UNITS__ = [{"id":"u1","group":"중3","name":"곱셈공식·인수�
         '<p class="score-cap">' + msg + "</p>" +
         '<p class="score-sub">' + M.esc(q.label) + " · 정답 " + q.score + " · 오답 " + q.wrong.length + "</p></div>" +
       (q.mode === "day" ? '<p class="passline ' + (pass ? "ok" : "") + '">' +
-        (pass ? "통과! 80% 기준을 넘었어요" : "통과 기준 80% · " + Math.ceil(total * M.PASS_RATE) + "문제 이상") + "</p>" : "") +
+        (pass ? "통과! 70% 기준을 넘었어요" : "통과 기준 70% · " + Math.ceil(total * M.PASS_RATE) + "문제 이상") + "</p>" : "") +
       extra +
       wrongHTML +
       '<div class="actions">' +

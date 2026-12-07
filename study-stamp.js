@@ -2,6 +2,8 @@
    공부방 도장 적립 — 시현이 스터디 메이트
    · 공부방(eng·vocab·poetry·math·history·grammar)에서 그날 미션을 마치면
      하루에 방마다 한 번만 'sihyun_stamps' 를 +1 합니다.
+   · 퀴즈가 있는 방은 정답률 70점 이상 통과해야 도장이 찍힙니다
+     (SihyunStamp.isPass(correct, total) / 미달이면 SihyunStamp.fail()).
    · 어느 방에서 적립했는지는 sihyun_stamp_done_{방}_{YYYY-MM-DD} 에 남겨
      같은 날 같은 방에서 두 번 쌓이지 않게 합니다.
    · life.html 의 도장·쿠폰과 같은 키(sihyun_stamps)를 씁니다.
@@ -11,6 +13,8 @@
 
   var TARGET = 5;          // life.html UNLOCK_NEED 와 같은 값
   var STAMP_KEY = 'sihyun_stamps';
+  var PASS_SCORE = 70;     // 도장을 받으려면 퀴즈 정답률 70% 이상
+  var FAIL_MSG = '70점 이상 통과해야 도장이 찍혀요! 다시 도전해 보세요';
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
@@ -78,6 +82,28 @@
     }, 2400);
   }
 
+  /** 정답률(%) — 0~100 정수 */
+  function pct(correct, total) {
+    var t = Number(total) || 0;
+    var c = Number(correct) || 0;
+    if (t <= 0) return 0;
+    if (c < 0) c = 0;
+    if (c > t) c = t;
+    return Math.round((c / t) * 100);
+  }
+
+  /** 정답률 70% 이상이면 통과 */
+  function isPass(correct, total) {
+    if (!(Number(total) > 0)) return false;
+    return pct(correct, total) >= PASS_SCORE;
+  }
+
+  /** 70점 미만으로 끝났을 때 안내 (도장은 찍지 않음) */
+  function fail(msg) {
+    toast(msg || FAIL_MSG);
+    return false;
+  }
+
   /**
    * 오늘 이 방의 도장을 아직 안 받았으면 +1 하고 알림을 띄웁니다.
    * @param {string} room  eng | vocab | poetry | math | history | grammar
@@ -100,6 +126,11 @@
 
   window.SihyunStamp = {
     award: award,
+    fail: fail,
+    pct: pct,
+    isPass: isPass,
+    passScore: PASS_SCORE,
+    failMessage: FAIL_MSG,
     count: read,
     target: TARGET,
     todayKey: todayKey

@@ -1,5 +1,5 @@
-/* 시현이 스터디 메이트 — 오프라인 캐시 v15 */
-var CACHE = 'sihyun-study-mate-v15';
+/* 시현이 스터디 메이트 — 오프라인 캐시 v16 */
+var CACHE = 'sihyun-study-mate-v16';
 var ASSETS = [
   './',
   './index.html',

@@ -636,7 +636,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
           <p class="inline-msg" id="quizMsg" hidden></p>
           <button class="btn btn-primary wide" id="startQuiz" type="button">퀴즈 시작하기</button>
         </section>
-        <p class="setup-note" style="padding:0 4px">선지를 누르면 바로 정답과 짧은 해설이 나옵니다. 틀린 문제는 오답노트에서 다시 풀 수 있어요.</p>
+        <p class="setup-note" style="padding:0 4px">선지를 누르면 바로 정답과 짧은 해설이 나옵니다. 틀린 문제는 오답노트에서 다시 풀 수 있어요. 확인 퀴즈에서 <b>70점 이상</b>을 받으면 오늘의 공부방 도장이 찍혀요.</p>
       </div>
 
       <div id="quizRun" hidden>
@@ -2270,7 +2270,7 @@ const QUIZ = [
       var id = wcard.getAttribute('data-id');
       var now = !wcard.classList.contains('done');
       if(now){ lsSet(learnedKey(id), '1'); } else { lsDel(learnedKey(id)); }
-      if(now && window.SihyunStamp){ window.SihyunStamp.award('poetry'); }
+      /* 읽음 표시만으로는 도장이 찍히지 않습니다 — 확인 퀴즈 70점 이상이어야 도장 +1 */
       wcard.classList.toggle('done', now);
       lbtn.classList.toggle('on', now);
       lbtn.setAttribute('aria-pressed', now ? 'true' : 'false');
@@ -2502,6 +2502,12 @@ const QUIZ = [
     $('#quizRun').hidden = true;
     var total = run.list.length;
     var pct = total ? Math.round(run.score / total * 100) : 0;
+    /* 도장 조건: 확인 퀴즈 70점 이상 */
+    if(pct >= 70){
+      if(window.SihyunStamp){ window.SihyunStamp.award('poetry'); }
+    }else if(window.SihyunStamp){
+      window.SihyunStamp.fail();
+    }
     var msg = pct === 100 ? '완벽해요. 이 범위는 다 익혔네요.'
       : pct >= 80 ? '아주 좋아요. 틀린 문제만 한 번 더 보면 완벽해요.'
       : pct >= 50 ? '절반 넘게 맞혔어요. 오답노트로 약한 작품을 채워 보세요.'
@@ -2516,6 +2522,7 @@ const QUIZ = [
         '<span class="stat-chip"><i></i>' + pct + '% 정답</span>' +
         '<span class="stat-chip rose"><i></i>이번에 틀린 문제 ' + wrongCount + '개</span>' +
       '</div>' +
+      '<p class="setup-note">' + (pct >= 70 ? '70점을 넘었으니 오늘의 공부방 도장을 받았어요.' : '도장은 70점 이상일 때 찍혀요. 다시 도전해 보세요!') + '</p>' +
       '<div class="result-actions">' +
         (wrongCount ? '<button class="btn btn-primary wide" type="button" id="retrySession">이번에 틀린 문제 다시 풀기</button>' : '') +
         '<button class="btn btn-soft" type="button" id="goWrong">오답노트 보기</button>' +

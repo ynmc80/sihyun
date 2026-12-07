@@ -2108,12 +2108,23 @@ function dayQuizRec(n){
   try{
     var o = JSON.parse(raw);
     if(o && typeof o === "object"){
-      return { d: String(o.d || ""), s: (typeof o.s === "number" ? o.s : null), t: (typeof o.t === "number" ? o.t : null) };
+      return { d: String(o.d || ""), s: (typeof o.s === "number" ? o.s : null), t: (typeof o.t === "number" ? o.t : null), b: (typeof o.b === "number" ? o.b : null) };
     }
   }catch(e){}
-  return { d: "", s: null, t: null };
+  return { d: "", s: null, t: null, b: null };
 }
 function isDayQuizDone(n){ return LS.get(dayQuizKey(n), null) !== null; }
+
+/* 도장 조건: 확인 퀴즈 정답률 70점 이상 (여러 번 풀었으면 가장 좋은 점수) */
+var DAY_PASS_SCORE = 70;
+function dayQuizPct(n){
+  var r = dayQuizRec(n);
+  if(!r) return 0;
+  var cur = (typeof r.s === "number" && typeof r.t === "number" && r.t > 0) ? Math.round(r.s / r.t * 100) : 0;
+  var best = (typeof r.b === "number") ? r.b : cur;
+  return Math.max(cur, best);
+}
+function dayQuizPassed(n){ return dayQuizPct(n) >= DAY_PASS_SCORE; }
 function isDayDone(n){ return LS.get(dayDoneKey(n), null) !== null; }
 function dayDoneDate(n){ return LS.get(dayDoneKey(n), "") || ""; }
 function daysDoneCount(){
@@ -2123,7 +2134,7 @@ function daysDoneCount(){
 }
 function dayReady(n){
   var g = gOfDay(n);
-  return !!(g && isLearned(g.id) && isDayQuizDone(n));
+  return !!(g && isLearned(g.id) && isDayQuizDone(n) && dayQuizPassed(n));
 }
 function syncDayState(n){
   var ready = dayReady(n);
@@ -2158,7 +2169,7 @@ function dayStampHtml(n){
     '<div class="stamp-txt">' +
       '<p class="stamp-eyebrow">TODAY’S STAMP</p>' +
       '<h3>오늘 완료!</h3>' +
-      '<p>Day ' + n + ' ' + esc(g.t) + ' — 익혔어요와 확인 퀴즈를 모두 마쳤어요.</p>' +
+      '<p>Day ' + n + ' ' + esc(g.t) + ' — 익혔어요와 확인 퀴즈 70점을 넘겨 오늘 몫을 마쳤어요.</p>' +
       '<p class="stamp-cheer">' + esc(cheer) + '</p>' +
       (date ? '<p class="stamp-date">' + esc(date) + ' 도장</p>' : '') +
       '<div class="stamp-next">' +
@@ -2183,7 +2194,7 @@ function stepsHtml(n){
   rows += '<div class="step' + (quiz ? " done" : "") + '">' +
     '<span class="dot" aria-hidden="true">' + (quiz ? TICK_SVG : '') + '</span>' +
     '<div class="txt"><b>2. 오늘의 확인 퀴즈</b><p>' +
-      (quiz ? "확인 퀴즈를 마쳤어요" : "아래 확인 퀴즈 " + dayQuizQuestions(n).length + "문항을 풀면 끝나요") +
+      (quiz ? (dayQuizPassed(n) ? "확인 퀴즈 통과! " + dayQuizPct(n) + "점" : "지금 " + dayQuizPct(n) + "점 · 70점을 넘어야 도장이 찍혀요") : "아래 확인 퀴즈 " + dayQuizQuestions(n).length + "문항을 풀면 끝나요") +
     '</p></div>' +
     (quiz ? '' : '<button class="go" type="button" id="stepGoQuiz">퀴즈로</button>') +
   '</div>';
@@ -2293,6 +2304,9 @@ function dayQuestionHtml(){
 function dayResultHtml(rec, total){
   var s = (rec && typeof rec.s === "number") ? rec.s : null;
   var t = (rec && typeof rec.t === "number") ? rec.t : total;
+  var curPct = (s !== null && t > 0) ? Math.round(s / t * 100) : 0;
+  var bestPct = Math.max(curPct, (rec && typeof rec.b === "number") ? rec.b : 0);
+  var passOk = bestPct >= DAY_PASS_SCORE;
   var msg = s === null ? "오늘의 확인 퀴즈를 마쳤어요."
     : s === t ? "전부 맞혔어요. 오늘 문법은 완벽하게 잡았네요."
     : s >= Math.ceil(t * 2 / 3) ? "좋아요. 틀린 문제만 한 번 더 보면 완벽해요."
@@ -2301,6 +2315,7 @@ function dayResultHtml(rec, total){
       '<p class="result-eyebrow">오늘의 확인 퀴즈</p>' +
       '<p class="rn">' + (s === null ? esc(String(t)) : String(s)) + '<span>/ ' + t + '</span></p>' +
       '<p class="rm">' + esc(msg) + '</p>' +
+      '<p class="rd">' + (passOk ? "도장 조건(70점) 통과! 최고 " + bestPct + "점" : "70점 이상이면 도장이 찍혀요 · 다시 도전해 보세요") + '</p>' +
       (rec && rec.d ? '<p class="rd">' + esc(rec.d) + ' 풀이 완료</p>' : '') +
     '</div>' +
     '<div class="result-actions">' +
@@ -2485,7 +2500,12 @@ function finishDayQuiz(){
   if(!dayRun) return;
   var r = dayRun;
   var n = r.n;
-  LS.set(dayQuizKey(n), JSON.stringify({ d: todayStr(), s: r.score, t: r.list.length }));
+  var total = r.list.length;
+  var pct = total ? Math.round(r.score / total * 100) : 0;
+  var prev = dayQuizRec(n) || {};
+  var prevPct = (typeof prev.s === "number" && typeof prev.t === "number" && prev.t > 0) ? Math.round(prev.s / prev.t * 100) : 0;
+  var best = Math.max(pct, prevPct, typeof prev.b === "number" ? prev.b : 0);
+  LS.set(dayQuizKey(n), JSON.stringify({ d: todayStr(), s: r.score, t: total, b: best }));
   dayRun = null;
   var newly = syncDayState(n);
   renderDay();
@@ -2493,6 +2513,9 @@ function finishDayQuiz(){
   updatePoolNote();
   if(newly){
     celebrateDay(n);
+  } else if(pct < DAY_PASS_SCORE && window.SihyunStamp){
+    window.SihyunStamp.fail();
+    renderDayQuiz();
   } else {
     toast(isDayQuizDone(n) ? "오늘의 확인 퀴즈를 마쳤어요." : "퀴즈를 마쳤어요.");
   }

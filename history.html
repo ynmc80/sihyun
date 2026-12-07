@@ -755,7 +755,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
   /* ==================================================
      3. Day 1~20 분할 (하루 3사건, 마지막 Day는 남는 사건)
      ================================================== */
-  var PER_DAY = 3, TOTAL_DAYS = 20, PASS_PCT = 80;
+  var PER_DAY = 3, TOTAL_DAYS = 20, PASS_PCT = 70;
   var DAYS = [];
   (function(){
     for(var i = 0; i < TOTAL_DAYS; i++){
@@ -1149,7 +1149,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
     else if(!tot) tip = "사건을 불러오는 중이에요.";
     else if(l === 0) tip = "오늘은 이 " + tot + "개만 천천히 읽어 봐요 🌷";
     else if(l < tot) tip = "좋아요! " + (tot - l) + "개만 더 익히면 확인 퀴즈가 열려요.";
-    else tip = "다 익혔어요! 퀴즈에서 80%를 넘기면 완료 스탬프를 받아요 ✨";
+    else tip = "다 익혔어요! 퀴즈에서 70%를 넘기면 완료 스탬프를 받아요 ✨";
 
     var html = '<section class="card day-hero ' + cls + '">';
     html += '<div class="dh-top"><div class="dh-l">';
@@ -1190,7 +1190,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
     }else{
       html += '<p class="qcta-sub">' + (stamp
         ? 'Day ' + n + ' 완료! 다시 풀면 최고 점수를 갱신할 수 있어요.'
-        : '순서 맞추기 + 인물·제도 매칭 · <b>80% 이상</b>이면 완료 스탬프!') + '</p>';
+        : '순서 맞추기 + 인물·제도 매칭 · <b>70% 이상</b>이면 완료 스탬프!') + '</p>';
       html += '<button class="btn primary block" data-act="dayQuiz" data-day="' + n + '">' +
         (stamp ? "확인 퀴즈 다시 풀기" : "확인 퀴즈 시작하기") + ' →</button>';
       if(stamp && n < TOTAL_DAYS){
@@ -1238,7 +1238,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
       }
     }
     html += '</div>';
-    html += '<p class="card-note stamp-note">퀴즈에서 80%를 넘기면 그 Day의 스탬프가 찍혀요.</p>';
+    html += '<p class="card-note stamp-note">퀴즈에서 70%를 넘기면 그 Day의 스탬프가 찍혀요.</p>';
     html += '</section>';
     return html;
   }
@@ -1253,7 +1253,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
     html += dayHeroHTML(n);
     html += reviewSectionHTML(n);
     if(stampedCount() === 0 && learnedTotal() === 0){
-      html += '<div class="hint-card" style="margin-top:12px"><span>🌷</span><div>하루 <b>3사건</b>만 읽고 <b>익혔어요</b>를 누르면 그날 퀴즈가 열려요. 퀴즈에서 <b>80%</b>를 넘기면 <b>완료 스탬프</b>가 찍혀요.</div></div>';
+      html += '<div class="hint-card" style="margin-top:12px"><span>🌷</span><div>하루 <b>3사건</b>만 읽고 <b>익혔어요</b>를 누르면 그날 퀴즈가 열려요. 퀴즈에서 <b>70%</b>를 넘기면 <b>완료 스탬프</b>가 찍혀요.</div></div>';
     }
     html += '<div class="day-list">';
     evs.forEach(function(ev, i){ html += eventCard(ev, (i + 1) + "/" + evs.length); });
@@ -1575,6 +1575,8 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
       if(passed){
         awardStamp(n, pct);
         dayEventList(n).forEach(function(ev){ if(!S.missedEvents[ev.id]) resolveReview(ev.id); });
+      }else if(window.SihyunStamp){
+        window.SihyunStamp.fail();
       }
       var any = false;
       Object.keys(S.missedEvents).forEach(function(id){ any = true; addReview(id, n); });
@@ -1779,7 +1781,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
       html += '<div class="result-pct">' + pct + '%</div>';
       html += '<div class="result-of">' + S.correct + " / " + S.total + ' 문제를 맞혔어요</div>';
       html += '<div class="result-stars">' + starRow + '</div>';
-      html += '<p class="result-msg">80%를 넘으면 완료 스탬프를 받아요. 틀린 사건은 다음 Day에서 다시 봐요.</p>';
+      html += '<p class="result-msg">70%를 넘으면 완료 스탬프를 받아요. 틀린 사건은 다음 Day에서 다시 봐요.</p>';
       if(missedCount) html += '<div class="result-miss">다음 Day 복습에 ' + missedCount + '개 사건이 이어져요</div>';
     }
     html += '<div class="btn-row">';
