@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#fff8f4">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>시현이 영단어 500 심화</title>
 <style>
@@ -503,6 +504,21 @@ button:focus-visible{outline:2.5px solid var(--pink-deep);outline-offset:2px;bor
 @media (prefers-color-scheme:dark){.fc-tip b{color:var(--butter)}}
 .modal .fc-tip{margin-top:12px}
 
+/* ---------------- 찜한 단어 쪽지시험 ---------------- */
+.starquiz-cta{margin-top:14px;padding:15px 15px 14px;border-radius:22px;background:radial-gradient(120% 160% at 0% 0%,var(--butter-soft),transparent 64%),var(--card);border:1.5px solid var(--butter);box-shadow:var(--shadow)}
+.starquiz-cta .sq-title{font-size:13.5px;font-weight:800;letter-spacing:-.2px;display:flex;align-items:center;gap:6px}
+.starquiz-cta .sq-note{font-size:11px;color:var(--ink2);margin:4px 0 11px;line-height:1.55;word-break:keep-all}
+.starquiz-cta .btn{font-size:14px;padding:13px 16px;border-radius:15px}
+.result-unstar{margin-top:14px;text-align:left;border-top:1px dashed var(--line2);padding-top:12px}
+.result-unstar h4{font-size:11.5px;color:var(--ink2);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.result-unstar .unstar-row{display:flex;align-items:center;gap:8px;padding:6px 2px;border-bottom:1px dashed var(--line);font-size:12px}
+.result-unstar .unstar-row:last-of-type{border-bottom:0}
+.result-unstar .unstar-row b{font-family:var(--serif);flex:0 0 auto}
+.result-unstar .unstar-row span{flex:1;min-width:0;color:var(--ink2);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.result-unstar .unstar-row .btn{flex:0 0 auto}
+.result-note{font-size:10.5px;color:var(--ink3);margin-top:8px;text-align:left}
+.result-note b{color:var(--pink-deep)}
+
 </style>
 
 <style id="sh-home-style">
@@ -880,8 +896,8 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
       word: w.word, meaning: w.meaning, pron: w.pron, phonetic: w.phonetic
     };
   }
-  function makeQuestions(list, count) {
-    var pool = list.length >= 8 ? list : WORDS;
+  function makeQuestions(list, count, poolOverride) {
+    var pool = (poolOverride && poolOverride.length >= 4) ? poolOverride : (list.length >= 8 ? list : WORDS);
     var chosen = shuffle(list).slice(0, Math.min(count, list.length));
     return chosen.map(function (w) { return makeQuestion(w, pool); });
   }
@@ -890,7 +906,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
     if (!opts.words || !opts.words.length) return;
     S.quiz = {
       kind: opts.kind, day: opts.day || null, m: opts.m || null, c: opts.c || null,
-      label: opts.label || '', questions: makeQuestions(opts.words, opts.count || 10),
+      label: opts.label || '', questions: makeQuestions(opts.words, opts.count || 10, opts.pool),
       idx: 0, results: [], locked: false, chosen: -1
     };
     S.view = 'quiz';
@@ -987,6 +1003,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
     S.lastResult = {
       kind: q.kind, day: q.day, m: q.m, c: q.c, score: okCount, total: total,
       passed: passed, need: need, wrong: wrongIdsQ, unlocked: unlocked,
+      correct: q.results.filter(function (r) { return r.ok; }).map(function (r) { return r.wid; }),
       retake: alreadyPassed && okCount < need
     };
     S.quiz = null;
@@ -1090,7 +1107,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
       { id: 'star', label: '별표', ic: 'star' },
       { id: 'stamps', label: '스탬프', ic: 'stamp' }
     ];
-    var on = S.view === 'notebook' ? 'notebook' : S.view === 'star' ? 'star' : (S.view === 'result' && S.lastResult && S.lastResult.kind === 'star') ? 'star' : S.view === 'stamps' ? 'stamps' : S.view === 'all' ? 'all' : (S.view === 'home' ? 'home' : 'today');
+    var on = S.view === 'notebook' ? 'notebook' : S.view === 'star' ? 'star' : (S.view === 'result' && S.lastResult && (S.lastResult.kind === 'star' || S.lastResult.kind === 'starquiz')) ? 'star' : S.view === 'stamps' ? 'stamps' : S.view === 'all' ? 'all' : (S.view === 'home' ? 'home' : 'today');
     return '<nav class="tabbar" aria-label="주요 메뉴"><div class="inner">' + tabs.map(function (t) {
       return '<button class="tab ' + (on === t.id ? 'on' : '') + '" data-act="nav" data-view="' + t.id + '">' +
         navIcon(t.ic) + '<span class="tabdot"></span><span>' + t.label + '</span></button>';
@@ -1300,6 +1317,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
       feedback = '<div class="feed ' + (okNow ? 'ok' : '') + '">' + (okNow ? '정답이에요! ✨' : '아쉬워요, 정답은 ' + 'ABCD'[cur.answer] + '예요') + '</div>';
     }
     var label = q.kind === 'day' ? 'Day ' + q.day + ' 확인 퀴즈' :
+      q.kind === 'starquiz' ? '⭐ 찜한 단어 쪽지시험' :
       q.kind === 'mid' ? '중간 복습 테스트' : q.kind === 'cum' ? '누적 총정리 테스트' :
       q.kind === 'carry' ? '내일 복습할 단어' : q.kind === 'star' ? '⭐ 별표 단어 테스트' : '틀린 단어 다시 테스트';
     return '<main>' + topBarHTML(label, (q.idx + 1) + ' / ' + total + ' 문제') +
@@ -1307,7 +1325,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
       '<div class="quiz-card"><div class="q-no">Question ' + (q.idx + 1) + '</div>' +
       '<div class="q-prompt">' + prompt + '</div><div class="q-main">' + main + '</div>' +
       '<div class="optlist">' + opts + '</div>' + feedback + '</div>' +
-      '<div class="quiz-foot"><span>' + (q.kind === 'day' ? '8개 이상 맞히면 통과' : '80% 이상이면 통과') + '</span><span>' + q.results.filter(function (r) { return r.ok; }).length + '개 정답</span></div>' +
+      '<div class="quiz-foot"><span>' + (q.kind === 'day' ? '8개 이상 맞히면 통과' : q.kind === 'starquiz' ? '찜한 단어 쪽지시험 · 4지선다' : '80% 이상이면 통과') + '</span><span>' + q.results.filter(function (r) { return r.ok; }).length + '개 정답</span></div>' +
       '</div></main>';
   }
 
@@ -1335,6 +1353,14 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
       stamp = passed ? stampSVG('clover', 'result-stamp', 104) : '';
       praise = passed ? '어제 단어까지 완벽해! 💚' : '좋아요, 남은 단어는 내일 또 만나요 🌿';
       sub = '복습한 단어 중 ' + r.score + '개를 맞혔어요.';
+    } else if (kind === 'starquiz') {
+      stamp = '';
+      var sp = pct(r.score, r.total);
+      praise = sp === 100 ? '완벽해요! 별표 단어를 모두 내 것이 됐어요 ✨' :
+        sp >= 80 ? '정말 잘했어요! 이제 거의 다 외웠네요 💖' :
+        sp >= 50 ? '좋아요! 한 번만 더 보면 완벽해질 거예요 🌷' :
+        '괜찮아요, 어려운 단어라서 그래요. 천천히 다시 보면 돼요 🌱';
+      sub = '⭐ 찜한 단어 ' + r.total + '문제 중 ' + r.score + '개를 맞혔어요.' + (r.wrong.length ? ' 틀린 단어는 아래에서 뜻을 확인해요.' : '');
     } else if (kind === 'star') {
       stamp = passed ? stampSVG('star', 'result-stamp', 104) : '';
       praise = passed ? '별표 단어를 아주 잘 외웠어! ⭐' : '별표 단어는 한 번 더 보면 좋아요 🌟';
@@ -1353,6 +1379,19 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
       return '<div class="missed-row"><b>' + esc(w.word) + '</b><span>' + esc(w.meaning) + '</span></div>';
     }).join('');
 
+    var unstarHTML = '';
+    if (kind === 'starquiz' && r.correct && r.correct.length) {
+      var stillStar = r.correct.filter(function (x) { return isStar(x); });
+      unstarHTML = '<div class="result-unstar"><h4><span>맞힌 단어 ' + r.correct.length + '개</span>' +
+        (stillStar.length ? '<button class="btn small soft" data-act="starquiz-unstar-all">맞힌 단어 모두 별표 해제</button>' : '<span style="font-weight:400;color:var(--ink3)">별표 정리 완료</span>') + '</h4>' +
+        r.correct.map(function (x) {
+          var w = byId[x];
+          return '<div class="unstar-row"><b>' + esc(w.word) + '</b><span>' + esc(w.meaning) + '</span>' +
+            (isStar(x) ? '<button class="btn small butter" data-act="starquiz-unstar" data-id="' + x + '">별표 해제</button>' : '<span class="aw-chk">해제됨</span>') + '</div>';
+        }).join('') +
+        '<p class="result-note">⭐ 별표 단어 <b>' + starCount() + '개</b>가 남았어요</p></div>';
+    }
+
     var actions = '';
     if (r.wrong.length) actions += '<button class="btn soft" data-act="result-wrong-study">틀린 단어 다시 학습</button>';
     if (kind === 'day') {
@@ -1366,6 +1405,9 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
       if (!passed) actions += '<button class="btn primary" data-act="' + (kind === 'mid' ? 'mid' : 'cum') + '" data-' + (kind === 'mid' ? 'm' : 'c') + '="' + (kind === 'mid' ? r.m : r.c) + '">다시 도전</button>';
       else actions += '<button class="btn primary" data-act="nav" data-view="home">홈으로</button>';
       actions += '<button class="btn ghost" data-act="nav" data-view="home">돌아가기</button>';
+    } else if (kind === 'starquiz') {
+      actions += '<button class="btn primary" data-act="nav" data-view="star">별표 단어 모아 보기</button>';
+      actions += '<button class="btn ghost" data-act="nav" data-view="home">홈으로</button>';
     } else if (kind === 'star') {
       actions += '<button class="btn primary" data-act="nav" data-view="star">별표 단어 모아 보기</button>';
       actions += '<button class="btn ghost" data-act="nav" data-view="home">홈으로</button>';
@@ -1377,10 +1419,11 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
 
     return '<main>' + topBarHTML(kind === 'day' ? 'Day ' + r.day + ' 결과' : '테스트 결과', '') +
       '<section class="result">' + confetti + stamp +
-      '<div class="result-score">' + r.score + ' <small>/ ' + r.total + '</small></div>' +
+      '<div class="result-score">' + r.score + ' <small>/ ' + r.total + (kind === 'starquiz' ? ' (' + pct(r.score, r.total) + '%)' : '') + '</small></div>' +
       '<p class="result-praise">' + praise + '</p>' +
       '<p class="result-sub">' + sub + '</p>' + unlockedNote +
       (r.wrong.length ? '<div class="missed"><h4>틀린 단어 ' + r.wrong.length + '개</h4>' + wrongRows + '</div>' : '') +
+      unstarHTML +
       '<div class="result-actions">' + actions + '</div></section></main>' + tabbarHTML();
   }
 
@@ -1527,8 +1570,17 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
       '<div class="nb-tools"><button class="btn primary" data-act="star-study">⭐ 별표 단어 복습하기</button>' +
       '<button class="btn butter" data-act="star-quiz" style="flex:0 0 auto">바로 테스트</button></div>' : '';
 
+    var cta = '<section class="starquiz-cta" aria-label="찜한 단어 쪽지시험">' +
+      '<div class="sq-title"><span aria-hidden="true">📝</span> 찜한 단어 쪽지시험</div>' +
+      '<p class="sq-note">' + (ids.length ?
+        '⭐ 별표한 단어 ' + ids.length + '개로 ' + (ids.length > 10 ? '랜덤 10문제' : ids.length + '문제') + ' 4지선다 쪽지시험을 봐요' :
+        '⭐ 별표한 단어가 모이면 바로 쪽지시험을 볼 수 있어요') + '</p>' +
+      '<button class="btn primary block" data-act="starquiz-start">📝 찜한 단어 랜덤 10문제 쪽지시험</button>' +
+      '</section>';
+
     return heroHTML().replace('<h1>영단어 <em>500</em></h1>', '<h1>별표 <em>단어</em></h1>').replace('하루 10단어, 50일이면 내 것이 돼요', '어려워요 표시한 단어만 모아 보기') +
       '<main>' +
+      cta +
       '<section class="sb-head star-head"><div class="sb-num">' + ids.length + ' <small>/ 500 개</small></div>' +
       '<p>⭐를 누르면 여기에 담겨요 · 다 외운 단어는 ⭐를 다시 눌러 정리해요</p></section>' +
       tools +
@@ -1609,6 +1661,31 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
       var sqIds = starIds();
       if (!sqIds.length) return;
       startQuiz({ kind: 'star', words: sqIds.map(function (x) { return byId[x]; }), count: Math.min(10, sqIds.length), label: '⭐ 별표 단어' });
+      return;
+    }
+    if (act === 'starquiz-start') {
+      var cqIds = starIds();
+      if (!cqIds.length) { showToast('먼저 어려운 단어에 ⭐ 별표를 눌러 주세요!'); return; }
+      startQuiz({
+        kind: 'starquiz', words: cqIds.map(function (x) { return byId[x]; }),
+        count: Math.min(10, cqIds.length), pool: WORDS, label: '⭐ 찜한 단어 쪽지시험'
+      });
+      return;
+    }
+    if (act === 'starquiz-unstar') {
+      if (!byId[id] || !isStar(id)) return;
+      setStar(id, false);
+      render();
+      showToast('별표를 풀었어요');
+      return;
+    }
+    if (act === 'starquiz-unstar-all') {
+      var clearedN = 0;
+      if (S.lastResult && S.lastResult.correct) {
+        S.lastResult.correct.forEach(function (x) { if (isStar(x)) { setStar(x, false); clearedN++; } });
+      }
+      render();
+      showToast(clearedN ? '맞힌 단어 ' + clearedN + '개의 별표를 풀었어요' : '이미 모두 정리했어요');
       return;
     }
     if (act === 'all-cat') { S.allCat = elt.getAttribute('data-cat'); render(); window.scrollTo(0, 0); return; }

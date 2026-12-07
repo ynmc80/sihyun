@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#FFFBF4">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>시현이 국어 어휘 220 (고1 필수)</title>
 <style>
@@ -458,6 +459,33 @@ h1{font-size:clamp(25px,7.2vw,35px);line-height:1.18;letter-spacing:-.01em;margi
 .dcard.starred{border-color:var(--butter);background:linear-gradient(150deg,var(--card),var(--butter-soft) 220%)}
 .starflag{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;background:var(--butter-soft);
   border:1px dashed var(--butter);color:var(--butter-ink);font-size:10.5px;font-weight:800}
+
+/* ---------- 📝 찜한 어휘 랜덤 10문제 쪽지시험 ---------- */
+.miniq{margin-top:12px;padding:12px 13px 12px;border:1.5px dashed var(--butter);border-radius:18px;
+  background:linear-gradient(150deg,rgba(255,255,255,.84),var(--butter-soft) 132%)}
+.miniq .mqkicker{font-size:10.5px;font-weight:900;letter-spacing:.09em;color:var(--butter-ink)}
+.miniq .mqtitle{font-size:14.5px;font-weight:800;margin-top:2px;word-break:keep-all}
+.miniq .mqdesc{font-size:11.5px;color:var(--ink-2);margin-top:3px;line-height:1.62;word-break:keep-all}
+.miniq .mqbtn{margin-top:9px;width:100%;min-height:48px;font-size:14px;
+  background:linear-gradient(135deg,var(--butter-ink),#B5872A);box-shadow:0 10px 20px -12px rgba(138,106,31,.9)}
+.miniq .mqhint{margin-top:9px;padding:9px 11px;border-radius:12px;background:var(--peach-soft);
+  border:1px dashed var(--peach);color:var(--peach-ink);font-size:12px;font-weight:800;line-height:1.6;text-align:center}
+.resunstar{margin-top:13px;text-align:left;background:var(--butter-soft);border:1px dashed var(--butter);
+  border-radius:16px;padding:11px 12px}
+.resunstar h4{font-size:12px;font-weight:800;color:var(--butter-ink)}
+.resunstar .unhint{font-size:11.5px;color:var(--ink-2);margin-top:4px;line-height:1.62;word-break:keep-all}
+.resunstar .undone-msg{font-size:11.5px;font-weight:800;color:var(--mint-ink);margin-top:8px;text-align:center}
+.unlist{display:grid;gap:6px;margin-top:8px}
+.unrow{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap;
+  background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:12px;padding:6px 9px;max-width:100%}
+.unrow .unw{flex:1 1 8em;font-size:13px;font-weight:800;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.unrow .unm{display:block;font-size:11px;font-weight:600;color:var(--ink-2);margin-top:1px;word-break:keep-all}
+.unstar-one{min-height:32px;padding:3px 10px;border-radius:999px;border:1.3px solid var(--butter);
+  background:var(--card);color:var(--butter-ink);font-size:11.5px;font-weight:800;white-space:nowrap}
+.unstar-one:active{transform:translateY(1px)}
+.undone{font-size:11.5px;font-weight:800;color:var(--mint-ink);background:var(--mint-soft);
+  border:1px solid var(--mint);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.unall{margin-top:9px;width:100%;min-height:42px;font-size:13px}
 @media(min-width:820px){.starlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---------- 토스트 ---------- */
@@ -942,6 +970,10 @@ function starQuizItems(limit) {
   var max = limit || 12;
   return starItems().slice(0, max);
 }
+function starMiniItems(limit) {
+  var max = limit || 10;
+  return shuffle(starItems()).slice(0, max);
+}
 /*__CORE_END__*/
 
 /* ================= 화면 상태 ================= */
@@ -960,6 +992,7 @@ var state = {
   dictLevel: "전체",
   dictStar: false,
   dictLimit: 40,
+  starMiniHint: false,
   open: {}
 };
 
@@ -1178,6 +1211,32 @@ function startStarQuiz() {
   toast("⭐ 별표 어휘 " + items.length + "문제를 풀어요");
 }
 
+/* 📝 찜한 어휘 랜덤 10문제 쪽지시험 */
+function startStarMiniQuiz() {
+  var pool = starItems();
+  if (!pool.length) {
+    state.starMiniHint = true;
+    state.mode = null;
+    state.done = false;
+    state.result = null;
+    showView("stars");
+    renderStars();
+    return;
+  }
+  var items = starMiniItems(10);
+  state.starMiniHint = false;
+  state.mode = "starmini";
+  state.reviewDate = null;
+  state.questions = buildQuestions(items, { pool: VOCAB, startKind: "situation" });
+  state.qi = 0;
+  state.answers = [];
+  state.done = false;
+  state.result = null;
+  showView("quiz");
+  renderQuiz();
+  toast("📝 찜한 어휘 " + items.length + "문제 쪽지시험을 시작해요");
+}
+
 function quizStartHTML() {
   var items = getDayItems(state.day);
   var today = todayStr();
@@ -1224,7 +1283,7 @@ function questionHTML() {
       '<button type="button" class="nexbtn" data-act="next">' + (state.qi < n - 1 ? "다음 문제 →" : "결과 보기 →") + "</button></div>";
   }
   return '<div class="qcard">' +
-    '<div class="qtop"><span class="qday">' + (state.mode === "review" ? "복습" : state.mode === "note" ? "오답 다시 풀기" : state.mode === "star" ? "⭐ 별표" : "DAY " + state.day) + " · " + (state.qi + 1) + " / " + n + "</span>" +
+    '<div class="qtop"><span class="qday">' + (state.mode === "review" ? "복습" : state.mode === "note" ? "오답 다시 풀기" : state.mode === "star" ? "⭐ 별표" : state.mode === "starmini" ? "📝 쪽지시험" : "DAY " + state.day) + " · " + (state.qi + 1) + " / " + n + "</span>" +
     '<span class="qkind">' + kindLabel + "</span></div>" +
     '<div class="qbar"><i style="width:' + ((state.qi + 1) / n) * 100 + '%"></i></div>' +
     '<p class="qtext">' + esc(prompt) + "</p>" +
@@ -1248,6 +1307,8 @@ function resultHTML() {
     head = r.right === r.total ? "복습 완료! 하나도 놓치지 않았어." : "복습했어. 남은 건 내일 또 보자.";
   } else if (state.mode === "star") {
     head = r.right === r.total ? "별표 어휘, 오늘 다 맞혔어! 이제 좀 친해졌네." : "별표 어휘와 한 걸음 가까워졌어. 남은 건 내일 또 보자.";
+  } else if (state.mode === "starmini") {
+    head = r.right === r.total ? "쪽지시험 만점! 찜한 어휘가 이제 내 것이야." : "쪽지시험 끝! 맞힌 어휘는 별표에서 풀어 줄 수 있어.";
   } else {
     head = r.right === r.total ? "오답 정리 끝! 이제 진짜 내 것이야." : "한걸음 더 가까워졌어.";
   }
@@ -1270,7 +1331,31 @@ function resultHTML() {
     stampBlock = '<div class="stampbig" style="opacity:.55">' + stampSVG(icon, 96) + "</div>" +
       '<p class="resday">' + passMark(r.total) + "개 이상이면 도장이 찍혀요</p>";
   } else {
-    stampBlock = '<div class="stampbig">' + stampSVG(state.mode === "star" ? "star" : "clover", 96) + "</div>";
+    stampBlock = '<div class="stampbig">' + stampSVG(state.mode === "star" || state.mode === "starmini" ? "star" : "clover", 96) + "</div>";
+  }
+  var unstarHTML = "";
+  if (state.mode === "starmini" && r.correctIds && r.correctIds.length) {
+    var rows = "";
+    var starredLeft = 0;
+    for (var u = 0; u < r.correctIds.length; u++) {
+      var uv = byId(r.correctIds[u]);
+      if (!uv) continue;
+      var uOn = isStar(uv.id);
+      if (uOn) starredLeft++;
+      rows += '<div class="unrow"><span class="unw">' + esc(uv.word) +
+        '<span class="unm">' + esc(uv.meaning) + "</span></span>" +
+        (uOn
+          ? '<button type="button" class="unstar-one" data-act="unstar-one" data-id="' + uv.id + '" aria-label="' + esc(uv.word) + ' 별표 해제">별표 해제</button>'
+          : '<span class="undone">해제됨 ✓</span>') +
+        "</div>";
+    }
+    unstarHTML = '<div class="resunstar"><h4>맞힌 어휘 별표 해제</h4>' +
+      '<p class="unhint">이번에 맞힌 어휘는 이제 별표에서 풀어 줄 수 있어요. 해제하면 별표 목록에서 바로 빠지고 저장돼요.</p>' +
+      '<div class="unlist">' + rows + "</div>" +
+      (starredLeft
+        ? '<button type="button" class="secondary unall" data-act="unstar-correct-all">맞힌 어휘 ' + starredLeft + "개 한 번에 해제</button>"
+        : '<p class="undone-msg">맞힌 어휘의 별표를 모두 풀었어요 ✓</p>') +
+      "</div>";
   }
   var btns = "";
   if (state.mode === "day") {
@@ -1280,6 +1365,10 @@ function resultHTML() {
   } else if (state.mode === "star") {
     btns = '<button type="button" class="secondary" data-act="view-stars">⭐ 별표 모아 보기</button>' +
       '<button type="button" class="primary" data-act="go-study">오늘 학습으로</button>';
+  } else if (state.mode === "starmini") {
+    btns = '<button type="button" class="secondary" data-act="star-mini-again">📝 한 번 더 쪽지시험</button>' +
+      '<button type="button" class="secondary" data-act="view-stars">⭐ 별표 모아 보기</button>' +
+      '<button type="button" class="primary" data-act="go-study">오늘 학습으로</button>';
   } else {
     btns = '<button type="button" class="secondary" data-act="go-note">오답노트 보기</button>' +
       '<button type="button" class="primary" data-act="go-study">오늘 학습으로</button>';
@@ -1288,7 +1377,7 @@ function resultHTML() {
     '<h2 class="resh">' + esc(head) + "</h2>" +
     '<div class="resscore"><b>' + r.right + "</b> / " + r.total + " · " + pct + "%</div>" +
     '<p class="respraise">' + esc(pass || state.mode !== "day" ? praiseFor(state.day + r.right) : "틀린 어휘는 내일 복습으로 다시 만나요. 오늘도 끝까지 앉아 있었던 것만으로 충분히 잘했어.") + "</p>" +
-    wrongHTML + '<div class="resbtns">' + btns + "</div></div>";
+    wrongHTML + unstarHTML + '<div class="resbtns">' + btns + "</div></div>";
 }
 
 function renderQuiz() {
@@ -1310,15 +1399,16 @@ function answerQuestion(idx) {
 
 function finishQuiz() {
   var total = state.questions.length;
-  var right = 0, wrongIds = [];
+  var right = 0, wrongIds = [], correctIds = [];
   for (var i = 0; i < state.questions.length; i++) {
     var a = state.answers[i];
-    if (a && a.correct) right++;
+    if (a && a.correct) { right++; correctIds.push(state.questions[i].item.id); }
     else if (a && !a.correct) wrongIds.push(state.questions[i].item.id);
   }
   wrongIds = uniq(wrongIds);
+  correctIds = uniq(correctIds);
   var tomorrow = addDays(todayStr(), 1);
-  var result = { total: total, right: right, wrongIds: wrongIds, mode: state.mode, day: state.day, pass: false };
+  var result = { total: total, right: right, wrongIds: wrongIds, correctIds: correctIds, mode: state.mode, day: state.day, pass: false };
   if (state.mode === "day") {
     result.mark = passMark(total);
     result.pass = right >= result.mark;
@@ -1333,6 +1423,9 @@ function finishQuiz() {
     result.pass = wrongIds.length === 0;
     if (wrongIds.length) queueReview(tomorrow, wrongIds);
   } else if (state.mode === "star") {
+    result.pass = wrongIds.length === 0;
+    if (wrongIds.length) queueReview(tomorrow, wrongIds);
+  } else if (state.mode === "starmini") {
     result.pass = wrongIds.length === 0;
     if (wrongIds.length) queueReview(tomorrow, wrongIds);
   } else {
@@ -1464,9 +1557,20 @@ function renderStars() {
   if (!body) return;
   var items = starItems(), n = items.length;
   var quizN = Math.min(n, 12);
+  var miniN = Math.min(n, 10);
+  var miniBlock = '<div class="miniq">' +
+    '<p class="mqkicker">📝 쪽지시험</p>' +
+    '<p class="mqtitle">찜한 어휘 랜덤 10문제 쪽지시험</p>' +
+    '<p class="mqdesc">' + (n
+      ? "⭐ 찜한 " + n + "개 중 " + miniN + "문제를 무작위로 뽑아 4지선다로 봐요."
+      : "⭐ 찜한 어휘가 모이면 무작위 10문제로 바로 쪽지시험을 볼 수 있어요.") + "</p>" +
+    '<button type="button" class="primary mqbtn" data-act="star-mini-quiz">📝 찜한 어휘 랜덤 10문제 쪽지시험</button>' +
+    (state.starMiniHint ? '<p class="mqhint" role="status" aria-live="polite">먼저 어려운 어휘에 ⭐ 별표를 눌러 주세요!</p>' : "") +
+    "</div>";
   var head = '<div class="panel"><div class="starhead"><div><h2>⭐ 어려워요 모아 보기</h2>' +
     "<p>카드에서 ☆를 눌러 둔 어휘만 모았어요.<br>외울 때까지 몇 번이든 다시 봐요.</p></div>" +
     '<span class="starstat">' + n + " / " + VOCAB.length + "</span></div>" +
+    miniBlock +
     (n ? '<div class="starq"><button type="button" class="primary" data-act="star-quiz">⭐ 별표 어휘 ' + quizN + "문제 풀기</button>" +
       (n > 12 ? '<p class="starhint">별표가 많아서 한 번에 12문제씩 앞에서부터 나와요.</p>' : "") + "</div>" : "") +
     "</div>";
@@ -1560,6 +1664,7 @@ function handleAction(act, el) {
   if (act === "toggle-star") {
     var stid = el.getAttribute("data-id");
     var ston = toggleStar(stid);
+    state.starMiniHint = false;
     toast(ston ? "⭐ 어려워요에 담았어요" : "별표를 풀었어요");
     renderHeader(); renderDayCard(); renderStudy(); renderDict(); renderNote(); renderStars(); renderSundayBanner();
     return;
@@ -1567,6 +1672,25 @@ function handleAction(act, el) {
   if (act === "view-stars") { showView("stars"); return; }
   if (act === "dict-star") { state.dictStar = !state.dictStar; state.dictLimit = 40; renderDict(); return; }
   if (act === "star-quiz") { startStarQuiz(); return; }
+  if (act === "star-mini-quiz") { startStarMiniQuiz(); return; }
+  if (act === "star-mini-again") { startStarMiniQuiz(); return; }
+  if (act === "unstar-one") {
+    var unId = el.getAttribute("data-id");
+    setStar(unId, false);
+    toast("⭐ 별표를 풀었어요");
+    renderHeader(); renderDayCard(); renderStudy(); renderDict(); renderNote(); renderStars(); renderSundayBanner(); renderQuiz();
+    return;
+  }
+  if (act === "unstar-correct-all") {
+    var unIds = (state.result && state.result.correctIds) || [];
+    var unN = 0;
+    for (var ui = 0; ui < unIds.length; ui++) {
+      if (isStar(unIds[ui])) { setStar(unIds[ui], false); unN++; }
+    }
+    toast(unN ? "맞힌 어휘 " + unN + "개의 별표를 풀었어요" : "이미 별표를 모두 풀었어요");
+    renderHeader(); renderDayCard(); renderStudy(); renderDict(); renderNote(); renderStars(); renderSundayBanner(); renderQuiz();
+    return;
+  }
   if (act === "start-day") { startDayQuiz(); return; }
   if (act === "review-today") { startReview(todayStr(), "오늘 복습을 시작할게요"); return; }
   if (act === "review-early") { startReview(addDays(todayStr(), 1), "내일 복습할 어휘를 미리 풀어요"); return; }
