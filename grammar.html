@@ -2128,7 +2128,10 @@ function dayReady(n){
 function syncDayState(n){
   var ready = dayReady(n);
   var had = isDayDone(n);
-  if(ready && !had){ LS.set(dayDoneKey(n), todayStr()); }
+  if(ready && !had){
+    LS.set(dayDoneKey(n), todayStr());
+    if(window.SihyunStamp){ window.SihyunStamp.award('grammar'); }
+  }
   else if(!ready && had){ LS.del(dayDoneKey(n)); }
   return ready && !had;
 }
@@ -2995,6 +2998,7 @@ window.addEventListener("storage", function(e){
 })();
 
 </script>
+<script src="study-stamp.js"></script>
 <script src="timeguard.js"></script>
 </body>
 </html>

@@ -1,15 +1,19 @@
 # 시현이 스터디 메이트 — 안드로이드 앱 (WebView 래퍼)
 
 크롬(Chrome)이 차단된 폰에서도 열리는 **단독 실행 APK**를 만드는 Android 프로젝트입니다.
-앱은 `android.webkit.WebView` 로 APK 안에 들어 있는 웹 페이지(`file:///android_asset/www/index.html`)를
-직접 열기 때문에, 인터넷이 없어도 되고 외부 브라우저도 쓰지 않습니다.
+앱은 `android.webkit.WebView` 로 **GitHub Pages의 최신 페이지(`https://ynmc80.github.io/sihyun/`)** 를
+먼저 열고, 인터넷이 없거나 사이트가 안 열리면 APK 안의 백업본
+(`file:///android_asset/www/index.html`)으로 자동 전환합니다.
+→ 저장소에 수정을 올리기만 하면 **APK를 다시 설치하지 않아도** 앱이 최신 내용으로 바뀝니다.
 
 ## 앱 정보
 - 앱 이름: **시현이 스터디 메이트**
 - 패키지: `com.sihyun.studymate`
 - minSdk 24 / targetSdk 34 / compileSdk 34
 - 아이콘: 토끼 마스코트(`downloads/sihyun_bunny.png`) → `mipmap-*` + adaptive icon
-- 인터넷 권한 없음(`INTERNET` 미선언) · `http/https` 이동은 코드에서 차단 · `tel:`/`sms:` 만 시스템 앱으로
+- `INTERNET` / `ACCESS_NETWORK_STATE` 권한 사용(최신 페이지 로드 + 오프라인 감지)
+- WebView 안에서 열 수 있는 주소는 `https://ynmc80.github.io/sihyun/` 아래와 `file:///android_asset/` 뿐
+  (검색·유튜브·구글 등 외부 주소는 모두 차단 토스트) · `tel:`/`sms:` 만 시스템 앱으로
 
 ## 빌드 방법
 
@@ -32,7 +36,9 @@ python3 android-app/verify_apk.py android-app/app/build/outputs/apk/debug/app-de
   (저장소에 올리려면 GitHub 연결에 `Workflows` 쓰기 권한이 필요합니다.)
 
 ## 동작 규칙
-- 허브 ↔ 공부방 이동: `file:///android_asset/` 안쪽만 허용
+- 시작 주소: `https://ynmc80.github.io/sihyun/` (자동 업데이트)
+- 메인 페이지 로드 실패(`onReceivedError`/HTTP 4xx·5xx/SSL 오류) 시 `file:///android_asset/www/index.html` 로 1회 자동 전환
+- 허브 ↔ 공부방 이동: 같은 사이트(`/sihyun/`) 안쪽과 `file:///android_asset/` 안쪽만 허용
 - `localStorage`(시간 지킴이·다이어리·체크리스트) 유지: `domStorageEnabled` + `databaseEnabled`
 - 뒤로 가기: `WebView.canGoBack()` 이면 이전 페이지(허브)로, 아니면 앱 종료
 - 밤 모드에서도 페이지가 정한 색 유지(알고리즘 다크닝 끔)

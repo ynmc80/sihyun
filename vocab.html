@@ -872,12 +872,14 @@ function stampOf(day) {
 }
 function stampKind(day) { return STAMP_KINDS[(day - 1) % STAMP_KINDS.length]; }
 function giveStamp(day) {
+  var wasDone = isDayDone(day);
   store.set(K.dayDone(day), "1");
   var s = stampOf(day);
   if (!s) {
     s = { date: todayStr(), icon: stampKind(day) };
     store.set(K.stamp(day), JSON.stringify(s));
   }
+  if (!wasDone && window.SihyunStamp) { window.SihyunStamp.award('vocab'); }
   return s;
 }
 function stampCount() {
@@ -1776,6 +1778,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+<script src="study-stamp.js"></script>
 <script src="timeguard.js"></script>
 </body>
 </html>

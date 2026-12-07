@@ -349,6 +349,19 @@ svg{display:block}
 .menu-grid.hobby .menu-title{font-size:12.5px;line-height:1.3}
 .menu-grid.hobby .menu-desc{font-size:9.5px;line-height:1.45;margin-top:3px}
 .menu-grid.hobby .menu-go{width:20px;height:20px;right:8px;bottom:8px}
+
+/* ---------- 도장 5개 전 잠긐 카드 ---------- */
+.menu-card.is-locked .menu-ico{opacity:.4;filter:grayscale(.5)}
+.menu-card.is-locked .menu-title{color:var(--ink-3)}
+.menu-card.is-locked::after{display:none}
+.menu-card.is-locked .menu-go{background:rgba(58,38,50,.12);color:var(--ink-3)}
+.lock-badge{
+  position:absolute;top:7px;right:7px;display:inline-flex;align-items:center;gap:2px;
+  padding:3px 6px;border-radius:999px;background:rgba(58,38,50,.82);color:#FFF4F9;
+  font-size:8.5px;font-weight:900;letter-spacing:-.02em;line-height:1.15;white-space:nowrap;
+  box-shadow:0 2px 6px -2px rgba(50,20,40,.5);
+}
+.menu-card.is-locked .menu-desc{color:var(--pink-deep,#D5677F);font-weight:800}
 @media (min-width:640px){
   .menu-grid.hobby{grid-template-columns:repeat(3,minmax(0,1fr))}
   .menu-grid.hobby .menu-card{min-height:136px}
@@ -640,7 +653,8 @@ svg{display:block}
       <p class="menu-tag"><span aria-hidden="true">🎀</span> 라이프 · 취미</p>
       <div class="menu-grid hobby">
 
-        <a class="menu-card c-pink" href="makeup.html">
+        <a class="menu-card c-pink" href="makeup.html" data-need="5" data-room="뷰티 파우치">
+          <span class="lock-badge" hidden></span>
           <span class="menu-ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9.6 9.4h4.8v11.2a1.4 1.4 0 0 1-1.4 1.4h-2a1.4 1.4 0 0 1-1.4-1.4V9.4Z"/>
@@ -655,7 +669,8 @@ svg{display:block}
           </span>
         </a>
 
-        <a class="menu-card c-cream" href="recipe.html">
+        <a class="menu-card c-cream" href="recipe.html" data-need="5" data-room="5분 레시피">
+          <span class="lock-badge" hidden></span>
           <span class="menu-ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="10.4" cy="13" r="6.2"/>
@@ -664,13 +679,14 @@ svg{display:block}
             </svg>
           </span>
           <span class="menu-title">5분 레시피</span>
-          <span class="menu-desc">간식 12종 · 타이머</span>
+          <span class="menu-desc">레시피 50종 · 타이머</span>
           <span class="menu-go" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
           </span>
         </a>
 
-        <a class="menu-card c-lav" href="coordi.html">
+        <a class="menu-card c-lav" href="coordi.html" data-need="5" data-room="데일리 코디">
+          <span class="lock-badge" hidden></span>
           <span class="menu-ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 8.6a2 2 0 1 0-2-2"/>
@@ -1087,11 +1103,63 @@ svg{display:block}
     }
   }
 
+  /* ---------------- 도장 5개 전에는 뷰티·요리·코디 잠금 ---------------- */
+  var HOBBY_NEED = 5;
+
+  function studyStampCount() {
+    var n = 0;
+    try { n = parseInt(window.localStorage.getItem('sihyun_stamps') || '0', 10); } catch (e) { n = 0; }
+    if (isNaN(n) || n < 0) { n = 0; }
+    return n;
+  }
+
+  function lockToast(msg) {
+    var old = document.getElementById('homeLockToast');
+    if (old && old.parentNode) { old.parentNode.removeChild(old); }
+    var el = document.createElement('div');
+    el.id = 'homeLockToast';
+    el.setAttribute('role', 'status');
+    el.textContent = msg;
+    el.style.cssText = 'position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);' +
+      'z-index:9999;max-width:calc(100vw - 36px);padding:11px 16px;border-radius:999px;background:rgba(58,38,50,.95);' +
+      'color:#FFF4F9;font-size:12.5px;font-weight:800;line-height:1.4;text-align:center;' +
+      'box-shadow:0 12px 26px -12px rgba(50,20,40,.7);word-break:keep-all;';
+    document.body.appendChild(el);
+    window.setTimeout(function () { if (el.parentNode) { el.parentNode.removeChild(el); } }, 2600);
+  }
+
+  function applyHobbyLocks() {
+    var cards = document.querySelectorAll('.menu-card[data-need]');
+    if (!cards.length) { return; }
+    var n = studyStampCount();
+    for (var i = 0; i < cards.length; i++) {
+      (function (card) {
+        var need = parseInt(card.getAttribute('data-need'), 10) || HOBBY_NEED;
+        if (n >= need) { return; }
+        var room = card.getAttribute('data-room') || '취미방';
+        card.classList.add('is-locked');
+        card.setAttribute('aria-disabled', 'true');
+        var badge = card.querySelector('.lock-badge');
+        if (badge) {
+          badge.hidden = false;
+          badge.textContent = '🔒 잠금';
+        }
+        var desc = card.querySelector('.menu-desc');
+        if (desc) { desc.textContent = '도장 ' + n + '/' + need + '개 모으면 열려요'; }
+        card.addEventListener('click', function (e) {
+          e.preventDefault();
+          lockToast('🔒 ' + room + '은(는) 공부 도장 ' + n + '/' + need + '개예요. 공부방에서 오늘 미션을 마치면 도장이 쌓여요.');
+        }, true);
+      })(cards[i]);
+    }
+  }
+
   /* ---------------- 시작 ---------------- */
   function init() {
     applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
     renderDate();
     loadStamp();
+    applyHobbyLocks();
     window.setInterval(checkDateChange, 30000);
   }
 
@@ -1102,6 +1170,7 @@ svg{display:block}
   }
 })();
 </script>
+<script src="study-stamp.js"></script>
 <script src="timeguard.js"></script>
 <script>
 if ('serviceWorker' in navigator) {

@@ -2270,6 +2270,7 @@ const QUIZ = [
       var id = wcard.getAttribute('data-id');
       var now = !wcard.classList.contains('done');
       if(now){ lsSet(learnedKey(id), '1'); } else { lsDel(learnedKey(id)); }
+      if(now && window.SihyunStamp){ window.SihyunStamp.award('poetry'); }
       wcard.classList.toggle('done', now);
       lbtn.classList.toggle('on', now);
       lbtn.setAttribute('aria-pressed', now ? 'true' : 'false');
@@ -2754,6 +2755,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+<script src="study-stamp.js"></script>
 <script src="timeguard.js"></script>
 </body>
 </html>

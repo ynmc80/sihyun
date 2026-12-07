@@ -993,6 +993,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
         else if (w && store.json(K.carry(r.wid))) clearCarry(r.wid);
       });
       if (keepPassed) {
+        if (!alreadyPassed && window.SihyunStamp) { window.SihyunStamp.award('eng'); }
         if (drec.passed.indexOf(q.day) < 0) drec.passed.push(q.day);
         if (!alreadyPassed) {
           if (q.day % 5 === 0 && midUnlocked(q.day) && !isMidDone(q.day)) unlocked.push('중간 복습 테스트');
@@ -1861,6 +1862,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+<script src="study-stamp.js"></script>
 <script src="timeguard.js"></script>
 </body>
 </html>

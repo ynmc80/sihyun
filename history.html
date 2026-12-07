@@ -854,6 +854,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
     }
     var rec = quizRecOf(n) || {};
     store.set(stampKey(n), {day: n, at: Date.now(), score: Math.max(pct, rec.last || 0)});
+    if(window.SihyunStamp){ window.SihyunStamp.award('history'); }
     return true;
   }
 
@@ -2296,6 +2297,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
   init();
 })();
 </script>
+<script src="study-stamp.js"></script>
 <script src="timeguard.js"></script>
 </body>
 </html>

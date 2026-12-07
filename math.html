@@ -1552,6 +1552,7 @@ window.__MATH_UNITS__ = [{"id":"u1","group":"중3","name":"곱셈공식·인수�
     if (had) return had;
     var o = { date: todayStr(), score: Number(score) || 0, total: Number(total) || 0 };
     store.set(K.stamp(no), JSON.stringify(o));
+    if (window.SihyunStamp) { window.SihyunStamp.award('math'); }
     return o;
   }
 
@@ -2785,6 +2786,7 @@ window.__MATH_UNITS__ = [{"id":"u1","group":"중3","name":"곱셈공식·인수�
 })();
 
 </script>
+<script src="study-stamp.js"></script>
 <script src="timeguard.js"></script>
 </body>
 </html>

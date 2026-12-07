@@ -369,6 +369,49 @@ svg{display:block}
 </style>
 </head>
 <body>
+<!-- 🔒 공부 도장 5개 전 잠금 가드 -->
+<script>
+(function(){
+  var NEED = 5, n = 0;
+  try { n = parseInt(localStorage.getItem('sihyun_stamps') || '0', 10); } catch(e){ n = 0; }
+  if (isNaN(n) || n < 0) { n = 0; }
+  if (n >= NEED) { return; }
+  var css = document.createElement('style');
+  css.textContent =
+    '#sihyunLock{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:2147482001;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(255,247,250,.96);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-family:inherit}'
+    + '#sihyunLock .lk-card{width:100%;max-width:330px;padding:26px 22px;border-radius:24px;background:#fff;border:1.5px solid #F4D9E3;box-shadow:0 18px 40px -22px rgba(120,70,100,.45);text-align:center}'
+    + '#sihyunLock .lk-ico{font-size:40px;line-height:1;display:block;margin-bottom:10px}'
+    + '#sihyunLock h2{font-size:17px;font-weight:900;color:#4B3540;line-height:1.35;letter-spacing:-.02em;word-break:keep-all}'
+    + '#sihyunLock p{margin-top:8px;font-size:12px;font-weight:700;color:#8B6E7C;line-height:1.55;word-break:keep-all}'
+    + '#sihyunLock .lk-bar{display:flex;gap:5px;justify-content:center;margin-top:14px}'
+    + '#sihyunLock .lk-bar i{width:16px;height:16px;border-radius:50%;background:#F3E3EA;border:1.5px dashed #E3C4D1}'
+    + '#sihyunLock .lk-bar i.on{background:#F4A9BC;border-style:solid;border-color:#D5677F}'
+    + '#sihyunLock a{margin-top:18px;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:14px;background:linear-gradient(135deg,#F4A9BC,#BBA8E4);color:#fff;font-size:13px;font-weight:900;text-decoration:none}'
+    + '[data-theme="dark"] #sihyunLock{background:rgba(28,21,32,.96)}'
+    + '[data-theme="dark"] #sihyunLock .lk-card{background:#2A2132;border-color:#4A3B54}'
+    + '[data-theme="dark"] #sihyunLock h2{color:#F6E9F1}'
+    + '[data-theme="dark"] #sihyunLock p{color:#C9B3C1}'
+    + '[data-theme="dark"] #sihyunLock .lk-bar i{background:#3A2E42;border-color:#54435F}';
+  document.head.appendChild(css);
+  function build(){
+    var d = document.createElement('div');
+    d.id = 'sihyunLock';
+    d.setAttribute('role', 'dialog');
+    d.setAttribute('aria-modal', 'true');
+    d.setAttribute('aria-label', '공부 도장 잠금');
+    var bar = '';
+    for (var i = 0; i < NEED; i++) { bar += '<i' + (i < n ? ' class="on"' : '') + '></i>'; }
+    d.innerHTML = '<div class="lk-card"><span class="lk-ico">🔒</span>'
+      + '<h2>공부 도장 5개를 모으면 열려요!</h2>'
+      + '<p>지금 ' + n + '/' + NEED + '개 · 공부방에서 오늘 미션을 마치면 도장이 하나씩 쌓여요.</p>'
+      + '<div class="lk-bar" aria-hidden="true">' + bar + '</div>'
+      + '<a href="index.html">&lt; 홈으로</a></div>';
+    (document.body || document.documentElement).appendChild(d);
+    document.documentElement.style.overflow = 'hidden';
+  }
+  if (document.body) { build(); } else { document.addEventListener('DOMContentLoaded', build); }
+})();
+</script>
 <div class="app">
 
   <header class="app-header">

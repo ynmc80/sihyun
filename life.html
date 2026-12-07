@@ -785,6 +785,25 @@ svg{display:block}
 [data-theme="dark"] .toast{background:rgba(245,230,240,.95);color:#33222E}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ---------- 도장 5개로 열리는 취미방 링크 ---------- */
+.hobby-open{
+  margin:0 0 12px;padding:13px 14px;border-radius:18px;
+  border:1.5px solid rgba(187,168,228,.45);
+  background:linear-gradient(135deg,#FBF7FF 0%,#FFF7FA 60%,#FFF9EE 100%);
+}
+[data-theme="dark"] .hobby-open{border-color:#4A3B54;background:linear-gradient(135deg,#2A2333 0%,#2C2230 60%,#2E2731 100%)}
+.hobby-open-title{font-size:12px;font-weight:900;color:var(--lav-deep);letter-spacing:-.01em;margin-bottom:9px}
+.hobby-open-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.hobby-open-link{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-height:62px;padding:8px 4px;border-radius:14px;text-decoration:none;
+  background:#fff;border:1px solid var(--line);color:var(--ink-2);
+  font-size:11px;font-weight:800;letter-spacing:-.02em;text-align:center;word-break:keep-all;
+}
+.hobby-open-link:active{transform:scale(.97)}
+.hobby-open-link em{font-style:normal;font-size:19px;line-height:1}
+[data-theme="dark"] .hobby-open-link{background:rgba(255,255,255,.06);border-color:#4A3B54;color:#F3E7EF}
+
 /* ---------- wide ---------- */
 @media (min-width:760px){
   .page{max-width:980px;padding-left:20px;padding-right:20px}
@@ -1011,8 +1030,8 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
           </svg>
         </div>
         <div class="unlock-body">
-          <p class="unlock-kicker" id="unlockKicker">Locked · 도장 3개</p>
-          <h2 class="unlock-title" id="unlockTitle">도장 3개를 모으면 열려요</h2>
+          <p class="unlock-kicker" id="unlockKicker">Locked · 도장 5개</p>
+          <h2 class="unlock-title" id="unlockTitle">도장 5개를 모으면 열려요</h2>
           <p class="unlock-sub" id="unlockSub">지금은 <b>0개</b> 모았어요. 5분 루틴을 마치거나 공부 도장을 찍어 보세요.</p>
           <div class="unlock-slots" id="unlockSlots" aria-hidden="true"></div>
         </div>
@@ -1038,6 +1057,16 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
         <div class="mom-bar" id="momBar" hidden>
           <span class="mom-bar-txt">🔑 엄마 모드로 보고 있어요</span>
           <button class="btn btn-sm" id="btnMomOut" type="button">🔒 엄마 모드 끝내기</button>
+        </div>
+
+        <!-- 도장 5개를 모으면 함께 열리는 취미방 -->
+        <div class="hobby-open" id="hobbyOpen">
+          <p class="hobby-open-title">🌷 도장 5개로 열린 취미방</p>
+          <div class="hobby-open-grid">
+            <a class="hobby-open-link" href="makeup.html"><em aria-hidden="true">💄</em><span>뷰티 파우치</span></a>
+            <a class="hobby-open-link" href="recipe.html"><em aria-hidden="true">🍳</em><span>5분 레시피</span></a>
+            <a class="hobby-open-link" href="coordi.html"><em aria-hidden="true">👗</em><span>데일리 코디</span></a>
+          </div>
         </div>
 
         <div class="note-grid">
@@ -1829,6 +1858,31 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
   </div>
 </div>
 
+<!-- ================= MOM PIN GATE (쿠폰 만들기·관리 / 도장 찍기·빼기 잠금) ================= -->
+<div class="sheet-wrap" id="pinGate" hidden>
+  <div class="sheet-backdrop" id="pinGateBackdrop"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pinGateTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h3 class="sheet-title" id="pinGateTitle">🔒 엄마 비밀번호</h3>
+      <button class="sheet-close" id="pinGateClose" type="button" aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <p class="sheet-note" id="pinGateNote">도장과 쿠폰은 엄마만 바꿀 수 있어요. 숫자 4자리를 입력해 주세요.</p>
+    <div class="field">
+      <label class="sr-only" for="pinGateInput">엄마 비밀번호 숫자 4자리</label>
+      <input class="input mom-input" id="pinGateInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="숫자 4자리" aria-describedby="pinGateMsg">
+    </div>
+    <p class="err" id="pinGateMsg" role="alert" aria-live="assertive" hidden></p>
+    <div class="sheet-actions">
+      <button class="btn btn-ghost" id="pinGateCancel" type="button">취소</button>
+      <button class="btn btn-primary" id="pinGateOk" type="button">확인</button>
+    </div>
+    <p class="progress-note">한 번 입력하면 앱을 닫을 때까지 열려 있어요.</p>
+  </div>
+</div>
+
 <script>
 (function(){
 'use strict';
@@ -1942,7 +1996,7 @@ window.addEventListener('scroll', function(){
 /* =========================================================
    2. 도장 · 잠금 해제
    ========================================================= */
-var UNLOCK_NEED = 3;
+var UNLOCK_NEED = 5;
 var stamps = clampInt(LS.get('sihyun_stamps', '0'), 0, 99);
 var momOn = false;
 var MOM_PIN_FALLBACK = '1234';
@@ -1996,7 +2050,7 @@ function renderUnlock(){
     var left = UNLOCK_NEED - stamps;
     $('unlockKicker').textContent = 'Locked · 도장 ' + UNLOCK_NEED + '개';
     $('unlockTitle').textContent = left + '개만 더 모으면 열려요';
-    $('unlockSub').innerHTML = '지금은 <b>' + stamps + '개</b> 모았어요. 5분 루틴을 마치거나 공부 도장을 찍어 보세요.';
+    $('unlockSub').innerHTML = '지금은 <b>' + stamps + '개</b> 모았어요. 공부방에서 오늘 미션을 마치면 도장이 하나씩 쌓여요. 도장 ' + UNLOCK_NEED + '개를 모으면 <b>뷰티·요리·코디 방</b>도 함께 열려요.';
   }
 
   var slots = '';
@@ -2116,6 +2170,115 @@ if(momPinEl){
 
 var momOutEl = $('btnMomOut');
 if(momOutEl) momOutEl.addEventListener('click', exitMomMode);
+
+/* =========================================================
+   🔒 엄마 비밀번호 잠금 판 (도장 찍기·빼기 / 쿠폰 만들기·관리)
+   — 한 번 통과하면 앱을 닫을 때까지 열립니다.
+   ========================================================= */
+var momGateOk = false;
+var momGatePending = null;
+
+function pinGateMsg(text){
+  var el = $('pinGateMsg');
+  if(!el) return;
+  el.textContent = text || '';
+  el.hidden = !text;
+}
+
+function openPinGate(fn, note){
+  momGatePending = (typeof fn === 'function') ? fn : null;
+  var wrap = $('pinGate');
+  if(!wrap) return;
+  pinGateMsg('');
+  var noteEl = $('pinGateNote');
+  if(noteEl && note) noteEl.textContent = note;
+  wrap.hidden = false;
+  var inp = $('pinGateInput');
+  if(inp){
+    inp.value = '';
+    setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 80);
+  }
+}
+
+function closePinGate(){
+  var wrap = $('pinGate');
+  if(wrap) wrap.hidden = true;
+  momGatePending = null;
+  pinGateMsg('');
+}
+
+function submitPinGate(){
+  var inp = $('pinGateInput');
+  if(!inp) return false;
+  var v = String(inp.value || '').replace(/\D/g, '').slice(0, 4);
+  inp.value = v;
+  if(v.length !== 4){
+    pinGateMsg('숫자 4자리로 입력해 주세요.');
+    try{ inp.focus(); }catch(e){}
+    return false;
+  }
+  if(v !== momPinValue()){
+    pinGateMsg('비밀번호가 맞지 않아요. 다시 입력해 주세요.');
+    inp.value = '';
+    try{ inp.focus(); }catch(e){}
+    return false;
+  }
+  momGateOk = true;
+  var fn = momGatePending;
+  closePinGate();
+  chime('step');
+  if(fn){ try{ fn(); }catch(e){} }
+  return true;
+}
+
+function requireMomPin(note, fn){
+  if(momGateOk){ fn(); return; }
+  openPinGate(fn, note);
+}
+
+var momGateHiddenAt = 0;
+function lockMomGate(){
+  if(!momGateOk) return;
+  momGateOk = false;
+  closePinGate();
+  toast('다시 잠갔어요. 엄마 비밀번호가 필요해요');
+}
+
+/* 앱을 5분 넘게 내려두었다가 다시 열면 자동으로 다시 잠깁니다 */
+document.addEventListener('visibilitychange', function(){
+  if(document.hidden){
+    momGateHiddenAt = Date.now();
+  }else if(momGateHiddenAt && (Date.now() - momGateHiddenAt) > 5 * 60 * 1000){
+    lockMomGate();
+  }
+});
+
+var pinGateOkEl = $('pinGateOk');
+if(pinGateOkEl) pinGateOkEl.addEventListener('click', submitPinGate);
+var pinGateCancelEl = $('pinGateCancel');
+if(pinGateCancelEl) pinGateCancelEl.addEventListener('click', function(){ closePinGate(); chime('tap'); });
+var pinGateCloseEl = $('pinGateClose');
+if(pinGateCloseEl) pinGateCloseEl.addEventListener('click', closePinGate);
+var pinGateBackdropEl = $('pinGateBackdrop');
+if(pinGateBackdropEl) pinGateBackdropEl.addEventListener('click', closePinGate);
+var pinGateInputEl = $('pinGateInput');
+if(pinGateInputEl){
+  pinGateInputEl.addEventListener('input', function(){
+    var v = this.value.replace(/\D/g, '').slice(0, 4);
+    if(this.value !== v) this.value = v;
+    var msg = $('pinGateMsg');
+    if(msg && !msg.hidden) pinGateMsg('');
+  });
+  pinGateInputEl.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.keyCode === 13){
+      e.preventDefault();
+      submitPinGate();
+    }else if(e.key === 'Escape' || e.keyCode === 27){
+      e.preventDefault();
+      closePinGate();
+    }
+  });
+}
 
 /* =========================================================
    3. 오디오 · 안내
@@ -3195,30 +3358,49 @@ $('manageList').addEventListener('click', function(e){
   if(tu){ toggleCouponUsed(tu.getAttribute('data-toggle-used')); }
 });
 
-$('btnStudyStamp').addEventListener('click', function(){
+/* --- 도장 찍기·빼기 / 쿠폰 만들기·관리는 엄마 비밀번호를 먼저 통과해야 합니다 --- */
+function addStudyStamp(){
   var before = stamps;
   setStamps(stamps + 1, true);
   if(!(before < UNLOCK_NEED && stamps >= UNLOCK_NEED)){
     toast('공부 완료 도장 +1! 오늘도 잘했어요');
   }
-});
+}
 
-$('btnStampMinus').addEventListener('click', function(){
+function removeStudyStamp(){
   if(stamps <= 0){ toast('도장이 이미 0개예요'); return; }
   setStamps(stamps - 1, true);
   toast('도장을 하나 뺐어요');
+}
+
+function toggleManage(open){
+  var panel = $('managePanel');
+  var btn = $('btnManage');
+  if(!panel) return;
+  panel.hidden = !open;
+  if(btn){
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? '접기' : '쿠폰 만들기 / 관리';
+  }
+  if(open){
+    renderManageList();
+    setTimeout(function(){ scrollInto(panel); }, 60);
+  }
+}
+
+$('btnStudyStamp').addEventListener('click', function(){
+  requireMomPin('공부 완료 도장을 찍으려면 엄마 비밀번호가 필요해요.', addStudyStamp);
+});
+
+$('btnStampMinus').addEventListener('click', function(){
+  requireMomPin('도장을 빼려면 엄마 비밀번호가 필요해요.', removeStudyStamp);
 });
 
 $('btnManage').addEventListener('click', function(){
   var panel = $('managePanel');
-  var willOpen = panel.hidden;
-  panel.hidden = !willOpen;
-  this.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-  this.textContent = willOpen ? '접기' : '쿠폰 만들기 / 관리';
-  if(willOpen){
-    renderManageList();
-    setTimeout(function(){ scrollInto(panel); }, 60);
-  }
+  if(!panel) return;
+  if(!panel.hidden){ toggleManage(false); return; }
+  requireMomPin('쿠폰 만들기·관리는 엄마 비밀번호가 필요해요.', function(){ toggleManage(true); });
 });
 
 $('btnAddCoupon').addEventListener('click', function(){

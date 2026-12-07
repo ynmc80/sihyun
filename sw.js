@@ -1,5 +1,5 @@
-/* 시현이 스터디 메이트 — 오프라인 캐시 v13 */
-var CACHE = 'sihyun-study-mate-v13';
+/* 시현이 스터디 메이트 — 오프라인 캐시 v15 */
+var CACHE = 'sihyun-study-mate-v15';
 var ASSETS = [
   './',
   './index.html',
@@ -16,6 +16,7 @@ var ASSETS = [
   './recipe.html',
   './coordi.html',
   './timeguard.js',
+  './study-stamp.js',
   './songs/study-piano.mp3',
   './songs/evening-lofi.mp3',
   './manifest.webmanifest',
