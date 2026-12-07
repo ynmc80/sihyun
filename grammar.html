@@ -2514,7 +2514,7 @@ function finishDayQuiz(){
   if(newly){
     celebrateDay(n);
   } else if(pct < DAY_PASS_SCORE && window.SihyunStamp){
-    window.SihyunStamp.fail();
+    if (window.SihyunStamp && window.SihyunStamp.fail) { window.SihyunStamp.fail(); }
     renderDayQuiz();
   } else {
     toast(isDayQuizDone(n) ? "오늘의 확인 퀴즈를 마쳤어요." : "퀴즈를 마쳤어요.");

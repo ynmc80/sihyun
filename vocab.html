@@ -1418,7 +1418,7 @@ function finishQuiz() {
       result.stamp = giveStamp(state.day);
       for (var p = 0; p < state.questions.length; p++) store.set(K.known(state.questions[p].item.id), "1");
     } else if (window.SihyunStamp) {
-      window.SihyunStamp.fail();
+      if (window.SihyunStamp && window.SihyunStamp.fail) { window.SihyunStamp.fail(); }
     }
   } else if (state.mode === "review") {
     removeFromQueue(state.reviewDate, state.questions.filter(function (q, i) {

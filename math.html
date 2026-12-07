@@ -2359,7 +2359,7 @@ window.__MATH_UNITS__ = [{"id":"u1","group":"중3","name":"곱셈공식·인수�
         M.awardStamp(q.day, q.score, q.qs.length);
         q.stamped = true;
       } else if (!M.isPass(q.score, q.qs.length) && window.SihyunStamp) {
-        window.SihyunStamp.fail();
+        if (window.SihyunStamp && window.SihyunStamp.fail) { window.SihyunStamp.fail(); }
       }
     }
     renderHeader();

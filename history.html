@@ -1576,7 +1576,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
         awardStamp(n, pct);
         dayEventList(n).forEach(function(ev){ if(!S.missedEvents[ev.id]) resolveReview(ev.id); });
       }else if(window.SihyunStamp){
-        window.SihyunStamp.fail();
+        if (window.SihyunStamp && window.SihyunStamp.fail) { window.SihyunStamp.fail(); }
       }
       var any = false;
       Object.keys(S.missedEvents).forEach(function(id){ any = true; addReview(id, n); });

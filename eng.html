@@ -1001,7 +1001,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
         }
       }
       passed = keepPassed;
-      if (!keepPassed && window.SihyunStamp) { window.SihyunStamp.fail(); }
+      if (!keepPassed && window.SihyunStamp) { if (window.SihyunStamp && window.SihyunStamp.fail) { window.SihyunStamp.fail(); } }
     } else if (q.kind === 'mid' || q.kind === 'cum') {
       var key = q.kind === 'mid' ? K.mid(q.m) : K.cum(q.c);
       var prevKey = store.json(key);

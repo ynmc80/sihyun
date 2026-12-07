@@ -2506,7 +2506,7 @@ const QUIZ = [
     if(pct >= 70){
       if(window.SihyunStamp){ window.SihyunStamp.award('poetry'); }
     }else if(window.SihyunStamp){
-      window.SihyunStamp.fail();
+      if (window.SihyunStamp && window.SihyunStamp.fail) { window.SihyunStamp.fail(); }
     }
     var msg = pct === 100 ? '완벽해요. 이 범위는 다 익혔네요.'
       : pct >= 80 ? '아주 좋아요. 틀린 문제만 한 번 더 보면 완벽해요.'
