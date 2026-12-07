@@ -519,6 +519,37 @@ button:focus-visible{outline:2.5px solid var(--pink-deep);outline-offset:2px;bor
 .result-note{font-size:10.5px;color:var(--ink3);margin-top:8px;text-align:left}
 .result-note b{color:var(--pink-deep)}
 
+/* ---------------- 가독성 보정 ('글씨 또렷하게') — 라이트 모드 전용 ----------------
+   흐린 보조 글씨를 진한 차콜(#463d4f 이상)로 올리고, 작은 설명은 13px 안팎으로 키웁니다.
+   다크 모드(prefers-color-scheme:dark)에는 아무 규칙도 적용하지 않습니다. */
+@media (prefers-color-scheme: light){
+  :root{
+    --ink2:#4a3c44;   /* 본문 보조 */
+    --ink3:#463d4f;   /* 작은 설명·라벨 (기존 #a98f9a) */
+  }
+  .eyebrow{font-size:11.5px;color:#a8435c}
+  .pill{font-size:11.5px;color:#a8435c}
+  .pill.lav{color:#6b4fa0}
+  .pill.mint{color:#3d7d63}
+  .hero-sub,.today-theme{font-size:13px}
+  .card-note,.sec-sub{font-size:13px}
+  .today-mid .prog-num{font-size:12.5px}
+  .date-badge span{font-size:11px}
+  .date-badge span,.stat span{letter-spacing:0}
+  .stat span{font-size:11px}
+  .daycell .dc-tag{font-size:9.5px}
+  .mile-head b{font-size:13px}
+  .mile-head span{font-size:11px}
+  .mile b{font-size:11.5px}
+  .mile span{font-size:9.5px}
+  .carry span{font-size:12px}
+  .foot-note{font-size:11.5px}
+  .tab{font-size:10.5px;letter-spacing:-.1px}
+  .tab.on{color:#a8435c}
+  .modal .wm-pron{font-size:12.5px}
+  .result-note{font-size:11.5px}
+}
+
 </style>
 
 <style id="sh-home-style">
