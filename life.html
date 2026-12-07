@@ -798,6 +798,123 @@ svg{display:block}
 html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18);color:#E9DAE5}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .sh-home{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18);color:#E9DAE5}}
 </style>
+
+<style>
+/* =========================================================
+   ✨ 요즘 뜨는 뷰티 신상 — 2026 올리브영 어워즈 & 화제템
+   ========================================================= */
+.bt-corner{margin-top:20px;position:relative}
+.bt-head{display:flex;align-items:flex-start;gap:10px;margin:0 4px 11px}
+.bt-spark{
+  width:38px;height:38px;flex:0 0 38px;border-radius:13px;display:grid;place-items:center;font-size:19px;
+  background:linear-gradient(140deg,var(--pink-soft),var(--lav-soft));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 4px 10px -6px rgba(160,110,130,.5);
+}
+.bt-title{font-family:var(--serif);font-size:20px;font-weight:800;line-height:1.25;letter-spacing:-.02em}
+.bt-sub{font-size:12px;color:var(--ink-2);margin-top:2px;line-height:1.45;word-break:keep-all}
+.bt-note{
+  display:flex;gap:8px;align-items:flex-start;padding:11px 13px;border-radius:16px;
+  background:var(--cream-soft);color:var(--cream-deep);
+  font-size:11.5px;font-weight:700;line-height:1.5;word-break:keep-all;
+}
+.bt-note span:first-child{flex:0 0 auto}
+
+.bt-filters{display:flex;flex-wrap:wrap;gap:6px;padding:11px 2px 3px;margin:0 -2px}
+.bt-chip{
+  flex:0 0 auto;min-height:38px;padding:0 12px;border-radius:999px;
+  border:1.5px solid var(--line-2);background:var(--paper);color:var(--ink-2);
+  font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s,transform .12s;
+}
+.bt-chip:active{transform:scale(.97)}
+.bt-chip.on{background:var(--pink-soft);border-color:var(--pink);color:var(--pink-deep)}
+.bt-count{margin:7px 2px 0;font-size:10.5px;font-weight:700;color:var(--ink-3)}
+
+.bt-list{display:grid;gap:10px;margin-top:10px}
+.bt-card{
+  position:relative;overflow:hidden;border-radius:20px;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-soft);
+  transition:border-color .2s,box-shadow .2s;
+}
+.bt-card.is-open{border-color:var(--line-2)}
+.bt-card.is-picked{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink-soft),var(--shadow);animation:btpick .5s ease}
+@keyframes btpick{0%{transform:scale(1)}45%{transform:scale(1.012)}100%{transform:scale(1)}}
+
+.bt-card-head{
+  display:grid;grid-template-columns:52px minmax(0,1fr) 24px;gap:10px;align-items:center;
+  width:100%;padding:13px 12px;border:0;background:transparent;
+  text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.bt-card-head:active{background:var(--card-2)}
+.bt-thumb{
+  width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:23px;
+  background:linear-gradient(150deg,var(--pink-soft),var(--lav-soft));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);
+}
+.bt-card[data-bt-cat="sun"] .bt-thumb{background:linear-gradient(150deg,var(--mint-soft),var(--cream-soft))}
+.bt-card[data-bt-cat="base"] .bt-thumb{background:linear-gradient(150deg,var(--lav-soft),var(--mint-soft))}
+.bt-card[data-bt-cat="cheek"] .bt-thumb{background:linear-gradient(150deg,var(--cream-soft),var(--pink-soft))}
+[data-theme="dark"] .bt-thumb{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.bt-card-info{display:flex;flex-direction:column;min-width:0;gap:2px}
+.bt-award{
+  display:inline-flex;align-items:center;gap:3px;align-self:flex-start;max-width:100%;
+  padding:2px 7px;border-radius:999px;margin-bottom:3px;
+  background:var(--cream-soft);border:1px solid var(--cream);color:var(--cream-deep);
+  font-size:9.5px;font-weight:900;letter-spacing:.01em;line-height:1.4;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.bt-brand{font-size:10px;font-weight:800;letter-spacing:.04em;color:var(--ink-3)}
+.bt-pname{
+  font-family:var(--serif);font-size:15px;font-weight:800;line-height:1.28;letter-spacing:-.02em;
+  color:var(--ink);word-break:keep-all;
+}
+.bt-tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}
+.bt-cat{
+  font-size:10px;font-weight:800;color:var(--lav-deep);background:var(--lav-soft);
+  padding:2px 7px;border-radius:6px;
+}
+.bt-price{font-size:10.5px;font-weight:800;color:var(--pink-deep);font-variant-numeric:tabular-nums}
+.bt-toggle{
+  width:24px;height:24px;border-radius:8px;display:grid;place-items:center;
+  font-size:15px;font-weight:900;color:var(--ink-3);background:var(--card-2);
+  transition:transform .2s,color .2s;
+}
+.bt-card.is-open .bt-toggle{color:var(--pink-deep);transform:rotate(45deg)}
+
+.bt-detail{padding:0 13px 13px;animation:btin .22s ease both}
+@keyframes btin{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.bt-one{
+  margin:0 0 9px;padding:9px 11px;border-radius:12px;
+  background:var(--card-2);color:var(--ink);
+  font-size:12px;font-weight:800;line-height:1.5;
+}
+.bt-facts{display:grid;gap:7px;margin:0}
+.bt-facts div{display:grid;grid-template-columns:60px minmax(0,1fr);gap:8px;align-items:start}
+.bt-facts dt{
+  font-size:10.5px;font-weight:900;letter-spacing:.01em;color:var(--pink-deep);
+  padding-top:2px;word-break:keep-all;
+}
+.bt-facts dd{margin:0;font-size:12px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+.bt-facts dd b{color:var(--ink)}
+.bt-detail .bt-facts div:last-child dt{color:var(--cream-deep)}
+
+.bt-wish{margin-top:14px;padding:13px;border-radius:18px;background:var(--card-2);border:1px dashed var(--line-2)}
+.bt-wish-out{
+  margin-top:9px;font-size:12px;font-weight:700;line-height:1.5;color:var(--ink-2);text-align:center;
+  min-height:18px;word-break:keep-all;
+}
+.bt-wish-out b{color:var(--pink-deep)}
+.bt-foot{margin:12px 2px 0;font-size:10.5px;line-height:1.55;color:var(--ink-3)}
+
+@media (min-width:760px){
+  .bt-list{grid-template-columns:1fr 1fr;align-items:start}
+}
+@media (max-width:359px){
+  .bt-card-head{grid-template-columns:46px minmax(0,1fr) 22px;gap:8px;padding:12px 10px}
+  .bt-thumb{width:46px;height:46px;border-radius:14px;font-size:20px}
+  .bt-facts div{grid-template-columns:54px minmax(0,1fr)}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -1015,6 +1132,235 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
           </article>
 
         </div>
+
+        <!-- ✨ 요즘 뜨는 뷰티 신상 (2026 올리브영 어워즈 · 화제템 8종) -->
+        <section class="bt-corner" id="btCorner" aria-labelledby="btTitle">
+          <div class="bt-head">
+            <span class="bt-spark" aria-hidden="true">🌷</span>
+            <div>
+              <span class="eyebrow">Olive Young Picks</span>
+              <h3 class="bt-title" id="btTitle">✨ 요즘 뜨는 뷰티 신상</h3>
+              <p class="bt-sub">2026 올리브영 어워즈 · 학생 픽 8가지</p>
+            </div>
+          </div>
+
+          <div class="bt-note">
+            <span aria-hidden="true">🎀</span>
+            <span>공부 하나 끝낸 날, 마음에 드는 걸 하나만 골라 보자. 사는 건 천천히, 구경은 지금부터.</span>
+          </div>
+
+          <div class="bt-filters" role="group" aria-label="카테고리별로 보기">
+            <button class="bt-chip on" type="button" data-bt-filter="all" aria-pressed="true">전체 8</button>
+            <button class="bt-chip" type="button" data-bt-filter="lip" aria-pressed="false">💄 립 3</button>
+            <button class="bt-chip" type="button" data-bt-filter="sun" aria-pressed="false">🧴 선케어 2</button>
+            <button class="bt-chip" type="button" data-bt-filter="base" aria-pressed="false">🫧 베이스 2</button>
+            <button class="bt-chip" type="button" data-bt-filter="cheek" aria-pressed="false">🍑 치크 1</button>
+          </div>
+          <p class="bt-count" id="btCount">8개 보여주는 중 · 카드를 누르면 자세히 펼쳐져요</p>
+
+          <div class="bt-list" id="btList">
+
+            <!-- 1 -->
+            <article class="bt-card" data-bt-cat="lip">
+              <button class="bt-card-head" type="button" aria-expanded="false" aria-controls="btD1">
+                <span class="bt-thumb" aria-hidden="true">💄</span>
+                <span class="bt-card-info">
+                  <span class="bt-award">올영 어워즈 2026 · 립 1위</span>
+                  <span class="bt-brand">롬앤 rom&amp;nd</span>
+                  <span class="bt-pname">더 쥬시 래스팅 틴트</span>
+                  <span class="bt-tags"><span class="bt-cat">립 틴트 · 4g</span><span class="bt-price">13,000원 · 보통 9,900원</span></span>
+                </span>
+                <span class="bt-toggle" aria-hidden="true">＋</span>
+              </button>
+              <div class="bt-detail" id="btD1" hidden>
+                <p class="bt-one">물먹은 듯 맑은 광, 한 번 바르면 저녁까지 색이 남아요.</p>
+                <dl class="bt-facts">
+                  <div><dt>질감</dt><dd>물처럼 가볍게 스르르 발리는 리퀴드 틴트. 끈적임이 적고 입술에 얇게 밀착돼요.</dd></div>
+                  <div><dt>발색·표현</dt><dd>수채화처럼 맑게 올라오고, 바르고 시간이 지나면 광택이 <b>3단계로</b> 올라와 유리알처럼 반짝여요.</dd></div>
+                  <div><dt>장점</dt><dd>물·마스크에 색이 쉽게 지워지지 않고, 여러 번 덧발라도 뭉치지 않아요. 6년 연속 수상한 립 1위템이에요.</dd></div>
+                  <div><dt>이런 날</dt><dd>체육대회·소풍처럼 하루 종일 밖에 있는 날, 한 번 바르고 가볍게 다니고 싶은 날.</dd></div>
+                  <div><dt>학생 팁</dt><dd><b>03 베어 그레이프</b>는 차분한 데일리, <b>04 피그피그</b>는 MLBB, <b>01 포멜로 스킨</b>은 맑은 살구빛이에요. 입술 안쪽에 톡톡 찍고 손끝으로 밖으로 펴면 경계가 자연스러워요. 바른 뒤 1분쯤 두면 광이 올라와요.</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- 2 -->
+            <article class="bt-card" data-bt-cat="lip">
+              <button class="bt-card-head" type="button" aria-expanded="false" aria-controls="btD2">
+                <span class="bt-thumb" aria-hidden="true">💄</span>
+                <span class="bt-card-info">
+                  <span class="bt-award">올영 어워즈 2026 · 립 2위</span>
+                  <span class="bt-brand">페리페라 peripera</span>
+                  <span class="bt-pname">무드 글로이 틴트</span>
+                  <span class="bt-tags"><span class="bt-cat">립 틴트 · 4g</span><span class="bt-price">13,000원 · 보통 9,300원</span></span>
+                </span>
+                <span class="bt-toggle" aria-hidden="true">＋</span>
+              </button>
+              <div class="bt-detail" id="btD2" hidden>
+                <p class="bt-one">겹쳐 발라도 탁해지지 않는 맑은 물광 틴트.</p>
+                <dl class="bt-facts">
+                  <div><dt>질감</dt><dd>촉촉한 글로이 타입. 물을 머금은 듯한 광이 올라오고 끈적임은 적어요.</dd></div>
+                  <div><dt>발색·표현</dt><dd>색소를 낮춘 처방이라 한 번은 맑게, 겹치면 진하게. 대표 색은 <b>03 맘찍로즈</b>이고, 2026년 9월에 곡물 라떼 테마 신색 5가지가 나왔어요.</dd></div>
+                  <div><dt>장점</dt><dd>각질이 부각되지 않고 입술이 편안해요. 가격 부담이 적어 색을 바꿔가며 쓰기 좋아요.</dd></div>
+                  <div><dt>이런 날</dt><dd>교복에 립만 살짝 올리고 싶은 등교날, 입술이 유난히 건조한 날.</dd></div>
+                  <div><dt>학생 팁</dt><dd>한 번에 왕창 바르지 말고 두세 번 톡톡. 겨울엔 립 에센스를 얇게 깔고 그 위에 바르면 각질이 덜 보여요.</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- 3 -->
+            <article class="bt-card" data-bt-cat="lip">
+              <button class="bt-card-head" type="button" aria-expanded="false" aria-controls="btD3">
+                <span class="bt-thumb" aria-hidden="true">💋</span>
+                <span class="bt-card-info">
+                  <span class="bt-award">올영 어워즈 2026 · 립케어 1위</span>
+                  <span class="bt-brand">토리든 Torriden</span>
+                  <span class="bt-pname">솔리드인 세라마이드 립 에센스</span>
+                  <span class="bt-tags"><span class="bt-cat">립 케어 · 11ml</span><span class="bt-price">7,000원 · 보통 5,900원</span></span>
+                </span>
+                <span class="bt-toggle" aria-hidden="true">＋</span>
+              </button>
+              <div class="bt-detail" id="btD3" hidden>
+                <p class="bt-one">입술 각질엔 이만한 게 없다는 립케어 1위템.</p>
+                <dl class="bt-facts">
+                  <div><dt>질감</dt><dd>고체 밤이 입술 온도에 녹아 스며드는 타입. 기름지지 않고 가볍게 밀착돼요.</dd></div>
+                  <div><dt>발색·표현</dt><dd>색이 없는 투명 타입이라 입술에 얇은 윤기만 올려요. 립밤처럼 편하게 써요.</dd></div>
+                  <div><dt>장점</dt><dd>세라마이드를 담아 입술 장벽을 보습해 줘요. 틴트 전 베이스로 쓰면 색이 고르게 올라가요.</dd></div>
+                  <div><dt>이런 날</dt><dd>입술이 갈라지는 겨울 등교날, 틴트가 각질에 걸리는 날.</dd></div>
+                  <div><dt>학생 팁</dt><dd>자기 전엔 두껍게, 아침엔 얇게. 틴트 바르기 1~2분 전에 깔아 두면 밀리지 않아요. 11ml라 오래 쓰는 편이에요.</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- 4 -->
+            <article class="bt-card" data-bt-cat="sun">
+              <button class="bt-card-head" type="button" aria-expanded="false" aria-controls="btD4">
+                <span class="bt-thumb" aria-hidden="true">🧴</span>
+                <span class="bt-card-info">
+                  <span class="bt-award">올영 어워즈 2026 · 선케어 1위</span>
+                  <span class="bt-brand">라운드랩 ROUND LAB</span>
+                  <span class="bt-pname">자작나무 수분 선크림</span>
+                  <span class="bt-tags"><span class="bt-cat">선크림 · 50ml</span><span class="bt-price">25,000원 · 보통 17,500원</span></span>
+                </span>
+                <span class="bt-toggle" aria-hidden="true">＋</span>
+              </button>
+              <div class="bt-detail" id="btD4" hidden>
+                <p class="bt-one">10개씩 사 간다는 촉촉한 1등 선크림. 매일 바르기 좋아요.</p>
+                <dl class="bt-facts">
+                  <div><dt>질감</dt><dd>로션처럼 부드럽게 펴지는 수분 타입. 끈적임이 적고 산뜻하게 마무리돼요.</dd></div>
+                  <div><dt>발색·표현</dt><dd>백탁이 거의 없이 투명하고, 촉촉한 윤기가 살짝 남아요. <b>SPF50+ / PA++++</b>.</dd></div>
+                  <div><dt>장점</dt><dd>자작나무 수액을 담아 자극이 적고, 메이크업이 밀리지 않게 잘 받아요. 선케어 부문 5년 연속 1위.</dd></div>
+                  <div><dt>이런 날</dt><dd>매일 등교, 야외 체험학습, 마스크를 써도 답답하지 않았으면 하는 날.</dd></div>
+                  <div><dt>학생 팁</dt><dd>손등 두 방울을 얼굴·목·귀 뒤까지. 외출 30분 전에 바르고, 야외에 오래 있으면 2~3시간마다 덧발라요. 50ml+크림 20ml 기획이 자주 나와요.</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- 5 -->
+            <article class="bt-card" data-bt-cat="sun">
+              <button class="bt-card-head" type="button" aria-expanded="false" aria-controls="btD5">
+                <span class="bt-thumb" aria-hidden="true">💜</span>
+                <span class="bt-card-info">
+                  <span class="bt-award">올영 어워즈 2026 · 선케어 2위</span>
+                  <span class="bt-brand">달바 d'Alba</span>
+                  <span class="bt-pname">워터풀 톤업 선크림 퍼플</span>
+                  <span class="bt-tags"><span class="bt-cat">톤업 선크림 · 50ml</span><span class="bt-price">34,000원 · 행사 2만 원대</span></span>
+                </span>
+                <span class="bt-toggle" aria-hidden="true">＋</span>
+              </button>
+              <div class="bt-detail" id="btD5" hidden>
+                <p class="bt-one">칙칙한 아침, 선크림 하나로 화사해지는 톤업템.</p>
+                <dl class="bt-facts">
+                  <div><dt>질감</dt><dd>물처럼 부드럽게 발리는 수분 에센스 제형. 마무리는 살짝 촉촉한 세미매트예요.</dd></div>
+                  <div><dt>발색·표현</dt><dd>연보라색이 노란 기를 차분하게 잡아 화사하게 톤업해요. <b>SPF50+ / PA++++</b>. 핑크·블루·그린 등 다른 톤업 컬러도 있어요.</dd></div>
+                  <div><dt>장점</dt><dd>선크림과 톤업 베이스를 한 번에. 파데 없이 이것만 바르고 파우더로 마무리해도 돼요.</dd></div>
+                  <div><dt>이런 날</dt><dd>얼굴이 칙칙해 보이는 아침, 화장하기 귀찮은 날, 사진 찍는 날.</dd></div>
+                  <div><dt>학생 팁</dt><dd>조금씩 얇게 펴 발라야 하얗게 뜨지 않아요. 얼굴 안쪽부터 바깥으로, 목까지. 유분이 올라오는 편이라 지성 피부는 파우더를 가볍게.</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- 6 -->
+            <article class="bt-card" data-bt-cat="base">
+              <button class="bt-card-head" type="button" aria-expanded="false" aria-controls="btD6">
+                <span class="bt-thumb" aria-hidden="true">🫧</span>
+                <span class="bt-card-info">
+                  <span class="bt-award">올영 어워즈 2026 · 베이스 3위</span>
+                  <span class="bt-brand">어바웃톤 ABOUT_TONE</span>
+                  <span class="bt-pname">블러 파우더 팩트</span>
+                  <span class="bt-tags"><span class="bt-cat">파우더 · 9g</span><span class="bt-price">14,000원 · 보통 11,900원</span></span>
+                </span>
+                <span class="bt-toggle" aria-hidden="true">＋</span>
+              </button>
+              <div class="bt-detail" id="btD6" hidden>
+                <p class="bt-one">모공은 흐리게, 유분은 보송하게. 5교시 번들거림 잡는 팩트.</p>
+                <dl class="bt-facts">
+                  <div><dt>질감</dt><dd>보송한 압축 파우더. 가볍게 밀착되고 뭉치지 않아요.</dd></div>
+                  <div><dt>발색·표현</dt><dd><b>00 클리어·01 페어·02 라이트·03 내추럴</b> 등 7가지. 모공과 피부결을 흐리게 정돈하고 과하게 하얘지지 않아요.</dd></div>
+                  <div><dt>장점</dt><dd>유분을 잡아 번들거림을 늦춰 줘요. 9g이라 오래 쓰고 가격도 부담 없어요.</dd></div>
+                  <div><dt>이런 날</dt><dd>체육 수업 있는 날, 마스크를 오래 쓰는 날, 오후에 코·이마가 번들거릴 때.</dd></div>
+                  <div><dt>학생 팁</dt><dd>퍼프에 살짝 덜어 손등에 한 번 털고 코·이마·턱만. 볼에는 남은 양으로 살짝. 퍼프는 일주일에 한 번 세척해요.</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- 7 -->
+            <article class="bt-card" data-bt-cat="cheek">
+              <button class="bt-card-head" type="button" aria-expanded="false" aria-controls="btD7">
+                <span class="bt-thumb" aria-hidden="true">🍑</span>
+                <span class="bt-card-info">
+                  <span class="bt-award">올영 어워즈 2026 · 컨투어링 1위</span>
+                  <span class="bt-brand">릴리바이레드 lilybyred</span>
+                  <span class="bt-pname">러브빔 치크밤</span>
+                  <span class="bt-tags"><span class="bt-cat">치크밤 · 3.5g</span><span class="bt-price">13,000원 · 보통 9,800원</span></span>
+                </span>
+                <span class="bt-toggle" aria-hidden="true">＋</span>
+              </button>
+              <div class="bt-detail" id="btD7" hidden>
+                <p class="bt-one">손끝으로 톡톡, 생얼에 혈색만 올리는 치크밤.</p>
+                <dl class="bt-facts">
+                  <div><dt>질감</dt><dd>손끝에 녹는 크림·밤 타입. 촉촉하고 밀착력이 좋아요.</dd></div>
+                  <div><dt>발색·표현</dt><dd><b>01 청초빔·02 순수빔·06 복숭빔·14 로지빔</b> 등 20가지가 넘는 색. 맑은 혈색이 자연스럽게 올라와요.</dd></div>
+                  <div><dt>장점</dt><dd>파우더 블러셔보다 건조함이 적고, 베이스 위에서 밀리지 않아요. 손가락만으로 발라요.</dd></div>
+                  <div><dt>이런 날</dt><dd>생얼에 볼 혈색만 올리고 싶은 날, 볼이 건조한 겨울.</dd></div>
+                  <div><dt>학생 팁</dt><dd>볼 중앙에 두 점 찍고 바깥으로 두드려 펴요. 파우더 전에 바르면 더 자연스럽고, 진한 색은 손등에 덜어서 조금씩.</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- 8 -->
+            <article class="bt-card" data-bt-cat="base">
+              <button class="bt-card-head" type="button" aria-expanded="false" aria-controls="btD8">
+                <span class="bt-thumb" aria-hidden="true">🪞</span>
+                <span class="bt-card-info">
+                  <span class="bt-award">올영 어워즈 2026 · 쿠션 2위</span>
+                  <span class="bt-brand">클리오 CLIO</span>
+                  <span class="bt-pname">킬 커버 파운웨어 쿠션</span>
+                  <span class="bt-tags"><span class="bt-cat">쿠션 · 5g / 본품</span><span class="bt-price">36,000원 · 기획 27,000원</span></span>
+                </span>
+                <span class="bt-toggle" aria-hidden="true">＋</span>
+              </button>
+              <div class="bt-detail" id="btD8" hidden>
+                <p class="bt-one">모공·잡티 매끈하게, 하루 종일 무너짐 적은 커버 쿠션.</p>
+                <dl class="bt-facts">
+                  <div><dt>질감</dt><dd>쫀쫀하게 밀착하는 매트~세미매트. 답답하지 않게 마무리돼요.</dd></div>
+                  <div><dt>발색·표현</dt><dd>커버력이 높아 모공·요철·잡티를 매끄럽게 정돈해요. 여러 호수 중에서 피부에 맞는 걸 골라요.</dd></div>
+                  <div><dt>장점</dt><dd>지속력이 좋아 하루 종일 무너짐이 적어요. 부담되면 <b>미니 5g(16,000원)</b>부터 시작할 수 있어요.</dd></div>
+                  <div><dt>이런 날</dt><dd>사진 찍는 날, 오래 야외에 있는 날, 피부 결을 정돈하고 싶은 날.</dd></div>
+                  <div><dt>학생 팁</dt><dd>퍼프에 반만 덜어 두드리듯. 볼·이마는 얇게, 잡티는 퍼프 모서리로 콕. 선크림이 다 흡수될 때까지 기다렸다 바르면 밀리지 않아요.</dd></div>
+                </dl>
+              </div>
+            </article>
+
+          </div>
+
+          <div class="bt-wish">
+            <button class="btn btn-soft btn-block" id="btPick" type="button">🎀 오늘의 위시 뽑기</button>
+            <p class="bt-wish-out" id="btWishOut" aria-live="polite">오늘 마음 끌리는 건 뭐야? 버튼을 누르면 하나 골라 줄게.</p>
+          </div>
+
+          <p class="bt-foot">가격은 2026년 12월 올리브영 정가·판매가 기준이에요. 기획·세일에 따라 달라지고, 매장마다 재고가 달라요. 사기 전에 성분과 사용감을 한 번 더 확인해 주세요.</p>
+        </section>
       </div>
     </section>
 
@@ -3234,6 +3580,95 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
+</script>
+<script>
+/* ✨ 요즘 뜨는 뷰티 신상 — 필터 · 카드 펼치기 · 위시 뽑기 */
+(function(){
+'use strict';
+
+var corner = document.getElementById('btCorner');
+if(!corner) return;
+
+var list = document.getElementById('btList');
+var countEl = document.getElementById('btCount');
+var wishOut = document.getElementById('btWishOut');
+var cards = Array.prototype.slice.call(list.querySelectorAll('.bt-card'));
+var chips = Array.prototype.slice.call(corner.querySelectorAll('[data-bt-filter]'));
+var mode = 'all';
+
+function visibleCards(){
+  return cards.filter(function(c){ return !c.hidden; });
+}
+
+function refreshCount(){
+  countEl.textContent = visibleCards().length + '개 보여주는 중 · 카드를 누르면 자세히 펼쳐져요';
+}
+
+function closeCard(card){
+  var btn = card.querySelector('.bt-card-head');
+  var det = card.querySelector('.bt-detail');
+  if(!btn || !det) return;
+  btn.setAttribute('aria-expanded', 'false');
+  card.classList.remove('is-open');
+  det.hidden = true;
+}
+
+function openCard(card){
+  var btn = card.querySelector('.bt-card-head');
+  var det = card.querySelector('.bt-detail');
+  if(!btn || !det) return;
+  btn.setAttribute('aria-expanded', 'true');
+  card.classList.add('is-open');
+  det.hidden = false;
+}
+
+list.addEventListener('click', function(e){
+  var btn = e.target.closest ? e.target.closest('.bt-card-head') : null;
+  if(!btn) return;
+  var card = btn.closest('.bt-card');
+  if(!card) return;
+  if(btn.getAttribute('aria-expanded') === 'true') closeCard(card);
+  else openCard(card);
+});
+
+chips.forEach(function(chip){
+  chip.addEventListener('click', function(){
+    mode = chip.getAttribute('data-bt-filter') || 'all';
+    chips.forEach(function(c){
+      var on = c === chip;
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    cards.forEach(function(card){
+      var show = mode === 'all' || card.getAttribute('data-bt-cat') === mode;
+      card.hidden = !show;
+      card.classList.remove('is-picked');
+      if(!show) closeCard(card);
+    });
+    refreshCount();
+    wishOut.textContent = '오늘 마음 끌리는 건 뭐야? 버튼을 누르면 하나 골라 줄게.';
+  });
+});
+
+var pickBtn = document.getElementById('btPick');
+if(pickBtn){
+  pickBtn.addEventListener('click', function(){
+    var pool = visibleCards();
+    if(!pool.length) return;
+    cards.forEach(function(c){ c.classList.remove('is-picked'); });
+    var card = pool[Math.floor(Math.random() * pool.length)];
+    openCard(card);
+    card.classList.add('is-picked');
+    var name = card.querySelector('.bt-pname');
+    var brand = card.querySelector('.bt-brand');
+    wishOut.textContent = '오늘의 위시는 ' + (name ? name.textContent : '') + '! ' +
+      (brand ? brand.textContent : '') + ' · 공부 하나 끝내고 마음만 저장해 두자 🎀';
+    try{ card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+    catch(err){ try{ card.scrollIntoView(); }catch(e2){} }
+  });
+}
+
+})();
 </script>
 <script src="timeguard.js"></script>
 </body>

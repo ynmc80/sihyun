@@ -237,139 +237,65 @@ svg{display:block}
 .quote-spark{display:flex;gap:3px;color:var(--lav)}
 .quote-spark svg{width:9px;height:9px}
 
-/* ---------- section head ---------- */
-.sec-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.eyebrow{font-size:9px;font-weight:800;letter-spacing:.18em;color:var(--ink-3)}
-.sec-title{margin-top:2px;font-size:19px;font-weight:900;letter-spacing:-.035em;line-height:1.3;color:var(--ink)}
-.sec-desc{margin-top:7px;font-size:11.5px;line-height:1.65;font-weight:600;color:var(--ink-2);word-break:keep-all}
-.mini-stamp{
-  flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
-  padding:5px 9px;border:1.5px solid rgba(213,103,127,.45);border-radius:9px;
-  transform:rotate(-5deg);background:rgba(252,231,237,.55);
-  font-size:9.5px;font-weight:900;letter-spacing:-.02em;color:var(--pink-deep);
-  animation:stampIn .35s cubic-bezier(.2,1.4,.4,1) both;
+/* ---------- 1줄 원터치 도장 바 (맨 아래, 얇게) ---------- */
+.stamp-row{
+  display:flex;align-items:center;gap:8px;
+  margin-top:16px;padding:5px 11px 5px 12px;
+  border:1.5px solid var(--line-2);border-radius:17px;
+  background:linear-gradient(112deg,var(--pink-soft) 0%,var(--card) 48%,var(--cream-soft) 100%);
+  box-shadow:var(--shadow-soft);
+  transition:background .25s,border-color .25s;
 }
-.mini-stamp svg{width:11px;height:11px}
-@keyframes stampIn{from{transform:rotate(-16deg) scale(1.5);opacity:0}to{transform:rotate(-5deg) scale(1);opacity:1}}
-
-/* ---------- self evaluation ---------- */
-.field-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
-.field-label b{font-size:11.5px;font-weight:800;color:var(--ink-2)}
-.field-label small{font-size:10px;font-weight:600;color:var(--ink-3)}
-.stars{display:flex;align-items:center;gap:3px;margin-top:5px}
-.star{
-  width:42px;height:42px;margin:0;padding:0;border:0;border-radius:12px;
-  background:transparent;color:var(--line-strong);display:grid;place-items:center;
-  cursor:pointer;transition:transform .12s,color .15s;
+.stamp-lead{
+  flex:0 0 auto;display:flex;align-items:center;gap:4px;
+  font-size:10.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink-2);
+  white-space:nowrap;
 }
-.star svg{width:31px;height:31px;fill:transparent;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;transition:fill .15s}
-.star.on{color:var(--pink-deep)}
-.star.on svg{fill:var(--pink);stroke:var(--pink-deep)}
-.star:active{transform:scale(.9)}
-.stars.shake{animation:starShake .36s ease}
-@keyframes starShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}55%{transform:translateX(4px)}80%{transform:translateX(-2px)}}
-.score-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:13px}
-.score-out{
-  font-family:var(--serif);font-size:27px;font-weight:800;line-height:1;letter-spacing:-.03em;
-  color:var(--lav-deep);
+.stamp-lead svg{width:12px;height:12px;flex:0 0 12px;color:var(--pink-deep)}
+.stamp-btn{
+  flex:1 1 auto;min-width:0;min-height:44px;margin:0;padding:7px 12px;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  border:1.5px solid var(--line-strong);border-radius:13px;
+  background:linear-gradient(160deg,var(--card) 0%,var(--pink-soft) 100%);
+  color:var(--pink-deep);font-size:12.5px;font-weight:900;letter-spacing:-.03em;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .12s,background .25s,color .25s,border-color .25s;
 }
-.score-out small{font-family:var(--sans);font-size:11px;font-weight:800;color:var(--ink-3);margin-left:2px}
-input[type="range"]{
-  display:block;width:100%;height:30px;margin:6px 0 0;padding:0;
-  accent-color:var(--pink-deep);background:transparent;cursor:pointer;
+.stamp-btn:active{transform:scale(.97)}
+.stamp-ico{flex:0 0 auto;font-size:13px;line-height:1}
+.stamp-label{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stamp-count{
+  flex:0 0 auto;padding-right:0;white-space:nowrap;
+  font-size:9.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink-3);
 }
-.score-scale{display:flex;justify-content:space-between;margin-top:-4px;padding:0 2px}
-.score-scale span{font-size:9px;font-weight:700;color:var(--ink-3)}
-.memo-wrap{margin-top:12px}
-textarea#memoInput{
-  display:block;width:100%;min-height:64px;margin-top:5px;padding:11px 12px;
-  border:1.5px solid var(--line-2);border-radius:14px;background:var(--card-2);
-  color:var(--ink);font-size:13px;line-height:1.6;letter-spacing:-.01em;
-  resize:vertical;
+.stamp-count b{
+  font-family:var(--serif);font-size:13.5px;font-weight:800;letter-spacing:0;
+  color:var(--pink-deep);transition:color .25s;
 }
-textarea#memoInput::placeholder{color:var(--ink-3);font-size:12px}
-textarea#memoInput:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px rgba(244,169,188,.2);background:var(--card)}
-.eval-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
-.memo-count{font-size:10px;font-weight:700;color:var(--ink-3);letter-spacing:.02em}
-.btn-primary{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  flex:1;min-width:186px;min-height:46px;margin:0;padding:11px 16px;border:0;border-radius:15px;
-  background:linear-gradient(160deg,#F7B9CA 0%,#EE9FB8 55%,#E290AE 100%);
-  color:#5A2A3A;font-size:13.5px;font-weight:900;letter-spacing:-.02em;
-  box-shadow:0 10px 20px -14px rgba(213,103,127,.95),inset 0 1px 0 rgba(255,255,255,.55);
-  cursor:pointer;transition:transform .12s,filter .15s;
+.stamp-row.is-done{
+  border-color:rgba(169,217,200,.6);
+  background:linear-gradient(112deg,var(--mint-soft) 0%,var(--card) 52%,var(--pink-soft) 100%);
 }
-.btn-primary svg{width:15px;height:15px}
-.btn-primary:active{transform:scale(.98)}
-.eval-msg{min-height:16px;margin-top:8px;font-size:11px;line-height:1.5;font-weight:700;color:var(--mint-deep);letter-spacing:-.01em}
-.eval-msg.warn{color:var(--pink-deep)}
-.recent{margin-top:16px;padding-top:14px;border-top:1.5px dashed var(--line-2)}
-.recent-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.recent-head h3{font-size:12.5px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
-.recent-head span{font-size:9.5px;font-weight:700;color:var(--ink-3)}
-.recent-list{margin-top:8px;display:flex;flex-direction:column}
-.recent-item{display:flex;align-items:flex-start;gap:9px;padding:9px 2px;border-bottom:1px solid var(--line)}
-.recent-item:last-child{border-bottom:0;padding-bottom:2px}
-.r-date{flex:0 0 58px;font-size:10.5px;font-weight:800;color:var(--ink-2);line-height:1.45}
-.r-date i{display:block;font-style:normal;font-size:9px;font-weight:700;color:var(--ink-3)}
-.r-body{min-width:0;flex:1}
-.r-top{display:flex;align-items:center;gap:6px}
-.r-stars{font-size:10.5px;letter-spacing:.5px;color:var(--pink-deep);line-height:1}
-.r-score{font-size:10px;font-weight:800;color:var(--lav-deep)}
-.r-memo{margin-top:2px;font-size:10.5px;line-height:1.5;font-weight:600;color:var(--ink-2);word-break:break-word}
-.recent-empty{padding:10px 2px 4px;font-size:10.5px;line-height:1.6;font-weight:600;color:var(--ink-3);text-align:center}
-
-/* ---- compact self evaluation (page bottom) ---- */
-.eval-card{margin-top:14px;padding:14px 15px 12px}
-.eval-card .sec-title{margin-top:1px;font-size:15.5px;letter-spacing:-.03em}
-.eval-card .eyebrow{font-size:8px;letter-spacing:.16em}
-.eval-card .sec-desc{margin-top:4px;font-size:10.5px;line-height:1.5}
-.eval-card .mini-stamp{padding:4px 7px;font-size:8.5px;border-radius:7px}
-.eval-card .mini-stamp svg{width:9px;height:9px}
-.eval-card .field-label{margin-top:10px}
-.eval-card .field-label b{font-size:10.5px}
-.eval-card .field-label small{font-size:9px}
-.eval-card .stars{gap:1px;margin-top:1px}
-.eval-card .star{width:31px;height:31px;border-radius:9px}
-.eval-card .star svg{width:22px;height:22px}
-.eval-card .score-line{margin-top:8px}
-.eval-card .score-out{font-size:19px}
-.eval-card .score-out small{font-size:9px;margin-left:1px}
-.eval-card input[type="range"]{height:21px;margin-top:2px}
-.eval-card .score-scale{margin-top:-7px}
-.eval-card .score-scale span{font-size:8px}
-.eval-card .memo-wrap{margin-top:7px}
-.eval-card textarea#memoInput{min-height:42px;margin-top:4px;padding:7px 10px;border-radius:11px;font-size:12px;line-height:1.55}
-.eval-card textarea#memoInput::placeholder{font-size:10.5px}
-.eval-card #memoInput{resize:none}
-.eval-card .eval-actions{margin-top:8px;gap:8px}
-.eval-card .btn-primary{flex:0 1 auto;min-width:148px;min-height:36px;padding:7px 13px;border-radius:11px;font-size:11.5px;gap:5px}
-.eval-card .btn-primary svg{width:12px;height:12px}
-.eval-card .memo-count{font-size:9px}
-.eval-card .eval-msg{min-height:13px;margin-top:4px;font-size:9.5px}
-
-/* 접히는 최근 기록 */
-.eval-card .recent{margin-top:9px;padding-top:0}
-.eval-card .recent>summary.recent-head{
-  display:flex;align-items:center;gap:7px;padding:7px 0 1px;
-  cursor:pointer;list-style:none;
+.stamp-btn.is-done{
+  border-color:rgba(169,217,200,.7);
+  background:linear-gradient(160deg,var(--mint-soft) 0%,var(--card) 115%);
+  color:var(--mint-deep);
 }
-.eval-card .recent>summary.recent-head::-webkit-details-marker{display:none}
-.eval-card .recent>summary.recent-head::before{
-  content:"";flex:0 0 5px;width:5px;height:5px;margin-right:-1px;
-  border-right:1.6px solid var(--ink-3);border-bottom:1.6px solid var(--ink-3);
-  transform:rotate(45deg);transition:transform .15s;
+.stamp-row.is-done .stamp-count b{color:var(--mint-deep)}
+[data-theme="dark"] .stamp-row.is-done{border-color:rgba(143,214,191,.3)}
+[data-theme="dark"] .stamp-btn.is-done{border-color:rgba(143,214,191,.42)}
+.stamp-row.is-done .stamp-ico{animation:stampThump .42s cubic-bezier(.2,1.4,.4,1)}
+@keyframes stampThump{
+  0%{transform:scale(1.8) rotate(-14deg);opacity:0}
+  55%{transform:scale(.92) rotate(-2deg);opacity:1}
+  100%{transform:scale(1) rotate(0);opacity:1}
 }
-.eval-card .recent[open]>summary.recent-head::before{transform:rotate(-135deg)}
-.eval-card .recent-head h3{font-size:10.5px;font-weight:800;color:var(--ink-2)}
-.eval-card .recent-head span{margin-left:auto;font-size:9px;font-weight:600;color:var(--ink-3)}
-.eval-card .recent .recent-list{margin-top:5px}
-.eval-card .recent .recent-item{gap:8px;padding:6px 1px}
-.eval-card .recent .r-date{flex:0 0 50px;font-size:9.5px}
-.eval-card .recent .r-date i{font-size:8px}
-.eval-card .recent .r-stars{font-size:9.5px}
-.eval-card .recent .r-score{font-size:9px}
-.eval-card .recent .r-memo{margin-top:1px;font-size:9.5px;line-height:1.45}
+.stamp-row.pop{animation:stampPop .36s cubic-bezier(.2,1.3,.4,1)}
+@keyframes stampPop{
+  0%{transform:scale(.985)}
+  55%{transform:scale(1.012)}
+  100%{transform:scale(1)}
+}
 
 /* ---------- menu ---------- */
 .menu{margin-top:24px}
@@ -423,7 +349,7 @@ textarea#memoInput:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 
   .page{padding-left:24px;padding-right:24px}
   .menu-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .card{padding:22px}
-  .eval-card{padding:16px 18px 14px}
+  .stamp-row{margin-top:18px;padding-left:16px}
 }
 @media (max-width:360px){
   .page{padding-left:11px;padding-right:11px}
@@ -433,8 +359,12 @@ textarea#memoInput:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 
   .menu-ico{width:38px;height:38px;margin-bottom:7px}
   .menu-title{font-size:13px}
   .menu-desc{font-size:9.5px}
-  .star{width:38px;height:38px}
-  .star svg{width:28px;height:28px}
+  .stamp-row{gap:6px;padding-left:10px}
+  .stamp-lead{font-size:9.5px;gap:3px}
+  .stamp-lead svg{width:10px;height:10px;flex:0 0 10px}
+  .stamp-btn{font-size:11.5px;padding:7px 8px}
+  .stamp-count{font-size:9px;padding-right:4px}
+  .stamp-count b{font-size:12.5px}
   .date-tile{min-width:124px;padding:7px 11px 8px}
   .date-day{font-size:31px}
   .quote-text{font-size:15px}
@@ -673,69 +603,22 @@ textarea#memoInput:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 
       </div>
     </section>
 
-    <!-- ================= SELF EVALUATION (맨 아래, 작게) ================= -->
-    <section class="card tape eval-card" aria-labelledby="evalTitle">
-      <div class="sec-head">
-        <div>
-          <p class="eyebrow">TODAY SELF CHECK</p>
-          <h2 class="sec-title" id="evalTitle">오늘 나의 셀프 평가</h2>
-        </div>
-        <span class="mini-stamp" id="evalStamp" hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.6L19.5 6.8"/></svg>
-          오늘 기록 완료
-        </span>
-      </div>
-      <p class="sec-desc">공부를 마친 뒤, 오늘의 나에게 별을 하나 선물해 주세요.</p>
-
-      <div class="field-label"><b>오늘의 별점</b><small>1개부터 5개까지</small></div>
-      <div class="stars" id="starRow" role="group" aria-label="오늘 별점 고르기">
-        <button class="star" type="button" data-star="1" aria-pressed="false" aria-label="별 1개">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8L12 3.6Z"/></svg>
-        </button>
-        <button class="star" type="button" data-star="2" aria-pressed="false" aria-label="별 2개">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8L12 3.6Z"/></svg>
-        </button>
-        <button class="star" type="button" data-star="3" aria-pressed="false" aria-label="별 3개">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8L12 3.6Z"/></svg>
-        </button>
-        <button class="star" type="button" data-star="4" aria-pressed="false" aria-label="별 4개">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8L12 3.6Z"/></svg>
-        </button>
-        <button class="star" type="button" data-star="5" aria-pressed="false" aria-label="별 5개">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8L12 3.6Z"/></svg>
-        </button>
-      </div>
-
-      <div class="score-line">
-        <div class="field-label" style="margin:0"><b>오늘 점수</b></div>
-        <output class="score-out" id="scoreOut" for="scoreRange">60<small>점</small></output>
-      </div>
-      <input type="range" id="scoreRange" min="0" max="100" step="5" value="60" aria-label="오늘 점수 0점부터 100점">
-      <div class="score-scale" aria-hidden="true"><span>0</span><span>50</span><span>100</span></div>
-
-      <div class="memo-wrap">
-        <div class="field-label" style="margin:0"><b>한 줄 자기 평가</b><small>선택이에요</small></div>
-        <textarea id="memoInput" rows="2" maxlength="60" placeholder="예: 수학 30분 집중 성공! 내일은 영어 단어 10개 더."></textarea>
-      </div>
-
-      <div class="eval-actions">
-        <span class="memo-count" id="memoCount">0 / 60</span>
-        <button class="btn-primary" id="saveEval" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 20s-7.4-4.4-7.4-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.4 3C19.4 15.6 12 20 12 20Z"/>
-          </svg>
-          오늘의 기록 저장하기
-        </button>
-      </div>
-      <p class="eval-msg" id="evalMsg" role="status"></p>
-
-      <details class="recent" id="recentBox">
-        <summary class="recent-head">
-          <h3>최근 기록</h3>
-          <span id="recentHint">지난 5일</span>
-        </summary>
-        <ul class="recent-list" id="recentList"></ul>
-      </details>
+    <!-- ================= 1줄 원터치 도장 (맨 아래) ================= -->
+    <section class="stamp-row" id="stampRow" aria-labelledby="stampTitle">
+      <h2 class="sr-only" id="stampTitle">오늘 공부 도장</h2>
+      <p class="stamp-lead">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2.6c1.1 3.7 2.7 5.3 6.4 6.4-3.7 1.1-5.3 2.7-6.4 6.4-1.1-3.7-2.7-5.3-6.4-6.4 3.7-1.1 5.3-2.7 6.4-6.4Z"/>
+          <path d="M18.8 15.2c.6 2 1.5 2.9 3.5 3.5-2 .6-2.9 1.5-3.5 3.5-.6-2-1.5-2.9-3.5-3.5 2-.6 2.9-1.5 3.5-3.5Z" opacity=".55"/>
+        </svg>
+        오늘 공부 끝!
+      </p>
+      <button class="stamp-btn" id="stampBtn" type="button" aria-pressed="false" aria-label="오늘 공부 끝! 도장 찍기">
+        <span class="stamp-ico" id="stampIco" aria-hidden="true">✅</span>
+        <span class="stamp-label" id="stampLabel">도장 찍기</span>
+      </button>
+      <span class="stamp-count" id="stampCount">누적 <b id="stampDays">0</b>일째</span>
+      <span class="sr-only" id="stampStatus" role="status"></span>
     </section>
 
     <footer class="foot">
@@ -797,38 +680,18 @@ textarea#memoInput:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 
   ];
 
   var WEEKDAY = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
-  var WEEKDAY_SHORT = ['일', '월', '화', '수', '목', '금', '토'];
-  var PREFIX = 'sihyun_hub_eval_';
+  var STAMP_PREFIX = 'sihyun_hub_stamp_';
 
-  var state = { dateKey: '', stars: 0, score: 60, saved: false };
+  var state = { dateKey: '', done: false };
 
   function $(id) { return document.getElementById(id); }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
-
-  function keyFor(d) {
-    return PREFIX + d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
-  }
 
   function dateStr(d) {
     return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
   }
 
-  function readRecord(key) {
-    try {
-      var raw = window.localStorage.getItem(key);
-      if (!raw) { return null; }
-      var obj = JSON.parse(raw);
-      if (!obj || typeof obj !== 'object') { return null; }
-      return obj;
-    } catch (e) { return null; }
-  }
-
-  function writeRecord(key, obj) {
-    try {
-      window.localStorage.setItem(key, JSON.stringify(obj));
-      return true;
-    } catch (e) { return false; }
-  }
+  function stampKeyFor(d) { return STAMP_PREFIX + dateStr(d); }
 
   /* ---------------- 테마 ---------------- */
   var btnTheme = $('btnTheme');
@@ -875,222 +738,102 @@ textarea#memoInput:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 
     $('quoteText').textContent = QUOTES[idx];
   }
 
-  /* ---------------- 별점 / 점수 / 한 줄 평가 ---------------- */
-  var starRow = $('starRow');
-  var starButtons = starRow ? starRow.querySelectorAll('.star') : [];
-  var scoreRange = $('scoreRange');
-  var scoreOut = $('scoreOut');
-  var memoInput = $('memoInput');
-  var memoCount = $('memoCount');
-  var evalMsg = $('evalMsg');
-  var evalStamp = $('evalStamp');
-  var recentList = $('recentList');
-  var recentHint = $('recentHint');
+  /* ---------------- 오늘 공부 도장 (1줄 원터치) ---------------- */
+  var stampRow = $('stampRow');
+  var stampBtn = $('stampBtn');
+  var stampIco = $('stampIco');
+  var stampLabel = $('stampLabel');
+  var stampDays = $('stampDays');
+  var stampStatus = $('stampStatus');
 
-  function renderStars() {
-    for (var i = 0; i < starButtons.length; i++) {
-      var n = i + 1;
-      if (n <= state.stars) {
-        starButtons[i].className = 'star on';
-        starButtons[i].setAttribute('aria-pressed', 'true');
-      } else {
-        starButtons[i].className = 'star';
-        starButtons[i].setAttribute('aria-pressed', 'false');
-      }
-    }
+  function hasStamp(key) {
+    try { return window.localStorage.getItem(key) !== null; } catch (e) { return false; }
   }
 
-  function renderScore() {
-    var v = parseInt(scoreRange.value, 10);
-    if (isNaN(v)) { v = 0; }
-    state.score = v;
-    scoreOut.innerHTML = String(v) + '<small>점</small>';
-  }
-
-  function updateMemoCount() {
-    memoCount.textContent = memoInput.value.length + ' / 60';
-  }
-
-  function setMsg(text, warn) {
-    evalMsg.textContent = text || '';
-    evalMsg.className = warn ? 'eval-msg warn' : 'eval-msg';
-  }
-
-  if (starRow) {
-    starRow.addEventListener('click', function (e) {
-      var btn = e.target.closest ? e.target.closest('[data-star]') : null;
-      if (!btn) { return; }
-      state.stars = parseInt(btn.getAttribute('data-star'), 10) || 0;
-      renderStars();
-      setMsg('', false);
-    });
-  }
-
-  if (scoreRange) {
-    scoreRange.addEventListener('input', function () {
-      renderScore();
-      setMsg('', false);
-    });
-  }
-
-  if (memoInput) {
-    memoInput.addEventListener('input', function () {
-      updateMemoCount();
-      setMsg('', false);
-    });
-  }
-
-  /* ---------------- 오늘 기록 불러오기 / 저장 ---------------- */
-  function loadToday() {
-    var now = new Date();
-    state.dateKey = keyFor(now);
-    var rec = readRecord(state.dateKey);
-
-    if (rec) {
-      state.stars = Math.max(0, Math.min(5, parseInt(rec.stars, 10) || 0));
-      var s = parseInt(rec.score, 10);
-      state.score = isNaN(s) ? 60 : Math.max(0, Math.min(100, s));
-      state.saved = true;
-      memoInput.value = typeof rec.memo === 'string' ? rec.memo : '';
-      evalStamp.hidden = false;
-      setMsg('오늘 기록이 저장되어 있어요. 고쳐서 다시 저장할 수 있어요.', false);
-    } else {
-      state.stars = 0;
-      state.score = 60;
-      state.saved = false;
-      memoInput.value = '';
-      evalStamp.hidden = true;
-      setMsg('', false);
-    }
-
-    scoreRange.value = state.score;
-    renderStars();
-    renderScore();
-    updateMemoCount();
-  }
-
-  function saveEval() {
-    if (state.stars < 1) {
-      setMsg('별을 하나 이상 골라 주세요.', true);
-      starRow.className = 'stars shake';
-      window.setTimeout(function () { starRow.className = 'stars'; }, 400);
-      return;
-    }
-    var rec = {
-      stars: state.stars,
-      score: state.score,
-      memo: memoInput.value.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''),
-      at: new Date().toISOString()
-    };
-    if (writeRecord(state.dateKey, rec)) {
-      state.saved = true;
-      evalStamp.hidden = false;
-      setMsg('오늘의 기록을 저장했어요. 내일도 만나요!', false);
-      renderRecent();
-    } else {
-      setMsg('저장 공간을 쓸 수 없어요. 브라우저 설정을 확인해 주세요.', true);
-    }
-  }
-
-  var saveBtn = $('saveEval');
-  if (saveBtn) { saveBtn.addEventListener('click', saveEval); }
-
-  /* ---------------- 최근 기록 ---------------- */
-  function renderRecent() {
-    if (!recentList) { return; }
-    recentList.innerHTML = '';
-    var today = dateStr(new Date());
-    var found = [];
-
+  function countStamps() {
+    var n = 0;
     try {
       for (var i = 0; i < window.localStorage.length; i++) {
         var k = window.localStorage.key(i);
-        if (!k || k.indexOf(PREFIX) !== 0) { continue; }
-        var ds = k.slice(PREFIX.length);
-        if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(ds)) { continue; }
-        if (ds === today) { continue; }
-        var r = readRecord(k);
-        if (!r) { continue; }
-        found.push({ date: ds, rec: r });
+        if (!k || k.indexOf(STAMP_PREFIX) !== 0) { continue; }
+        if (/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(k.slice(STAMP_PREFIX.length))) { n++; }
       }
     } catch (e) {}
+    return n;
+  }
 
-    found.sort(function (a, b) { return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
-    found = found.slice(0, 5);
+  function renderStamp(announce) {
+    var n = countStamps();
+    if (stampDays) { stampDays.textContent = String(n); }
+    if (!stampRow || !stampBtn) { return; }
 
-    if (recentHint) {
-      if (found.length) {
-        var f0 = found[0];
-        var d0 = new Date(f0.date + 'T12:00:00');
-        var s0 = Math.max(0, Math.min(5, parseInt(f0.rec.stars, 10) || 0));
-        var c0 = parseInt(f0.rec.score, 10);
-        recentHint.textContent = (d0.getMonth() + 1) + '.' + pad2(d0.getDate()) + ' · ★' + s0 + ' ' + (isNaN(c0) ? '-' : c0) + '점';
-      } else {
-        recentHint.textContent = '아직 비어 있어요';
-      }
+    if (state.done) {
+      stampRow.classList.add('is-done');
+      stampBtn.classList.add('is-done');
+      stampBtn.setAttribute('aria-pressed', 'true');
+      stampBtn.setAttribute('aria-label', '오늘 공부 완료! 다시 누르면 취소돼요');
+      stampIco.textContent = '🌸';
+      stampLabel.textContent = '오늘 공부 완료!';
+    } else {
+      stampRow.classList.remove('is-done');
+      stampBtn.classList.remove('is-done');
+      stampBtn.setAttribute('aria-pressed', 'false');
+      stampBtn.setAttribute('aria-label', '오늘 공부 끝! 도장 찍기');
+      stampIco.textContent = '✅';
+      stampLabel.textContent = '도장 찍기';
     }
 
-    if (!found.length) {
-      var empty = document.createElement('li');
-      empty.className = 'recent-empty';
-      empty.textContent = '아직 지난 기록이 없어요. 오늘부터 차곡차곡 쌓아 볼까요?';
-      recentList.appendChild(empty);
-      return;
-    }
-
-    for (var j = 0; j < found.length; j++) {
-      var item = found[j];
-      var dt = new Date(item.date + 'T12:00:00');
-      var stars = Math.max(0, Math.min(5, parseInt(item.rec.stars, 10) || 0));
-      var score = parseInt(item.rec.score, 10);
-      var memo = typeof item.rec.memo === 'string' ? item.rec.memo : '';
-
-      var li = document.createElement('li');
-      li.className = 'recent-item';
-
-      var dateEl = document.createElement('div');
-      dateEl.className = 'r-date';
-      dateEl.appendChild(document.createTextNode((dt.getMonth() + 1) + '.' + pad2(dt.getDate())));
-      var wd = document.createElement('i');
-      wd.textContent = WEEKDAY_SHORT[dt.getDay()] + '요일';
-      dateEl.appendChild(wd);
-
-      var body = document.createElement('div');
-      body.className = 'r-body';
-
-      var top = document.createElement('div');
-      top.className = 'r-top';
-      var starsEl = document.createElement('span');
-      starsEl.className = 'r-stars';
-      var starText = '';
-      for (var s = 1; s <= 5; s++) { starText += s <= stars ? '★' : '☆'; }
-      starsEl.textContent = starText;
-      var scoreEl = document.createElement('span');
-      scoreEl.className = 'r-score';
-      scoreEl.textContent = (isNaN(score) ? '-' : score) + '점';
-      top.appendChild(starsEl);
-      top.appendChild(scoreEl);
-      body.appendChild(top);
-
-      if (memo) {
-        var memoEl = document.createElement('p');
-        memoEl.className = 'r-memo';
-        memoEl.textContent = memo;
-        body.appendChild(memoEl);
-      }
-
-      li.appendChild(dateEl);
-      li.appendChild(body);
-      recentList.appendChild(li);
+    if (announce && stampStatus) {
+      stampStatus.textContent = state.done
+        ? ('도장을 찍었어요. 누적 ' + n + '일째!')
+        : ('도장을 취소했어요. 누적 ' + n + '일째.');
     }
   }
 
+  function loadStamp() {
+    state.dateKey = stampKeyFor(new Date());
+    state.done = hasStamp(state.dateKey);
+    renderStamp(false);
+  }
+
+  function toggleStamp() {
+    var now = new Date();
+    var key = stampKeyFor(now);
+    if (key !== state.dateKey) {
+      state.dateKey = key;
+      state.done = hasStamp(key);
+    }
+
+    var next = !state.done;
+    try {
+      if (next) {
+        window.localStorage.setItem(key, JSON.stringify({ done: true, at: now.toISOString() }));
+      } else {
+        window.localStorage.removeItem(key);
+      }
+    } catch (e) {
+      if (stampStatus) { stampStatus.textContent = '저장 공간을 쓸 수 없어서 도장을 남기지 못했어요.'; }
+      return;
+    }
+
+    state.done = next;
+    renderStamp(true);
+
+    if (stampRow) {
+      stampRow.classList.remove('pop');
+      void stampRow.offsetWidth;
+      stampRow.classList.add('pop');
+      window.setTimeout(function () { stampRow.classList.remove('pop'); }, 420);
+    }
+  }
+
+  if (stampBtn) { stampBtn.addEventListener('click', toggleStamp); }
+
   /* ---------------- 날짜가 바뀌면 새로 그리기 ---------------- */
   function checkDateChange() {
-    if (keyFor(new Date()) !== state.dateKey) {
+    if (stampKeyFor(new Date()) !== state.dateKey) {
       renderDate();
-      loadToday();
-      renderRecent();
+      loadStamp();
     }
   }
 
@@ -1098,8 +841,7 @@ textarea#memoInput:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 
   function init() {
     applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
     renderDate();
-    loadToday();
-    renderRecent();
+    loadStamp();
     window.setInterval(checkDateChange, 30000);
   }
 
