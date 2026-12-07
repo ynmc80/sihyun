@@ -274,28 +274,51 @@ svg{display:block}
 .slot.full{border-style:solid;border-color:var(--pink);background:#fff;color:var(--pink-deep)}
 [data-theme="dark"] .slot{background:rgba(255,255,255,.05)}
 [data-theme="dark"] .slot.full{background:rgba(255,255,255,.1)}
-.switch-row{display:flex;align-items:center;gap:9px;margin-top:6px;min-height:44px;cursor:pointer}
-.switch-label{font-size:12px;font-weight:700;color:var(--ink-2)}
-.switch{position:relative;display:inline-flex;align-items:center;width:48px;height:44px;flex:0 0 48px}
-.switch input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
-.switch .track{
-  position:absolute;left:0;top:8px;
-  width:48px;height:28px;border-radius:999px;background:var(--line-2);
-  transition:background .2s;
+
+/* ---------- 엄마 모드 (PIN 미리보기) ---------- */
+.mom-zone{margin:0 2px 14px}
+.mom-zone-head{display:flex;justify-content:flex-end}
+.mom-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:40px;padding:0 12px;border-radius:999px;
+  border:1.5px dashed var(--line-strong);background:transparent;
+  color:var(--ink-3);font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.01em;
+  cursor:pointer;-webkit-user-select:none;user-select:none;
+  transition:color .15s,border-color .15s,background .15s,transform .12s;
 }
-.switch .track::after{
-  content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;
-  background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:transform .2s;
+.mom-btn:active{transform:scale(.97)}
+.mom-btn:hover,.mom-btn:focus-visible{color:var(--lav-deep);border-color:var(--lav);border-style:solid;background:var(--lav-soft)}
+.mom-btn[aria-expanded="true"]{color:var(--lav-deep);border-style:solid;border-color:var(--lav);background:var(--lav-soft)}
+.mom-panel{
+  margin-top:10px;padding:13px;border-radius:18px;
+  background:var(--card);border:1.5px solid var(--line-2);box-shadow:var(--shadow-soft);
 }
-.switch input:checked + .track{background:var(--lav)}
-.switch input:checked + .track::after{transform:translateX(20px)}
-.switch input:focus-visible + .track{outline:2.5px solid var(--pink-deep);outline-offset:2px}
-.preview-banner{
-  display:flex;gap:9px;align-items:flex-start;margin-bottom:12px;padding:11px 13px;
-  border-radius:15px;background:var(--lav-soft);color:var(--lav-deep);
-  font-size:12px;font-weight:700;line-height:1.45;
+.mom-panel .mom-label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--ink-3);margin-bottom:6px}
+.mom-row{display:flex;align-items:center;gap:8px}
+.mom-input{
+  flex:1;min-width:0;text-align:center;letter-spacing:.4em;text-indent:.4em;
+  font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;
 }
-.preview-banner svg{width:17px;height:17px;flex:0 0 17px;margin-top:1px}
+.mom-row .btn{flex:0 0 auto;min-height:48px;padding:0 18px}
+.mom-msg{font-size:11.5px;font-weight:800;color:#C0503F;margin-top:8px;line-height:1.45}
+.mom-msg.ok{color:var(--mint-deep)}
+.mom-hint{font-size:10.5px;color:var(--ink-3);margin-top:8px;line-height:1.5}
+.mom-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:10px;padding:7px 7px 7px 13px;border-radius:15px;
+  background:var(--lav-soft);border:1.5px solid rgba(187,168,228,.4);
+}
+.mom-bar-txt{font-size:11.5px;font-weight:800;color:var(--lav-deep);line-height:1.4}
+.mom-bar .btn{
+  flex:0 0 auto;min-height:36px;padding:0 12px;font-size:12px;border-radius:12px;
+  background:#fff;border-color:rgba(187,168,228,.55);color:var(--lav-deep);
+}
+[data-theme="dark"] .mom-bar .btn{background:rgba(255,255,255,.08);color:#DCD2F5;border-color:rgba(187,168,228,.45)}
+[data-theme="dark"] .mom-msg{color:#F0A99B}
+@media (max-width:360px){
+  .mom-bar{flex-direction:column;align-items:stretch}
+  .mom-bar .btn{width:100%}
+}
 
 /* ---------- style note grid ---------- */
 .note-grid{display:grid;gap:14px}
@@ -992,23 +1015,29 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
           <h2 class="unlock-title" id="unlockTitle">도장 3개를 모으면 열려요</h2>
           <p class="unlock-sub" id="unlockSub">지금은 <b>0개</b> 모았어요. 5분 루틴을 마치거나 공부 도장을 찍어 보세요.</p>
           <div class="unlock-slots" id="unlockSlots" aria-hidden="true"></div>
-          <label class="switch-row" id="previewRow">
-            <span class="switch">
-              <input type="checkbox" id="previewToggle">
-              <span class="track"></span>
-            </span>
-            <span class="switch-label">미리보기로 먼저 볼래요</span>
-          </label>
+        </div>
+      </div>
+
+      <!-- 🔑 엄마 모드 — 잠금 카드 아래 작은 비밀번호 버튼 -->
+      <div class="mom-zone" id="momZone">
+        <div class="mom-zone-head">
+          <button class="mom-btn" id="btnMomMode" type="button" aria-expanded="false" aria-controls="momPanel">🔑 엄마 모드</button>
+        </div>
+        <div class="mom-panel" id="momPanel" hidden>
+          <label class="mom-label" for="momPin">엄마 비밀번호 숫자 4자리</label>
+          <div class="mom-row">
+            <input class="input mom-input" id="momPin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="••••" aria-describedby="momPinMsg">
+            <button class="btn btn-primary btn-sm" id="btnMomOpen" type="button">열기</button>
+          </div>
+          <p class="mom-msg" id="momPinMsg" role="status" aria-live="polite" hidden></p>
+          <p class="mom-hint">엄마만 아는 번호예요. 열어 본 뒤에는 새로고침하거나 ‘엄마 모드 끝내기’를 누르면 다시 잠겨요.</p>
         </div>
       </div>
 
       <div id="styleContent" hidden>
-        <div class="preview-banner" id="previewBanner" hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"/>
-            <path d="M12 11v5.2M12 7.8v.4"/>
-          </svg>
-          <span>미리보기로 보고 있어요. 도장을 모으면 정식으로 열리고, 여기 적힌 팁은 그대로 저장돼요.</span>
+        <div class="mom-bar" id="momBar" hidden>
+          <span class="mom-bar-txt">🔑 엄마 모드로 보고 있어요</span>
+          <button class="btn btn-sm" id="btnMomOut" type="button">🔒 엄마 모드 끝내기</button>
         </div>
 
         <div class="note-grid">
@@ -1915,7 +1944,8 @@ window.addEventListener('scroll', function(){
    ========================================================= */
 var UNLOCK_NEED = 3;
 var stamps = clampInt(LS.get('sihyun_stamps', '0'), 0, 99);
-var previewOn = false;
+var momOn = false;
+var MOM_PIN_FALLBACK = '1234';
 
 var HEART_PATH = 'M12 21S3.4 15.3 3.4 9.6A4.9 4.9 0 0 1 12 6.2a4.9 4.9 0 0 1 8.6 3.4C20.6 15.3 12 21 12 21z';
 
@@ -1955,18 +1985,16 @@ function renderUnlock(){
   card.classList.toggle('is-open', open);
 
   if(open){
-    previewOn = false;
-    var pToggle = $('previewToggle');
-    if(pToggle) pToggle.checked = false;
-  }
-
-  $('unlockKicker').textContent = (open ? 'Unlocked' : 'Locked') + ' · 도장 ' + UNLOCK_NEED + '개';
-
-  if(open){
+    $('unlockKicker').textContent = 'Unlocked · 도장 ' + UNLOCK_NEED + '개';
     $('unlockTitle').textContent = '시크릿 노트가 열렸어요';
     $('unlockSub').innerHTML = '도장 <b>' + stamps + '개</b>! 이제 스킨케어·퍼스널컬러·코디 팁을 마음껏 봐요.';
+  }else if(momOn){
+    $('unlockKicker').textContent = 'Mom mode · 엄마 모드';
+    $('unlockTitle').textContent = '엄마 모드로 보고 있어요';
+    $('unlockSub').innerHTML = '지금은 <b>' + stamps + '개</b> 모았어요. 도장 ' + UNLOCK_NEED + '개를 모으면 정식으로 열려요.';
   }else{
     var left = UNLOCK_NEED - stamps;
+    $('unlockKicker').textContent = 'Locked · 도장 ' + UNLOCK_NEED + '개';
     $('unlockTitle').textContent = left + '개만 더 모으면 열려요';
     $('unlockSub').innerHTML = '지금은 <b>' + stamps + '개</b> 모았어요. 5분 루틴을 마치거나 공부 도장을 찍어 보세요.';
   }
@@ -1977,19 +2005,117 @@ function renderUnlock(){
   }
   $('unlockSlots').innerHTML = slots;
 
-  var row = $('previewRow');
-  if(row) row.hidden = open;
+  var momZoneEl = $('momZone');
+  if(momZoneEl) momZoneEl.hidden = open || momOn;
 
-  var show = open || previewOn;
+  var show = open || momOn;
   $('styleContent').hidden = !show;
-  $('previewBanner').hidden = !(previewOn && !open);
+
+  var momBarEl = $('momBar');
+  if(momBarEl) momBarEl.hidden = !(momOn && !open);
+
+  if(!show) setMomPanel(false);
 }
 
-$('previewToggle').addEventListener('change', function(){
-  previewOn = this.checked;
+/* --- 🔑 엄마 모드: 인라인 4자리 비밀번호로 잠금 미리보기 (세션 메모리에만 존재) --- */
+function momPinValue(){
+  var raw = '';
+  try{ raw = String(localStorage.getItem('sihyun_tg_pin') || ''); }catch(e){ raw = ''; }
+  raw = raw.replace(/\s+/g, '');
+  return /^\d{4}$/.test(raw) ? raw : MOM_PIN_FALLBACK;
+}
+
+function momMsg(text, ok){
+  var el = $('momPinMsg');
+  if(!el) return;
+  el.textContent = text || '';
+  el.hidden = !text;
+  el.classList.toggle('ok', !!ok);
+}
+
+function setMomPanel(show){
+  var panel = $('momPanel');
+  if(!panel) return;
+  panel.hidden = !show;
+  var btn = $('btnMomMode');
+  if(btn) btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+  if(show){
+    momMsg('', false);
+    var inp = $('momPin');
+    if(inp){
+      inp.value = '';
+      try{ inp.focus(); }catch(e){}
+    }
+  }
+}
+
+function enterMomMode(){
+  momOn = true;
+  setMomPanel(false);
   renderUnlock();
-  if(previewOn && stamps < UNLOCK_NEED) toast('미리보기로 열었어요. 도장을 모으면 정식으로 열려요');
-});
+  chime('tap');
+  toast('엄마 모드로 열었어요');
+  scrollInto($('momBar'));
+}
+
+function exitMomMode(){
+  momOn = false;
+  setMomPanel(false);
+  renderUnlock();
+  chime('tap');
+  toast('다시 잠갔어요. 도장을 모으면 정식으로 열려요');
+  scrollInto($('unlockCard'));
+}
+
+function tryOpenMom(){
+  var inp = $('momPin');
+  if(!inp) return;
+  var v = String(inp.value || '').replace(/\D/g, '').slice(0, 4);
+  inp.value = v;
+  if(v.length !== 4){
+    momMsg('숫자 4자리로 입력해 주세요.');
+    try{ inp.focus(); }catch(e){}
+    return;
+  }
+  if(v !== momPinValue()){
+    momMsg('비밀번호가 맞지 않아요. 다시 입력해 주세요.');
+    inp.value = '';
+    try{ inp.focus(); }catch(e){}
+    return;
+  }
+  enterMomMode();
+}
+
+var momBtnEl = $('btnMomMode');
+if(momBtnEl){
+  momBtnEl.addEventListener('click', function(){
+    var panel = $('momPanel');
+    if(!panel) return;
+    setMomPanel(panel.hidden);
+  });
+}
+
+var momOpenEl = $('btnMomOpen');
+if(momOpenEl) momOpenEl.addEventListener('click', tryOpenMom);
+
+var momPinEl = $('momPin');
+if(momPinEl){
+  momPinEl.addEventListener('input', function(){
+    var v = this.value.replace(/\D/g, '').slice(0, 4);
+    if(this.value !== v) this.value = v;
+    var msg = $('momPinMsg');
+    if(msg && !msg.hidden) momMsg('', false);
+  });
+  momPinEl.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.keyCode === 13){
+      e.preventDefault();
+      tryOpenMom();
+    }
+  });
+}
+
+var momOutEl = $('btnMomOut');
+if(momOutEl) momOutEl.addEventListener('click', exitMomMode);
 
 /* =========================================================
    3. 오디오 · 안내
