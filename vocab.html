@@ -533,61 +533,132 @@ h1{font-size:clamp(25px,7.2vw,35px);line-height:1.18;letter-spacing:-.01em;margi
 html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18);color:#E9DAE5}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .sh-home{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18);color:#E9DAE5}}
 </style>
+
+<style id="simp">
+/* ===== 화면 단순화 레이어 (2026-12-10) ===== */
+.sh-home-row{margin-bottom:2px}
+.sh-home{font-size:13px!important;font-weight:800;color:var(--ink-2)!important;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;display:inline-flex;align-items:center;gap:4px;text-decoration:none}
+.sh-home .sh-home-ar{font-size:15px;line-height:1}
+.masthead{margin-top:10px!important;padding:14px 15px 12px!important;border-radius:20px!important;border:1.5px solid var(--line)!important;box-shadow:none!important;background:var(--card)!important}
+.masthead::before,.masthead::after,.tape,.doodle,.eyebrow{display:none!important}
+.masthead-top{align-items:flex-start!important}
+.masthead h1{font-size:24px!important;line-height:1.2!important;letter-spacing:-.6px}
+.masthead h1 em{font-style:normal;color:var(--lav-ink)}
+.masthead .sub{font-size:13px!important;margin-top:2px;line-height:1.45}
+.today{font-size:13px!important;margin-top:26px!important;font-weight:800;color:var(--mint-ink);background:var(--mint-soft);border-radius:99px;padding:5px 10px;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.today b{font-size:14px!important}
+.prog{margin-top:10px!important}
+.prog-num b{font-size:26px!important}
+.prog-num span{font-size:14px!important}
+.prog-num small{font-size:13px!important}
+.prog-btns{gap:6px}
+.starbtn.head,.stampbtn{font-size:13px!important;padding:6px 10px;border-radius:99px}
+.starbtn.head b,.stampbtn b{font-size:13px!important}
+.prog-cap{font-size:13px!important}
+.prog-foot{margin-top:2px!important}
+
+/* 단계 탭 — 1단계 익히기 / 2단계 퀴즈가 한눈에 */
+.tabs{margin:10px 16px 0!important;padding:5px!important;gap:5px!important;border-radius:16px!important;position:static!important;top:auto!important;background:var(--card)!important;border:1.5px solid var(--line)!important;box-shadow:none!important}
+.tab{flex:1 1 0;min-width:0;display:flex!important;flex-direction:column!important;align-items:center;gap:1px!important;padding:7px 4px 6px!important;border-radius:12px!important;font-size:13px!important;letter-spacing:-.3px!important}
+.tab .n{width:22px!important;height:22px!important;font-size:13px!important;font-weight:800;background:var(--card-2);color:var(--ink-2)}
+.tab.active .n{background:var(--lav-ink)!important;color:#fff!important}
+.tab .t{font-weight:800;white-space:nowrap;overflow:visible!important;text-overflow:clip!important}
+.stepnote{margin:8px 18px 0;font-size:13px;color:var(--ink-3);line-height:1.5;text-align:center}
+
+/* 카드·진행 */
+.daycard{padding:13px 14px!important;border-radius:18px!important}
+.daykicker{font-size:13px!important}
+.daytitle{font-size:19px!important}
+.daymeta{font-size:13px!important}
+.daycap{font-size:13px!important}
+.dchip{min-width:36px;height:36px;font-size:14px!important;border-radius:11px}
+.dchip .dot{font-size:13px!important}
+.cards{gap:10px!important;margin-top:10px!important}
+.vcard{padding:13px 14px 12px!important;border-radius:16px!important}
+.vtop-right .tag,.vcard .tag{font-size:13px!important}
+.vword{font-size:21px!important}
+.vhanja{font-size:13px!important}
+.vmean{font-size:15px!important}
+.vex{font-size:13.5px!important}
+.vfoot .kbtn{font-size:13.5px!important;padding:8px 14px!important}
+.vknown{font-size:13px!important}
+.vcard .sicon,.vcard .starbtn{font-size:13px!important}
+
+/* 글씨 13px 이상 */
+#sihyunStampToast{font-size:13px!important}
+.stg-badge-text{font-size:13px!important}
+.footnote{font-size:13px!important}
+.panel .lead,.lead{font-size:13px!important}
+.dictmeta span{font-size:13px!important}
+.filters button{font-size:13px!important}
+.ditem .dmean,.ditem .dsub{font-size:13px!important}
+.slabel,.sdate,.sno{font-size:13px!important}
+.stampnote,.stamph p{font-size:13px!important}
+.rsub,.rword span,.rbadge{font-size:13px!important}
+.suntext,.sunmeta,.sun-kicker{font-size:13px!important}
+.noteitem .nmeta,.noteitem .nmean{font-size:13px!important}
+.quizq .qhint,.quizq .qmeta{font-size:13px!important}
+.opt{font-size:14px!important}
+.toast,.toast.show{font-size:13px!important}
+/* 사전·퀴즈 화면 글씨 13px 이상 */
+.filters button,.filters small,.filters span{font-size:13px!important}
+.dictmeta,.dictmeta span{font-size:13px!important}
+.tag,.tag.saja,.tag.lv{font-size:13px!important;padding:3px 9px}
+.dmean{font-size:13.5px!important}
+.dhan{font-size:13px!important;line-height:1.5}
+.dknown,.dmore,.dlist .starbtn{font-size:13px!important}
+.qday,.qkind{font-size:13px!important}
+.qtext{font-size:16px!important}
+.qhint{font-size:13px!important}
+.opt{font-size:14.5px!important}
+.opt .onum{font-size:13px!important}
+.explain .exline,.explain .exline b{font-size:13px!important;line-height:1.6}
+.exres{font-size:14px!important}
+.nexbtn{font-size:14px!important}
+.resday{font-size:13.5px!important}
+.resscore{font-size:13.5px!important}
+.reswrong li,.reswrong h4{font-size:13px!important}
+.reshead{font-size:20px!important}
+.qstartbtn .primary,.qreview{font-size:13.5px!important}
+.desc,.lead{font-size:13px!important}
+
+.stg-badge{bottom:calc(88px + env(safe-area-inset-bottom))!important}
+
+#toast,#toast.show{font-size:13px!important}
+</style>
 </head>
 <body>
 <div class="app">
 
   <header class="masthead">
-    <span class="tape" aria-hidden="true"></span>
-    <span class="tape tape-b" aria-hidden="true"></span>
-    <span class="tape tape-c" aria-hidden="true"></span>
     <div class="masthead-top">
       <div class="masthead-copy">
         <div class="sh-home-row"><a class="sh-home" href="index.html" aria-label="스터디 메이트 홈으로"><span class="sh-home-ar" aria-hidden="true">‹</span>홈으로</a></div>
-        <p class="eyebrow">Sihyun's Word Diary · 중3 → 예비 고1</p>
-        <h1>시현이 국어 어휘 226</h1>
-        <p class="sub"><b class="hlv">중3·예비 고1</b> · 사자성어·관용어·속담·한자어·개념어 <b id="subTotal">226</b>개 · 23일 코스</p>
+        <h1>국어 어휘 <em>226</em></h1>
+        <p class="sub">사자성어·관용어·속담·한자어·개념어 <b id="subTotal">226</b>개 · 23일 코스</p>
       </div>
-      <div class="doodle" aria-hidden="true">
-        <svg viewBox="0 0 110 110" fill="none" role="img" aria-label="공책과 꽃 그림">
-          <circle cx="55" cy="55" r="48" fill="#F1EAFE"/>
-          <circle cx="86" cy="24" r="11" fill="#FFE8F0"/>
-          <circle cx="21" cy="84" r="8" fill="#E7F8F0"/>
-          <path d="M30 38c0-4 3-7 7-7h30c4 0 7 3 7 7v38c0 4-3 7-7 7H37c-4 0-7-3-7-7V38z" fill="#FFFDF8" stroke="#6B54A8" stroke-width="2"/>
-          <path d="M39 38v38" stroke="#CDBBF2" stroke-width="2"/>
-          <path d="M47 46h20M47 54h20M47 62h13" stroke="#CDBBF2" stroke-width="2" stroke-linecap="round"/>
-          <path d="M80 62c0-7 6-12 12-12 0 7-5 12-12 12z" fill="#F4B9CE" stroke="#A84E6F" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M80 62c-6-1-10-6-10-12 6 0 10 4 10 12z" fill="#F8C3A5" stroke="#B5643E" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M80 62v14" stroke="#3D8269" stroke-width="2" stroke-linecap="round"/>
-          <path d="M74 68c-4 1-6 4-6 8 4 0 6-3 6-8z" fill="#A9DCC6"/>
-          <path d="M20 28l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z" fill="#EFD88F"/>
-        </svg>
-      </div>
+      <div class="today"><span aria-hidden="true">✿</span> 오늘 <b id="todayCount">0</b>개</div>
     </div>
     <div class="prog">
       <div class="prog-top">
         <div class="prog-num"><b id="knownCount">0</b><span id="totalCount">/ 226</span><small>익힌 어휘</small></div>
-        <div class="today"><span aria-hidden="true">✿</span> 오늘 <b id="todayCount">0</b>개</div>
-      </div>
-      <div class="bar" id="progBar" role="progressbar" aria-label="전체 학습 진도" aria-valuemin="0" aria-valuemax="226" aria-valuenow="0">
-        <i id="progFill"></i>
-      </div>
-      <div class="prog-foot">
-        <p class="prog-cap" id="progCap">Day 1 · 23일 코스</p>
         <span class="prog-btns">
-          <button type="button" class="starbtn head" data-act="view-stars" aria-label="별표 친 어휘 모아 보기"><span class="sicon" aria-hidden="true">⭐</span> 모아 보기 <b id="starCountTop">0</b></button>
-          <button type="button" class="stampbtn" data-act="view-stamps">도장판 <b id="stampCount">0</b>/23 <span aria-hidden="true">✦</span></button>
+          <button type="button" class="starbtn head" data-act="view-stars" aria-label="별표 친 어휘 모아 보기"><span class="sicon" aria-hidden="true">⭐</span> 별표 <b id="starCountTop">0</b></button>
+          <button type="button" class="stampbtn" data-act="view-stamps">도장 <b id="stampCount">0</b>/23</button>
         </span>
       </div>
+      <div class="bar" id="progBar" role="progressbar" aria-label="전체 학습 진도" aria-valuemin="0" aria-valuemax="226" aria-valuenow="0"><i id="progFill"></i></div>
+      <p class="prog-cap" id="progCap">Day 1 · 23일 코스</p>
     </div>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="학습 단계">
-    <button type="button" class="tab active" role="tab" aria-selected="true" data-act="tab" data-view="study"><span class="n">1</span><span class="t">오늘 학습</span></button>
+    <button type="button" class="tab active" role="tab" aria-selected="true" data-act="tab" data-view="study"><span class="n">1</span><span class="t">익히기</span></button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-act="tab" data-view="quiz"><span class="n">2</span><span class="t">확인 퀴즈</span></button>
-    <button type="button" class="tab" role="tab" aria-selected="false" data-act="tab" data-view="note"><span class="n">3</span><span class="t">오답노트</span> <span class="badge" id="noteBadge" hidden>0</span></button>
-    <button type="button" class="tab" role="tab" aria-selected="false" data-act="tab" data-view="dict"><span class="n">4</span><span class="t">전체 사전</span></button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-act="tab" data-view="note"><span class="n">3</span><span class="t">오답</span> <span class="badge" id="noteBadge" hidden>0</span></button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-act="tab" data-view="dict"><span class="n">4</span><span class="t">사전</span></button>
   </nav>
+  <p class="stepnote">1단계 익히기 → 2단계 퀴즈 · 70점을 넘으면 도장</p>
 
   <main>
     <section class="view" id="view-study" role="tabpanel" aria-label="오늘의 학습">
@@ -596,7 +667,6 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
       <div class="daycard" id="dayCard"></div>
       <div class="cards" id="cardList" aria-label="오늘의 어휘 카드"></div>
       <div style="margin-top:14px" id="studyCta"></div>
-      <p class="footnote">오늘의 열 개만 보고 바로 퀴즈로 넘어가요.<br>카드에서 ‘익혔어요’를 누르면 진도에 쌓여요.</p>
     </section>
 
     <section class="view" id="view-quiz" role="tabpanel" aria-label="확인 퀴즈" hidden>
@@ -622,12 +692,10 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
         <div class="filters" id="dictStarRow" aria-label="별표 필터"></div>
         <div class="dictmeta">
           <span id="dictMeta">226개</span>
-          <span>사전에서도 ‘익혔어요’를 누를 수 있어요</span>
         </div>
       </div>
       <div class="dlist" id="dictList"></div>
       <div class="morewrap" id="dictMore" hidden><button type="button" class="morebtn" data-act="dict-more">더 보기</button></div>
-      <p class="dictnote">전체 어휘는 이 사전 탭에서만 볼 수 있어요.<br>학습 화면에는 선택한 Day의 열 개만 나옵니다.</p>
     </section>
 
     <section class="view stampview" id="view-stamps" role="tabpanel" aria-label="도장판" hidden>
@@ -1139,7 +1207,7 @@ function cardHTML(v) {
     '<p class="vhanja"><span style="opacity:.72">' + originLabel(v.category) + " · </span>" + hanjaHL(v.hanjaOrOrigin) + "</p>" +
     '<p class="vmean">' + esc(v.meaning) + "</p>" +
     '<p class="vex">' + esc(v.example) + "</p>" +
-    '<div class="vfoot"><span class="vknown">' + (known ? "오늘 익힌 어휘" : "카드로 먼저 익혀요") + "</span>" +
+    '<div class="vfoot"><span class="vknown"></span>' +
     '<button type="button" class="kbtn' + (known ? " on" : "") + '" data-act="toggle-known" data-id="' + v.id + '" aria-pressed="' + (known ? "true" : "false") + '">' +
     (known ? "익혔어요 ✓" : "익혔어요") + "</button></div></article>";
 }
@@ -1152,9 +1220,7 @@ function renderStudy() {
   var stamp = stampOf(state.day);
   $("#studyCta").innerHTML = '<button type="button" class="primary" data-act="start-day">' +
     "Day " + state.day + " 확인 퀴즈 풀기 · " + items.length + "문제" + "</button>" +
-    '<p class="footnote" style="margin-top:8px">' +
-    (stamp ? "이 Day는 " + dotDate(stamp.date) + "에 도장을 찍었어요. 다시 풀어도 좋아요." : passMark(items.length) + "개 이상 맞히면 도장이 쾅 찍혀요.") +
-    "</p>";
+    "";
 }
 
 /* ================= 퀴즈 ================= */

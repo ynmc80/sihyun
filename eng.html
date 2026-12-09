@@ -562,6 +562,144 @@ button:focus-visible{outline:2.5px solid var(--pink-deep);outline-offset:2px;bor
 html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18);color:#E9DAE5}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .sh-home{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18);color:#E9DAE5}}
 </style>
+
+<style id="simp">
+/* ===== 화면 단순화 레이어 (2026-12-10) =====
+   1단계 익히기 → 2단계 퀴즈 흐름을 한눈에. 장식·설명 박스 축소. 글씨 13px 이상. */
+.sh-home-bar{padding:10px 16px 0;max-width:720px;margin:0 auto}
+.sh-home{font-size:13px!important;font-weight:800;color:var(--ink2)!important;border:1.5px solid var(--line2);background:var(--card);border-radius:99px;padding:5px 12px;display:inline-flex;align-items:center;gap:4px;text-decoration:none;box-shadow:var(--shadow-sm)}
+.sh-home .sh-home-ar{font-size:15px;line-height:1}
+.sp-head{padding:14px 0 10px}
+.sp-head-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sp-head h1{font-size:26px;line-height:1.2;letter-spacing:-.6px;font-weight:800}
+.sp-head h1 em{font-style:normal;color:var(--pink-deep)}
+.sp-day{font-size:13px;font-weight:800;color:var(--pink-deep);background:var(--pink-soft);border-radius:99px;padding:4px 10px;white-space:nowrap}
+.sp-head-sub{font-size:13px;color:var(--ink2);margin-top:3px}
+.sp-flow{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.sp-step{display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;border:1.5px solid var(--line2);background:var(--card);box-shadow:var(--shadow-sm)}
+.sp-step.wait{opacity:.62;border-style:dashed;box-shadow:none}
+.sp-step.now{border-color:var(--pink)}
+.sp-step.done{border-color:#cfe8dc;background:var(--mint-soft)}
+.sp-no{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--pink-deep);color:#fff;font-size:15px;font-weight:800}
+.sp-step.wait .sp-no{background:var(--card2);color:var(--ink3);border:1.5px solid var(--line2)}
+.sp-step.done .sp-no{background:var(--mint-deep)}
+.sp-no.alt{background:var(--lav-deep)}
+.sp-body{flex:1;min-width:0}
+.sp-body b{display:block;font-size:15.5px;letter-spacing:-.3px;line-height:1.3}
+.sp-body span{display:block;font-size:13px;color:var(--ink2);margin-top:2px;line-height:1.4}
+.sp-prog{margin-top:7px;height:7px;border-radius:99px;background:var(--card2);overflow:hidden}
+.sp-prog i{display:block;height:100%;border-radius:99px;background:var(--pink);transition:width .4s ease}
+.sp-step.done .sp-prog i{background:var(--mint-deep)}
+.sp-side{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.sp-cnt{font-size:13px;font-weight:800;color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sp-go{padding:9px 14px;border-radius:12px;font-size:14px;font-weight:800;letter-spacing:-.2px;border:1.5px solid var(--line2);background:var(--card2);color:var(--ink);white-space:nowrap}
+.sp-go.primary{background:var(--pink-deep);border-color:transparent;color:#fff;box-shadow:0 8px 16px -10px rgba(213,118,141,.9)}
+.sp-go[disabled]{opacity:.45;pointer-events:none}
+.sp-sum{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:14px;font-size:13px;color:var(--ink2)}
+.sp-sum span{padding:5px 10px;border-radius:99px;background:var(--card);border:1.5px solid var(--line);box-shadow:var(--shadow-sm)}
+.sp-sum b{color:var(--ink);font-variant-numeric:tabular-nums}
+.sp-note{font-size:13px;color:var(--ink3);text-align:center;margin-top:16px}
+.sp-more{margin-top:14px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow-sm);overflow:hidden}
+.sp-more > summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:13px 14px;font-size:14.5px;font-weight:800;letter-spacing:-.2px}
+.sp-more > summary::-webkit-details-marker{display:none}
+.sp-more > summary::after{content:"▾";margin-left:auto;font-size:14px;color:var(--ink3);transition:transform .2s}
+.sp-more[open] > summary::after{transform:rotate(180deg)}
+.sp-more > summary span{font-size:13px;font-weight:600;color:var(--ink3)}
+.sp-more > summary > span{margin-left:auto}
+.sp-more > summary::after{margin-left:6px}
+.sp-more .daygrid{padding:2px 12px 14px}
+.sp-more .milegroup{padding:0 12px}
+.sp-more .milegroup:last-child{padding-bottom:14px}
+.day-nav2{display:flex;gap:8px;margin-top:16px}
+.day-nav2 .btn{flex:1;font-size:13.5px}
+
+/* 글씨 13px 이상으로 */
+.tabbar .inner{padding:4px}
+.tab{font-size:13px!important;letter-spacing:-.4px;padding:4px 0 3px!important;gap:1px!important}
+.tab svg{width:19px!important;height:19px!important}
+.tab .tabdot{display:none}
+.pill{font-size:13px!important}
+.sec-title{font-size:16.5px}
+.sec-sub{font-size:13px!important}
+.carry b{font-size:14px}
+.carry span{font-size:13px!important}
+.daycell{border-radius:11px}
+.daycell .dc-num{font-size:15px}
+.daycell .dc-tag{display:none}
+.daycell .dc-stamp{width:13px;height:13px;right:2px;top:2px}
+.mile{min-height:62px;padding:7px 2px 6px;border-radius:11px}
+.mile b{font-size:13px!important;letter-spacing:-.4px}
+.mile span{font-size:13px!important;letter-spacing:-.4px}
+.mile-head b{font-size:13.5px}
+.mile-head span{font-size:13px}
+.study-head b{font-size:15px}
+.study-head span{font-size:13px!important}
+.cat-chip{font-size:13px!important}
+.fc-pos{font-size:13px!important}
+.fc-hint{font-size:13.5px!important}
+.fc-exko{font-size:13.5px!important}
+.fc-ex{font-size:14px}
+.fc-pron{font-size:14px}
+.wrow .wn{font-size:13px!important}
+.wrow .w{font-size:15px}
+.wrow .wm{font-size:13px!important}
+.wrow .chk{font-size:13px}
+.btn.small{font-size:13px!important}
+.step-desc,.step-status,.step-title{font-size:13.5px!important}
+.badge-item b,.badge-item span{font-size:13px!important}
+.linkbtn{font-size:13px!important}
+.quiz-foot span,.q-no,.q-prompt,.feed,.opt .ono,.quiz-note{font-size:13.5px!important}
+.result-sub{font-size:14px!important}
+.result-actions .btn{font-size:14px}
+.sun-chip{font-size:13px!important}
+.sun-title{font-size:14px!important}
+.mile-foot,.card-note{font-size:13px!important}
+.stg-badge-text{font-size:13px!important}
+.starbtn.sm,.starbtn.tiny,.spk.tiny{font-size:13px!important;line-height:1}
+.pron-ko{font-size:13px!important}
+.foot-note{font-size:13px!important;line-height:1.5}
+.fc-tip{font-size:13px!important}
+.fc-tip b{font-size:13px!important;display:block;margin-bottom:2px}
+.q-no,.q-prompt{font-size:13.5px!important}
+.opt .ono{font-size:13px!important}
+.opt .otxt{font-size:15px!important}
+.feed{font-size:14px!important}
+.quiz-foot span{font-size:13px!important}
+.notebook .n-item,.nb-item{font-size:13px}
+.result-sub,.result-praise{font-size:14px}
+.stg-badge-text{font-size:13px!important}
+#sihyunStampToast{font-size:13px!important}
+.chip{font-size:13px!important;padding:6px 12px}
+.all-note{font-size:13px!important;line-height:1.6}
+.awg-head b{font-size:13.5px}
+.awg-head span{font-size:13px}
+.aw-word{font-size:15px}
+.aw-mean{font-size:13px!important}
+.star-word{font-size:15px}
+.star-mean{font-size:13px!important}
+.stat b{font-size:20px}
+.stat span{font-size:13px!important;letter-spacing:0}
+.sb-head p{font-size:13px!important}
+.scell .sl{font-size:13px!important;letter-spacing:-.3px}
+.scell .st{width:22px;height:22px}
+.scell .sy{font-size:13px!important}
+.sq-note{font-size:13.5px!important}
+.sq-title{font-size:14.5px!important}
+.nb-word{font-size:15px}
+.nb-mean{font-size:13.5px!important}
+.nb-meta{font-size:13px!important;line-height:1.5}
+.nb-count{font-size:13px!important;padding:2px 8px}
+.nb-item .nb-mark{font-size:13px;width:22px;height:22px}
+.empty{font-size:13.5px!important}
+.foot-note{font-size:13px!important;line-height:1.5}
+.searchbar input{font-size:14px!important}
+.aw-chk{font-size:13px!important}
+body.no-tabs .sh-home-bar{display:none}
+body.no-tabs .sp-head,body.no-tabs .sp-flow{display:none}
+.chipbar{max-width:100%}
+
+.stg-badge{bottom:calc(88px + env(safe-area-inset-bottom))!important}
+</style>
 </head>
 <body>
 <div class="sh-home-bar"><a class="sh-home" href="index.html" aria-label="스터디 메이트 홈으로"><span class="sh-home-ar" aria-hidden="true">‹</span>홈으로</a></div>
@@ -1113,17 +1251,15 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
   /* ================= views ================= */
   function el(id) { return document.getElementById(id); }
 
-  function heroHTML() {
-    var now = new Date();
-    return '<header class="hero">' +
-      '<div class="hero-top">' +
-      '<div><p class="eyebrow">Sihyun\u2019s Word Diary \u00b7 심화</p>' +
-      '<h1>영단어 <em>500</em></h1>' +
-      '<p class="hero-sub">하루 10단어, 50일이면 내 것이 돼요</p></div>' +
-      '<div class="date-badge"><b>' + pad(now.getMonth() + 1) + '.' + pad(now.getDate()) + '</b><span>' + weekdayKo(now) + '요일</span></div>' +
-      '</div></header>';
+  function heroHTML(title, sub) {
+    var cur = currentDay();
+    var w = dayWords[cur][0];
+    return '<header class="sp-head">' +
+      '<div class="sp-head-top"><h1>' + (title || '영단어 <em>500</em>') + '</h1>' +
+      (title ? '' : '<span class="sp-day">Day ' + cur + '</span>') + '</div>' +
+      '<p class="sp-head-sub">' + (sub || (esc(w.theme) + ' · 하루 10단어 · 50일 완주')) + '</p>' +
+      '</header>';
   }
-
   function topBarHTML(title, sub) {
     return '<div class="study-top">' +
       '<button class="iconbtn" data-act="back" aria-label="뒤로">' + backSVG() + '</button>' +
@@ -1134,11 +1270,11 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
   function tabbarHTML() {
     var tabs = [
       { id: 'home', label: '홈', ic: 'home' },
-      { id: 'today', label: '오늘 학습', ic: 'today' },
-      { id: 'all', label: '전체 목록', ic: 'list' },
-      { id: 'notebook', label: '오답노트', ic: 'note' },
+      { id: 'today', label: '오늘', ic: 'today' },
+      { id: 'all', label: '목록', ic: 'list' },
+      { id: 'notebook', label: '오답', ic: 'note' },
       { id: 'star', label: '별표', ic: 'star' },
-      { id: 'stamps', label: '스탬프', ic: 'stamp' }
+      { id: 'stamps', label: '도장', ic: 'stamp' }
     ];
     var on = S.view === 'notebook' ? 'notebook' : S.view === 'star' ? 'star' : (S.view === 'result' && S.lastResult && (S.lastResult.kind === 'star' || S.lastResult.kind === 'starquiz')) ? 'star' : S.view === 'stamps' ? 'stamps' : S.view === 'all' ? 'all' : (S.view === 'home' ? 'home' : 'today');
     return '<nav class="tabbar" aria-label="주요 메뉴"><div class="inner">' + tabs.map(function (t) {
@@ -1146,7 +1282,6 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
         navIcon(t.ic) + '<span class="tabdot"></span><span>' + t.label + '</span></button>';
     }).join('') + '</div></nav>';
   }
-
   function homeView() {
     var cur = currentDay();
     var curWords = dayWords[cur];
@@ -1155,7 +1290,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
     var carries = carryList();
     var drec = daily();
     var allDone = pd.length === TOTAL_DAYS;
-    var todayStudied = drec.study.length;
+    var quizOpen = stCount >= PER_DAY;
 
     var mileMid = midList().map(function (m) {
       var unlocked = midUnlocked(m), done = isMidDone(m);
@@ -1176,40 +1311,40 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
       var done = isDayPassed(n);
       dayCells += '<button class="daycell ' + (done ? 'passed' : '') + ' ' + (n === cur && !allDone ? 'current' : '') + '" data-act="day" data-day="' + n + '" aria-label="Day ' + n + '">' +
         (done ? '<span class="dc-stamp">' + stampSVG(stampKind(n - 1), '', 17) + '</span>' : '') +
-        '<span class="dc-num">' + n + '</span><span class="dc-tag">' + (done ? '완료' : 'Day') + '</span></button>';
+        '<span class="dc-num">' + n + '</span></button>';
     }
+
+    var step1 = '<div class="sp-step ' + (quizOpen ? 'done' : 'now') + '">' +
+      '<span class="sp-no">1</span>' +
+      '<div class="sp-body"><b>' + (allDone ? '오늘의 단어 다 봤어요' : '오늘의 단어 익히기') + '</b>' +
+      '<span>' + (allDone ? '50일 여정을 모두 마쳤어요' : 'Day ' + cur + ' · ' + esc(curWords[0].theme) + ' · ' + curWords.length + '개') + '</span>' +
+      '<div class="sp-prog"><i style="width:' + pct(stCount, PER_DAY) + '%"></i></div></div>' +
+      '<div class="sp-side"><span class="sp-cnt">' + stCount + '/' + PER_DAY + '</span>' +
+      '<button class="sp-go' + (quizOpen ? '' : ' primary') + '" data-act="study-today">' + (stCount ? '이어서' : '시작') + '</button></div>' +
+      '</div>';
+
+    var step2 = '<div class="sp-step ' + (quizOpen ? 'now' : 'wait') + '">' +
+      '<span class="sp-no">2</span>' +
+      '<div class="sp-body"><b>확인 퀴즈</b>' +
+      '<span>' + (quizOpen ? '10문제 · 70점 이상이면 통과' : '단어 10개를 다 익히면 열려요') + '</span></div>' +
+      '<div class="sp-side"><button class="sp-go' + (quizOpen ? ' primary' : '') + '" data-act="quiz-today" ' + (quizOpen ? '' : 'disabled') + '>퀴즈 풀기</button></div>' +
+      '</div>';
 
     return heroHTML() + sundayBannerHTML() +
       '<main>' +
-      '<section class="today-wrap"><div class="today-card">' +
-      '<div class="today-top"><span class="pill">오늘의 ' + PER_DAY + '단어</span><span class="pill lav">' + curWords[0].category + '</span></div>' +
-      '<h2 class="today-title"><span class="day-num">Day ' + cur + '</span>' + esc(curWords[0].theme) + '</h2>' +
-      '<p class="today-theme">' + (allDone ? '50일 여정을 모두 마쳤어요! 🎉' : '오늘은 ' + curWords.length + '개, 차근차근 외워 봐요') + '</p>' +
-      '<div class="today-mid"><div class="progline"><i style="width:' + pct(stCount, PER_DAY) + '%"></i></div><span class="prog-num">' + stCount + ' / ' + PER_DAY + '</span></div>' +
-      '<div class="dots">' + Array.from({ length: PER_DAY }).map(function (_, i) { return '<i class="' + (i < stCount ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
-      '<div class="today-actions">' +
-      '<button class="btn primary" data-act="study-today">' + (stCount ? '이어서 학습하기' : '단어 익히기') + '</button>' +
-      '<button class="btn ' + (stCount >= PER_DAY ? 'soft' : 'ghost') + ' ' + (stCount >= PER_DAY ? '' : 'disabled') + '" data-act="quiz-today">확인 퀴즈</button>' +
-      '</div></div></section>' +
+      '<section class="sp-flow" aria-label="오늘 공부 순서">' + step1 + step2 + '</section>' +
       (carries.length ?
         '<div class="carry"><span class="carry-ico">💌</span><div><b>내일 복습할 단어 ' + carries.length + '개</b><span>어제 틀린 단어부터 먼저 확인해요</span></div>' +
         '<button class="btn small soft" data-act="carry-start">복습하기</button></div>' : '') +
-      '<div class="stats">' +
-      '<div class="stat"><b>' + memCount() + '</b><span>외운 단어 / 500</span></div>' +
-      '<div class="stat"><b>' + pd.length + '</b><span>통과한 Day / 50</span></div>' +
-      '<div class="stat"><b>' + stampCount() + '</b><span>모은 스탬프</span></div>' +
-      '</div>' +
-      '<p class="card-note" style="text-align:center;margin-top:8px">오늘 ' + todayStudied + '개 학습 · 퀴즈 ' + (drec.quizzes || 0) + '회</p>' +
-      '<section class="sec"><div class="sec-head"><h2 class="sec-title"><span class="dotm"></span>50일 학습 달력</h2><span class="sec-sub">하고 싶은 날은 미리 풀어도 좋아요</span></div>' +
-      '<div class="daygrid">' + dayCells + '</div></section>' +
-      '<section class="sec"><div class="sec-head"><h2 class="sec-title"><span class="dotm" style="background:var(--lav)"></span>복습 테스트</h2><span class="sec-sub">5일·10일마다 자동으로 열려요</span></div>' +
+      '<p class="sp-sum"><span>외운 단어 <b>' + memCount() + '</b>/500</span><span>통과한 Day <b>' + pd.length + '</b>/50</span><span>모은 스탬프 <b>' + stampCount() + '</b></span></p>' +
+      '<details class="sp-more"><summary>50일 학습 달력<span>다른 날 미리 풀기</span></summary><div class="daygrid">' + dayCells + '</div></details>' +
+      '<details class="sp-more"><summary>복습 테스트<span>5일·10일마다 열려요</span></summary>' +
       '<div class="milegroup"><div class="mile-head"><b>중간 복습 테스트</b><span>5일마다 · 50단어</span></div><div class="mile-row">' + mileMid + '</div></div>' +
       '<div class="milegroup"><div class="mile-head"><b>누적 총정리 테스트</b><span>10일마다 · 100단어</span></div><div class="mile-row">' + mileCum + '</div></div>' +
-      '</section>' +
-      '<p class="foot-note">✿ 하루 10개, 50일의 기록이 쌓여요 · 기록은 이 기기에만 저장돼요</p>' +
+      '</details>' +
+      '<p class="sp-note">기록은 이 기기에만 저장돼요</p>' +
       '</main>' + tabbarHTML();
   }
-
   function dayView() {
     var n = S.day || currentDay();
     var list = dayWords[n];
@@ -1231,38 +1366,40 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
 
     var carryWords = carries.map(function (c) { return byId[c.id]; });
 
-    return '<main>' + topBarHTML('Day ' + n, list[0].theme) + sundayBannerHTML() +
-      '<section class="dayhero"><h2><em>Day ' + n + '</em>' + esc(list[0].theme) + '</h2>' +
-      '<p class="dh-sub">' + cat + ' · ' + PER_DAY + '단어 · ' + (rec && rec.passed ? '통과 완료 ' + rec.score + '/' + rec.total : '아직 통과 전') + '</p>' +
-      '<div class="progline dh-bar"><i style="width:' + pct(studied, PER_DAY) + '%"></i></div>' +
-      '<div class="dots">' + list.map(function (w) { return '<i class="' + (isStudied(w.id) ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
+    var step3 = wrongInDay ?
+      '<div class="sp-step">' +
+      '<span class="sp-no alt">3</span>' +
+      '<div class="sp-body"><b>틀린 단어 다시 보기</b><span>' + wrongInDay + '개를 한 번 더 익혀요</span></div>' +
+      '<div class="sp-side"><button class="sp-go" data-act="day-wrong-study" data-day="' + n + '">다시 보기</button></div>' +
+      '</div>' : '';
+
+    return '<main>' + topBarHTML('Day ' + n + ' · ' + esc(list[0].theme), cat) + sundayBannerHTML() +
+      '<section class="sp-flow" aria-label="오늘 공부 순서">' +
+      '<div class="sp-step ' + (quizOpen ? 'done' : 'now') + '">' +
+      '<span class="sp-no">1</span>' +
+      '<div class="sp-body"><b>단어 익히기</b><span>카드를 넘기며 뜻과 예문을 봐요</span>' +
+      '<div class="sp-prog"><i style="width:' + pct(studied, PER_DAY) + '%"></i></div></div>' +
+      '<div class="sp-side"><span class="sp-cnt">' + studied + '/' + PER_DAY + '</span>' +
+      '<button class="sp-go' + (quizOpen ? '' : ' primary') + '" data-act="study-day" data-day="' + n + '">' + (studied ? '이어서' : '시작') + '</button></div>' +
+      '</div>' +
+      '<div class="sp-step ' + (quizOpen ? 'now' : 'wait') + '">' +
+      '<span class="sp-no">2</span>' +
+      '<div class="sp-body"><b>확인 퀴즈</b><span>' +
+      (quizOpen ? (rec && rec.passed ? '통과했어요 · ' + rec.score + '/' + rec.total : '10문제 · 70점 이상이면 통과') : '단어 10개를 다 익히면 열려요') +
+      '</span></div>' +
+      '<div class="sp-side"><button class="sp-go' + (quizOpen ? ' primary' : '') + '" data-act="quiz-day" data-day="' + n + '" ' + (quizOpen ? '' : 'disabled') + '>' + (rec ? '다시 풀기' : '퀴즈 풀기') + '</button></div>' +
+      '</div>' + step3 +
       '</section>' +
       (carryWords.length ? '<div class="carry"><span class="carry-ico">💌</span><div><b>복습할 단어 ' + carryWords.length + '개</b><span>어제 틀린 단어부터 먼저 테스트해요</span></div>' +
         '<button class="btn small soft" data-act="carry-start">시작</button></div>' : '') +
-      '<section class="sec"><div class="step-list">' +
-      '<div class="stepcard ' + (studied >= PER_DAY ? 'done' : '') + '"><span class="step-no">' + (studied >= PER_DAY ? '✓' : '1') + '</span><div class="step-body">' +
-      '<div class="step-title">단어·뜻 익히기</div><div class="step-desc">카드를 넘기며 발음과 예문을 함께 봐요</div>' +
-      '<span class="step-status">' + studied + ' / ' + PER_DAY + ' 익힘</span></div>' +
-      '<div class="step-side"><button class="btn small ' + (studied >= PER_DAY ? 'soft' : 'primary') + '" data-act="study-day" data-day="' + n + '">' + (studied ? '이어서' : '시작') + '</button></div></div>' +
-      '<div class="stepcard ' + (quizOpen ? '' : 'locked') + '"><span class="step-no">2</span><div class="step-body">' +
-      '<div class="step-title">확인 퀴즈 ' + (quizOpen ? '' : '🔒') + '</div><div class="step-desc">' + (quizOpen ? '10문제 중 7문제 이상 맞히면 통과!' : '10개 단어를 모두 익히면 열려요') + '</div>' +
-      '<span class="step-status">' + (rec && rec.passed ? '통과 ' + rec.score + '/' + rec.total : (rec ? '다시 도전해요 ' + rec.score + '/' + rec.total : '70% 이상이면 통과')) + '</span></div>' +
-      '<div class="step-side"><button class="btn small ' + (quizOpen ? 'primary' : 'ghost disabled') + '" data-act="quiz-day" data-day="' + n + '">' + (rec ? '다시 풀기' : '퀴즈') + '</button></div></div>' +
-      '<div class="stepcard ' + (wrongInDay ? '' : 'locked') + '"><span class="step-no">3</span><div class="step-body">' +
-      '<div class="step-title">오늘의 오답노트</div><div class="step-desc">' + (wrongInDay ? '틀린 단어 ' + wrongInDay + '개를 다시 확인해요' : '아직 틀린 단어가 없어요') + '</div>' +
-      '<span class="step-status">' + (wrongInDay ? '다시 학습할 수 있어요' : '퀴즈를 풀면 채워져요') + '</span></div>' +
-      '<div class="step-side"><button class="btn small ' + (wrongInDay ? 'soft' : 'ghost disabled') + '" data-act="day-wrong-study" data-day="' + n + '">' + (wrongInDay ? '다시 학습' : '오답') + '</button></div></div>' +
-      '</div></section>' +
-      '<section class="sec"><div class="sec-head"><h2 class="sec-title">이날의 단어 <span class="sec-sub">' + PER_DAY + '개</span></h2><span class="sec-sub">눌러서 뜻을 봐요</span></div>' +
+      '<section class="sec"><div class="sec-head"><h2 class="sec-title">이날의 단어</h2><span class="sec-sub">눌러서 뜻 보기</span></div>' +
       '<div class="wordlist">' + rows + '</div></section>' +
-      '<div style="display:flex;gap:8px;margin-top:16px">' +
-      (n > 1 ? '<button class="btn ghost" style="flex:1" data-act="day" data-day="' + (n - 1) + '">← Day ' + (n - 1) + '</button>' : '') +
-      (n < TOTAL_DAYS ? '<button class="btn soft" style="flex:1" data-act="day" data-day="' + (n + 1) + '">Day ' + (n + 1) + ' 미리 풀기 →</button>' : '') +
+      '<div class="day-nav2">' +
+      (n > 1 ? '<button class="btn ghost" data-act="day" data-day="' + (n - 1) + '">← Day ' + (n - 1) + '</button>' : '') +
+      (n < TOTAL_DAYS ? '<button class="btn soft" data-act="day" data-day="' + (n + 1) + '">Day ' + (n + 1) + ' 미리 풀기 →</button>' : '') +
       '</div>' +
-      '<p class="foot-note">① 익히기 → ② 확인 퀴즈 → ③ 오답노트 순서로 차근차근</p>' +
       '</main>' + tabbarHTML();
   }
-
   function highlightExample(w) {
     var ex = esc(w.example);
     var target = w.word.split(' ')[0].toLowerCase();
@@ -1318,10 +1455,6 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
       '<button class="btn ghost small" data-act="study-prev" ' + (st.i === 0 ? 'disabled' : '') + '>← 이전</button>' +
       '<button class="btn ghost small" data-act="study-next" ' + (st.i >= total - 1 ? 'disabled' : '') + '>다음 →</button>' +
       '</div>' +
-      '<div class="study-dots">' + st.ids.map(function (id, i) {
-        return '<i class="' + (st.seen[id] ? 'done' : '') + ' ' + (i === st.i ? 'cur' : '') + '"></i>';
-      }).join('') + '</div>' +
-      '<p class="foot-note">오늘의 10개만 차근차근 · ' + doneCount + ' / ' + total + ' 익힘</p>' +
       '</main>';
   }
 
@@ -1474,7 +1607,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
         '</div><div class="nb-side">' + starBtn(w.id, 'sm') + spkBtn(w.id, false, 'tiny') + '<span class="nb-count">' + (counts[id] > 1 ? counts[id] + '번' : '오답') + '</span></div></div>';
     }).join('');
 
-    return heroHTML().replace('<h1>영단어 <em>500</em></h1>', '<h1>오답 <em>노트</em></h1>').replace('하루 10단어, 50일이면 내 것이 돼요', '틀린 단어만 모아서 다시 보기') +
+    return heroHTML('오답 <em>노트</em>', '틀린 단어만 모아서 다시 보기') +
       '<main>' +
       '<div class="stats" style="margin-top:4px"><div class="stat"><b>' + ids.length + '</b><span>틀린 단어</span></div>' +
       '<div class="stat"><b>' + carryList().length + '</b><span>내일 복습</span></div>' +
@@ -1508,7 +1641,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
         '<div><b class="' + (done ? 'bd' : '') + '">' + (c * 10) + '단어 누적 총정리</b><span>Day 1~' + c + ' · ' + (done ? '통과' : '잠김') + '</span></div></div>';
     }).join('');
 
-    return heroHTML().replace('<h1>영단어 <em>500</em></h1>', '<h1>스탬프 <em>북</em></h1>').replace('하루 10단어, 50일이면 내 것이 돼요', '하루하루 모은 작은 도장들') +
+    return heroHTML('도장 <em>모음</em>', '하루하루 모은 작은 도장들') +
       '<main><section class="sb-head"><div class="sb-num">' + got + ' <small>/ ' + totalStamps + ' 개</small></div>' +
       '<p>Day 통과 50개 + 복습 테스트 15개</p>' +
       '<div class="progline mint" style="margin-top:9px"><i style="width:' + pct(got, totalStamps) + '%"></i></div></section>' +
@@ -1573,7 +1706,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
     var chips = cats.map(function (c) {
       return '<button class="chip ' + (S.allCat === c ? 'on' : '') + '" data-act="all-cat" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
     }).join('');
-    return heroHTML().replace('<h1>영단어 <em>500</em></h1>', '<h1>전체 <em>단어장</em></h1>').replace('하루 10단어, 50일이면 내 것이 돼요', '500개를 한눈에 찾아보는 단어 사전') +
+    return heroHTML('전체 <em>단어장</em>', '500개를 한눈에 찾아보는 단어 사전') +
       '<main>' +
       '<div class="searchbar"><span class="search-ic">🔍</span><input id="allSearch" type="search" inputmode="search" placeholder="단어나 뜻으로 찾기 (예: inevitable, 불가피한)" value="' + esc(S.allQuery) + '" aria-label="단어 검색"></div>' +
       '<div class="chipbar">' + chips + '</div>' +
@@ -1611,7 +1744,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
       '<button class="btn primary block" data-act="starquiz-start">📝 찜한 단어 랜덤 10문제 쪽지시험</button>' +
       '</section>';
 
-    return heroHTML().replace('<h1>영단어 <em>500</em></h1>', '<h1>별표 <em>단어</em></h1>').replace('하루 10단어, 50일이면 내 것이 돼요', '어려워요 표시한 단어만 모아 보기') +
+    return heroHTML('별표 <em>단어</em>', '어려워요 표시한 단어만 모아 보기') +
       '<main>' +
       cta +
       '<section class="sb-head star-head"><div class="sb-num">' + ids.length + ' <small>/ 500 개</small></div>' +

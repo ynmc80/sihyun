@@ -534,6 +534,94 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
 @media (max-width:359px){.sh-tab{font-size:11.5px;min-height:40px;padding:8px 3px;gap:3px}.sh-tab .sh-tab-em{font-size:13px}.sh-tab b{font-size:11px}}
 @media (min-width:640px){.sh-tabs{padding:0 20px;margin-top:12px}}
 </style>
+
+<style id="simp">
+/* ===== 화면 단순화 레이어 (2026-12-10) ===== */
+.app-header{padding:12px 16px 8px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.brand-mark{display:none!important}
+.brand-text h1{font-size:23px!important;line-height:1.2!important;letter-spacing:-.6px}
+.brand-text p{font-size:13px!important;margin-top:2px!important}
+.sh-tabs{margin-top:6px!important}
+.sh-tab{font-size:13px!important;padding:8px 12px!important}
+.sh-tab b{font-size:13px!important}
+.wrap{padding:0 16px 92px!important}
+
+.hero{padding:13px 14px!important;border-radius:18px!important;margin-top:6px!important}
+.hero-left{display:flex;flex-direction:column;gap:2px}
+.hero-top{align-items:center!important}
+.pct{display:flex;align-items:baseline;gap:3px!important}
+.pct strong{font-size:30px!important;line-height:1!important}
+.pct span{font-size:15px!important}
+.pct em{font-style:normal;font-size:13px;color:var(--ink-2,#5c5566)}
+.hero-sub{font-size:13px!important;margin-top:2px!important}
+.seal{display:none!important}
+.hero-star{font-size:13px!important;padding:7px 11px!important;border-radius:12px!important}
+.hero-star svg{width:15px!important;height:15px!important}
+
+.sec-head{display:block!important;margin-top:14px!important}
+.sec-head h2{font-size:17px!important}
+.stepnote,.sec-head p{font-size:13px!important;color:var(--ink-2,#5c5566);margin-top:3px!important;line-height:1.5}
+.chip-row{gap:6px!important;overflow-x:auto!important;flex-wrap:nowrap!important;padding-bottom:4px}
+.chip{font-size:13px!important;min-height:34px}
+.chip-row::-webkit-scrollbar{display:none}
+
+/* 작품 목록 */
+.work-list{gap:8px!important;margin-top:8px!important}
+.work-item,.work-card{border-radius:16px!important;padding:12px 13px!important}
+.work-title,.work-item h3{font-size:16.5px!important}
+.work-sub,.work-meta,.work-item p{font-size:13px!important;line-height:1.55}
+.work-item .chip,.work-item .tag{font-size:13px!important}
+
+/* 퀴즈·오답 */
+.card{border-radius:16px!important}
+.card-title h3,.card-title{font-size:16px!important}
+.idx{font-size:13px!important}
+.count-chip,.field-label,.setup-note{font-size:13px!important}
+.seg button{font-size:13.5px!important}
+.q-card .q-work,.q-card .q-type,.q-card .q-meta{font-size:13px!important}
+.q-card .q-text{font-size:16.5px!important;line-height:1.6}
+.opts .opt,.opt{font-size:14.5px!important}
+.fb,.fb b,.fb p,.inline-msg{font-size:13.5px!important}
+.quiz-count,.quiz-score,.link-btn{font-size:13px!important}
+.wrong-head h2{font-size:18px!important}
+.wrong-head p,.wrong-head .cnt{font-size:13px!important}
+.wrong-item p,.wrong-item .w-ans,.wrong-item .w-ex{font-size:13.5px!important}
+.quiz-result .res-sub,.quiz-result p,.res-note{font-size:13.5px!important}
+.btn{font-size:14px!important}
+#toast,.toast{font-size:13px!important}
+#sihyunStampToast{font-size:13px!important}
+.stg-badge-text{font-size:13px!important}
+.tabbar-inner{padding:5px!important;gap:4px!important}
+.tab{font-size:13px!important;padding:6px 2px 5px!important;border-radius:13px!important}
+.tab svg{width:18px!important;height:18px!important}
+.tab .tab-n,.tab .tnum{font-size:13px!important}
+svg text{font-size:13px!important}
+.sh-home{font-size:13px!important}
+.wk-num{font-size:13px!important}
+.chip-n{font-size:13px!important}
+.hero-top{flex-direction:column!important;align-items:flex-start!important;gap:6px!important}
+.hero-star{align-self:stretch!important;justify-content:center!important}
+.tab{min-width:0!important;overflow:visible!important;white-space:nowrap!important}
+.tabbar-inner{justify-content:space-between!important}
+.tab > span{font-size:13px!important}
+.tag,.tag.g,.tag.lv{font-size:13px!important;padding:3px 8px!important}
+.story-h,.blk-h{font-size:13.5px!important}
+.ex-k,.dev-k{font-size:13px!important}
+.ex-v,.dev-v,.story-body p,.story-body{font-size:14px!important;line-height:1.7}
+.opt .num,.opts .num{font-size:13px!important}
+.result-eyebrow{font-size:13px!important}
+.stat-chip,.stat-chip.rose{font-size:13px!important}
+.reset-btn{font-size:13px!important}
+.star-btn span,.fav-btn span,.work-star span,button[aria-pressed] span{font-size:13.5px!important}
+.work-star,.fav-btn,.star-btn{font-size:13.5px!important}
+.q-opt,.opts button{font-size:14.5px!important}
+
+
+.stg-badge{bottom:calc(88px + env(safe-area-inset-bottom))!important}
+
+.wrong-item .q-work,.wrong-item .q-type{font-size:13px!important}
+.wrong-item .mini-btn,.mini-btn{font-size:13px!important}
+</style>
 </head>
 <body>
 <div class="sh-home-bar"><a class="sh-home" href="index.html" aria-label="스터디 메이트 홈으로"><span class="sh-home-ar" aria-hidden="true">‹</span>홈으로</a></div>
@@ -549,8 +637,8 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
           </svg>
         </div>
         <div class="brand-text">
-          <h1>시현이 고전시가 노트</h1>
-          <p>예비 고1 · 고전시가 18편</p>
+          <h1>고전시가 노트</h1>
+          <p>예비 고1 · 18편 읽고 퀴즈로 확인</p>
         </div>
       </div>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="어두운 화면으로 전환">
@@ -576,30 +664,22 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
     <section class="view" id="viewLearn" aria-label="작품 읽기">
       <section class="card hero" aria-label="학습 진도">
         <div class="hero-top">
-          <div>
-            <p class="eyebrow">읽은 작품</p>
-            <div class="pct"><strong id="pctNum">0</strong><span>%</span></div>
+          <div class="hero-left">
+            <div class="pct"><strong id="pctNum">0</strong><span>%</span> <em>읽음</em></div>
             <p class="hero-sub" id="progCount">18작품 가운데 0작품을 읽었어요</p>
-            <button class="hero-star" id="heroStarBtn" type="button" aria-pressed="false" aria-label="어려운 작품에 별표하고 모아 보기">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.63 5.33 5.88.86-4.25 4.14 1 5.86L12 17.03l-5.26 2.76 1-5.86L3.49 9.79l5.88-.86L12 3.6Z"/></svg>
-              <span id="heroStarLabel">어려운 작품 표시하고 모아 보기</span>
-            </button>
           </div>
-          <div class="seal" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 21s-7-4.3-7-9.3A4.7 4.7 0 0 1 12 8a4.7 4.7 0 0 1 7 3.7c0 5-7 9.3-7 9.3Z"/>
-              <path d="M12 8V3"/>
-              <path d="M12 5.5c1.6 0 2.6-1 2.6-2.3C13.2 3.2 12 4 12 5.5Z"/>
-            </svg>
-          </div>
+          <button class="hero-star" id="heroStarBtn" type="button" aria-pressed="false" aria-label="어려운 작품에 별표하고 모아 보기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.63 5.33 5.88.86-4.25 4.14 1 5.86L12 17.03l-5.26 2.76 1-5.86L3.49 9.79l5.88-.86L12 3.6Z"/></svg>
+            <span id="heroStarLabel">어려운 작품 모아 보기</span>
+          </button>
         </div>
         <div class="pbar" role="progressbar" aria-label="전체 학습 진도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progBarWrap"><i id="progBar"></i></div>
-        <div class="breakdown" id="genreBreak"></div>
+        <div class="breakdown" id="genreBreak" hidden></div>
       </section>
 
       <div class="sec-head">
         <h2>18편 전체 목록</h2>
-        <p>시간 날 때 펼쳐 보는 고전시가 읽기방이에요. 읽고 싶은 작품을 골라 펼치면 작품 줄거리·배경 이야기와 개념·출제 포인트, 원문과 해설이 한 번에 보여요.</p>
+        <p class="stepnote">1단계: 작품을 펼쳐 읽어요 · 2단계: 아래 퀴즈로 확인해요</p>
       </div>
       <div class="chip-row" id="genreChips" role="group" aria-label="장르 선택"></div>
       <div class="work-list" id="workList"></div>
@@ -613,7 +693,6 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
             <div class="card-title"><span class="idx">02</span><h3>확인 퀴즈</h3></div>
             <span class="count-chip" id="qPool">0문항</span>
           </div>
-          <p class="lead">읽은 작품부터 골라서 가볍게 풀어 보세요. 틀린 문제는 자동으로 오답노트에 쌓입니다.</p>
 
           <p class="field-label">출제 범위</p>
           <div class="seg seg-3" id="scopeSeg" role="group" aria-label="출제 범위">
@@ -636,7 +715,6 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
           <p class="inline-msg" id="quizMsg" hidden></p>
           <button class="btn btn-primary wide" id="startQuiz" type="button">퀴즈 시작하기</button>
         </section>
-        <p class="setup-note" style="padding:0 4px">선지를 누르면 바로 정답과 짧은 해설이 나옵니다. 틀린 문제는 오답노트에서 다시 풀 수 있어요. 확인 퀴즈에서 <b>70점 이상</b>을 받으면 오늘의 공부방 도장이 찍혀요.</p>
       </div>
 
       <div id="quizRun" hidden>

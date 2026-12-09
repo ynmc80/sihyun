@@ -1182,40 +1182,129 @@ body.no-scroll{overflow:hidden}
 html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18);color:#E9DAE5}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .sh-home{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18);color:#E9DAE5}}
 </style>
+
+<style id="simp">
+/* ===== 화면 단순화 레이어 (2026-12-10) ===== */
+.sh-home-row{margin-bottom:2px}
+.sh-home{font-size:13px!important;font-weight:800;color:var(--ink-2,#7D7389)!important;border:1.5px solid var(--line,#F0E2D3);background:var(--card,#FFFDF9);border-radius:99px;padding:5px 12px;display:inline-flex;align-items:center;gap:4px;text-decoration:none}
+.sh-home .sh-home-ar{font-size:15px;line-height:1}
+.masthead{margin-top:10px!important;padding:14px 15px 12px!important;border-radius:20px!important;border:1.5px solid var(--line)!important;box-shadow:none!important;background:var(--card)!important}
+.masthead::before,.masthead::after,.tape,.doodle,.eyebrow{display:none!important}
+.masthead-top{align-items:flex-start!important}
+.masthead h1{font-size:24px!important;line-height:1.2!important;letter-spacing:-.6px}
+.masthead h1 em{font-style:normal;color:var(--lav-ink,#6B54A8)}
+.masthead .sub{font-size:13px!important;margin-top:2px;line-height:1.45}
+.today{font-size:13px!important;margin-top:26px!important;font-weight:800;color:var(--mint-ink,#3D8269);background:var(--mint-soft,#E7F8F0);border-radius:99px;padding:5px 10px;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.today b{font-size:14px!important}
+.prog{margin-top:10px!important}
+.prog-num b{font-size:26px!important}
+.prog-num span{font-size:14px!important}
+.prog-num small{font-size:13px!important}
+.prog-cap{font-size:13px!important}
+
+.tabs{display:flex!important;flex-wrap:nowrap!important;margin:10px 16px 0!important;padding:5px!important;gap:4px!important;border-radius:16px!important;position:static!important;top:auto!important;background:var(--card)!important;border:1.5px solid var(--line)!important;box-shadow:none!important}
+.tab{flex:1 1 0;min-width:0;display:flex!important;flex-direction:column!important;align-items:center;gap:1px!important;padding:7px 4px 6px!important;border-radius:12px!important;font-size:13px!important;letter-spacing:-.3px!important}
+.tab .n{width:22px!important;height:22px!important;font-size:13px!important;font-weight:800}
+.tab .t{font-weight:800;white-space:nowrap}
+.stepnote{margin:8px 18px 0;font-size:13px;color:var(--ink-3,#B5ABBE);line-height:1.5;text-align:center}
+
+/* 오늘 학습 */
+.daypanel{padding:13px 14px!important;border-radius:18px!important;margin-top:10px!important}
+.dayhead h2{font-size:20px!important}
+.daymeta{font-size:13px!important}
+.daypick{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:6px!important;padding:2px 1px 4px!important;scrollbar-width:none}
+.daypick::-webkit-scrollbar{display:none}
+.daypick > *{flex:0 0 auto!important;min-width:40px!important;height:38px!important}
+.ddot,.ddot b{font-size:13px!important}
+.tag,.tag.unit,.tag.lv{font-size:13px!important}
+.card .ctitle,.card h3{font-size:17px!important}
+.card .cbody,.card p{line-height:1.65}
+.kbtn,.card button{font-size:13.5px!important}
+/* 수식 위첨자도 13px 이상이 되도록 본문 수식 크기를 키움 */
+.fbody{font-size:20px!important}
+.fbody sup{font-size:.68em!important;line-height:0}
+.finish-note{font-size:13px!important;line-height:1.55}
+.card li,.cbody li,.checklist li{font-size:13.5px!important;line-height:1.6}
+.checklist li b{font-size:13px!important}
+
+
+.daybadge{font-size:13px!important}
+.daypick button,.daypick .dchip{font-size:13.5px!important;min-height:36px}
+.cards{gap:10px!important;margin-top:10px!important}
+.card,.conceptcard{border-radius:16px!important}
+.footnote{font-size:13px!important}
+
+/* 글씨 13px 이상 */
+#sihyunStampToast{font-size:13px!important}
+.stg-badge-text{font-size:13px!important}
+.toast,.toast.show{font-size:13px!important}
+.hint{font-size:13px!important}
+.listmeta span,.listmeta button{font-size:13px!important}
+.seg button{font-size:13.5px!important}
+.chips button{font-size:13px!important}
+.searchbox input{font-size:14px!important}
+.board-count{font-size:13.5px!important}
+.qmeta,.qhint,.qtag,.qday{font-size:13px!important}
+.opt{font-size:14.5px!important}
+.explain,.explain b{font-size:13px!important}
+.result-sub,.resday,.resscore{font-size:13.5px!important}
+/* 퀴즈·결과 화면 글씨 */
+.dq-badge,.dq-state,.qlabel,.qtype,.qcount,.score-sub,.passline,.leftnote,.upnote p{font-size:13px!important}
+.modebtn small,.modebtn b{font-size:13px!important}
+.modebtn b{font-size:14px!important}
+.qtext{font-size:19px!important}
+.opt,.opts .opt{font-size:20px!important}
+.opt .key{font-size:13px!important}
+.blank-hint,.blankbox label{font-size:13px!important}
+.explain p,.explain b,.answer-result{font-size:13.5px!important}
+.qpanel .tag,.qmeta .tag{font-size:13px!important}
+.btn{font-size:14px!important}
+.btn.alt{font-size:14px!important}
+.toast,.toast.show{font-size:13px!important}
+.qtext{font-size:20px!important}
+.slot-label,.slot-day,.slot-num{font-size:13px!important;line-height:1.25}
+.slot-day{letter-spacing:0}
+.dstar{font-size:13px!important}
+.note-tabs button,.note-tab{font-size:13px!important}
+.note-tabs b,.note-tab b{font-size:13px!important}
+.notebtn,.note-item .nword,.note-item .nmean{font-size:13.5px!important}
+svg text{font-size:13px!important}
+#toast,#toast.show{font-size:13px!important}
+.chip b,.chips .chip b{font-size:13px!important}
+.unitChips b{font-size:13px!important}
+.result h4,.reswrong h4,.result .w{font-size:13.5px!important}
+.award-eyebrow{font-size:13px!important}
+.notebar button,.note-tabs button,.seg2 button,.notehead button{font-size:13px!important}
+.notebar b{font-size:13px!important}
+.btn-chip,.starfilter,.notefilter{font-size:13px!important}
+.noteseg button,.noteseg button b{font-size:13px!important}
+.award-meta{font-size:13px!important}
+.frac,.frac .fn,.frac .fd{font-size:20px!important}
+.frac sup{font-size:13px!important}
+#view-quiz h4{font-size:13.5px!important}
+#view-quiz .w{font-size:13px!important}
+
+
+
+
+.stg-badge{bottom:calc(88px + env(safe-area-inset-bottom))!important}
+</style>
 </head>
 <body>
 <div class="sh-home-bar"><a class="sh-home" href="index.html" aria-label="스터디 메이트 홈으로"><span class="sh-home-ar" aria-hidden="true">‹</span>홈으로</a></div>
 <div class="app">
 
   <header class="masthead">
-    <span class="tape" aria-hidden="true"></span>
-    <span class="tape tape-b" aria-hidden="true"></span>
-    <span class="tape tape-c" aria-hidden="true"></span>
     <div class="masthead-top">
       <div class="masthead-copy">
-        <p class="eyebrow">Sihyun’s Math Note · Day 1–18</p>
-        <h1>시현이 수학 공식 노트</h1>
-        <p class="sub">공식 <b id="subTotal">54</b>개 · 하루 3개념 × 18일</p>
+        <h1>수학 공식 <em>노트</em></h1>
+        <p class="sub">공식 <b id="subTotal">54</b>개 · 하루 3개념 · 18일 완주</p>
       </div>
-      <div class="doodle" aria-hidden="true">
-        <svg viewBox="0 0 110 110" fill="none" role="img" aria-label="공책과 연필 그림">
-          <circle cx="55" cy="55" r="48" fill="#F1EAFE"/>
-          <circle cx="86" cy="26" r="10" fill="#FFE8F0"/>
-          <circle cx="22" cy="82" r="8" fill="#E7F8F0"/>
-          <path d="M30 38c0-4 3-7 7-7h30c4 0 7 3 7 7v38c0 4-3 7-7 7H37c-4 0-7-3-7-7V38z" fill="#FFFDF8" stroke="#6B54A8" stroke-width="2"/>
-          <path d="M39 38v38" stroke="#CDBBF2" stroke-width="2"/>
-          <path d="M47 46h20M47 54h20M47 62h13" stroke="#CDBBF2" stroke-width="2" stroke-linecap="round"/>
-          <path d="M74 24l10 10-27 27-11 3 3-11 25-29z" fill="#F4B9CE" stroke="#A84E6F" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M71 30l9 9" stroke="#FFF8EE" stroke-width="2"/>
-          <path d="M18 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z" fill="#EFD88F"/>
-          <path d="M92 70l1.6 4.2L98 76l-4.4 1.8L92 82l-1.6-4.2L86 76l4.4-1.8L92 70z" fill="#A9DCC6"/>
-        </svg>
-      </div>
+      <div class="today"><span aria-hidden="true">✿</span> 오늘 <b id="todayCount">0</b>개</div>
     </div>
     <div class="prog">
       <div class="prog-top">
         <div class="prog-num"><b id="stampCount">0</b><span id="dayTotal">/ 18</span><small>완주한 Day</small></div>
-        <div class="today"><span aria-hidden="true">✿</span> 오늘 <b id="todayCount">0</b>개</div>
       </div>
       <div class="bar" id="progBar" role="progressbar" aria-label="18일 도장 진도" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0">
         <i id="progFill"></i>
@@ -1225,11 +1314,12 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
   </header>
 
   <nav class="tabs" role="tablist" aria-label="학습 단계">
-    <button type="button" class="tab active" role="tab" aria-selected="true" data-view="today"><span class="n">1</span><span class="t">오늘 학습</span> <span class="badge" id="reviewBadge" hidden>0</span></button>
-    <button type="button" class="tab" role="tab" aria-selected="false" data-view="quiz"><span class="n">2</span><span class="t">확인 퀴즈</span></button>
-    <button type="button" class="tab" role="tab" aria-selected="false" data-view="note"><span class="n">3</span><span class="t">오답노트</span> <span class="badge" id="noteBadge" hidden>0</span></button>
-    <button type="button" class="tab" role="tab" aria-selected="false" data-view="all"><span class="n">4</span><span class="t">전체 단원</span></button>
+    <button type="button" class="tab active" role="tab" aria-selected="true" data-view="today"><span class="n">1</span><span class="t">익히기</span> <span class="badge" id="reviewBadge" hidden>0</span></button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-view="quiz"><span class="n">2</span><span class="t">퀴즈</span></button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-view="note"><span class="n">3</span><span class="t">오답</span> <span class="badge" id="noteBadge" hidden>0</span></button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-view="all"><span class="n">4</span><span class="t">단원</span></button>
   </nav>
+  <p class="stepnote">1단계 익히기 → 2단계 퀴즈 · 70점 넘으면 도장</p>
 
   <main>
     <section class="view" id="view-today" role="tabpanel" aria-label="오늘 학습">
@@ -1238,7 +1328,6 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
       <div class="panel daypanel">
         <div class="dayhead">
           <div class="dayhead-copy">
-            <p class="eyebrow">TODAY’S 3 · 하루 3개념</p>
             <h2 id="dayTitle">Day 1</h2>
             <p class="daymeta" id="dayMeta">3개념</p>
           </div>
@@ -1252,7 +1341,6 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
 
       <div class="panel finish" id="finishPanel"></div>
 
-      <p class="footnote">공식 → 원리 → 예제 순서로 읽고 ‘익혔어요’를 눌러 보세요.<br>3개념 + 퀴즈 통과 = 도장 하나. 18일이면 54개를 다 봐요.</p>
     </section>
 
     <section class="view" id="view-quiz" role="tabpanel" aria-label="확인 퀴즈" hidden></section>
@@ -1264,7 +1352,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
           <h2><span aria-hidden="true">✦</span> 도장판</h2>
           <span class="board-count" id="boardCount">0 / 18</span>
         </div>
-        <p class="hint">Day를 하나 마칠 때마다 도장이 쌓여요. 빈 칸을 누르면 그 Day를 미리 볼 수 있어요.</p>
+        <p class="hint">Day를 마칠 때마다 도장이 쌓여요. 빈 칸을 누르면 미리 볼 수 있어요.</p>
         <div class="board" id="stampBoard"></div>
         <div class="bar board-bar" id="boardBar" role="progressbar" aria-label="도장판 진도" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0">
           <i id="boardFill"></i>
@@ -1290,7 +1378,6 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
       </div>
 
       <div class="cards" id="cardList"></div>
-      <p class="footnote">전체 54개 공식을 단원·난이도·검색으로 찾아볼 수 있어요.<br>카드의 공식을 누르면 가린 공식을 다시 볼 수 있어요.</p>
     </section>
   </main>
 

@@ -453,6 +453,109 @@ main.wrap{padding-top:4px;min-height:40vh}
 html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18);color:#E9DAE5}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .sh-home{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18);color:#E9DAE5}}
 </style>
+
+<style id="simp">
+/* ===== 화면 단순화 레이어 (2026-12-10) ===== */
+.wrap{padding:0 14px}
+.wrap.hero{padding-top:14px!important}
+.sh-home{font-size:13px!important;font-weight:800;color:var(--ink-soft,#463d4f)!important;border:1.5px solid var(--line,#EFE3DF);background:var(--paper,#FFFDFB);border-radius:99px;padding:5px 12px;display:inline-flex;align-items:center;gap:4px;text-decoration:none;margin-bottom:4px}
+.sh-home .sh-home-ar{font-size:15px;line-height:1}
+.hero-top{align-items:center!important}
+.hero-title{font-size:24px!important;line-height:1.2!important;letter-spacing:-.6px;margin-top:2px!important}
+.hero-sub{font-size:13px!important;margin-top:2px!important}
+.eyebrow{font-size:13px!important;letter-spacing:0!important}
+.prog-card{margin-top:10px!important;padding:12px 13px!important;border-radius:16px!important;box-shadow:none!important}
+.prog-grid{gap:10px!important;grid-template-columns:1fr 1fr!important}
+.prog-label span{font-size:13px!important}
+.prog-label b{font-size:14px!important}
+.prog-sub{font-size:13px!important;margin-top:4px!important;line-height:1.4}
+
+.tabbar{gap:4px!important}
+.tab{font-size:13px!important;padding:7px 4px 6px!important;border-radius:14px!important;gap:2px!important}
+.tab .tab-i{font-size:15px!important}
+.tab .tab-n{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--cream,#F6EFE4);font-size:13px;font-weight:800;line-height:1}
+.tab.on .tab-n{background:var(--rose-deep,#C4637A);color:#fff}
+.tab-count{font-size:13px!important}
+
+/* 오늘 탭 */
+.day-strip,.daystrip{gap:5px!important}
+.daystrip .chip,.day-strip .chip{font-size:13px!important;min-height:34px}
+.chip,.chip-n{font-size:13px!important}
+.chip-n{font-size:13px!important}
+.card{border-radius:16px!important}
+.card-title{font-size:16px!important}
+.card-note{font-size:13px!important}
+.sec-title{font-size:16px!important}
+.qcta-sub,.qcta-state,.qcta-title{font-size:13.5px!important}
+.btn{font-size:14px!important}
+.btn.small{font-size:13px!important}
+.qcard-title{font-size:14.5px!important}
+.qcard-sub{font-size:13px!important}
+.era-badge,.lock{font-size:13px!important}
+.ov-name,.ov-n{font-size:13px!important}
+.rev-sub,.rev-head h2{font-size:13.5px!important}
+.stamp-sum{font-size:14.5px!important;font-weight:800;cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;padding:2px 0}
+.stamp-sum::-webkit-details-marker{display:none}
+.stamp-body{margin-top:10px}
+.slot-n,.slot-d{font-size:13px!important;line-height:1.2}
+.foot-note,.footnote{font-size:13px!important}
+#toast,.toast{font-size:13px!important}
+#sihyunStampToast{font-size:13px!important}
+.stg-badge-text{font-size:13px!important}
+.quiz-phase,.quiz-step,.quiz-title,.quiz-sub,.q-phase,.q-step{font-size:13px!important}
+.opt,.option{font-size:14.5px!important}
+.event-body,.event-desc,.event-title{line-height:1.65}
+.quiz-mini,.quiz-note{font-size:13px!important}
+.q-sub{font-size:13px!important}
+.era-count{font-size:13px!important}
+.era-tag{font-size:13px!important;line-height:1.5}
+.star-empty,.star-empty b{font-size:13px!important;line-height:1.5}
+.ws-label{font-size:13px!important}
+.result-of,.result-miss,.result-head,.result-sub{font-size:13.5px!important}
+svg text{font-size:13px!important}
+.dc-ck,.dh-stamp{font-size:13px!important}
+.quiz-phase,.quiz-step{font-size:13px!important}
+.pick-txt{font-size:14.5px!important}
+.fb-head,.fb-line,.fb-order li,.fb-order li b,.fb-order li span{font-size:13.5px!important}
+.empty-sub,.empty-title,.empty{font-size:13.5px!important;line-height:1.6}
+
+/* 오늘 탭 군더더기·작은 글씨 */
+.dh-tip,.step-pill,.day-strip-note{display:none!important}
+.prog-card::before,.prog-card::after{display:none!important}
+body{padding-bottom:96px!important}
+.daystrip{align-items:center}
+.daystrip .chip,.daystrip button{font-size:13px!important}
+.dh-title{font-size:22px!important}
+.dh-title small{font-size:13px!important}
+.dh-sub{font-size:13px!important}
+.dh-ring b{font-size:13px!important}
+.ev-period,.ev-num{font-size:13px!important}
+.ev-title{font-size:17px!important}
+.ev-body,.ev-desc{font-size:14px!important;line-height:1.7}
+.ev-kw-label,.kw,.ev-kw span{font-size:13px!important}
+.ev-actions .btn,.ev-card .btn{font-size:13.5px!important}
+.qcta-state{font-size:13px!important}
+.stamp-grid .slot-n,.stamp-grid .slot-d{font-size:13px!important}
+.chip-n{font-size:13px!important}
+.ov-row .ov-name{font-size:13.5px!important}
+.card-note{font-size:13px!important}
+.rev-sub,.rev-head .sec-title{font-size:13.5px!important}
+.rev-details summary{font-size:13.5px!important}
+.modal,.modal-back{font-size:14px}
+.modal h2,.modal h3{font-size:17px!important}
+.modal p,.modal .m-sub{font-size:13.5px!important}
+.quiz-box summary .card-note{font-size:13px!important}
+.ev-sum{font-size:13.5px!important;line-height:1.65}
+.meta-k{font-size:13px!important}
+.meta-v{font-size:13.5px!important}
+.tag{font-size:13px!important}
+.heart,.st-heart{font-size:13px!important}
+.ev-meta,.ev-tags span{font-size:13px!important}
+.learn-btn,.star-btn,.learn-btn span,.star-btn span{font-size:13.5px!important}
+
+
+.stg-badge{bottom:calc(88px + env(safe-area-inset-bottom))!important}
+</style>
 </head>
 <body>
 <div class="sh-home-bar"><a class="sh-home" href="index.html" aria-label="스터디 메이트 홈으로"><span class="sh-home-ar" aria-hidden="true">‹</span>홈으로</a></div>
@@ -460,11 +563,10 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
 <div class="wrap hero">
   <div class="hero-top">
     <div>
-      <p class="eyebrow">예비 고1 · 한국사 · Day 1~20</p>
       <h1 class="hero-title">한국사 흐름 연표</h1>
-      <p class="hero-sub">하루 3사건, 20일이면 58사건 🌷</p>
+      <p class="hero-sub">하루 3사건 · 20일이면 58사건</p>
     </div>
-    <div class="date-badge" aria-hidden="true">
+    <div class="date-badge" aria-hidden="true" style="display:none">
       <span class="date-day" id="dateDay">1</span>
       <span class="date-mon" id="dateMon">1월</span>
     </div>
@@ -484,18 +586,20 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
     </div>
   </div>
 </div>
+  </div>
+</div>
 
 <main class="wrap" id="view" aria-live="polite"></main>
 
 <nav class="tabbar" id="tabbar" role="tablist" aria-label="학습 단계">
   <button class="tab on" data-tab="day" role="tab" aria-selected="true">
-    <span class="tab-i">🌷</span><span>오늘의 할당량</span>
+    <span class="tab-n">1</span><span>익히기</span>
   </button>
   <button class="tab" data-tab="all" role="tab" aria-selected="false">
-    <span class="tab-i">📜</span><span>전체 연표</span>
+    <span class="tab-n">2</span><span>연표</span>
   </button>
   <button class="tab" data-tab="wrong" role="tab" aria-selected="false">
-    <span class="tab-i">📕</span><span>오답노트</span>
+    <span class="tab-n">3</span><span>오답</span>
     <span class="tab-count" id="tabCountWrong" hidden></span>
   </button>
 </nav>
@@ -1224,7 +1328,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
 
   function stampCardHTML(){
     var c = stampedCount();
-    var html = '<section class="card stamp-card">';
+    var html = '<details class="card stamp-card"><summary class="stamp-sum">🌸 완료 스탬프 <b>' + c + '/' + TOTAL_DAYS + '</b></summary><div class="stamp-body">';
     html += '<div class="card-head"><h2 class="card-title">🌸 완료 스탬프</h2>' +
       '<span class="card-note">Day 1~' + TOTAL_DAYS + ' · ' + c + '/' + TOTAL_DAYS + '</span></div>';
     html += '<div class="bar"><i style="width:' + Math.round(c / TOTAL_DAYS * 100) + '%"></i></div>';
@@ -1252,15 +1356,11 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
     html += dayStripHTML();
     html += dayHeroHTML(n);
     html += reviewSectionHTML(n);
-    if(stampedCount() === 0 && learnedTotal() === 0){
-      html += '<div class="hint-card" style="margin-top:12px"><span>🌷</span><div>하루 <b>3사건</b>만 읽고 <b>익혔어요</b>를 누르면 그날 퀴즈가 열려요. 퀴즈에서 <b>70%</b>를 넘기면 <b>완료 스탬프</b>가 찍혀요.</div></div>';
-    }
     html += '<div class="day-list">';
     evs.forEach(function(ev, i){ html += eventCard(ev, (i + 1) + "/" + evs.length); });
     html += '</div>';
     html += dayQuizCardHTML(n);
     html += stampCardHTML();
-    html += '<p class="foot-note">배운 것은 이 기기 안에만 저장되고, 인터넷 없이도 열려요 🔒</p>';
     view.innerHTML = html;
     var strip = $(".daystrip");
     var on = strip && strip.querySelector(".chip.on");
@@ -1373,7 +1473,6 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
     }else{
       html += eraBlock(eraOf(ui.era), eraEvents(ui.era));
     }
-    html += '<p class="foot-note">배운 것은 이 기기 안에만 저장되고, 인터넷 없이도 열려요 🔒</p>';
     view.innerHTML = html;
   }
 
