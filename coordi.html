@@ -369,10 +369,10 @@ svg{display:block}
 </style>
 </head>
 <body>
-<!-- 🔒 공부 도장 5개 전 잠금 가드 -->
+<!-- 🔒 공부 도장 4개 전 잠금 가드 -->
 <script>
 (function(){
-  var NEED = 5, n = 0;
+  var NEED = 4, n = 0;
   try { n = parseInt(localStorage.getItem('sihyun_stamps') || '0', 10); } catch(e){ n = 0; }
   if (isNaN(n) || n < 0) { n = 0; }
   if (n >= NEED) { return; }
@@ -402,7 +402,7 @@ svg{display:block}
     var bar = '';
     for (var i = 0; i < NEED; i++) { bar += '<i' + (i < n ? ' class="on"' : '') + '></i>'; }
     d.innerHTML = '<div class="lk-card"><span class="lk-ico">🔒</span>'
-      + '<h2>공부 도장 5개를 모으면 열려요!</h2>'
+      + '<h2>공부 도장 4개를 모으면 열려요!</h2>'
       + '<p>지금 ' + n + '/' + NEED + '개 · 공부방에서 오늘 미션을 마치면 도장이 하나씩 쌓여요.</p>'
       + '<div class="lk-bar" aria-hidden="true">' + bar + '</div>'
       + '<a href="index.html">&lt; 홈으로</a></div>';

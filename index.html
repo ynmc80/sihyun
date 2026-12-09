@@ -350,7 +350,7 @@ svg{display:block}
 .menu-grid.hobby .menu-desc{font-size:9.5px;line-height:1.45;margin-top:3px}
 .menu-grid.hobby .menu-go{width:20px;height:20px;right:8px;bottom:8px}
 
-/* ---------- 도장 5개 전 잠긐 카드 ---------- */
+/* ---------- 도장 4개 전 잠긐 카드 ---------- */
 .menu-card.is-locked .menu-ico{opacity:.4;filter:grayscale(.5)}
 .menu-card.is-locked .menu-title{color:var(--ink-3)}
 .menu-card.is-locked::after{display:none}
@@ -653,7 +653,7 @@ svg{display:block}
       <p class="menu-tag"><span aria-hidden="true">🎀</span> 라이프 · 취미</p>
       <div class="menu-grid hobby">
 
-        <a class="menu-card c-pink" href="makeup.html" data-need="5" data-room="뷰티 파우치">
+        <a class="menu-card c-pink" href="makeup.html" data-need="4" data-room="뷰티 파우치">
           <span class="lock-badge" hidden></span>
           <span class="menu-ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -669,7 +669,7 @@ svg{display:block}
           </span>
         </a>
 
-        <a class="menu-card c-cream" href="recipe.html" data-need="5" data-room="5분 레시피">
+        <a class="menu-card c-cream" href="recipe.html" data-need="4" data-room="5분 레시피">
           <span class="lock-badge" hidden></span>
           <span class="menu-ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -685,7 +685,7 @@ svg{display:block}
           </span>
         </a>
 
-        <a class="menu-card c-lav" href="coordi.html" data-need="5" data-room="데일리 코디">
+        <a class="menu-card c-lav" href="coordi.html" data-need="4" data-room="데일리 코디">
           <span class="lock-badge" hidden></span>
           <span class="menu-ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -1103,8 +1103,8 @@ svg{display:block}
     }
   }
 
-  /* ---------------- 도장 5개 전에는 뷰티·요리·코디 잠금 ---------------- */
-  var HOBBY_NEED = 5;
+  /* ---------------- 도장 4개 전에는 뷰티·요리·코디 잠금 ---------------- */
+  var HOBBY_NEED = 4;
 
   function studyStampCount() {
     var n = 0;

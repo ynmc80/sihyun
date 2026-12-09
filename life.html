@@ -785,7 +785,7 @@ svg{display:block}
 [data-theme="dark"] .toast{background:rgba(245,230,240,.95);color:#33222E}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* ---------- 도장 5개로 열리는 취미방 링크 ---------- */
+/* ---------- 도장 4개로 열리는 취미방 링크 ---------- */
 .hobby-open{
   margin:0 0 12px;padding:13px 14px;border-radius:18px;
   border:1.5px solid rgba(187,168,228,.45);
@@ -1030,8 +1030,8 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
           </svg>
         </div>
         <div class="unlock-body">
-          <p class="unlock-kicker" id="unlockKicker">Locked · 도장 5개</p>
-          <h2 class="unlock-title" id="unlockTitle">도장 5개를 모으면 열려요</h2>
+          <p class="unlock-kicker" id="unlockKicker">Locked · 도장 4개</p>
+          <h2 class="unlock-title" id="unlockTitle">도장 4개를 모으면 열려요</h2>
           <p class="unlock-sub" id="unlockSub">지금은 <b>0개</b> 모았어요. 5분 루틴을 마치거나 공부 도장을 찍어 보세요.</p>
           <div class="unlock-slots" id="unlockSlots" aria-hidden="true"></div>
         </div>
@@ -1059,9 +1059,9 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
           <button class="btn btn-sm" id="btnMomOut" type="button">🔒 엄마 모드 끝내기</button>
         </div>
 
-        <!-- 도장 5개를 모으면 함께 열리는 취미방 -->
+        <!-- 도장 4개를 모으면 함께 열리는 취미방 -->
         <div class="hobby-open" id="hobbyOpen">
-          <p class="hobby-open-title">🌷 도장 5개로 열린 취미방</p>
+          <p class="hobby-open-title">🌷 도장 4개로 열린 취미방</p>
           <div class="hobby-open-grid">
             <a class="hobby-open-link" href="makeup.html"><em aria-hidden="true">💄</em><span>뷰티 파우치</span></a>
             <a class="hobby-open-link" href="recipe.html"><em aria-hidden="true">🍳</em><span>5분 레시피</span></a>
@@ -1996,7 +1996,7 @@ window.addEventListener('scroll', function(){
 /* =========================================================
    2. 도장 · 잠금 해제
    ========================================================= */
-var UNLOCK_NEED = 5;
+var UNLOCK_NEED = 4;
 var stamps = clampInt(LS.get('sihyun_stamps', '0'), 0, 99);
 var momOn = false;
 var MOM_PIN_FALLBACK = '1234';

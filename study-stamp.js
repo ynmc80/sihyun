@@ -11,7 +11,7 @@
 (function () {
   'use strict';
 
-  var TARGET = 5;          // life.html UNLOCK_NEED 와 같은 값
+  var TARGET = 4;          // life.html UNLOCK_NEED 와 같은 값
   var STAMP_KEY = 'sihyun_stamps';
   var PASS_SCORE = 70;     // 도장을 받으려면 퀴즈 정답률 70% 이상
   var FAIL_MSG = '70점 이상 통과해야 도장이 찍혀요! 다시 도전해 보세요';
