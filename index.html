@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>시현이 스터디 메이트</title>
 <script>
@@ -20,61 +20,58 @@ try{
 </script>
 <style>
 /* =========================================================
-   시현이 스터디 메이트 — 통합 메인 허브 v2
-   pastel girl diary theme
+   시현이 스터디 메이트 — 메인 허브 (간단판)
+   · 첫 화면: 오늘 할 공부 + 공부방 6개 + 오늘 도장
+   · 부가 기능·응원 문구는 아래 접기(details)
    ========================================================= */
 :root{
   --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
-  --serif:"Hahmlet","Nanum Myeongjo","Apple SD Gothic Neo",Georgia,serif;
 
   --bg:#FBF1F3;
   --paper:#FFFBF8;
   --card:#FFFFFF;
   --card-2:#FDF4F7;
-  --glass:rgba(251,241,243,.86);
+  --glass:rgba(251,241,243,.9);
 
-  --ink:#4B3540;
-  --ink-2:#806B77;
-  --ink-3:#B4A2AD;
+  --ink:#3E2A35;
+  --ink-2:#5F4A56;
+  --ink-3:#9C8794;
 
   --line:#F3E6EA;
   --line-2:#EBD9DF;
-  --line-strong:#E2C9D3;
 
   --pink:#F4A9BC;
-  --pink-deep:#D5677F;
+  --pink-deep:#A23A53;
   --pink-soft:#FCE7ED;
   --lav:#BBA8E4;
-  --lav-deep:#8A70C6;
+  --lav-deep:#6E56A8;
   --lav-soft:#EFE9FB;
   --cream:#F8E7C9;
-  --cream-deep:#9C7630;
+  --cream-deep:#7A5A20;
   --cream-soft:#FDF6E7;
   --mint:#A9D9C8;
-  --mint-deep:#3F8E75;
+  --mint-deep:#2F6E5A;
   --mint-soft:#E7F6F0;
 
-  --hero-1:rgba(244,169,188,.35);
-  --hero-2:rgba(187,168,228,.28);
-  --dot:rgba(196,150,170,.16);
-  --shadow:0 2px 2px rgba(160,110,130,.05),0 14px 30px -18px rgba(160,110,130,.5);
-  --shadow-soft:0 1px 1px rgba(160,110,130,.04),0 8px 18px -14px rgba(160,110,130,.4);
-  --radius:22px;
+  --hero-1:rgba(244,169,188,.34);
+  --hero-2:rgba(187,168,228,.26);
+  --dot:rgba(196,150,170,.14);
+  --shadow-soft:0 1px 1px rgba(160,110,130,.04),0 8px 18px -14px rgba(160,110,130,.45);
+  --radius:20px;
 }
 [data-theme="dark"]{
   --bg:#191520;
   --paper:#211B27;
   --card:#261F2D;
   --card-2:#2C2433;
-  --glass:rgba(25,21,32,.88);
+  --glass:rgba(25,21,32,.9);
 
   --ink:#F3E7EF;
   --ink-2:#C6B4C1;
-  --ink-3:#8C7B88;
+  --ink-3:#9C8B98;
 
   --line:#342B3B;
   --line-2:#3F3347;
-  --line-strong:#544260;
 
   --pink:#F0A6BA;
   --pink-deep:#F7BFCE;
@@ -90,9 +87,8 @@ try{
   --mint-soft:#20302B;
 
   --hero-1:rgba(130,70,95,.30);
-  --hero-2:rgba(90,70,140,.28);
+  --hero-2:rgba(90,70,140,.26);
   --dot:rgba(255,255,255,.05);
-  --shadow:0 2px 2px rgba(0,0,0,.3),0 16px 32px -18px rgba(0,0,0,.85);
   --shadow-soft:0 1px 1px rgba(0,0,0,.25),0 10px 20px -16px rgba(0,0,0,.8);
 }
 
@@ -106,755 +102,317 @@ body{
   background:
     radial-gradient(85vw 50vh at 50% -12%,var(--hero-1) 0%,transparent 62%),
     radial-gradient(70vw 45vh at 104% 102%,var(--hero-2) 0%,transparent 60%),
-    radial-gradient(60vw 40vh at -10% 60%,rgba(248,231,201,.55) 0%,transparent 65%),
     var(--bg);
   background-attachment:fixed;
   -webkit-tap-highlight-color:transparent;
   overflow-x:hidden;
 }
-body::before{
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:radial-gradient(var(--dot) 1px,transparent 1px);
-  background-size:22px 22px;opacity:.75;
-}
-h1,h2,h3,h4,p,ul,ol,li,dl,dd,figure{margin:0}
+h1,h2,h3,p,ul,li,figure{margin:0}
 ul,ol{padding:0;list-style:none}
 button{font-family:inherit;color:inherit}
-input,textarea,select{font-family:inherit}
 ::selection{background:var(--pink-soft);color:var(--ink)}
-:focus-visible{outline:2.5px solid var(--pink-deep);outline-offset:2px;border-radius:8px}
+:focus-visible{outline:2.5px solid var(--pink-deep);outline-offset:2px;border-radius:10px}
 svg{display:block}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.app{position:relative;z-index:1}
 
-/* ---------- theme toggle ---------- */
+.app{position:relative;z-index:1;max-width:520px;margin:0 auto;
+  padding:calc(12px + env(safe-area-inset-top)) 14px calc(26px + env(safe-area-inset-bottom));}
+
+/* ---------- 머리글 ---------- */
+.head{display:flex;align-items:center;gap:10px;padding:2px 2px 12px}
+.head-txt{min-width:0;flex:1}
+h1{font-size:20px;font-weight:900;line-height:1.25;letter-spacing:-.04em;word-break:keep-all}
+h1 .name{color:var(--pink-deep)}
+.sub{margin-top:2px;font-size:13px;font-weight:700;color:var(--ink-2)}
+.head-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto;position:relative}
+
 .theme-fab{
-  position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:50;
-  width:44px;height:44px;margin:0;padding:0;border:1.5px solid var(--line-2);border-radius:15px;
+  width:38px;height:38px;margin:0;padding:0;border:1.5px solid var(--line-2);border-radius:12px;
   background:var(--glass);color:var(--ink-2);display:grid;place-items:center;
-  box-shadow:var(--shadow-soft);
-  -webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);
-  cursor:pointer;transition:transform .12s,color .15s;
+  box-shadow:var(--shadow-soft);cursor:pointer;transition:transform .12s,color .15s;
 }
 .theme-fab:active{transform:scale(.94)}
-.theme-fab svg{width:19px;height:19px}
+.theme-fab svg{width:17px;height:17px}
 [data-theme="dark"] .ico-sun{display:none}
 [data-theme="light"] .ico-moon{display:none}
 
-/* ---------- page ---------- */
-.page{
-  position:relative;z-index:1;max-width:780px;margin:0 auto;
-  padding:calc(14px + env(safe-area-inset-top)) 14px calc(56px + env(safe-area-inset-bottom));
+.bunny{
+  width:52px;height:52px;margin:0;padding:2px;border:1.5px solid var(--line-2);border-radius:50%;
+  background:var(--paper);display:grid;place-items:center;cursor:pointer;
+  box-shadow:var(--shadow-soft);overflow:hidden;
 }
+.bunny:active{transform:scale(.95)}
+.bunny img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.bubble{
+  position:absolute;right:0;top:calc(100% + 6px);z-index:30;
+  width:max-content;max-width:172px;padding:7px 11px;border-radius:13px;
+  background:rgba(58,38,50,.95);color:#FFF4F9;
+  font-size:13px;font-weight:800;line-height:1.4;text-align:center;word-break:keep-all;
+  box-shadow:0 12px 24px -14px rgba(50,20,40,.7);
+}
+.bubble.pop{animation:bub .5s ease}
+@keyframes bub{0%{transform:scale(.9);opacity:.2}60%{transform:scale(1.03);opacity:1}100%{transform:scale(1)}}
 
-/* ---------- hero ---------- */
-.hero{position:relative;padding:38px 6px 22px;text-align:center}
-.hero-tape{
-  position:absolute;z-index:0;height:24px;border-radius:2px;
-  background:
-    repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 6px,rgba(255,255,255,0) 6px 13px),
-    rgba(248,231,201,.82);
-  box-shadow:0 2px 7px rgba(150,110,80,.12);
-  clip-path:polygon(1% 3%,100% 0,99% 97%,0 100%);
-  pointer-events:none;
-}
-.hero-tape.t1{top:16px;left:2%;width:92px;transform:rotate(-7deg)}
-.hero-tape.t2{top:6px;right:4%;width:74px;transform:rotate(6deg);background:rgba(239,233,251,.85)}
-.hero-bow{position:relative;z-index:1;width:96px;margin:0 auto -4px;filter:drop-shadow(0 10px 16px rgba(213,103,127,.2))}
-.hero-bow svg{width:100%;height:auto}
-.hero h1{
-  position:relative;z-index:1;
-  font-size:clamp(25px,7.4vw,38px);font-weight:900;line-height:1.2;letter-spacing:-.045em;
-  color:var(--ink);word-break:keep-all;
-}
-.hero h1 .name{color:var(--pink-deep)}
-.hero-sub{
-  position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;
-  margin-top:9px;padding:5px 12px;border-radius:999px;
-  background:var(--paper);border:1px dashed var(--line-strong);
-  font-size:11px;font-weight:800;letter-spacing:.01em;color:var(--ink-2);
-}
-.hero-sub .dot{width:5px;height:5px;border-radius:50%;background:var(--pink);flex:0 0 5px}
-.hero-deco{position:absolute;z-index:0;color:var(--pink);opacity:.75}
-.hero-deco.f1{left:4px;bottom:18px;width:30px}
-.hero-deco.f2{right:2px;bottom:44px;width:22px;color:var(--lav)}
-.hero-deco svg{width:100%;height:auto}
-
-/* ---------- card base ---------- */
-.card{
-  position:relative;margin-top:16px;padding:18px;
+/* ---------- 오늘 할 공부 ---------- */
+.today{
+  margin-top:2px;padding:15px 14px 14px;
   background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
   box-shadow:var(--shadow-soft);
 }
-.card.tape::before{
-  content:"";position:absolute;top:-11px;left:50%;z-index:2;
-  width:86px;height:22px;transform:translateX(-50%) rotate(-2.4deg);
-  background:
-    repeating-linear-gradient(90deg,rgba(255,255,255,.24) 0 6px,rgba(255,255,255,0) 6px 13px),
-    rgba(248,231,201,.85);
-  box-shadow:0 2px 6px rgba(150,110,80,.12);
-  clip-path:polygon(2% 4%,100% 0,98% 96%,0 100%);
-  pointer-events:none;
-}
-[data-theme="dark"] .card.tape::before{background:rgba(231,199,131,.32);box-shadow:none}
+.today-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+h2{font-size:17px;font-weight:900;letter-spacing:-.03em}
+.today-date{font-size:13px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+.today-note{margin-top:3px;font-size:13px;color:var(--ink-2)}
 
-/* ---------- today card ---------- */
-.today-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.date-tile{
-  display:grid;grid-template-columns:auto auto;grid-template-areas:"m d" "w d";
-  align-items:center;column-gap:9px;row-gap:1px;
-  min-width:132px;padding:8px 14px 9px;border-radius:16px;
-  background:var(--cream-soft);border:1.5px dashed var(--line-strong);
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.grid>li{display:flex}
+.subject{
+  position:relative;display:block;flex:1;padding:11px 12px 11px;
+  border:1.5px solid var(--line-2);border-radius:15px;
+  background:var(--card-2);color:var(--ink);
+  text-decoration:none;transition:transform .12s;
 }
-.date-month{grid-area:m;font-size:10.5px;font-weight:800;color:var(--cream-deep);letter-spacing:.03em}
-.date-day{grid-area:d;font-family:var(--serif);font-size:34px;font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--ink)}
-.date-wk{grid-area:w;font-size:10.5px;font-weight:800;color:var(--ink-2)}
-.day-status{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
-.day-badge{
-  display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
-  padding:7px 11px;border-radius:999px;border:1px solid rgba(244,169,188,.4);
-  background:var(--pink-soft);color:var(--pink-deep);
-  font-size:11.5px;font-weight:800;letter-spacing:-.01em;line-height:1;
+.subject:active{transform:scale(.98)}
+.subject .s-name{display:block;font-size:15px;font-weight:900;letter-spacing:-.03em;line-height:1.3}
+.subject .s-meta{display:block;margin-top:1px;font-size:13px;font-weight:700;color:var(--ink-2);line-height:1.35;padding-right:16px}
+.subject .s-check{
+  position:absolute;top:9px;right:9px;width:18px;height:18px;border-radius:50%;
+  display:grid;place-items:center;font-size:11px;font-weight:900;
+  background:var(--line-2);color:var(--paper);opacity:0;transition:opacity .15s;
 }
-.day-badge svg{width:13px;height:13px;flex:0 0 13px}
-.day-badge.is-sunday{background:var(--lav-soft);border-color:rgba(187,168,228,.45);color:var(--lav-deep)}
-.day-note{font-size:10.5px;line-height:1.5;font-weight:600;color:var(--ink-3);word-break:keep-all}
-.quote{
-  margin-top:14px;padding:13px 14px 14px;border-radius:16px;
-  background:linear-gradient(158deg,var(--card-2) 0%,var(--card) 78%);
-  border:1px solid var(--line);
-}
-.quote-cap{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:.05em;color:var(--pink-deep)}
-.quote-cap svg{width:12px;height:12px;flex:0 0 12px}
-.quote-text{
-  margin:7px 0 0;font-family:var(--serif);font-size:16px;line-height:1.72;
-  font-weight:700;letter-spacing:-.022em;color:var(--ink);word-break:keep-all;
-}
-.quote-text::before{content:"“";color:var(--pink);margin-right:1px}
-.quote-text::after{content:"”";color:var(--pink);margin-left:1px}
-.quote-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
-.quote-foot span{font-size:9.5px;font-weight:700;letter-spacing:.03em;color:var(--ink-3)}
-.quote-spark{display:flex;gap:3px;color:var(--lav)}
-.quote-spark svg{width:9px;height:9px}
+.subject.is-done{background:var(--mint-soft);border-color:var(--mint)}
+.subject.is-done .s-check{opacity:1;background:var(--mint-deep);color:#fff}
+.subject.is-done .s-meta{color:var(--mint-deep)}
 
-/* ---------- 1줄 원터치 도장 바 (맨 아래, 얇게) ---------- */
-.stamp-row{
-  display:flex;align-items:center;gap:8px;
-  margin-top:16px;padding:5px 11px 5px 12px;
-  border:1.5px solid var(--line-2);border-radius:17px;
-  background:linear-gradient(112deg,var(--pink-soft) 0%,var(--card) 48%,var(--cream-soft) 100%);
-  box-shadow:var(--shadow-soft);
-  transition:background .25s,border-color .25s;
-}
-.stamp-lead{
-  flex:0 0 auto;display:flex;align-items:center;gap:4px;
-  font-size:10.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink-2);
-  white-space:nowrap;
-}
-.stamp-lead svg{width:12px;height:12px;flex:0 0 12px;color:var(--pink-deep)}
+.c-pink{background:var(--pink-soft)}
+.c-lav{background:var(--lav-soft)}
+.c-cream{background:var(--cream-soft)}
+.c-mint{background:var(--mint-soft)}
+
+/* 진행 */
+.progress{margin-top:13px}
+.progress p{font-size:13px;font-weight:800;color:var(--ink-2)}
+.progress p b{color:var(--pink-deep);font-size:14px}
+.bar{margin-top:6px;height:7px;border-radius:99px;background:var(--line-2);overflow:hidden}
+.bar span{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--pink),var(--lav));transition:width .3s ease}
+
+/* 도장 */
+.stamp-line{display:flex;align-items:center;gap:10px;margin-top:13px;padding-top:13px;
+  border-top:1px dashed var(--line-2)}
 .stamp-btn{
-  flex:1 1 auto;min-width:0;min-height:44px;margin:0;padding:7px 12px;
-  display:inline-flex;align-items:center;justify-content:center;gap:5px;
-  border:1.5px solid var(--line-strong);border-radius:13px;
-  background:linear-gradient(160deg,var(--card) 0%,var(--pink-soft) 100%);
-  color:var(--pink-deep);font-size:12.5px;font-weight:900;letter-spacing:-.03em;
-  cursor:pointer;-webkit-tap-highlight-color:transparent;
-  transition:transform .12s,background .25s,color .25s,border-color .25s;
+  flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+  min-height:46px;padding:0 12px;border:1.5px solid var(--pink);border-radius:14px;
+  background:var(--pink-soft);color:var(--pink-deep);
+  font-size:15px;font-weight:900;letter-spacing:-.03em;
+  box-shadow:var(--shadow-soft);cursor:pointer;transition:transform .12s;
 }
 .stamp-btn:active{transform:scale(.97)}
-.stamp-ico{flex:0 0 auto;font-size:13px;line-height:1}
-.stamp-label{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stamp-count{
-  flex:0 0 auto;padding-right:0;white-space:nowrap;
-  font-size:9.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink-3);
-}
-.stamp-count b{
-  font-family:var(--serif);font-size:13.5px;font-weight:800;letter-spacing:0;
-  color:var(--pink-deep);transition:color .25s;
-}
-.stamp-row.is-done{
-  border-color:rgba(169,217,200,.6);
-  background:linear-gradient(112deg,var(--mint-soft) 0%,var(--card) 52%,var(--pink-soft) 100%);
-}
-.stamp-btn.is-done{
-  border-color:rgba(169,217,200,.7);
-  background:linear-gradient(160deg,var(--mint-soft) 0%,var(--card) 115%);
-  color:var(--mint-deep);
-}
-.stamp-row.is-done .stamp-count b{color:var(--mint-deep)}
-[data-theme="dark"] .stamp-row.is-done{border-color:rgba(143,214,191,.3)}
-[data-theme="dark"] .stamp-btn.is-done{border-color:rgba(143,214,191,.42)}
-.stamp-row.is-done .stamp-ico{animation:stampThump .42s cubic-bezier(.2,1.4,.4,1)}
-@keyframes stampThump{
-  0%{transform:scale(1.8) rotate(-14deg);opacity:0}
-  55%{transform:scale(.92) rotate(-2deg);opacity:1}
-  100%{transform:scale(1) rotate(0);opacity:1}
-}
-.stamp-row.pop{animation:stampPop .36s cubic-bezier(.2,1.3,.4,1)}
-@keyframes stampPop{
-  0%{transform:scale(.985)}
-  55%{transform:scale(1.012)}
-  100%{transform:scale(1)}
-}
+.stamp-btn.is-done{border-color:var(--mint);background:var(--mint-soft);color:var(--mint-deep)}
+.stamp-btn.pop{animation:stampPop .42s ease}
+@keyframes stampPop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+.stamp-count{font-size:13px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+.stamp-count b{font-size:15px;color:var(--pink-deep)}
 
-/* ---------- menu ---------- */
-.menu{margin-top:24px}
-.menu-head h2{font-size:20px;font-weight:900;letter-spacing:-.035em;color:var(--ink)}
-.menu-sub{margin-top:4px;font-size:11.5px;font-weight:600;color:var(--ink-2)}
-.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-.menu-card{
-  --accent:#F4A9BC;--accent-deep:#D5677F;--accent-soft:#FCE7ED;
-  position:relative;display:flex;flex-direction:column;align-items:flex-start;
-  min-height:126px;padding:13px 13px 12px;border-radius:18px;
-  background:var(--card);border:1.5px solid var(--line);
-  box-shadow:var(--shadow-soft);text-decoration:none;color:inherit;
-  transition:transform .14s,box-shadow .18s,border-color .18s;
-  -webkit-tap-highlight-color:transparent;
+/* ---------- 접기 영역 ---------- */
+.fold{
+  margin-top:10px;background:var(--card);border:1.5px solid var(--line);
+  border-radius:16px;box-shadow:var(--shadow-soft);overflow:hidden;
 }
-.menu-card:active{transform:scale(.975)}
-.menu-card:focus-visible{outline:2.5px solid var(--accent-deep);outline-offset:2px}
-.menu-card.c-lav{--accent:#BBA8E4;--accent-deep:#8A70C6;--accent-soft:#EFE9FB}
-.menu-card.c-cream{--accent:#F8E7C9;--accent-deep:#9C7630;--accent-soft:#FDF6E7}
-.menu-card.c-mint{--accent:#A9D9C8;--accent-deep:#3F8E75;--accent-soft:#E7F6F0}
-[data-theme="dark"] .menu-card.c-pink{--accent-deep:#F0A6BA;--accent-soft:rgba(240,166,186,.13)}
-[data-theme="dark"] .menu-card.c-lav{--accent-deep:#C6B4EE;--accent-soft:rgba(198,180,238,.13)}
-[data-theme="dark"] .menu-card.c-cream{--accent-deep:#E7C783;--accent-soft:rgba(231,199,131,.12)}
-[data-theme="dark"] .menu-card.c-mint{--accent-deep:#8FD6BF;--accent-soft:rgba(143,214,191,.12)}
-.menu-ico{
-  display:grid;place-items:center;width:43px;height:43px;margin-bottom:9px;
-  border-radius:14px;background:var(--accent-soft);color:var(--accent-deep);
+.fold>summary{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 14px;font-size:14px;font-weight:800;letter-spacing:-.02em;
+  color:var(--ink);cursor:pointer;list-style:none;
 }
-.menu-ico svg{width:22px;height:22px}
-.menu-title{font-size:14.5px;font-weight:900;letter-spacing:-.025em;color:var(--ink);line-height:1.3}
-.menu-desc{margin-top:2px;font-size:10.5px;line-height:1.5;font-weight:600;color:var(--ink-3);word-break:keep-all}
-.menu-go{
-  position:absolute;right:10px;bottom:10px;display:grid;place-items:center;
-  width:23px;height:23px;border-radius:50%;background:var(--accent-soft);color:var(--accent-deep);
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary .lead-ico{font-size:14px;line-height:1}
+.fold>summary .fold-hint{margin-left:auto;font-size:13px;font-weight:700;color:var(--ink-3)}
+.fold>summary .chev{width:14px;height:14px;color:var(--ink-3);transition:transform .2s}
+.fold[open]>summary .chev{transform:rotate(180deg)}
+.fold[open]>summary{border-bottom:1px solid var(--line)}
+.fold-body{padding:12px}
+.fold .grid{margin-top:0}
+.fold .grid + .grid{margin-top:8px}
+.quote{
+  padding:11px 13px;border-radius:13px;background:var(--card-2);
+  font-size:14px;line-height:1.65;font-weight:700;color:var(--ink);
+  word-break:keep-all;
 }
-.menu-go svg{width:10px;height:10px}
-.menu-card::after{
-  content:"";position:absolute;top:12px;right:13px;width:5px;height:5px;border-radius:50%;
-  background:var(--accent);opacity:.45;
-}
-/* ---------- 라이프·취미 3칸 ---------- */
-.menu-tag{
-  display:flex;align-items:center;gap:5px;margin:16px 2px 0;
-  font-size:11px;font-weight:900;letter-spacing:.01em;color:var(--ink-3);
-}
-.menu-tag:first-of-type{margin-top:14px}
-.menu-grid.hobby{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
-.menu-grid.hobby .menu-card{min-height:128px;padding:11px 10px 10px;border-radius:16px}
-.menu-grid.hobby .menu-ico{width:37px;height:37px;border-radius:12px;margin-bottom:7px}
-.menu-grid.hobby .menu-ico svg{width:19px;height:19px}
-.menu-grid.hobby .menu-title{font-size:12.5px;line-height:1.3}
-.menu-grid.hobby .menu-desc{font-size:9.5px;line-height:1.45;margin-top:3px}
-.menu-grid.hobby .menu-go{width:20px;height:20px;right:8px;bottom:8px}
+.quote small{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--ink-2)}
 
-/* ---------- 도장 4개 전 잠긐 카드 ---------- */
-.menu-card.is-locked .menu-ico{opacity:.4;filter:grayscale(.5)}
-.menu-card.is-locked .menu-title{color:var(--ink-3)}
-.menu-card.is-locked::after{display:none}
-.menu-card.is-locked .menu-go{background:rgba(58,38,50,.12);color:var(--ink-3)}
-.lock-badge{
-  position:absolute;top:7px;right:7px;display:inline-flex;align-items:center;gap:2px;
-  padding:3px 6px;border-radius:999px;background:rgba(58,38,50,.82);color:#FFF4F9;
-  font-size:8.5px;font-weight:900;letter-spacing:-.02em;line-height:1.15;white-space:nowrap;
-  box-shadow:0 2px 6px -2px rgba(50,20,40,.5);
-}
-.menu-card.is-locked .menu-desc{color:var(--pink-deep,#D5677F);font-weight:800}
-@media (min-width:640px){
-  .menu-grid.hobby{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .menu-grid.hobby .menu-card{min-height:136px}
-  .menu-grid.hobby .menu-title{font-size:14px}
-  .menu-grid.hobby .menu-desc{font-size:10.5px}
-}
+/* 잠금 카드 */
+.lock-badge{position:absolute;top:8px;right:9px;font-size:12px;line-height:1}
+.subject.is-locked{opacity:.72;cursor:not-allowed}
+.subject.is-locked .s-meta{color:var(--ink-3)}
 
-/* ---------- footer ---------- */
-.foot{margin-top:30px;text-align:center}
-.foot-flower{width:34px;margin:0 auto 8px;color:var(--pink)}
-.foot-flower svg{width:100%;height:auto}
-.foot p{font-size:11px;line-height:1.7;font-weight:700;color:var(--ink-2)}
-.foot p.small{margin-top:3px;font-size:9.5px;font-weight:600;color:var(--ink-3);letter-spacing:.02em}
+/* ---------- 꼬리말 ---------- */
+.foot{margin-top:16px;text-align:center;color:var(--ink-2)}
+.foot p{font-size:13px;line-height:1.7}
+.foot .small{color:var(--ink-2)}
 
-/* ---------- bunny mascot (v4) ---------- */
-.hero{padding:58px 6px 22px}
-.hero-tape.t1{top:12px}
-.hero-tape.t2{top:6px}
-
-.hero-mascot{position:relative;display:inline-block;margin:0 auto;vertical-align:top}
-.mascot-float{animation:bunnyFloat 5.4s ease-in-out infinite;will-change:transform}
-.mascot-hold{position:relative;display:block}
-.mascot-hold.is-hop{animation:bunnyHop .64s cubic-bezier(.3,1.3,.45,1)}
-
-.mascot-badge{
-  position:relative;display:block;width:122px;height:122px;margin:0;padding:6px;
-  border:1.5px solid var(--line-2);border-radius:50%;
-  background:
-    conic-gradient(from 208deg,var(--pink-soft) 0%,var(--cream-soft) 38%,var(--lav-soft) 66%,var(--pink-soft) 100%);
-  box-shadow:
-    0 1px 1px rgba(160,110,130,.06),
-    0 16px 28px -16px rgba(170,105,135,.55);
-  cursor:pointer;-webkit-tap-highlight-color:transparent;
-  transition:transform .14s ease,box-shadow .2s ease;
-}
-.mascot-badge:active{transform:scale(.96)}
-.mascot-badge:focus-visible{outline:2.5px solid var(--pink-deep);outline-offset:4px}
-.mascot-img{
-  display:block;width:100%;height:100%;border-radius:50%;
-  background:#FDF3DF;
-  box-shadow:0 0 0 1px rgba(255,255,255,.55) inset;
-}
-
-.mascot-bubble{
-  position:absolute;bottom:100%;left:50%;z-index:4;
-  margin:0 0 9px;padding:6px 13px;border-radius:14px;
-  transform:translateX(-50%);
-  background:var(--paper);border:1.5px solid var(--line-strong);
-  color:var(--pink-deep);font-size:11.5px;font-weight:900;letter-spacing:-.02em;line-height:1.35;
-  white-space:nowrap;pointer-events:none;
-  box-shadow:0 1px 1px rgba(160,110,130,.05),0 10px 18px -14px rgba(160,110,130,.55);
-}
-.mascot-bubble::after{
-  content:"";position:absolute;left:50%;bottom:-5.5px;width:9px;height:9px;
-  transform:translateX(-50%) rotate(45deg);
-  background:var(--paper);
-  border-right:1.5px solid var(--line-strong);border-bottom:1.5px solid var(--line-strong);
-  border-radius:0 0 2px 0;
-}
-.mascot-bubble.pop{animation:bubblePop .36s cubic-bezier(.2,1.4,.4,1)}
-
-.mascot-bow{
-  position:absolute;top:-9px;left:-11px;width:54px;z-index:3;
-  transform:rotate(-17deg);
-  filter:drop-shadow(0 5px 7px rgba(213,103,127,.22));
-  pointer-events:none;
-}
-.mascot-bow svg{width:100%;height:auto}
-
-.mascot-spark{
-  position:absolute;z-index:2;font-size:12px;line-height:1;
-  color:var(--pink-deep);opacity:0;pointer-events:none;
-  text-shadow:0 1px 2px rgba(255,255,255,.5);
-}
-.mascot-spark.s1{top:-2px;right:-6px;font-size:14px}
-.mascot-spark.s2{right:-13px;bottom:16px;font-size:11px;color:var(--lav-deep)}
-.mascot-spark.s3{left:-9px;bottom:6px;font-size:10px;color:var(--cream-deep)}
-.mascot-hold.is-hop .mascot-spark.s1{animation:sparkleUp .72s ease-out}
-.mascot-hold.is-hop .mascot-spark.s2{animation:sparkleUp .72s ease-out .08s}
-.mascot-hold.is-hop .mascot-spark.s3{animation:sparkleUp .72s ease-out .16s}
-
-@keyframes bunnyFloat{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-5px)}
-}
-@keyframes bunnyHop{
-  0%{transform:translateY(0) scale(1,1)}
-  28%{transform:translateY(-9px) scale(1.03,.97)}
-  52%{transform:translateY(0) scale(.97,1.03)}
-  74%{transform:translateY(-3px) scale(1.01,.99)}
-  100%{transform:translateY(0) scale(1,1)}
-}
-@keyframes bubblePop{
-  0%{transform:translateX(-50%) scale(.82);opacity:.2}
-  60%{transform:translateX(-50%) scale(1.04);opacity:1}
-  100%{transform:translateX(-50%) scale(1)}
-}
-@keyframes sparkleUp{
-  0%{opacity:0;transform:translateY(2px) scale(.6)}
-  40%{opacity:.95;transform:translateY(-4px) scale(1.15)}
-  100%{opacity:0;transform:translateY(-11px) scale(.9)}
-}
-
-[data-theme="dark"] .mascot-badge{
-  border-color:var(--line-strong);
-  box-shadow:
-    0 0 0 1px rgba(255,255,255,.04) inset,
-    0 0 26px -4px rgba(240,166,186,.22),
-    0 18px 30px -18px rgba(0,0,0,.9);
-}
-[data-theme="dark"] .mascot-img{filter:brightness(.9) saturate(.98);background:#241D14}
-[data-theme="dark"] .mascot-bubble{
-  background:var(--card);border-color:var(--line-strong);
-  box-shadow:0 1px 1px rgba(0,0,0,.3),0 10px 18px -14px rgba(0,0,0,.9);
-}
-[data-theme="dark"] .mascot-bubble::after{background:var(--card);border-color:var(--line-strong)}
-[data-theme="dark"] .mascot-bow{filter:drop-shadow(0 5px 8px rgba(0,0,0,.45))}
-[data-theme="dark"] .mascot-spark{text-shadow:none}
-
-@media (max-width:400px){
-  .hero{padding-top:54px}
-  .mascot-badge{width:112px;height:112px}
-  .mascot-bow{width:48px;top:-8px;left:-9px}
-  .mascot-bubble{font-size:11px;padding:5px 11px}
-}
-@media (max-width:360px){
-  .hero{padding-top:52px}
-  .mascot-badge{width:104px;height:104px;padding:5px}
-  .mascot-bow{width:44px;top:-7px;left:-8px}
-  .mascot-bubble{font-size:10.5px;padding:5px 10px;margin-bottom:8px}
-}
-@media (min-width:640px){
-  .mascot-badge{width:132px;height:132px}
-  .mascot-bow{width:58px;top:-10px;left:-12px}
-}
-@media (prefers-reduced-motion:reduce){
-  .mascot-float{animation:none}
-}
-/* ---------- /bunny mascot (v4) ---------- */
-
-/* ---------- responsive ---------- */
-@media (min-width:640px){
-  .page{padding-left:24px;padding-right:24px}
-  .menu-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .card{padding:22px}
-  .stamp-row{margin-top:18px;padding-left:16px}
-}
-@media (max-width:360px){
-  .page{padding-left:11px;padding-right:11px}
-  .card{padding:15px}
-  .menu-grid{gap:8px}
-  .menu-card{min-height:118px;padding:11px 11px 10px}
-  .menu-ico{width:38px;height:38px;margin-bottom:7px}
-  .menu-title{font-size:13px}
-  .menu-desc{font-size:9.5px}
-  .stamp-row{gap:6px;padding-left:10px}
-  .stamp-lead{font-size:9.5px;gap:3px}
-  .stamp-lead svg{width:10px;height:10px;flex:0 0 10px}
-  .stamp-btn{font-size:11.5px;padding:7px 8px}
-  .stamp-count{font-size:9px;padding-right:4px}
-  .stamp-count b{font-size:12.5px}
-  .date-tile{min-width:124px;padding:7px 11px 8px}
-  .date-day{font-size:31px}
-  .quote-text{font-size:15px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+@media (min-width:521px){
+  .grid{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
 <body>
 <div class="app">
 
-  <button class="theme-fab" id="btnTheme" type="button" aria-label="다크 모드로 바꾸기">
-    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="4.1"/>
-      <path d="M12 2.4v2.2M12 19.4v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/>
-    </svg>
-    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M20 14.6A8.6 8.6 0 1 1 9.4 4a7 7 0 0 0 10.6 10.6Z"/>
-    </svg>
-  </button>
-
-  <main class="page">
-
-    <!-- ================= HERO ================= -->
-    <section class="hero" aria-labelledby="hubTitle">
-      <span class="hero-tape t1" aria-hidden="true"></span>
-      <span class="hero-tape t2" aria-hidden="true"></span>
-
-      <div class="hero-mascot" id="heroMascot">
-        <p class="mascot-bubble" id="bunnyBubble" role="status" aria-live="polite">오늘도 한 걸음씩!</p>
-        <div class="mascot-float">
-          <div class="mascot-hold" id="mascotHold">
-            <button class="mascot-badge" id="bunnyBadge" type="button" aria-label="공부하는 토끼 마스코트 · 눌러서 응원 한마디 받기">
-              <img class="mascot-img" src="data:image/webp;base64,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" alt="책과 연필을 든 토끼 마스코트" width="122" height="122" decoding="async">
-            </button>
-            <span class="mascot-bow" aria-hidden="true">
-            <svg viewBox="0 0 140 92" fill="none">
-              <defs>
-                <linearGradient id="bowG" x1="18" y1="10" x2="122" y2="64" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#F9C9D6"/><stop offset=".52" stop-color="#F2A7BE"/><stop offset="1" stop-color="#E58FAE"/>
-                </linearGradient>
-                <linearGradient id="bowT" x1="46" y1="52" x2="94" y2="90" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#F5B4C6"/><stop offset="1" stop-color="#DE8AA8"/>
-                </linearGradient>
-              </defs>
-              <path d="M60 52c-4 12-9 20-16 27 6-1 10 0 13 3 4-10 7-19 9-27Z" fill="url(#bowT)"/>
-              <path d="M80 52c4 12 9 20 16 27-6-1-10 0-13 3-4-10-7-19-9-27Z" fill="url(#bowT)"/>
-              <path d="M62 46C50 20 24 12 14 26 4 40 22 58 58 54Z" fill="url(#bowG)" stroke="#D5677F" stroke-opacity=".32" stroke-width="1.5"/>
-              <path d="M78 46c12-26 38-34 48-20 10 14-8 32-44 28Z" fill="url(#bowG)" stroke="#D5677F" stroke-opacity=".32" stroke-width="1.5"/>
-              <path d="M58 46c-14-8-26-10-34-6 8 6 18 10 32 12Z" fill="#FFF" opacity=".34"/>
-              <path d="M82 46c14-8 26-10 34-6-8 6-18 10-32 12Z" fill="#FFF" opacity=".34"/>
-              <rect x="60" y="40" width="20" height="16" rx="7" fill="#E88AA6" stroke="#D5677F" stroke-opacity=".4" stroke-width="1.4"/>
-              <path d="M66 44h8" stroke="#FFE3EC" stroke-width="2" stroke-linecap="round" opacity=".85"/>
-            </svg>
-          </span>
-            <span class="mascot-spark s1" aria-hidden="true">✦</span>
-            <span class="mascot-spark s2" aria-hidden="true">✦</span>
-            <span class="mascot-spark s3" aria-hidden="true">✦</span>
-          </div>
-        </div>
-      </div>
-
-      <h1 id="hubTitle"><span class="name">시현이</span> 스터디 메이트</h1>
-      <p class="hero-sub"><span class="dot" aria-hidden="true"></span>예비 고1 · 하루 한 걸음씩 자라는 공부방</p>
-
-      <span class="hero-deco f1" aria-hidden="true">
-        <svg viewBox="0 0 40 40" fill="none">
-          <circle cx="20" cy="13.5" r="6" fill="currentColor" opacity=".55"/>
-          <circle cx="13" cy="23" r="6" fill="currentColor" opacity=".4"/>
-          <circle cx="27" cy="23" r="6" fill="currentColor" opacity=".4"/>
-          <circle cx="20" cy="20" r="3.4" fill="#F8E7C9"/>
+  <header class="head">
+    <div class="head-txt">
+      <h1><span class="name">시현이</span> 스터디 메이트</h1>
+      <p class="sub">오늘 할 공부부터, 하나씩</p>
+    </div>
+    <div class="head-actions">
+      <button class="theme-fab" id="btnTheme" type="button" aria-label="다크 모드로 바꾸기">
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.1"/><path d="M12 2.4v2.2M12 19.4v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/>
         </svg>
-      </span>
-      <span class="hero-deco f2" aria-hidden="true">
-        <svg viewBox="0 0 30 30" fill="none">
-          <path d="M15 2l2.6 8.4L26 13l-8.4 2.6L15 24l-2.6-8.4L4 13l8.4-2.6L15 2Z" fill="currentColor" opacity=".5"/>
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 14.6A8.6 8.6 0 1 1 9.4 4a7 7 0 0 0 10.6 10.6Z"/>
         </svg>
-      </span>
-    </section>
-
-    <!-- ================= TODAY + QUOTE ================= -->
-    <section class="card tape" aria-labelledby="todayTitle">
-      <div class="today-top">
-        <div class="date-tile" aria-label="오늘 날짜">
-          <span class="date-month" id="dateMonth">12월</span>
-          <span class="date-day" id="dateDay">7</span>
-          <span class="date-wk" id="dateWk">월요일</span>
-        </div>
-        <div class="day-status">
-          <span class="day-badge" id="dayBadge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4.2"/>
-              <path d="M12 3.2v2.1M12 18.7v2.1M3.2 12h2.1M18.7 12h2.1M5.8 5.8l1.5 1.5M16.7 16.7l1.5 1.5M5.8 18.2l1.5-1.5M16.7 7.3l1.5-1.5"/>
-            </svg>
-            <span id="dayBadgeText">주 6일 공부 데이</span>
-          </span>
-          <p class="day-note" id="dayNote">오늘도 한 걸음씩, 천천히 쌓아 볼까?</p>
-        </div>
-      </div>
-
-      <div class="quote">
-        <p class="quote-cap">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M10.7 6.2c-3.7 1.4-6 4.2-6 8.2 0 2.2 1.3 3.6 3.2 3.6 1.8 0 3.1-1.3 3.1-3.1 0-1.7-1.2-2.9-2.8-2.9-.3 0-.6 0-.8.1.5-1.5 1.8-2.7 3.6-3.5l-.3-2.4Zm8.5 0c-3.7 1.4-6 4.2-6 8.2 0 2.2 1.3 3.6 3.2 3.6 1.8 0 3.1-1.3 3.1-3.1 0-1.7-1.2-2.9-2.8-2.9-.3 0-.6 0-.8.1.5-1.5 1.8-2.7 3.6-3.5l-.3-2.4Z"/>
-          </svg>
-          오늘의 따뜻한 응원
-        </p>
-        <p class="quote-text" id="quoteText">오늘의 한 페이지가 내일의 자신감이 돼.</p>
-        <div class="quote-foot">
-          <span>매일 새로운 한마디가 찾아와요</span>
-          <span class="quote-spark" aria-hidden="true">
-            <svg viewBox="0 0 12 12" fill="currentColor"><path d="M6 0l1.3 4.7L12 6 7.3 7.3 6 12 4.7 7.3 0 6l4.7-1.3L6 0Z"/></svg>
-            <svg viewBox="0 0 12 12" fill="currentColor"><path d="M6 0l1.3 4.7L12 6 7.3 7.3 6 12 4.7 7.3 0 6l4.7-1.3L6 0Z"/></svg>
-            <svg viewBox="0 0 12 12" fill="currentColor"><path d="M6 0l1.3 4.7L12 6 7.3 7.3 6 12 4.7 7.3 0 6l4.7-1.3L6 0Z"/></svg>
-          </span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= MENU ================= -->
-    <section class="menu" aria-labelledby="menuTitle">
-      <div class="menu-head">
-        <h2 id="menuTitle">오늘의 방</h2>
-        <p class="menu-sub">취미 3 · 공부 8, 오늘 마음 가는 곳부터 열어 봐.</p>
-      </div>
-
-      <p class="menu-tag"><span aria-hidden="true">🎀</span> 라이프 · 취미</p>
-      <div class="menu-grid hobby">
-
-        <a class="menu-card c-pink" href="makeup.html" data-need="4" data-room="뷰티 파우치">
-          <span class="lock-badge" hidden></span>
-          <span class="menu-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9.6 9.4h4.8v11.2a1.4 1.4 0 0 1-1.4 1.4h-2a1.4 1.4 0 0 1-1.4-1.4V9.4Z"/>
-              <path d="M10.4 9.4V6.2a1.6 1.6 0 0 1 3.2 0v3.2"/>
-              <path d="M9.6 12.6h4.8"/>
-            </svg>
-          </span>
-          <span class="menu-title">뷰티 파우치</span>
-          <span class="menu-desc">스킨·메이크업 가이드</span>
-          <span class="menu-go" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-          </span>
-        </a>
-
-        <a class="menu-card c-cream" href="recipe.html" data-need="4" data-room="5분 레시피">
-          <span class="lock-badge" hidden></span>
-          <span class="menu-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="10.4" cy="13" r="6.2"/>
-              <path d="M15.4 10.2 20.6 5"/>
-              <path d="M7.4 13h6"/>
-            </svg>
-          </span>
-          <span class="menu-title">5분 레시피</span>
-          <span class="menu-desc">레시피 50종 · 타이머</span>
-          <span class="menu-go" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-          </span>
-        </a>
-
-        <a class="menu-card c-lav" href="coordi.html" data-need="4" data-room="데일리 코디">
-          <span class="lock-badge" hidden></span>
-          <span class="menu-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 8.6a2 2 0 1 0-2-2"/>
-              <path d="M12 8.6 3.8 17.2a1.6 1.6 0 0 0 1.1 2.8h14.2a1.6 1.6 0 0 0 1.1-2.8L12 8.6Z"/>
-            </svg>
-          </span>
-          <span class="menu-title">데일리 코디</span>
-          <span class="menu-desc">기온별 옷차림</span>
-          <span class="menu-go" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-          </span>
-        </a>
-
-      </div>
-
-      <p class="menu-tag"><span aria-hidden="true">📚</span> 공부방</p>
-      <div class="menu-grid">
-
-        <a class="menu-card c-pink" href="eng.html">
-          <span class="menu-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 6.2C10 4.7 7.4 4 4.3 4.2v13.4c3.1-.2 5.7.5 7.7 2 2-1.5 4.6-2.2 7.7-2V4.2C16.6 4 14 4.7 12 6.2Z"/>
-              <path d="M12 6.2v13.4"/>
-            </svg>
-          </span>
-          <span class="menu-title">영단어 500</span>
-          <span class="menu-desc">중3~예비고1 하루 10개</span>
-          <span class="menu-go" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-          </span>
-        </a>
-
-        <a class="menu-card c-lav" href="vocab.html">
-          <span class="menu-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3.8" y="7.2" width="12" height="13.4" rx="2.4"/>
-              <path d="M7.8 7.2V5.5A1.7 1.7 0 0 1 9.5 3.8H18a2.2 2.2 0 0 1 2.2 2.2v10.2a1.7 1.7 0 0 1-1.7 1.7H16"/>
-              <path d="M7.4 11.6h4.6M7.4 15h3"/>
-            </svg>
-          </span>
-          <span class="menu-title">국어 어휘</span>
-          <span class="menu-desc">중3·예비 고1 어휘 226개</span>
-          <span class="menu-go" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-          </span>
-        </a>
-
-        <a class="menu-card c-cream" href="poetry.html">
-          <span class="menu-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/>
-              <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19"/>
-              <path d="M8 7h7M8 9.8h4.6"/>
-            </svg>
-          </span>
-          <span class="menu-title">고전작품</span>
-          <span class="menu-desc">고전시가 18 · 고전소설 18 자유 읽기</span>
-          <span class="menu-go" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-          </span>
-        </a>
-
-        <a class="menu-card c-mint" href="math.html">
-          <span class="menu-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="4.6" y="3.4" width="14.8" height="17.2" rx="2.8"/>
-              <rect x="7.4" y="6.4" width="9.2" height="3.4" rx="1.2"/>
-              <path d="M7.8 13.2h1.8M7.8 16.6h1.8M14.4 13.2h1.8M14.4 16.6h1.8"/>
-            </svg>
-          </span>
-          <span class="menu-title">수학</span>
-          <span class="menu-desc">개념 잡고 문제 풀기</span>
-          <span class="menu-go" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-          </span>
-        </a>
-
-        <a class="menu-card c-lav" href="history.html">
-          <span class="menu-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4.2 12a7.8 7.8 0 1 0 2.3-5.5"/>
-              <path d="M4 4.6v3.6h3.6"/>
-              <path d="M12 7.8V12l3 1.8"/>
-            </svg>
-          </span>
-          <span class="menu-title">한국사</span>
-          <span class="menu-desc">연표로 잡는 큰 흐름</span>
-          <span class="menu-go" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-          </span>
-        </a>
-
-        <a class="menu-card c-pink" href="grammar.html">
-          <span class="menu-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m4 20 .8-4.2L16.4 4.2a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.2 19.2Z"/>
-              <path d="m14.6 6 3.4 3.4"/>
-            </svg>
-          </span>
-          <span class="menu-title">영문법</span>
-          <span class="menu-desc">필수 15가지, 하루 하나</span>
-          <span class="menu-go" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-          </span>
-        </a>
-
-        <a class="menu-card c-cream" href="life.html">
-          <span class="menu-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 20s-7.4-4.4-7.4-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.4 3C19.4 15.6 12 20 12 20Z"/>
-            </svg>
-          </span>
-          <span class="menu-title">라이프</span>
-          <span class="menu-desc">다이어리와 보상 쿠폰</span>
-          <span class="menu-go" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-          </span>
-        </a>
-
-        <a class="menu-card c-mint" href="tools.html">
-          <span class="menu-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3.6" y="5.4" width="16.8" height="15" rx="3"/>
-              <path d="M3.6 10h16.8M8.2 3.4v3.6M15.8 3.4v3.6"/>
-              <path d="M7.8 13.8h2M14.2 13.8h2M7.8 17h2"/>
-            </svg>
-          </span>
-          <span class="menu-title">도구함</span>
-          <span class="menu-desc">캘린더·타이머·버스</span>
-          <span class="menu-go" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-          </span>
-        </a>
-
-      </div>
-    </section>
-
-    <!-- ================= 1줄 원터치 도장 (맨 아래) ================= -->
-    <section class="stamp-row" id="stampRow" aria-labelledby="stampTitle">
-      <h2 class="sr-only" id="stampTitle">오늘 공부 도장</h2>
-      <p class="stamp-lead">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 2.6c1.1 3.7 2.7 5.3 6.4 6.4-3.7 1.1-5.3 2.7-6.4 6.4-1.1-3.7-2.7-5.3-6.4-6.4 3.7-1.1 5.3-2.7 6.4-6.4Z"/>
-          <path d="M18.8 15.2c.6 2 1.5 2.9 3.5 3.5-2 .6-2.9 1.5-3.5 3.5-.6-2-1.5-2.9-3.5-3.5 2-.6 2.9-1.5 3.5-3.5Z" opacity=".55"/>
-        </svg>
-        오늘 공부 끝!
-      </p>
-      <button class="stamp-btn" id="stampBtn" type="button" aria-pressed="false" aria-label="오늘 공부 끝! 도장 찍기">
-        <span class="stamp-ico" id="stampIco" aria-hidden="true">✅</span>
-        <span class="stamp-label" id="stampLabel">도장 찍기</span>
       </button>
-      <span class="stamp-count" id="stampCount">누적 <b id="stampDays">0</b>일째</span>
-      <span class="sr-only" id="stampStatus" role="status"></span>
+      <button class="bunny" id="bunnyBadge" type="button" aria-label="공부하는 토끼 · 눌러서 응원 한마디 받기">
+        <img src="data:image/webp;base64,UklGRloxAABXRUJQVlA4WAoAAAAQAAAAPwEAPwEAQUxQSFcJAAABB+WgjSRHOtfsfuSP+AKGiMgDcgu1nRkkdl/XXP95O8eyGDaDZSA5hyKM9xKEEKUQ4yl3ZyhuG0mZ9N/20jG8ImIC9HRp73RMe4MejUPk21dDFPe4bXOiWNv20QOz3N3d1+Xu7u7u7u7urstlBvhbSWgY6E7qsvtOzkpVIvoPCZLcuA0W8ILAAnLu86cfQBD/9xIigpHbtmF+0W2pI2u3Ru1RTDRbGX1YuHr7KRdefetDL7364ee//PpHtw/8a8ofhpceuhXxlO2rFzb60GxlKeB1cM592vmbTrv41qff/uKXk90ZQ1LA03xx3jS/T5pz4eteiwFgcs0pVz30xo/HtQ+d1J6OzKmHMks9MMfIZU8GWcJVp6yZtF6Glm9b3Pe+unz3VU99cqRroT1lvbl0BLDegJnVguCpsHt5/8viSZtoCQCsPPeO136zZ6enOCUdOVLiHO3RgDvOlb4XyX8V651zyb6bXz9ovfJjbCcdKxLHaD3x8Hret8RaK16bB4D1Fz3zg/2Jolw7bqn9aeSHeNF6AAjiqXkA2HHN68e6qtZ7a8WQYjSt8Po1OwDAL+MlH83bb3w3dlVLexVsqWp898btACSzZz5frL7i9anySrUL+XUJHrmS0c8999k/VbXkM23FC5xVVZ5FNJ+s3L87ANh885fDzNdhHHmzkbPrv1aFM5872tV2f6VOBVbNcmYAmhMuz5Zc+oHRt7WWYCP/ICSTuDpbd/P3A/W1lH+fxSQuzrbdc3iQvr7yw/dsM4lrsy0PHe3qVEcdgJRVj4YtLk0Ko3jkWE9hZU5IeoLwiBEUrvxOae1dR/szlySZ1zrxu6ieYtnNBwbvccWaAzcHoOm4iwgmL/u2XOEawbeYbIi4ber0d/szVyXvBocNZWDj0+aHa3UYOKsGOGqoyJhzzYFux8qcliQ9cE1Gs3BRde8HvSl1IKIq7wWyc6pL7x7mIi67hix1SzEDZ301YMqBQ18JkB1SXXK/6pQ6FVmVkyuKE8ApX2ib1bFg1nAKIE6Qzbq1pOrcIic0HSDb8sbAnU5dKbmnqrvsgj/7q24uygX1VjUx717VqA5HVA2osaqFDe9pO6nTkVhzRKjrP6zivN/KZC5XhQTheu64rlTmeFWu44om5j6hbVYvgFmfiMi1i1Vvmd9tewIpa1xVM29h13flO3ywArERapWfe9iEX5xRn7QQXDLdbatnwBovgRR1ieu7Kal3kJLGntcj7rR+Qeshj3pnHVxYHrHCU/6IsFT+u3V5bNB+36x/TCAVj9kvalSPISqk0i6Y87Kd+yyVORV24dmvmPCdvyKVHWBuvmjCf44mc0Wvyo/rSfUgRCNX8qIsSHbuwzShgs4Bd5rwpUeEynnADb2rehNR0QiVi4vt3J+pVMwDzu60k08tccqV8iZ2Hkq98KonhEau0I87K77TtnoWrFjRkMpccP5bZRt8uuCtVJHrccaTZRv8uiChydXYcJ0JP/t1CJXYcE5nOvnZUkznVGCBYMNvqRee9hQiZOwb5rxfvt2/y2OWYtyi+8q3+3g5xqxp4vyyDb5ecP5YNYLNB9rJ75b4wOYxaoo8+51+kc81SfLYNAG32jXflxhhbKK9nZj8bymmvchjutaSr+ya/0tpiRTj4Qc0KgkQVcZCGaeboIIH5DHUFn9j12hQyoulGD3fY5gOdM/IKWN3uxeEcN6NPOLa7I/tGh1KQUZbyrhWLaZESUZKE7z+ULtDC0uMXMgo+RnD1KBnRkgZp5qghwvyyGZmfdQ/Q4uRj5IUo+JLDVOEwoiIeckPnR4ThNIPSwoeDd9kmCZ000hIeM3BdocmljigkFHw3TqlREFWQXMEvPmYYapQ2DxzEjxq96nSfhQzNcHmo4bpQnkzZKb9RwxThhLyjPudRBlLybTH8tvu0htw5tUHDdOGwmrmmfDNhqlDeQbEvPQnw9ShuHR4yrjcMH2IkYfmyU9Smz7GCZPDUsYZ2gsCuWJYErxgzhQ6BsiQsemoraaPOG+CDHe+RaeURMgahzoWmPu16dCoIRHFMHyeCSp5Qh6m87ytppH4ecgQ51UHux0qWdKwavCxhSsN04kywuAfet6glQnzwP7WE51EJ0vpRIQMOl9vmFJ0/aAjy3v2VjotzVJ+FOw4ac6UOsoOTIz8/4Q1c8Q88Tq9LJUeBeuPaYdWljTksmOLLzJMLeIilD08SzHjkocCi34yZ2od4yJw//Q+bSu5wBqQZ/jnetQH/EJeo5mhb6lgxSHToVcDbIszzjUdijVgH1u4vTtFMct6O4K9y+qQrGGtYiz/zXQo1ggRbDp7Ui9I5kmQjV1lOjRrBNueNh2aNULPGLM+NbtoturThGICa44o1coqaExk7DdBNUcjt2wl3YStJh6knD1oBt80SqoJM4D5P1KunOcDm45TzrCpgdPMmW7HDFxilHQTXgLc2o10s6gMPE07C8BbtCtHLPiCdhYWrP7Z7KLbKg7bs5IOOZ2ixANfaDqUa8SrqGfhNupZelinKWdR8RL1Hl56lXoWPup2KGdJP/qMeia/UM9++ZV69uvv1LOo//MPv3P777nx997i997s9972993g993q9930993+Nzfym1v6zc395jZ/c8O/uXXfvYnfvZ3fvbHfvcXfvdnfvW1gbsAvt6KXmxLM7fnlRv1yy365ebzcxmBu6C+39peb7Mvt/uXG//YW/PZm+Pa2/PYG/fZW/fam8fb2BfdG/vaW+vbm/vY2//aG+/bW/7gJftwOPW4MILfIj5vFx23z4wb6cSv5uKl+3F4+brQft9yPm8/HbfjjhvRxa/64SX3crj9uXB+38I+b2cdt/eMG93Gr/7jpfdz+v94Ivt4Sv94cvt4mvt4wv946vt5Ev95Ovt5Yvt5iv95svt52vt6Av96Kvt6Uvt6ev96ovt6yvt68vt7Gv97Qvt7avt7kvt7uv974Pm8BPm8GPm8LPm8QPm8VPm8aP28fPm8kPm8pPm8uPm8zPm84Pm89Pm9CPm9HPm9MPm9RPm9WPW9bPm9gPm9lPm9qPm9vPm90PW95Pm9+Pm+DPm+IPW+NPm+SPm+XPW+cPm+hPW+mPm+rPW+wPm+1PW+6PW+/Pm/EPW/JPW/OPW/TPW/YPW/dPW/iPW/nPG/sPW/xPW/2PG/7xLtvALz/VsD7bwrEu28PtLtvFH/d7lsG+e6bBwAAVlA4INwnAAAwpgCdASpAAUABPlUmkEYjoj+hJNGrU/AKiWUvOKYC+2W1wS6nEQDNLb8AgymWAfoB/AHobDgXv/D4rGBHV+W3x74xvudwsjTvNzt/9T1k/1T1Buen5i/2y9X70i/4L7ZvkP/tPUjf4P/wewB+wHp5+yj/df+x7Bv7A//D2AP//6gH/n6t/st9iP6b+b3yq8lH0Zuv+6Tnm/u+/HgEPL7Q73X+xebD935peIBwJlAL+hf3H0Y9A3197CP9B/vfXY9ID9gy5fDyK/XnFKgy/4ii9DSXz0Lpy6JlVnDbf7UYb5h9BmvPN30eFLq6f+TiclcFaRbttgWxf1bRa5oSF5EAeIJR+MJfbSp7jVzwa0WSkvqHHfmzyfYk+6OcfF3p/LwfsTlawPg1xX0yTDQq7nGsI1aH6YAboPTFmQZ/y0M5cFl3h5jR801lajyCwzJg9terBizJmYaY2Qj+A6D4ooXw2slZ9lMvUgeFCJMWlHwIdtx98MpABGfZegoWDD+PoVTDc6XF4QXUFXuqpmtAweL1+5TFaQchGmEPHLt89Uat2sS+3Y/3phzTD9c33HfMKNpWVHRuc7ZrE7gJSSNTedIgaX6E+MmMbl5fLqEG4uAIQhrsfEjBkCQbTvW0F8fsqBqRC0z8ZyrtK0EsAYwJG0WzaY8G+uVKL0HE5SzK4xRPu41ivkdlQp7CZZoOmFpcjNVQX4jfl4TBpyEuykv/4bO04cQxFjEqnTo74n1TpUvu04ODnYlFkkJWlGTDyK2ke/kWUkBp3aXaaswKT5Ji1nvMJrP+E/GVJvqwT2uRy77FVw0IN3EVKUmGmeOXZ8/7HC+HDzS6E3k9q8HcEymtqiYBOaNuGaJvNaO3x7crTRrV2ki+92OGAtcpYroovEFij9jDGr8Q7sFU0uRyFooEzkmxldumSUY5T0RfcPgEmb+qC7xVtJF9UH+iAobWoNzYYc12HMGcRjvlxRmU1IxBt5ej0VPgh8EGMb7X+uPpB1VN3dKKu+7qGoSwoCDIOsO3FLSxwU1B9vCtnxEyxH5rPl9qYGWhQYouAErUc2EPwtGPYWMMdu3hCiST4Rpwg2eVR7YERB/Noxvvre1T4RyGoOEUidhAJLda7gS2yIixmB1tCFOjmUv28NaKjYhBS7KUIXzRRNblDSkSbCoPlDkm/uBsORu/kpidxJ0kN3qqk6FOCcJr3HnMIP/17T2REiTtv/thu3B/9U8pV2L0rxWwcm9BrKEd3e9AgsMJVs/gf/gfw1dJlfEWRkKKuLen6AroaggFBuiga/9yIMGCKhpIxOPJU7mI1jAFn1avrtKCvM4Jg4O2Xm4bxf1fR8tqH9UxTk2hbMbGrmGdVbDtb7yU3tDGQGw0PoRHiJxvpQwtoYqw73YmOpzHoJQNZvPsEKNZx1mdHiVq4l8cVE1P7fRtDpVD2rRYNaos5+RGFhmkRFIdCE21jOcM8IrjzyiSZkLRSehYoGQ+zoHZ+7AKG+ZRA+SwGtyn9sXsIL9CuNggFf3uvPncIb0Hwo5aZdGM+8REKihPUqzq5dmzsk8eHlBrjqMIkjTwkDBWrWpo2INIiaPJucAXCQW6cw95jaUj7/suf26ThV+0gxU2CCQA4qhTeGxx0kLzlTIfM4MSb8uXmgka067QT9fiF7fvVdX6Zxr6stUikXOTN/mZxivps036RmrdIovvGHXAA/WfrIpA05Cd702xwY4aoiGFEdU9v+3uM0XWjHSnO6NUQcFB5Wc1Etny2oAIoM18a+3K/we2PMPm0e8TmTu3v14fKgAA/uScAGVGd27e82NWNLIw0v9M/PeyLGZp0J3Mih7NTmbO4UwneOkX06e9VdDbGKzoUcVXDEY5MNIunKwYBJceYGDGFpBvzPCsTOUQgmJl/GLZ114YJfj8fcjfYsqR2oAMs2PQuomw+HT6AUnnuEvVZ07kTSsQV5Q0djvWXImwNRg3VPPMtvn/fh/QHkvC4j7OcV7Zx/4BH4vbZGQilnz1AyA4BBYE0ALq6UTT7F/ca7nTaIgd8fz9tHNP+AQsMgbDkE/bLjnuTEwz+8Aauh61wlrflg0hgtcjH23k0cDcOc8lw+Q387Io49S+uSCepc8ZiMzuteb76Js6ziwAAM//aZRvQmdxAf9kaUDNcRxI/Nbj++uwPk1ChDn+vabb2lgAgvD8mhxZqq0yaLVcCYkIm1GA+4Gb1jWaf7Cmm1FVAKS0AMAKaieA9ZWN6g7IVgFzeNBLcNnQAwgBx5GUGECPLhq57zZECjdSS7D+Jd2BcUzdKXqc1bar4yu7u8mNPw3A0y30TMy68PDXsfUEAjoxCz3SQcgAD7/1xxxVqQmqj9TzKAd/xcyc3bvDP1MjSMxbbg90POUPzxyFFpXJzgmFrYU7Tp5SnqXCAopVByV8SUAWIw1SXAAAA5tXgD3Fn0ElhxC5rIjxIuKlxUnUzz56/EnikMPmbnRb/Pxw9ULTQq7YZzPj6qNF6FbZQ0KjHtL0PVqRHXhUqqyG9pXiXAqDQGI62Xd1FJd3uAvoMg+fAiL0PCoevDVUplZ5bE8c/1QOOz1hd4Zrg6oH7NjbkJN7Ofwt+ovKsylyJi16spw/wABCM8WoBqp0yLN234DGsD7beGQwwXvG/9KiG4uwhphlwCI1CggQFlbGb2WPUCSx7CWGS4hhf7TJ/yZ9//QBHr0QoZvmtkPKgGHS29YbE8C4IIyXw342ZqO+/AUjsUmN+71IN26yAl8mds7RWg8ksrQ74OHnGRuXR50l/pf6pAFCMgh9ALKYCk/yY/rUnWfVNql1uQ4R8jZIvy7gPPr+B/CijOVYlXhLA2koE2DmcLKpmjGNRZMN+xjxCln5Lla7XAuzPVmX9ScftLZB30fyScBsOVCPBIHUByeOGiEdJk4TZvvBW+Qe0w7Mw/ZYVu0/ycz/jkCcbUFinvmFAeUeJaqsUFhQiFLjp1Vfdlk+hMY9t3kgPwCsk84kZjgWhn6c1dXK9RYi5oFK+RohUPYOQyK2xA/1NV9Vb2gJ5i+iuVhA8nC/ziqs/ZP+NIr1ZYy7maqQG4zRApsfU3iDib/639uEcApgxd+Olk11qlr03ILsF7XAbdZymXPfyYmKB/6+RVtJwt3Quyb2gCLBbkizp8HWw/qyNeV+6WvObOovs0tJi33S6EMvjFy6Z5eYNfDcXvCNKF7zdAz3JAFVhDeIU1QyyZ+4oTTWET0tQFpwAqWTLCWvSELKeFC8/TOlza11H28B3z2ctOzdNnfvE4TOUqAAIEwDBfoacAJBAl55qJS+8pY0uVM205k8EVp61KUHuQH/a44qxVWtZESSTMxaLDJi8s//jsiN7UqEnocbFDVJeYHMESNM1zsBOC7d8MakN9kQ+kTzJA6PQGuIh7dQ8qLeokex60jU2HIKl0bkNnEj7ai4TyVUT//8TC/d0BCCqRE+X9PDbQ/hjiR6kjS2QjGni2/e5uSCjJdIAcQvJt/pLRDstQFPo098/YXItvGIyp7IEzOjmJuSs7Z0LGwX9AMJl0+XkxEEHKg/kGGT7Qz0q8FRkdCgAGDV8GJVCTj17/9X6RKFYpnunZVkXYWQvBZqoqfTE9m34MO51jg5PwpXdJlwBlHMr8LjA7m/LlgzJx+7J5Og3sq3sp/DVmDgnX4dadlBJgRr6WrppDKtp++ZSwffBjiyvek+/Cegvuv1/l7PbsBgkRLPhnocEJxbwy1Mz3k9JVnd9xQv12NOC3L6OecTSJthtkPhoILGbigVCCgM7CFop1Txj1sRrVKO4b8GOABbP+Q3rHYCEox/6Mpz+Lo1X8dC3Cf0EoM1onFhmmwgTMosqo/UguwGDyc5Tm+NY88kT7o2D79Ap/+eD01o0T6lyS8FcNw2TUaMSY/RKHkKdSU7gIhDyqkJ+ndqQdOuce+GrBBugXFEM2seHVan2axrm/n+LbPtWV/dYw02zDUvBCEXF20otfj+OE1RNcaCOkv/X7vJSGi77aTeW3yXEOA1bx9FytdmjtbnDeTugSPiA2ujRY0pnfxSQgGwOirYFkLjAoDdPmX0aC1fH5DkZ8B9S7/GvU4hp2gnrbD7WXjsNHNMikovBDPGHtLwvCbHH1ksoMEOb7eH+qa64MaR9jVb/wiP9U9EP10BlGG5mJ/n1emkmvBFxqraoRhT1W/C/Wp9aTS52UfABipyzb5WFoJgEO/5fA4gxRoGq8eBi9Crx4EmNFJT66thkNMaCl0L8t9wCmREhcX2l10pR1aPVeldC3xnmHbEUaWKJegeprhjbwhF0KQYrMZz7LsGI0ZZk7Tich4KHJdxjX5mMcDPVdbSKmQtOXbIzk9q83yJRFNX9LYMJ8RggtaMGnoK8a1I5SLFfe9CmxzWbtOwzlzoJxkaPGBXGXkbIRZgXu2Q9t7PXtsalsVUQvPXiK2UbvvXCfocXCfUul/fT39/ojqevzVnnmBxziizNNcomq70ttE1vO3UK+8EnA5htYA9O8hxP86Ru0/+vsAB3Q+ZCj3/Q14VPG4ZXTz507R/BxyczsZqCEHQie6TwZZDNnCEUspz9DHoaVe/Z3Yw3zwurUAjfebYRSmORfm8c5mLAJ/n8IRIzu3GFo/Oy6F2De3Jvjh7/3SMdo3mBSUco66NK1qppRrZCbyxsxHSwk2y/T/Aag7yn9OhT7/BLXkeyJpTYvOlhQK8KAG+iUIPE3xh+2/qyv+0vN8eRAgbN4gq1xsfStPSsZs2iywFxsMWk6bmbNJTKbl47wbqXGzjOyDAUKJcfTKyemlQDs8mY+ddOOosHqd/qTK9ZXwvs+0dffp8RbJOx/dBau/wO6T6VqRTf+AUGXOKzNSwmFUGOglpHr2U6EZU3QlG8Xan96FslvSdopVO65GmkHROQBOlNAfsE5BC8REKdedGu79M9EY/1QCkZTbHYcMTajwWHsuOpUc8O74hUGjJQ/D9tLtokyMzw1Ps6CIRAJgTI5A/pJo1BxiPC9SLm7DraIL0C6b7Lr9tJ7t/4jnldVMgJGld+7BC7yGqnEz+In/ytLJmgjrqge6JZioVJr4InJj8AGsE/S277Do/BztKMuRNdarJHEK1M/OnxqdYZa2VPAGQPGjKYL1FS+yFlZx9xvejcT9vx6jDDKQwlGq+7jaGrmKuiBsZIAa/nWL755RQ4O74csM74k2l+/k/sb6V/QJ3hnb6c1o7IfhETpB+Nq6EOSroaNi1DAUeK2mwao3RNMA+ajbSKS8dl9WPBKv+WS2mWeA/flvGuHkc/b5nzSxRb4QFdaZXy4XyWRWNFc3UfnXT01jerGsxZqUPHrtjFuXhx0C4FbMFtaeW2FRlVlvg+Z36lDOoUlU+XVJ7NXi39YaJkL5syxXF1Lk56B4vj7Uz4CaFUmqyDfY0/qSq9u2Iy9evnNV6Iuf+dmZfieL2nIP0DLBf9PXZx8qEdrVKzNjvFywxzg3V9a6hF1MCH3yKiWlIGW2zefvun8g/5FebZaYr4yEgcdstPuNSKoKx5tf17W1t2SUZfNwy5foOcNTcylTMekXKF9Tpf/1Hg8B98+5wz+uDTs/eeS31hrh6p68TFAyvvd/Lg+HkQid+AeoGIqMXuO+asjq67xoHO1Gw1fSMz9gzmwhxyFBPHo7wmclBz+3N08xfRp9TYf4ypXwjdbsTbB+dM0hldpPUCVubzpo4vsCvDQWoRUKTq4W/WU4ajNQ1DblbsxGZFS4gA07p06XTEnFvyrqHzp4J+/4BGgV4j8G7HXxPXekgO2A3JwSxGIjWaX/E9ouzPKBOql6qmrU+LXn2m+7HKDNhHblTgYOhFXkNSqKPYRFwWqILKbFir+zn/iTkqf8/dAPLzpXzexp3IsnX9Dy4vgYA7wopx1w/rXRHeFAv8S1Kcy84GMYqcquQ8pTGsEm02I3m/YQv+WP/clvXmH4ZDc+xExquQUeOchl4e3g122Q6c77MGjwhTP9XUagPLlq0JWYR92DgF4dN8WsW4Pce1m4hT/afBw3R9umWLbtiRAqGoIJAFRiftJ+b2v69rxSvXddfBE9J78bkvt0NbJT/T0j6AmOTAWy2wXhm+KET9NkJZWGsFVeySHcc9N+TbqLpkSnWIaozn6DUZbWNWlj9UjlakTMC7GIIXkVSrKWz3iDj+D9SCdH1Zc80jjWQSekk5iBBV65+LRpiU7Q6cPKYXiWFSqAJDTR74X3xx78Y3MmNqxcYVuXJ92Ob2OvxNtcadjIs4v2gSPCzbTfj0ZN6OZ4/XJYLW9krPCjGGjxLEQk5Zi7x5aFEv0NUfH3O8JAFphJ8pS68Ltyi9ZvM9L1gmS3uRYRQQ4+nHm8uyRwUjatRrJQfHVGWysMlT5vaDfZge9I6l20Z3cmB/OddBq3Bow2nLs3U4dN4H/XRm902k/woQEEAvuLG1Re0Yr5lFBTZuCHDwThby2haHivKIN8xSj7aZB9PEcaKqs1cBZFpfy4JtIX1jEIwGWf6IdApZXe0Zc3BccbBnAnT3B5GzSisl56RWJXaUvX1aSo7O17P47ul7qRvkcCm1/4kZwpbTBa+oICSSMNSDJi9MTGYF8iiF7sZb0brg30Wc4/XOdXZPfC5f9ozXSmanioiaWhuo4nL8JmuEYtQJlrprVoHpJ6viUEY+ioV8WLYZVyNwSUuZ6epyXmf86PyCF66FvJD44JzWmGzejPklbcjmW3rcvkzJ2OC3PriC7KOC/G8szwoNYJOkxOE5/3D1honLmnDOUZK/XNgXi4b+9nPXhL9com9IK61DHtr9w41sjvDnq6Sny+fPPRHrjQRNDshwCrmtIOhzC+pgZOp6h1N22a3Q72b8FJAzlXFFGb9rQoyMDBPAswb64J0ZzYqn5pMGdHhyBwm3l36GFaUznt14olbVa/tTNdmXKYO43PFXi1WokTYEmaPvCuadFo0npMwUtuJLccib/3TGwmC1ydgxxbT3X92/cCCh8so7k/DJPx7ZNOvW7GZo6QJiPgBdGJwAl6vKWZFNVmkqybns6WContu0+DfO5sW9x2rg4On8ESBy11RWbEYsqd53JhCN1urrd/RWykgqTg4HeG+RduueglpSAg8ZS6acpqeBs1xiB8i2h1C0Y9588TXgzIDc7GeWNsi9WAUCFYE9xkYLH5FjizktzPEXkhr9hyAXgvRCBbZ7YGdFM1QGz8apOKuDIYTDDX0Hu58Xx3vw7MObY/GPRrSXUNRtq69/J2lLec+T+O0dSO4iBAknhrBtM3JQ6GVrsiC6MUECexIbaDsV0BZrs+2NpbvCWGukKeaJHZRv3aXCOqHIlyad4vrgrTxfNVZ8M8bvlDt+FnATa7SQVvePAzcEYL1KyX+tp8pKJcdruzm9qcjUAnz6wHdZnR3ZabyXoeaDvAmJTHlDJuvy2Ba4+0DplIOIkBN0ZeY83xT2GEPpq3TpX5gaQ/Ff5W7wxwiuCBQyTBS5JLupU7AWJORtthmSLBoGPJaRYd8qOmUnAR2F2UPsg5Q9wn+weU+MmEITuiFx7YcQOuLfHJRUuIPvvdiXA+zz0DEH3biSJsGejUw9y9hmNjmmvlHBOXdoa39v/2BEKdVY1bfwKQVI9tO78Sa+a94K6TJMI5FEux85aRB//Ef8Uf6QLgwkl/eMlvlTZeicE25DL3qzfivpiJJofZZOWEaf0cblkJlQCb28XUtRqZFPCWDga36qN9giN9bYnb45uTgaGVF/n7kPsZ2ueDTHcE80oe4XW3XPCPnF8ZyIrTQtS4nVNSJAosYGUms92JpGGqPaszuJKoysfwmj3xel0nHfOd28dsiRlsrjJN1je8TGUNF8WOZut5dY9zz0Tk3AhUWQ+H3SR8F3JTELMizkSrqfr6V47jfPRiIxX/yYH4CKIcR6FBGj5NI39BuiqdLW/p/vF0Y83KeiZWL/F4lBkwpu5SvHsdxThNIwZpSBRMIj3Xx80VyNviK2awL+4++kN33uofX9XeZMx4o6LTM3WR8MDMOvtvhI51Lc2Wy0i3FURr0ydhVhinH2rLdwNnyBfDh5EkXkOtnhlkqhn8dCPE58RKCJTr47HiCFurBVsYF1xgBqCBfIyJT/b5KZ591hIRz/Zrx9vxm/GJXfY2u6sTL+otiN18DwrD14mgVZTtwJV2kw1LkPb1W8yEX3aLp6wrSDsLjGxB82cOUWKvgUWBi4XnaaYnjE5SbtnKj++JjOHB2Ltdyedxqbs+gySFFxho8/8GwSGSC2KIBzCb7egkAcHWNk05Y+cs84sRahvbIKeh3GLi5dJOnjfjySA+QRaWUISuulRVUxS4GRM7DU/9E2hYiZtTQR3RgJO+cYQ0JSi3g3cZAYr8dL+84YnrR1xoXsD4oWW8txQl/PBDW3f3tzkYQmWpg47v4YmaAyHqT2cnzIaEtt9nr+fNQuDmuxVgg3A0GfRkcXrX19ZRXNZhmftTZPyRJGKiVXARfPw5Knsx2rlpFtiAFsUVoI6PzvA1yVuRpOuJvBmVE6Y3wR6HBcYB2ksrqt26DaWF4cY6UpPbAEcZsyi2eLQNuKy+ynnZutANO2yvXJlZJyQr+py/fwsEGEIPPyw4QEAbN/MCPH9lbBLZepxrp/yHgF0yF8xKagi1uel9OnYkkwAak1CQ76wTwl/CncW8Po9H+IHTfIRJTR98X5Cxtwz3Rd7EToyQvThxHhD+I7ugY1ZtUw0xmzMvf3NqyGZbiKkVxF2YTKcUAsXKb9oydNTLxFlHERJtTj9wemseSSFh3P2n1B4LTDh0bG9uAt4u5lUztdYuOfvac90jWqKR6sjcfRVyOhGCd0KccHaIghVOTEPpN2Tvt03UnAvevCRyQ6jsyvHdDCEn/u4semphiKAnxIkaC20k0h5w7U6HmQQN68DQGnGL53R6XyKAAelhdE/ieeZxANLFde9cMO0BpeRnre7btsB2cQxjlPhEwRocX1B1p8ruXvFKC8tnKbZv4MR6jJ/ppnbjG/X3kRxkxlvY7QY/ezaka4Pxf38ScHGetTiXNBQmYLArP8jSGfDz7tm1ij56uREc1LwPsbV1AXhc8KX27RIh01RYRlzkvMk/7XFN4Wl+dljcL/NuGpOjcOXZ3iXrv5z7NY41+D9/4vs0Jke+28Z+yZKeneQnzkgb8rokFZdon4Fb9UzohvQkKQ5p8shOS6Nt+msjjBz+5ar1Hyp1AA2xO3BdhX8tYE/dtRH+shDvneozF6PzYnfkcqIrBEZKjmq4gyRplbaPtl+QV1+taX+2Cw/AUwo+Jti32f9F+524antLx5HrMLPhsPNWoff1XXxP/BvvePGGrYKSgGnLHpTCOJ+7oTy3X5ypUVCVgPl2L4fZZckEB0k/lr2RIbONso2UTZPUIg+q6VRTQeiPga3Jzo0fnnSXQ/VQy2/rGBbvk3YoTBlPhhXDTUma2MZqAVsvxcSxxvqr56qHGmXI6yv73bPPPY3t0a5SIzOgZ7XStyGK0e6NPw5rhe2CZ+XQVtJIUFfn6XWjfe1WM7TFD9DZ760REI42rmJPdWJIox7CkUAtICacbw1k6lys5EUIVuLE3Jnlr7XRSQHRcAOECKSituNmfsI+OjHq/yO/EoU/gfCjXF/xSmTpkP5dkfosWsokdIRWeFm8qlZfK3PaRcezp9tCmNSau4nOyS9yvHawe7vkS74lje+ZUnFGEaH79KnInA+T+FgvITG/TeGWrEtdI6YwjHhVXQcuqfhOm6rVURa/gfizs5qEYUi/Jlp5RI5V+qC2v387SCFjlF1ODJGvPynB5UwXYI09ZeV2atu+yFrc+iP9pchisFAp/vwEeS/yGYYJXe00oOku0KBxncgPk2Z+o0C5FAZHHY9oNK/yn1F+DQAEoFm0O4ml4lLcKTQvwMCTWVJsRldgvh4wvxOdCzUEvR955KlgdV29MBhBFRn0KRc0PKIzOf+FAVTPT9FT48aYLD2KUBRmIK0hdFEsr+0Hjjcw2bA2DrUGoiD2XaxPtB5krXxoa7OGtze0rotLwSpFX+m3BDEVFB7y4/vGjIx27i1Bv7ju/P2TPj0PDeVPL1+yrDFP/2mbBK9jOi1ebqSJxvRXv47DWA2NBilOonOL0WN3wQPn3qQcCDL5f2eda/8K13E2360xRUNKImnNKYpZC/VuOX9luveCfziPFQGT2FtWERu5IAnY4I20BzrPhc5CFjZSiGB6pLWgYYQ5eOMHWQsHFYB8V9te4vwhDemJWErtw56eLF9zvXJNy7sMbrTLOQNzo6vjJbki7j+0NWEoXjPvVhEuTBWXs8t9/pVBOZzV4LrvUvAnjWo1lDQ02Q2XIIQUs4rvMvb+vJlNMTpANFWfX0do5pdSefFsuwbPSMufyqCLgtjgrsObxSLSlAsg3hhz1aeDTfiC2Sk3PM7nTtIFjuZMtXHGizKXzXg2DzkHdn1Xi0eLsxHI46rWsFltZzx6NXDDpYBKyOpOvuLjW6gAgUyrx3JbSKxLvpDKW7b5rBpr/u0jGGLmtoL3sESiOSfEEK1jFsoslNTxsUKPhEmPbC0spB+qt1NTey2XoGGWIZi20nlK28yLw2dBvSD0LihFp/KrjdLIwbBRjAaae0TLhKOtlfnHlNRdj5FbF6MPo4nLbtlb6hOjYBnHZYiTFWm/bTNYwgtz/7bCbd3QVSiyZLnMm0p4SwRxzNAubp7IAExWGog2Wyp2ZqZfny8OGOcRCqWa4MZg5u4QaJXyRczM4JMFw+jJVzEGKMNlketsh8SBz+HDw+kPrJBkpREFuSQd7v2JTYsf0AoeCUSNUU5aXyiBE3QrUnrMxNlAWK2RUw4Yw9cbR1hOvXqY/pTGwTjSnlnBdqwLbhPHJG/NlA7Lrep5COSHoRXgbARqGUB5BvwefIg6fH7zKL32WEiGGb3miIZJe1H73/CBLu/hwiDsi+uaU1JOhBCg6wkfP+yhVdfNmtbFsUl7/PG+H7F2uFBk60iU/PVeRQXrqWadZx5CTeTQRcMqTHVkC0LvWGihOfvDrNyT45ECZdsZe0nMfL86ld/+zeo6pl4/TWrW85ILjaX8yrDtDnnA82WyU4jzd2Q/neRtk0CoXu/dO8gzduY3OyuAmCokpxmplhhOlQrquuycuw9huuwfNT1hRIZENpiTYeaoHqjNEt1rzb0wIHrJ7VxKCQme8/CmJsqplzMAQcWQyQuvCcmd5OaI+tNDaiMtY6Ld6D6TTNnh+shd3696VhlPbRVt6HAQk6plC6CaWlNE0pEWptSUNLkPqv4TA4M9qHeGvT6g2RlsvEYjnAmsb3hFkyVv3oBznIfP5Hx4S764V+05RTEftatQE/a6lMRXbTmm8hu3ErGnKkMZe9SUcN9KER1M7Rb02vuPOKhGgzj9Rdik4RRqK1v16zbhsCmWSIjFsi2x1BqV/yHnDz2x+tCHi2VjJ1EQ1FoQa+11F7TtzdaUg83U5QSevTxmh7CpYEGT7n/j18K1XLmKc1hw05ufLs6reD2FTXtFlWAVSzgnR+I0fji/Gdyzug76avYVb82k5CHl5nufTttJ/dMg7zJWMHTjbVKqHK9p5KQmBgkoeHs8hxv8EI2q8c1XZyf/PtrfkHIfxk0MMEwqStKdppLDsaQAgsRgr13HHLX1KRIMLU7FpZKI3dMMgnOdQnyVYHUWnOuJBG99/e0yM4mHTUPXE/5ZRaCyWfG18PahE1KeJ1oaOIPJaFFqs6Hf8tgRsGMGbWOuTDr4tiwGcar0pSagHwKk8FGYP+yT9HFghBrr/3DqYUGeUjyqDIk1pW/bwwIGtQiw7C+4eF0T028khLoU1v/ZlAx15QLf5XCdJc7LCdX4+7X/DIfJbX7OUHRRx9KyADv0Slg5ctgVNPFxuVGXJu/QNBrqj/TlYGMuAc4o5A97l6BNCUX9RPkZ1lYJS59WAXPjo7pPst8DzwhZ3TIchmSxuTbQLw1jgwa15VKuymRIxLCTZH6e4SsA3OCaCJ7stketChyB5BC7tG+KRn22Ht1iWuVJlJTFFenFOS5iq3N5ZB2aZ8hrKmhpMfTiQMStVNHCYsing166YXUzicMiqiq3mtdPE7zbetf9f4l0/uvJuAvYHwBE9qt5Ett0SJxFShVNRATJqK0plBfQVsoEQnSJU821oOokSc9+QKuWp4NkXOosaSZXvgRmyUiQBOzuxeZmK9WlzspoUhxjq+uGDJVFHhwf4D5R22h3AaVr1Ij1hAoYmIH6267vbhXY0axz3yrNF5IadBNC7X/IRupSV4yBI+JjQ7DrKl6rM5V3ej4d3DefMrQGVkOr2RxxTtdZSChWGCQSHgEFnJWWY4/7aNDnU9YGvKpQNGByrjDOweqAQFYjRvR6w2GFQww+iHbZ+c0N4+NZNQAdzlNTiQz96X1K+uAdyp0B4W6LlwgQPLNfdfrb8cB8R/BK7yuFCsBbTz8ljvg/LK//8Wvr1L//8VFEYZ2p9D0BABw5foFf2beicwZmf2Y/2TkpOCCLXQi0Fik3ycEVAhDmA21YqAeld/X+2PMrzMZZCQ8WZWhTLPxeRgbXodTDtcjQvvjAzELq4GmQrBZtRqLR6Xw24XRO0Il/W+foxwPV2LoSdSo7qlzgShP+NhP2CrO6RrGXCOyIe6SrcWjWbLHI8w9PF/ah3ze3sErcvAOpFUSboSj2KczedAAMlJcnkYO5wsUZ2ODNpAVmJ/cuMRtsDg+HI+LqpS2LVjHquKgC7dUXVlIMyk/G2gIfrygCd7ZWAsXjq0CVQq4wKLpnVkqjHQEFvHxkT8IxKPPbF3NKbeheGZJhSkKOpmLwga5Wko7uEisJlRRKKJOYeIbNdudivf43z+S6cDKLgZYIakh8HCZeXUv4PujKUHQfjNTsKghcmVejqTEspxsDx7J7yzi0T2OjyyLG+RIF4TWqI5jnYxEtO8V0pv2Cj2IkwqiHiYE296fSHqaHwy6DMv07xmZQ2GgchvmqcuEkx3Mg29P7xfLOIc9vc/XW4GZiGxcRGUxOHwxP3onKaLli62wz51ibIEbHQkwRRQzCf5cKMAAYunAlG+XWh7dvfe5MJK55FGaHVP+IU4wAA3Dwi0pT6g+z9QdaV59sSxxN3KRR3EKVSQI3rfcTn7g5TbTIX8BH983CiLLTHmXVB8mqIoZr6QlcZIjB2hipRN5zksIS5sT9e7kAYOqNoFa4VMf6PAD5mPe3cQvMAQIEsZogHO050BCYXgfuK4H57spIyfbnLO6NsUE6kmfOsSZtJ5DYodyHheAg9bMBC4UJEJEm7RQTRe114ii2kM6WqcWd7ZXuT+EPXRGBpw+cdtOwFR91DiEIqTpPk33mckeManIswHJAAAALFj19F0eSRxIEUdJ0VCT98bq6lkZWaBhYpOyjSYgfcG32qXDeh3+BnnUkNDgMyVLP9pWD/y19Uf8slaxdGR+clwabg9sVdIK8y3NcbyDRcPNUqzbo0YzB6bTUTuC+D8ctUINJEl/QvAzwGB8Jli2ct3F9T4U12fLdVM7Q2fWPKFKVFsmpoMbzfqNwt2oQX1/iIiu69/L3STmboHSJi2rU0KDFm1DOL/gWBz3wIB1D3DZKtH8mgU4OWKBSiYzIEAIcrUy/CYZKEVuObkW1jJL5NeuibEyisZbFOkz57Jz4b7UfmCgg7tMb+NOu9ZUPyXpCdfh99MmO8Dp0wAAAA" alt="" width="48" height="48" decoding="async">
+      </button>
+      <p class="bubble" id="bunnyBubble" role="status" aria-live="polite" hidden>오늘도 한 걸음씩!</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= 오늘 할 공부 ================= -->
+    <section class="today" aria-labelledby="todayTitle">
+      <div class="today-head">
+        <h2 id="todayTitle">오늘 할 공부</h2>
+        <span class="today-date" id="todayDate">12월 10일 수요일</span>
+      </div>
+      <p class="today-note" id="todayNote">주 6일 공부 데이 · 한 과목부터 가볍게 시작해 봐.</p>
+
+      <ul class="grid" id="subjectGrid">
+        <li>
+          <a class="subject c-pink" href="eng.html" data-room="eng">
+            <span class="s-name">영단어 500</span>
+            <span class="s-meta">하루 10개</span>
+            <span class="s-check" aria-hidden="true">✓</span>
+          </a>
+        </li>
+        <li>
+          <a class="subject c-lav" href="vocab.html" data-room="vocab">
+            <span class="s-name">국어 어휘</span>
+            <span class="s-meta">226개 어휘</span>
+            <span class="s-check" aria-hidden="true">✓</span>
+          </a>
+        </li>
+        <li>
+          <a class="subject c-cream" href="poetry.html" data-room="poetry">
+            <span class="s-name">고전작품</span>
+            <span class="s-meta">고전시가·소설</span>
+            <span class="s-check" aria-hidden="true">✓</span>
+          </a>
+        </li>
+        <li>
+          <a class="subject c-mint" href="math.html" data-room="math">
+            <span class="s-name">수학</span>
+            <span class="s-meta">개념 + 문제</span>
+            <span class="s-check" aria-hidden="true">✓</span>
+          </a>
+        </li>
+        <li>
+          <a class="subject c-lav" href="history.html" data-room="history">
+            <span class="s-name">한국사</span>
+            <span class="s-meta">연표로 큰 흐름</span>
+            <span class="s-check" aria-hidden="true">✓</span>
+          </a>
+        </li>
+        <li>
+          <a class="subject c-pink" href="grammar.html" data-room="grammar">
+            <span class="s-name">영문법</span>
+            <span class="s-meta">하루 하나</span>
+            <span class="s-check" aria-hidden="true">✓</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="progress">
+        <p id="todayProgress">오늘 마친 방 <b id="todayDone">0</b> / 6</p>
+        <div class="bar"><span id="todayBarFill"></span></div>
+      </div>
+
+      <div class="stamp-line">
+        <button class="stamp-btn" id="stampBtn" type="button" aria-pressed="false" aria-label="오늘 공부 끝! 도장 찍기">
+          <span id="stampIco" aria-hidden="true">✅</span>
+          <span id="stampLabel">오늘 공부 끝! 도장 찍기</span>
+        </button>
+        <span class="stamp-count" id="stampCount">누적 <b id="stampDays">0</b>일</span>
+        <span class="sr-only" id="stampStatus" role="status"></span>
+      </div>
     </section>
+
+    <!-- ================= 부가 기능 (접기) ================= -->
+    <details class="fold" id="foldExtra">
+      <summary>
+        <span class="lead-ico" aria-hidden="true">🎀</span>
+        <span>라이프 · 도구함 · 취미</span>
+        <span class="fold-hint">부가 기능</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="fold-body">
+        <ul class="grid">
+          <li>
+            <a class="subject c-mint" href="life.html">
+              <span class="s-name">라이프</span>
+              <span class="s-meta">다이어리·쿠폰</span>
+            </a>
+          </li>
+          <li>
+            <a class="subject c-cream" href="tools.html">
+              <span class="s-name">도구함</span>
+              <span class="s-meta">캘린더·타이머·버스</span>
+            </a>
+          </li>
+        </ul>
+        <ul class="grid">
+          <li>
+            <a class="subject c-pink" href="makeup.html" data-need="4" data-room="뷰티 파우치">
+              <span class="lock-badge" hidden></span>
+              <span class="s-name">뷰티 파우치</span>
+              <span class="s-meta">스킨·메이크업</span>
+            </a>
+          </li>
+          <li>
+            <a class="subject c-cream" href="recipe.html" data-need="4" data-room="5분 레시피">
+              <span class="lock-badge" hidden></span>
+              <span class="s-name">5분 레시피</span>
+              <span class="s-meta">레시피 50종</span>
+            </a>
+          </li>
+          <li>
+            <a class="subject c-lav" href="coordi.html" data-need="4" data-room="데일리 코디">
+              <span class="lock-badge" hidden></span>
+              <span class="s-name">데일리 코디</span>
+              <span class="s-meta">기온별 옷차림</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- ================= 응원 한마디 (접기) ================= -->
+    <details class="fold" id="foldQuote">
+      <summary>
+        <span class="lead-ico" aria-hidden="true">💌</span>
+        <span>오늘의 응원 한마디</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="fold-body">
+        <p class="quote"><span id="quoteText">오늘의 한 페이지가 내일의 자신감이 돼.</span><small>매일 새로운 한마디가 찾아와요</small></p>
+      </div>
+    </details>
 
     <footer class="foot">
-      <div class="foot-flower" aria-hidden="true">
-        <svg viewBox="0 0 40 40" fill="none">
-          <circle cx="20" cy="13" r="6.2" fill="currentColor" opacity=".5"/>
-          <circle cx="12.6" cy="23" r="6.2" fill="currentColor" opacity=".38"/>
-          <circle cx="27.4" cy="23" r="6.2" fill="currentColor" opacity=".38"/>
-          <circle cx="20" cy="20.4" r="3.6" fill="#F8E7C9"/>
-        </svg>
-      </div>
       <p>오늘도 와줘서 고마워, 시현아.</p>
       <p class="small">하루 60분, 쓰고 나면 눈도 잠깐 쉬어요.</p>
     </footer>
-
   </main>
 </div>
 
@@ -901,27 +459,26 @@ svg{display:block}
   ];
 
   var WEEKDAY = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
-  var STAMP_PREFIX = 'sihyun_hub_stamp_';
+  var HUB_PREFIX = 'sihyun_hub_stamp_';
+  var ROOMS = ['eng', 'vocab', 'poetry', 'math', 'history', 'grammar'];
 
-  var state = { dateKey: '', done: false };
+  var state = { dateKey: '', hubDone: false };
 
   function $(id) { return document.getElementById(id); }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function dateStr(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function hubKeyFor(d) { return HUB_PREFIX + dateStr(d); }
 
-  function dateStr(d) {
-    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  function lsGet(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
   }
-
-  function stampKeyFor(d) { return STAMP_PREFIX + dateStr(d); }
 
   /* ---------------- 테마 ---------------- */
   var btnTheme = $('btnTheme');
 
   function applyTheme(theme, persist) {
     document.documentElement.setAttribute('data-theme', theme);
-    if (persist) {
-      try { window.localStorage.setItem('sihyun_theme', theme); } catch (e) {}
-    }
+    if (persist) { try { window.localStorage.setItem('sihyun_theme', theme); } catch (e) {} }
     if (btnTheme) {
       btnTheme.setAttribute('aria-label', theme === 'dark' ? '라이트 모드로 바꾸기' : '다크 모드로 바꾸기');
     }
@@ -936,96 +493,128 @@ svg{display:block}
     });
   }
 
-  /* ---------------- 오늘 날짜 / 응원 배지 / 명언 ---------------- */
-  function renderDate() {
+  /* ---------------- 오늘 날짜 / 응원 문구 ---------------- */
+  function renderToday() {
     var now = new Date();
-    $('dateMonth').textContent = (now.getMonth() + 1) + '월';
-    $('dateDay').textContent = now.getDate();
-    $('dateWk').textContent = WEEKDAY[now.getDay()];
+    var dateEl = $('todayDate');
+    if (dateEl) {
+      dateEl.textContent = (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + WEEKDAY[now.getDay()];
+    }
 
     var sunday = now.getDay() === 0;
-    var badge = $('dayBadge');
-    if (sunday) { badge.className = 'day-badge is-sunday'; }
-    else { badge.className = 'day-badge'; }
-    $('dayBadgeText').textContent = sunday ? '주간 복습 데이' : '주 6일 공부 데이';
-    $('dayNote').textContent = sunday
-      ? '이번 주 배운 걸 천천히 되짚어 보는 날'
-      : '오늘도 한 걸음씩, 천천히 쌓아 볼까?';
+    var noteEl = $('todayNote');
+    if (noteEl) {
+      noteEl.textContent = sunday
+        ? '주간 복습 데이 · 이번 주 배운 걸 천천히 되짚어 봐.'
+        : '주 6일 공부 데이 · 한 과목부터 가볍게 시작해 봐.';
+    }
 
     var start = new Date(2024, 0, 1);
     var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     var days = Math.floor((today.getTime() - start.getTime()) / 86400000);
     var idx = ((days % QUOTES.length) + QUOTES.length) % QUOTES.length;
-    $('quoteText').textContent = QUOTES[idx];
+    var quoteEl = $('quoteText');
+    if (quoteEl) { quoteEl.textContent = QUOTES[idx]; }
   }
 
-  /* ---------------- 오늘 공부 도장 (1줄 원터치) ---------------- */
-  var stampRow = $('stampRow');
+  /* ---------------- 오늘 마친 방 표시 ---------------- */
+  function renderRooms() {
+    var grid = $('subjectGrid');
+    if (!grid) { return; }
+    var today = dateStr(new Date());
+    var cards = grid.querySelectorAll('.subject[data-room]');
+    var done = 0;
+
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      var room = card.getAttribute('data-room');
+      var isDone = lsGet('sihyun_stamp_done_' + room + '_' + today) !== null;
+
+      if (isDone) {
+        card.classList.add('is-done');
+        done++;
+      } else {
+        card.classList.remove('is-done');
+      }
+
+      var nameEl = card.querySelector('.s-name');
+      var name = nameEl ? nameEl.textContent : '공부방';
+      card.setAttribute('aria-label', name + (isDone ? ' · 오늘 완료. 열기' : ' · 아직 안 함. 열기'));
+    }
+
+    var doneEl = $('todayDone');
+    if (doneEl) { doneEl.textContent = String(done); }
+    var barFill = $('todayBarFill');
+    if (barFill) { barFill.style.width = Math.round((done / ROOMS.length) * 100) + '%'; }
+
+    var pill = $('todayProgress');
+    if (pill) {
+      pill.innerHTML = done >= ROOMS.length
+        ? '오늘 마친 방 <b>' + done + '</b> / ' + ROOMS.length + ' · 여섯 방 모두 완료! 🎉'
+        : '오늘 마친 방 <b id="todayDone">' + done + '</b> / ' + ROOMS.length;
+    }
+  }
+
+  /* ---------------- 허브 도장 (하루 한 번) ---------------- */
   var stampBtn = $('stampBtn');
   var stampIco = $('stampIco');
   var stampLabel = $('stampLabel');
   var stampDays = $('stampDays');
   var stampStatus = $('stampStatus');
 
-  function hasStamp(key) {
-    try { return window.localStorage.getItem(key) !== null; } catch (e) { return false; }
-  }
-
   function countStamps() {
     var n = 0;
     try {
       for (var i = 0; i < window.localStorage.length; i++) {
         var k = window.localStorage.key(i);
-        if (!k || k.indexOf(STAMP_PREFIX) !== 0) { continue; }
-        if (/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(k.slice(STAMP_PREFIX.length))) { n++; }
+        if (!k || k.indexOf(HUB_PREFIX) !== 0) { continue; }
+        if (/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(k.slice(HUB_PREFIX.length))) { n++; }
       }
     } catch (e) {}
     return n;
   }
 
-  function renderStamp(announce) {
+  function renderHub(announce) {
     var n = countStamps();
     if (stampDays) { stampDays.textContent = String(n); }
-    if (!stampRow || !stampBtn) { return; }
+    if (!stampBtn) { return; }
 
-    if (state.done) {
-      stampRow.classList.add('is-done');
+    if (state.hubDone) {
       stampBtn.classList.add('is-done');
       stampBtn.setAttribute('aria-pressed', 'true');
       stampBtn.setAttribute('aria-label', '오늘 공부 완료! 다시 누르면 취소돼요');
-      stampIco.textContent = '🌸';
-      stampLabel.textContent = '오늘 공부 완료!';
+      if (stampIco) { stampIco.textContent = '🌸'; }
+      if (stampLabel) { stampLabel.textContent = '오늘 공부 완료!'; }
     } else {
-      stampRow.classList.remove('is-done');
       stampBtn.classList.remove('is-done');
       stampBtn.setAttribute('aria-pressed', 'false');
       stampBtn.setAttribute('aria-label', '오늘 공부 끝! 도장 찍기');
-      stampIco.textContent = '✅';
-      stampLabel.textContent = '도장 찍기';
+      if (stampIco) { stampIco.textContent = '✅'; }
+      if (stampLabel) { stampLabel.textContent = '오늘 공부 끝! 도장 찍기'; }
     }
 
     if (announce && stampStatus) {
-      stampStatus.textContent = state.done
+      stampStatus.textContent = state.hubDone
         ? ('도장을 찍었어요. 누적 ' + n + '일째!')
         : ('도장을 취소했어요. 누적 ' + n + '일째.');
     }
   }
 
-  function loadStamp() {
-    state.dateKey = stampKeyFor(new Date());
-    state.done = hasStamp(state.dateKey);
-    renderStamp(false);
+  function loadHub() {
+    state.dateKey = hubKeyFor(new Date());
+    state.hubDone = lsGet(state.dateKey) !== null;
+    renderHub(false);
   }
 
-  function toggleStamp() {
+  function toggleHub() {
     var now = new Date();
-    var key = stampKeyFor(now);
+    var key = hubKeyFor(now);
     if (key !== state.dateKey) {
       state.dateKey = key;
-      state.done = hasStamp(key);
+      state.hubDone = lsGet(key) !== null;
     }
 
-    var next = !state.done;
+    var next = !state.hubDone;
     try {
       if (next) {
         window.localStorage.setItem(key, JSON.stringify({ done: true, at: now.toISOString() }));
@@ -1037,20 +626,20 @@ svg{display:block}
       return;
     }
 
-    state.done = next;
-    renderStamp(true);
+    state.hubDone = next;
+    renderHub(true);
 
-    if (stampRow) {
-      stampRow.classList.remove('pop');
-      void stampRow.offsetWidth;
-      stampRow.classList.add('pop');
-      window.setTimeout(function () { stampRow.classList.remove('pop'); }, 420);
+    if (stampBtn) {
+      stampBtn.classList.remove('pop');
+      void stampBtn.offsetWidth;
+      stampBtn.classList.add('pop');
+      window.setTimeout(function () { stampBtn.classList.remove('pop'); }, 460);
     }
   }
 
-  if (stampBtn) { stampBtn.addEventListener('click', toggleStamp); }
+  if (stampBtn) { stampBtn.addEventListener('click', toggleHub); }
 
-  /* ---------------- 토끼 마스코트 응원 말풍선 ---------------- */
+  /* ---------------- 토끼 응원 말풍선 ---------------- */
   var BUNNY_LINES = [
     '오늘도 한 걸음씩!',
     '시현이 파이팅 🐰',
@@ -1066,9 +655,8 @@ svg{display:block}
 
   var bunnyBadge = $('bunnyBadge');
   var bunnyBubble = $('bunnyBubble');
-  var mascotHold = $('mascotHold');
-  var bunnyLast = 0;
-  var hopTimer = null;
+  var bunnyLast = -1;
+  var bubbleTimer = null;
 
   function pickBunnyLine() {
     if (BUNNY_LINES.length < 2) { return BUNNY_LINES[0] || ''; }
@@ -1079,31 +667,22 @@ svg{display:block}
   }
 
   function cheerFromBunny() {
-    if (bunnyBubble) {
-      bunnyBubble.textContent = pickBunnyLine();
-      bunnyBubble.classList.remove('pop');
-      void bunnyBubble.offsetWidth;
-      bunnyBubble.classList.add('pop');
-    }
-    if (mascotHold) {
-      mascotHold.classList.add('is-hop');
-      window.clearTimeout(hopTimer);
-      hopTimer = window.setTimeout(function () { mascotHold.classList.remove('is-hop'); }, 760);
-    }
+    if (!bunnyBubble) { return; }
+    bunnyBubble.textContent = pickBunnyLine();
+    bunnyBubble.hidden = false;
+    bunnyBubble.classList.remove('pop');
+    void bunnyBubble.offsetWidth;
+    bunnyBubble.classList.add('pop');
+    window.clearTimeout(bubbleTimer);
+    bubbleTimer = window.setTimeout(function () { bunnyBubble.hidden = true; }, 3600);
   }
 
-  if (bunnyBadge) { bunnyBadge.addEventListener('click', cheerFromBunny); }
-
-
-  /* ---------------- 날짜가 바뀌면 새로 그리기 ---------------- */
-  function checkDateChange() {
-    if (stampKeyFor(new Date()) !== state.dateKey) {
-      renderDate();
-      loadStamp();
-    }
+  if (bunnyBadge) {
+    bunnyBadge.addEventListener('click', cheerFromBunny);
+    bunnyBubble = $('bunnyBubble');
   }
 
-  /* ---------------- 도장 4개 전에는 뷰티·요리·코디 잠금 ---------------- */
+  /* ---------------- 도장 4개 전에는 취미 3종 잠금 ---------------- */
   var HOBBY_NEED = 4;
 
   function studyStampCount() {
@@ -1128,39 +707,75 @@ svg{display:block}
     window.setTimeout(function () { if (el.parentNode) { el.parentNode.removeChild(el); } }, 2600);
   }
 
-  function applyHobbyLocks() {
-    var cards = document.querySelectorAll('.menu-card[data-need]');
-    if (!cards.length) { return; }
+  /* 취미 3종: 도장 4개 전에는 잠금 — 한 번만 연결하고 상태만 다시 맞춘다 */
+  function updateHobbyLocks() {
+    var cards = document.querySelectorAll('.subject[data-need]');
     var n = studyStampCount();
+
     for (var i = 0; i < cards.length; i++) {
-      (function (card) {
-        var need = parseInt(card.getAttribute('data-need'), 10) || HOBBY_NEED;
-        if (n >= need) { return; }
-        var room = card.getAttribute('data-room') || '취미방';
-        card.classList.add('is-locked');
-        card.setAttribute('aria-disabled', 'true');
-        var badge = card.querySelector('.lock-badge');
-        if (badge) {
-          badge.hidden = false;
-          badge.textContent = '🔒 잠금';
-        }
-        var desc = card.querySelector('.menu-desc');
-        if (desc) { desc.textContent = '도장 ' + n + '/' + need + '개 모으면 열려요'; }
-        card.addEventListener('click', function (e) {
-          e.preventDefault();
-          lockToast('🔒 ' + room + '은(는) 공부 도장 ' + n + '/' + need + '개예요. 공부방에서 오늘 미션을 마치면 도장이 쌓여요.');
-        }, true);
-      })(cards[i]);
+      var card = cards[i];
+      var need = parseInt(card.getAttribute('data-need'), 10) || HOBBY_NEED;
+      var meta = card.querySelector('.s-meta');
+      var badge = card.querySelector('.lock-badge');
+
+      if (!card.getAttribute('data-meta')) {
+        card.setAttribute('data-meta', meta ? meta.textContent : '');
+      }
+
+      if (n >= need) {
+        card.classList.remove('is-locked');
+        card.removeAttribute('aria-disabled');
+        if (meta) { meta.textContent = card.getAttribute('data-meta'); }
+        if (badge) { badge.hidden = true; }
+        continue;
+      }
+
+      card.classList.add('is-locked');
+      card.setAttribute('aria-disabled', 'true');
+      if (badge) { badge.hidden = false; badge.textContent = '🔒'; }
+      if (meta) { meta.textContent = '도장 ' + n + '/' + need + '개 필요'; }
     }
   }
 
-  /* ---------------- 시작 ---------------- */
+  /* 잠긴 카드는 눌러도 열리지 않고, 왜 잠겼는지 알려 준다 */
+  function bindHobbyLocks() {
+    document.addEventListener('click', function (e) {
+      var card = e.target && e.target.closest ? e.target.closest('.subject.is-locked') : null;
+      if (!card) { return; }
+      e.preventDefault();
+      var need = parseInt(card.getAttribute('data-need'), 10) || HOBBY_NEED;
+      var room = card.getAttribute('data-room') || '취미방';
+      lockToast('🔒 ' + room + ' · 공부 도장 ' + studyStampCount() + '/' + need + '개 필요. 공부방에서 오늘 미션을 마치면 열려요.');
+    }, true);
+  }
+
+  /* ---------------- 날짜가 바뀌면 새로 그리기 ---------------- */
+  function refreshAll() {
+    renderToday();
+    renderRooms();
+    loadHub();
+  }
+
+  function checkDateChange() {
+    if (hubKeyFor(new Date()) !== state.dateKey) {
+      refreshAll();
+    } else {
+      renderRooms();
+      updateHobbyLocks();
+    }
+  }
+
   function init() {
     applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
-    renderDate();
-    loadStamp();
-    applyHobbyLocks();
+    refreshAll();
+    updateHobbyLocks();
+    bindHobbyLocks();
     window.setInterval(checkDateChange, 30000);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) { checkDateChange(); }
+    });
+    window.addEventListener('focus', checkDateChange);
+    window.addEventListener('storage', checkDateChange);
   }
 
   if (document.readyState === 'loading') {
