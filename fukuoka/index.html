@@ -958,6 +958,87 @@ h3{
   line-height:1.45;
 }
 
+/* ---------- 택시 우선 · 이동 줄 · 일본어 목적지 카드 ---------- */
+.ride{
+  grid-column:1 / -1;
+  display:block;
+  margin:8px 0 0;
+  padding:9px 10px;
+  background:#FFFBF8;
+  border:1px solid var(--coral-line);
+  border-radius:11px;
+  min-width:0;
+}
+.ride .rtop{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:4px 7px;
+  min-width:0;
+}
+.ride .rmark{
+  flex:0 0 auto;
+  padding:1px 8px;
+  border-radius:999px;
+  background:var(--coral-ink);
+  color:#fff;
+  font-size:14px;
+  font-weight:800;
+  line-height:1.5;
+  white-space:nowrap;
+}
+.ride .rmark.walk{background:#1F6F4A;}
+.ride .rtime{
+  min-width:0;
+  font-size:14px;
+  font-weight:800;
+  color:var(--coral-ink);
+  line-height:1.45;
+}
+.cmp{
+  display:block;
+  margin:4px 0 0;
+  font-size:14px;
+  color:var(--sub);
+  line-height:1.45;
+  min-width:0;
+}
+.cmp b{color:var(--navy);font-weight:800;}
+.jpc{
+  display:block;
+  margin:7px 0 0;
+  padding:9px 10px;
+  background:#fff;
+  border:2px dashed var(--coral);
+  border-radius:11px;
+  min-width:0;
+}
+.jpc .cap{
+  display:block;
+  margin:0 0 3px;
+  font-size:14px;
+  font-weight:800;
+  color:var(--coral-ink);
+  line-height:1.4;
+}
+.jpc .jp{
+  display:block;
+  font-size:19px;
+  font-weight:800;
+  color:var(--navy);
+  line-height:1.45;
+  letter-spacing:0;
+  word-break:normal;
+  overflow-wrap:anywhere;
+}
+.jpc .kr{
+  display:block;
+  margin:3px 0 0;
+  font-size:14px;
+  color:var(--sub);
+  line-height:1.4;
+}
+
 /* ---------- 와이드 ---------- */
 @media (min-width:700px){
   html[data-wide] .app{max-width:760px;padding:20px 20px 8px;}
@@ -981,6 +1062,7 @@ h3{
 /* 좁은 화면(320~359px)에서는 탭을 3+2 그리드로 */
 @media (max-width:359px){
   .tabs{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .jpc .jp{font-size:17px;}
 }
 </style>
 </head>
@@ -1138,6 +1220,8 @@ h3{
       </div>
       <div class="progress" role="progressbar" aria-label="12월 30일 진행률" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i></i></div>
 
+      <p class="note">🚕 이 날은 <b>택시 우선</b> — 2인 기준 지하철과 500~1,300엔 차이예요. 카드는 기사님께 화면째 보여 주세요.</p>
+
       <ul class="list">
         <li>
           <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d1_1">
@@ -1154,7 +1238,7 @@ h3{
             <span class="time">19:40쯤</span>
             <span class="body">
               <span class="title"><span class="pick">추천</span> 공항 → 호텔 택시</span>
-              <span class="desc">약 15분 · 요금은 <b>1,500~2,000엔</b> · 캐리어 2개는 트렁크에</span>
+              <span class="desc">약 15분 · <b>1,400~1,800엔</b> (지하철 2인은 520엔) · 캐리어 2개는 트렁크에</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
             <span class="howto">
@@ -1163,9 +1247,11 @@ h3{
               <span class="hs"><span class="n">2</span><span class="t">정면 <b>자동문</b> 나가면 <b>바로 앞 10초</b>가 <b>TAXI(のりば)</b> — 횡단보도 안 건너요</span></span>
               <span class="hs"><span class="n">3</span><span class="t">줄 선 택시 <b>맨 앞 차</b>부터 타기</span></span>
               <span class="hs"><span class="n">4</span><span class="t">뒷문은 <b>기사님이 자동으로</b> — 손대지 말고 기다리기</span></span>
-              <span class="jpmini">
+              <span class="cmp">지하철 2인 <b>520엔</b>(무료 셔틀 + 5분) · 택시가 <b>900~1,300엔</b> 더 — 캐리어 2개면 그만한 값</span>
+              <span class="jpc">
                 <span class="cap">타자마자 이 화면을 보여 주세요</span>
                 <span class="jp">リッチモンドホテル博多駅前までお願いします</span>
+                <span class="kr">리치몬드 호텔 하카타 에키마에까지 부탁합니다</span>
               </span>
             </span>
           </button>
@@ -1178,6 +1264,12 @@ h3{
               <span class="desc">국제선 1층 <em>[5번 승강장]</em> 무료 셔틀 → 국내선(약 10분) → <b>지하 2층</b> 지하철 표(한국어 → 하카타 <b>260엔</b>) → 공항선 2정거장(5분)</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
+          
+            <span class="ride">
+              <span class="rtop"><span class="rmark walk">보조</span><span class="rtime">택시가 안 잡힐 때만</span></span>
+              <span class="cmp">지하철 2인 <b>520엔</b> · 셔틀 기다려 <b>약 20분</b> · 택시(1,400~1,800엔)와 <b>900~1,300엔 차이</b></span>
+              <span class="jpc"><span class="cap">그래도 택시를 타면 — 같은 카드</span><span class="jp">リッチモンドホテル博多駅前までお願いします</span></span>
+            </span>
           </button>
         </li>
         <li>
@@ -1198,6 +1290,12 @@ h3{
               <span class="desc">세 곳 중 가까운 곳으로 · <b>22시 이후 마감 주의</b></span>
             </span>
             <span class="tick" aria-hidden="true"></span>
+          
+            <span class="ride">
+              <span class="rtop"><span class="rmark walk">도보</span><span class="rtime">호텔에서 하카타역 3~4분 · 택시 안 타요</span></span>
+              <span class="cmp">나카스 <b>이치란 본점</b>까지는 택시 <b>약 7분 · 1,000~1,300엔</b>(지하철 2인 420엔) → <b>一蘭本店までお願いします</b></span>
+              <span class="jpc"><span class="cap">역 쪽으로 탈 때</span><span class="jp">博多駅（博多口）までお願いします</span><span class="kr">하카타역 하카타구치까지 부탁합니다</span></span>
+            </span>
           </button>
         </li>
         <li>
@@ -1208,6 +1306,11 @@ h3{
               <span class="desc">광장 조명은 <b>24시까지</b> · 편의점에서 간식 사서 호텔에서 휴식</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
+          
+            <span class="ride">
+              <span class="rtop"><span class="rmark walk">도보</span><span class="rtime">역 앞 광장 5분 · 택시 불필요</span></span>
+              <span class="cmp">짐이 많거나 비 오면 하카타역까지 <b>기본요금 600~700엔</b> · 카드는 위 항목 그대로</span>
+            </span>
           </button>
         </li>
       </ul>
@@ -1225,6 +1328,8 @@ h3{
         <span class="count">0 / 12</span>
       </div>
       <div class="progress" role="progressbar" aria-label="12월 31일 진행률" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><i></i></div>
+
+      <p class="note">🚕 텐진 안은 걸어도 되지만, 짐이 있으면 <b>택시 우선</b>(3~7분·600~1,000엔). 22시가 넘으면 요금이 2할증이에요.</p>
 
       <p class="warn">섣달그믐이에요. 백화점은 18시(일부 17시) 조기 마감, 야타이는 휴무가 많아요. 쇼핑은 오전에 몰아서, <b>기념품(마잉)은 19시 전에 끝내기</b>!</p>
 
@@ -1244,10 +1349,16 @@ h3{
           <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_2">
             <span class="time">09:30</span>
             <span class="body">
-              <span class="title">공항선으로 텐진 이동</span>
-              <span class="desc">하카타 → 텐진 2정거장, 5분 · <b>주황색 공항선</b> 타면 돼요</span>
+              <span class="title"><span class="pick">택시</span> 텐진 이동 — 지하철은 보조</span>
+              <span class="desc">호텔 앞에서 바로 타면 <b>10~14분</b> · 지하철(주황색 공항선)은 비 올 때 보조</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
+          
+            <span class="ride">
+              <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">약 10~14분 · 1,200~1,600엔</span></span>
+              <span class="cmp">지하철 2인 <b>420엔</b>(5분) · <b>2인 차이 800~1,200엔</b> — 짐·환승 생각하면 택시</span>
+              <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">ミーナ天神までお願いします</span><span class="kr">미나텐진(텐진 로프트·지하상가)까지 부탁합니다</span></span>
+            </span>
           </button>
         </li>
         <li>
@@ -1258,6 +1369,12 @@ h3{
               <span class="desc">비 오거나 추워도 지하로 이어져 편해요</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
+          
+            <span class="ride">
+              <span class="rtop"><span class="rmark walk">도보</span><span class="rtime">텐진역에서 지하로 바로 · 3분</span></span>
+              <span class="cmp">지하상가 <b>東2번가 304호</b> · 비·추위 걱정 없는 코스</span>
+              <span class="jpc"><span class="cap">택시로 바로 올 때</span><span class="jp">天神地下街までお願いします</span><span class="kr">텐진 지하상가까지 부탁합니다</span></span>
+            </span>
           </button>
         </li>
         <li>
@@ -1268,6 +1385,12 @@ h3{
               <span class="desc">치이카와·짱구·애니 굿즈 한 번에 · 바로 아래 <b>신관 B2가 점심집</b>이에요</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
+          
+            <span class="ride">
+              <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">호텔에서 바로 오면 약 12분 · 1,200~1,600엔</span></span>
+              <span class="cmp">지하상가에서 <b>도보 3분 직결</b> · 지하철 2인 420엔</span>
+              <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">福岡パルコまでお願いします</span><span class="kr">후쿠오카 파르코까지 부탁합니다</span></span>
+            </span>
           </button>
         </li>
       </ul>
@@ -1282,6 +1405,11 @@ h3{
               <span class="desc">쇼핑하던 파르코 건물 안이라 동선이 딱 맞아요. 대안은 <em>키와미야 함바그</em> · <em>멘타이쥬</em> · <em>효탄스시</em> · <em>스시로</em> — 효탄스시는 <b>현금만, 대기 15분~1시간</b></span>
             </span>
             <span class="tick" aria-hidden="true"></span>
+          
+            <span class="ride">
+              <span class="rtop"><span class="rmark walk">건물 안</span><span class="rtime">파르코 신관 B2 · 엘리베이터로 바로</span></span>
+              <span class="cmp">같은 건물이라 <b>택시·지하철 안 타요</b></span>
+            </span>
           </button>
         </li>
         <li>
@@ -1292,6 +1420,12 @@ h3{
               <span class="desc"><b>12/31 조기 마감 주의</b> (18시, 일부 17시) · 기념품은 여기서 미리</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
+          
+            <span class="ride">
+              <span class="rtop"><span class="rmark walk">도보</span><span class="rtime">파르코에서 4~6분 · 지하상가로 이어져요</span></span>
+              <span class="cmp">택시는 <b>기본요금 600~700엔</b>(3분) — 걸을 만해요</span>
+              <span class="jpc"><span class="cap">택시로 갈 때</span><span class="jp">岩田屋本店までお願いします</span><span class="kr">이와타야 본점까지 부탁합니다</span></span>
+            </span>
           </button>
         </li>
         <li>
@@ -1302,6 +1436,12 @@ h3{
               <span class="desc">4층 한 층 전체예요 · 면세 카운터는 보통 19:30까지지만 <b>12/31은 18시 폐점</b> · 여권 실물</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
+          
+            <span class="ride">
+              <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">약 3~5분 · 600~800엔</span></span>
+              <span class="cmp">미츠코시에서 <b>도보 6~8분</b> · 지하철 2인 420엔</span>
+              <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">ミーナ天神までお願いします</span><span class="kr">미나텐진(텐진 로프트)까지 부탁합니다</span></span>
+            </span>
           </button>
         </li>
         <li>
@@ -1312,6 +1452,12 @@ h3{
               <span class="desc">生도넛 전문점 · 텐진미나미역 2분 · <b>19시 마감</b>이라 이 시간이 딱이에요 · 줄 길면 포장만</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
+          
+            <span class="ride">
+              <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">약 5분 · 700~900엔</span></span>
+              <span class="cmp">로프트에서 <b>도보 8~10분</b> · 지하철 2인 420엔(텐진미나미 2분)</span>
+              <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">渡辺通五丁目までお願いします</span><span class="kr">와타나베도리 5초메(I'm donut?)까지 부탁합니다</span></span>
+            </span>
           </button>
         </li>
         <li>
@@ -1322,6 +1468,12 @@ h3{
               <span class="desc">나카스점은 中洲川端역 4번 출구 직결 · 피곤하면 호텔 가는 길에 들러요. 면세는 여권 실물, <b>환급은 공항에서</b></span>
             </span>
             <span class="tick" aria-hidden="true"></span>
+          
+            <span class="ride">
+              <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">약 5~7분 · 800~1,000엔</span></span>
+              <span class="cmp">지하철 나나쿠마선 <b>2인 420엔</b>(2분, 텐진미나미→나카스카와바타) — 비 오면 택시</span>
+              <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">ドン・キホーテ中洲店までお願いします</span><span class="kr">돈키호테 나카스점까지 부탁합니다</span></span>
+            </span>
           </button>
         </li>
         <li>
@@ -1332,6 +1484,12 @@ h3{
               <span class="desc">마루이는 <b>12/31 18:30 폐점</b>이라 먼저 들러요 · 하카타역 지하 <b>마잉(MING)</b>에서 명란·과자까지 <b>19시 전에</b> 끝내기 (1/1 휴관) · 짐은 호텔에 두고 다시 나와요</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
+          
+            <span class="ride">
+              <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">나카스에서 약 6~8분 · 900~1,200엔</span></span>
+              <span class="cmp">마루이·마잉·호텔은 <b>도보 3~5분</b> 거리 · 지하철 2인 420엔</span>
+              <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">博多マルイまでお願いします</span><span class="kr">하카타 마루이까지 부탁합니다</span></span>
+            </span>
           </button>
         </li>
       </ul>
@@ -1346,6 +1504,12 @@ h3{
               <span class="desc">博多口 5분 · 예약 가능 · <b>やま中은 12/31~1/3 전점 휴업</b>이라 이번엔 못 가요<br>야타이도 대부분 쉬어요 · 대안은 캐널시티 식당가(21시까지)·<em>이치란 본점</em>(24시간)</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
+          
+            <span class="ride">
+              <span class="rtop"><span class="rmark walk">도보</span><span class="rtime">호텔에서 7분 · 택시는 4~5분 600~800엔</span></span>
+              <span class="cmp">하카타역 博多口에서 <b>5분</b> · 지하철 2인 420엔(기온역 1정거장)</span>
+              <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">もつ鍋楽天地 博多駅前店までお願いします</span><span class="kr">모츠나베 라쿠텐치 하카타역앞점까지 부탁합니다</span></span>
+            </span>
           </button>
         </li>
         <li>
@@ -1356,6 +1520,12 @@ h3{
               <span class="desc">조명만 보고 사진 몇 장, 추우면 짧게</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
+          
+            <span class="ride">
+              <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">약 7~10분 · 1,000~1,300엔</span></span>
+              <span class="cmp">지하철 2인 <b>420엔</b>(3분) · 돌아올 때 택시 <b>900~1,200엔</b> · 22시 넘으면 2할증</span>
+              <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">中洲川端駅までお願いします</span><span class="kr">나카스카와바타역까지 부탁합니다</span></span>
+            </span>
           </button>
         </li>
       </ul>
@@ -1371,6 +1541,8 @@ h3{
         <span class="count">0 / 8</span>
       </div>
       <div class="progress" role="progressbar" aria-label="1월 1일 진행률" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><i></i></div>
+
+      <p class="note">🚕 이 날도 <b>택시 우선</b> — 1/1은 신사·캐널 주변이 붐벼서 큰길에서 내리는 게 더 빨라요.</p>
 
       <p class="warn">신년이라 <b>문 닫은 곳이 많아요.</b> 아래 '영업 확실'한 곳으로만 움직이면 실패가 없어요.</p>
 
@@ -1417,6 +1589,12 @@ h3{
               <span class="desc">호텔 도보 10분 (나나쿠마선 <em>쿠시다신사앞역</em> 바로 앞) · 푸드트럭·포장마차 간식 구경, 줄이 길면 가볍게</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
+          
+            <span class="ride">
+              <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">약 5~7분 · 700~900엔</span></span>
+              <span class="cmp">지하철 나나쿠마선 <b>2인 420엔</b>(3분) · <b>1/1 오전은 신사 앞이 붐벼</b> 큰길에서 내려 3분 걸어요</span>
+              <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">櫛田神社までお願いします</span><span class="kr">쿠시다 신사까지 부탁합니다</span></span>
+            </span>
           </button>
         </li>
         <li>
@@ -1427,6 +1605,12 @@ h3{
               <span class="desc">신사에서 도보 5~7분 · <b>연중무휴</b>라 1/1에도 문 열려 있어요</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
+          
+            <span class="ride">
+              <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">약 4~5분 · 600~800엔</span></span>
+              <span class="cmp">신사에서 <b>도보 5~7분</b> · 지하철 2인 420엔(1정거장)</span>
+              <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">キャナルシティ博多までお願いします</span><span class="kr">캐널시티 하카타까지 부탁합니다</span></span>
+            </span>
           </button>
         </li>
         <li>
@@ -1437,6 +1621,11 @@ h3{
               <span class="desc">5F 라멘 스타디움 8집, B1 <em>일란</em>·스시(<em>츠키지 아오조 산다이메</em>) — <b>회전초밥 전문점은 없어요</b> · 줄 길면 하카타역 <b>킷테 9~10층</b>으로</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
+          
+            <span class="ride">
+              <span class="rtop"><span class="rmark walk">건물 안</span><span class="rtime">캐널시티 5F·B1 — 이동 없음</span></span>
+              <span class="cmp">비 와도 <b>실내로 다 이어져요</b></span>
+            </span>
           </button>
         </li>
         <li>
@@ -1454,9 +1643,15 @@ h3{
             <span class="time">14:30</span>
             <span class="body">
               <span class="title">선택 — 오호리 공원 스타벅스 / 모모치 해변 / 다이묘 거리</span>
-              <span class="desc">날씨 좋으면 <em>오호리 공원</em> 호수 산책(택시 10분, 연중무휴) · 비 오면 캐널시티 카페에서 쉬기</span>
+              <span class="desc">날씨 좋으면 <em>오호리 공원</em> 호수 산책(택시 12~18분, 연중무휴) · 비 오면 캐널시티 카페에서 쉬기</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
+          
+            <span class="ride">
+              <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">캐널에서 약 15~20분 · 1,800~2,100엔</span></span>
+              <span class="cmp">지하철은 <b>두 번 갈아타 25분 · 2인 600엔 안팎</b> — 택시가 훨씬 편해요. 유료도로로 가면 통행료 <b>630엔</b>이 더 붙어요<br>모모치면 <b>ももち浜までお願いします</b> · 다이묘면 <b>大名までお願いします</b></span>
+              <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">大濠公園までお願いします</span><span class="kr">오호리 공원까지 부탁합니다</span></span>
+            </span>
           </button>
         </li>
         <li>
@@ -1467,6 +1662,12 @@ h3{
               <span class="desc">구매품·영수증은 손가방에 · 16:45 택시 전에 프런트에서 캐리어 받기</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
+          
+            <span class="ride">
+              <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">캐널 5~7분 800~1,000엔 · 오호리 15~20분 1,800~2,100엔</span></span>
+              <span class="cmp">지하철 2인 <b>520엔</b>(오호리→하카타 15분) · 짐 찾고 공항 갈 거라 택시 권장</span>
+              <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">リッチモンドホテル博多駅前までお願いします</span><span class="kr">리치몬드 호텔 하카타 에키마에까지 부탁합니다</span></span>
+            </span>
           </button>
         </li>
         <li>
@@ -1477,6 +1678,12 @@ h3{
               <span class="desc">호텔 앞 탑승 · 도착하면 <b>세관 신면세 확인·환급</b> → 체크인<br>귀국편 <b>TW216</b> 20:00 출국 → 21:15 대구 도착<br><b class="nw">1시간 15분</b> 직항<br><b>공항에서 저녁</b> 먹고 출국</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
+          
+            <span class="ride">
+              <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">약 13~16분 · 1,400~1,800엔</span></span>
+              <span class="cmp">지하철은 <b>2인 520엔이지만 환승 2번·40분</b> — 캐리어 있으면 택시</span>
+              <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">福岡空港国際線ターミナルまでお願いします</span><span class="kr">후쿠오카 공항 국제선 터미널까지 부탁합니다</span></span>
+            </span>
           </button>
         </li>
       </ul>
@@ -1491,10 +1698,10 @@ h3{
         </div>
       </div>
 
-      <p class="psub">위치·영업시간·가격은 2026년 12월 14일 확인 기준이에요. 연말엔 매장이 일찍 닫거나 쉬는 날이 있으니 나가기 전에 한 번만 더 확인하세요.</p>
+      <p class="psub">위치·영업시간·가격은 2026년 12월 14일 확인 기준이에요. 연말엔 매장이 일찍 닫거나 쉬는 날이 있으니 나가기 전에 한 번만 더 확인하세요. 택시 요금은 <b>2026년 7월 1일 인상 요금</b>으로 계산한 어림값이에요.</p>
 
       <h3>🚕 택시 타러 가는 길 &amp; 타는 법</h3>
-      <p class="psub">길치 모드용 — 공항은 <b>문 나가서 10초</b>, 시내는 <b>빨간 空車</b>, 이 두 개만 기억하면 돼요.</p>
+      <p class="psub">길치 모드용 — 공항은 <b>문 나가서 10초</b>, 시내는 <b>빨간 空車</b>, 이 두 개만 기억하면 돼요. 이번 여행은 <b>큰 금액 차이가 아니면 택시</b>로 다녀요(2인 지하철 420~520엔 vs 택시 600~1,600엔).</p>
 
       <div class="taxi air">
         <div class="txh">
@@ -1507,7 +1714,7 @@ h3{
           <li>정면 <b>자동문</b>으로 나가면 <b>바로 앞 10초 거리</b>가 택시 타는 곳(<b>TAXI</b> · のりば) — <span class="k">횡단보도 안 건너도 돼요.</span></li>
           <li>줄 서 있는 택시 <b>맨 앞 차</b>부터 타요.</li>
           <li>뒷문은 <b>기사님이 자동으로</b> 여닫아요 — 손대지 말고 기다리면 열어 줘요.</li>
-          <li>타자마자 아래 카드를 보여 주세요. 호텔까지 <b>약 15분 · 1,500~2,000엔</b>.</li>
+          <li>타자마자 아래 카드를 보여 주세요. 호텔까지 <b>약 15분 · 1,400~1,800엔</b>.</li>
         </ol>
         <div class="jpcard">
           <span class="cap">기사님께 이 화면을 그대로 보여 주세요</span>
@@ -1529,10 +1736,11 @@ h3{
         <div class="blk">
           <b class="h">앱으로 부르면 말이 필요 없어요</b>
           <p><b>카카오T</b>나 <b>우버(Uber)</b>에 목적지를 입력해 호출하면, 기사님이 목적지를 알고 와요. 일본어로 길을 설명할 일이 없어요. 앱이 안 열리면 길에서 <span class="key">空車</span>를 잡으면 돼요.</p>
+          <p>카카오T 해외호출은 일본 <b>GO</b>와 연결돼요. 출발 전에 <span class="key">결제카드를 미리 등록</span>해야 하고(기사님께 직접 결제 불가), 인터넷이 있어야 불러요.</p>
         </div>
         <div class="blk">
           <b class="h">요금 감각</b>
-          <p>기본요금 <b>600~700엔대</b> · 텐진↔하카타 <b>1,000엔 안쪽</b> · 나카스는 걸어서 갈 만해요. 밤 10시 이후엔 할증이 붙어요.</p>
+          <p><b>2026년 7월 1일 인상 기준</b> — 기본요금 1.1km까지 <b>570~600엔</b>, 그 뒤 <b>287m마다 100엔</b>. 22시~05시는 2할증.<br>하카타역↔텐진 <b>1,200~1,600엔</b>(10~14분) · 하카타역↔캐널시티 <b>800~1,000엔</b>(5~7분) · 하카타역↔공항 <b>1,400~1,800엔</b>(13~15분) · 하카타역↔오호리 공원 <b>1,800~2,100엔</b>(15~20분). 2명이면 지하철(2인 420~520엔)과 <b>500~1,200엔 차이</b>라, 큰 금액 차이가 아니면 택시가 편해요.</p>
         </div>
       </div>
 
@@ -1937,7 +2145,7 @@ h3{
         <div class="in">
           <div class="blk">
             <b class="h">택시 — 꿀팁 맨 위 🚕 안내를 순서대로</b>
-            <p>공항은 국제선 1층 <b>자동문 앞 TAXI 승강장</b>, 시내는 <b>빨간 空車</b>에 손 흔들기(앱 호출도 돼요). 공항→호텔 <span class="key">1,500~2,000엔</span> · 텐진↔하카타 <span class="key">1,000엔 안쪽</span>이고, 심야엔 할증이 붙어요.</p>
+            <p>공항은 국제선 1층 <b>자동문 앞 TAXI 승강장</b>, 시내는 <b>빨간 空車</b>에 손 흔들기(앱 호출도 돼요). 공항→호텔 <span class="key">1,400~1,800엔</span> · 텐진↔하카타 <span class="key">1,200~1,600엔</span>이고, 22시~05시엔 2할증이 붙어요. <b>택시 우선, 지하철은 보조</b>로 기억하세요.</p>
           </div>
           <div class="blk">
             <b class="h">택시 문은 손대지 마세요</b>
@@ -1945,11 +2153,11 @@ h3{
           </div>
           <div class="blk">
             <b class="h">지하철은 두 줄만 구분</b>
-            <p><b>공항선 = 주황색</b> (공항 → 하카타 → 텐진) · <b>나나쿠마선 = 초록색</b> (하카타 → 쿠시다신사앞 → 텐진미나미). 쿠시다 신사는 <em>쿠시다신사앞역</em> 바로 앞이에요.</p>
+            <p><b>택시 우선, 지하철은 보조.</b> <b>공항선 = 주황색</b> (공항 → 하카타 → 텐진) · <b>나나쿠마선 = 초록색</b> (하카타 → 쿠시다신사앞 → 텐진미나미). 쿠시다 신사는 <em>쿠시다신사앞역</em> 바로 앞이에요.</p>
           </div>
           <div class="blk">
             <b class="h">표 뽑기, 이 순서만</b>
-            <p>발권기에서 <span class="key">한국어</span> → <span class="key">하카타</span> → <span class="key">2장</span> → <span class="key">표 회수</span>. 나갈 때 표를 다시 넣어야 하니 손에 들고 다니세요. 헷갈리면 역무원 창구에 표를 보여 주면 됩니다.</p>
+            <p>택시를 타면 이 과정은 없어요. 지하철을 탈 때만 — 발권기에서 <span class="key">한국어</span> → <span class="key">하카타</span> → <span class="key">2장</span> → <span class="key">표 회수</span>. 나갈 때 표를 다시 넣어야 하니 손에 들고 다니세요. 헷갈리면 역무원 창구에 표를 보여 주면 됩니다.</p>
           </div>
           <div class="blk">
             <b class="h">공항 무료 셔틀 (택시가 아니면 이 길)</b>
