@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FAF7F2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="후쿠오카 여행">
+<title>두근두근 후쿠오카 ✨</title>
+<style>
+:root{
+  --bg:#FAF7F2;
+  --card:#FFFFFF;
+  --ink:#1E293B;
+  --navy:#1E293B;
+  --sub:#5B6577;
+  --line:#EAE2D5;
+  --coral:#E86F52;
+  --coral-ink:#B5471F;
+  --coral-soft:#FDEDE8;
+  --coral-line:#F6C9BC;
+  --gold:#D4A853;
+  --gold-ink:#8A6A1E;
+  --gold-soft:#FBF2DE;
+  --gold-line:#EEDCB6;
+  --cream-deep:#F4EEE4;
+}
+*{box-sizing:border-box;}
+html{
+  margin:0;padding:0;
+  overflow-x:hidden;
+  -webkit-text-size-adjust:100%;
+}
+body{
+  margin:0;
+  padding:0;
+  padding-bottom:calc(24px + env(safe-area-inset-bottom, 0px));
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:15px;
+  line-height:1.55;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  overflow-wrap:anywhere;
+  word-break:keep-all;
+}
+.app{
+  width:100%;
+  max-width:540px;
+  min-width:0;
+  margin:0 auto;
+  padding:14px 14px 8px;
+}
+[hidden]{display:none !important;}
+.nw{white-space:nowrap;}
+
+/* ---------- 탑승권 헤더 ---------- */
+.pass{
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:18px 16px 14px;
+  box-shadow:0 10px 26px rgba(30,41,59,.07);
+  overflow:hidden;
+  min-width:0;
+}
+.pass::before{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;height:6px;
+  background:linear-gradient(90deg,var(--coral) 0%,#F09A6B 45%,var(--gold) 100%);
+}
+.pass-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:8px;
+  min-width:0;
+}
+.pass-label{
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.02em;
+  color:var(--gold-ink);
+  min-width:0;
+}
+.dday{
+  flex:0 0 auto;
+  font-size:14px;
+  font-weight:800;
+  color:#fff;
+  background:var(--coral-ink);
+  border-radius:999px;
+  padding:3px 11px;
+  white-space:nowrap;
+}
+h1{
+  margin:0 0 4px;
+  text-wrap:balance;
+  font-family:'Jua','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:26px;
+  line-height:1.3;
+  letter-spacing:-.01em;
+  color:var(--navy);
+}
+.pass-date{
+  margin:0;
+  font-size:14px;
+  font-weight:600;
+  color:var(--sub);
+}
+.pass-date .nb{white-space:nowrap;}
+.booked{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:5px 8px;
+  margin:10px 0 0;
+  padding:8px 11px;
+  background:var(--gold-soft);
+  border:1px solid var(--gold-line);
+  border-radius:12px;
+  min-width:0;
+}
+.booked .bk-ok{
+  flex:0 0 auto;
+  font-size:14px;
+  font-weight:800;
+  color:#fff;
+  background:#7A5C15;
+  border-radius:999px;
+  padding:1px 9px;
+  line-height:1.6;
+}
+.booked .bk-no{
+  min-width:0;
+  font-size:14px;
+  font-weight:700;
+  color:var(--navy);
+  line-height:1.45;
+}
+.booked .bk-no b{
+  font-size:15px;
+  font-weight:800;
+  color:var(--coral-ink);
+  letter-spacing:.08em;
+  font-variant-numeric:tabular-nums;
+}
+.booked .bk-sub{
+  flex:1 1 100%;
+  font-size:14px;
+  color:#6E5E3C;
+  line-height:1.5;
+}
+.booked .bk-sub b{color:var(--navy);font-weight:800;}
+.booked .bk-sub .em{color:var(--coral-ink);font-weight:800;white-space:nowrap;}
+.route{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:14px 0 0;
+  padding:10px 12px;
+  background:var(--cream-deep);
+  border-radius:14px;
+  min-width:0;
+}
+.pt{display:flex;flex-direction:column;min-width:0;flex:0 0 auto;}
+.pt.right{align-items:flex-end;text-align:right;}
+.pt .code{font-size:14px;font-weight:700;color:var(--sub);letter-spacing:.06em;}
+.pt .city{font-size:15px;font-weight:800;color:var(--navy);line-height:1.3;}
+.pt .tm{font-size:15px;font-weight:800;color:var(--coral-ink);font-variant-numeric:tabular-nums;}
+.dash{
+  position:relative;
+  flex:1 1 auto;
+  min-width:34px;
+  height:22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.dash::before{
+  content:"";
+  position:absolute;
+  left:2px;right:2px;top:50%;
+  height:0;
+  border-top:2px dotted var(--gold);
+}
+.dash .plane{
+  position:relative;
+  font-size:14px;
+  line-height:1;
+  color:var(--coral-ink);
+  background:var(--cream-deep);
+  padding:0 6px;
+}
+.perf{
+  position:relative;
+  height:0;
+  margin:14px -16px 12px;
+  border-top:2px dashed var(--line);
+}
+.perf::before,.perf::after{
+  content:"";
+  position:absolute;
+  top:-9px;
+  width:18px;height:18px;
+  border-radius:50%;
+  background:var(--bg);
+  border:1px solid var(--line);
+}
+.perf::before{left:-9px;}
+.perf::after{right:-9px;}
+.flights{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px 10px;
+  min-width:0;
+}
+.fl{
+  min-width:0;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:9px 11px;
+  background:#FFFDFA;
+}
+.fl dt{font-size:14px;font-weight:700;color:var(--gold-ink);margin:0 0 2px;}
+.fl dd{margin:0;font-size:14px;font-weight:700;color:var(--navy);line-height:1.45;}
+.fl dd span{display:block;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums;}
+.fl dd .dur{margin-top:2px;color:var(--coral-ink);font-weight:800;}
+.fl dd .ok{color:#8A6A1E;font-weight:700;}
+.air-note{
+  margin:9px 0 0;
+  font-size:14px;
+  color:var(--sub);
+}
+.hotel{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px 8px;
+  margin:12px 0 0;
+  padding:11px 12px;
+  border-radius:14px;
+  background:var(--coral-soft);
+  border:1px solid var(--coral-line);
+  min-width:0;
+}
+.hotel .badge{
+  flex:0 0 auto;
+  font-size:14px;
+  font-weight:800;
+  color:#fff;
+  background:var(--coral-ink);
+  border-radius:999px;
+  padding:2px 10px;
+}
+.hotel .hname{font-size:15px;font-weight:800;color:var(--navy);min-width:0;}
+.hotel .hdesc{flex:1 1 100%;font-size:14px;color:var(--sub);}
+
+/* ---------- 탭 ---------- */
+.tabs{
+  position:sticky;
+  top:0;
+  z-index:9;
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:3px;
+  margin:12px 0 10px;
+  padding:5px;
+  background:rgba(250,247,242,.95);
+  border:1px solid var(--line);
+  border-radius:16px;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  min-width:0;
+}
+.tab{
+  appearance:none;
+  -webkit-appearance:none;
+  min-width:0;
+  min-height:44px;
+  padding:6px 0;
+  border:0;
+  border-radius:12px;
+  background:transparent;
+  color:var(--sub);
+  font-family:inherit;
+  font-size:14px;
+  font-weight:700;
+  line-height:1.25;
+  letter-spacing:-.01em;
+  cursor:pointer;
+  white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .15s,color .15s;
+}
+.tab.active{
+  background:var(--navy);
+  color:#fff;
+  box-shadow:0 4px 12px rgba(30,41,59,.18);
+}
+.tab:focus-visible{outline:3px solid var(--coral);outline-offset:2px;}
+
+/* ---------- 패널 ---------- */
+.panel{min-width:0;}
+.phead{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:10px;
+  margin:4px 2px 8px;
+  min-width:0;
+}
+.phead .tt{min-width:0;}
+h2{
+  margin:0;
+  font-family:'Jua','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:20px;
+  line-height:1.3;
+  color:var(--navy);
+  letter-spacing:-.01em;
+}
+h3{
+  margin:18px 2px 8px;
+  font-family:'Jua','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:19px;
+  line-height:1.3;
+  color:var(--navy);
+  letter-spacing:-.01em;
+}
+.psub{margin:2px 0 0;font-size:14px;color:var(--sub);line-height:1.45;}
+.count{
+  flex:0 0 auto;
+  font-size:14px;
+  font-weight:800;
+  color:var(--coral-ink);
+  font-variant-numeric:tabular-nums;
+  padding-bottom:2px;
+  white-space:nowrap;
+}
+.progress{
+  height:8px;
+  border-radius:999px;
+  background:var(--cream-deep);
+  border:1px solid var(--line);
+  overflow:hidden;
+  margin:0 2px 12px;
+}
+.progress i{
+  display:block;
+  height:100%;
+  width:0%;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--coral),var(--gold));
+  transition:width .2s ease;
+}
+.warn{
+  display:block;
+  margin:0 0 12px;
+  padding:10px 12px;
+  border-radius:12px;
+  background:#FFF6F1;
+  border:1px solid var(--coral-line);
+  font-size:14px;
+  font-weight:600;
+  color:#9C3B23;
+  line-height:1.45;
+}
+.ghead{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  margin:14px 2px 8px;
+  font-size:14px;
+  font-weight:800;
+  color:var(--navy);
+}
+.ghead::before{
+  content:"";
+  flex:0 0 auto;
+  width:7px;height:7px;
+  border-radius:50%;
+  background:var(--gold);
+}
+.list{list-style:none;margin:0;padding:0;min-width:0;}
+.list > li{margin:0 0 8px;min-width:0;}
+
+/* ---------- 항목 ---------- */
+.item{
+  display:grid;
+  grid-template-columns:58px minmax(0,1fr) 24px;
+  gap:9px;
+  align-items:start;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:11px 12px;
+  text-align:left;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  color:inherit;
+  font-family:inherit;
+  font-size:15px;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .15s,border-color .15s,transform .1s;
+}
+.item:active{transform:scale(.995);}
+.item:focus-visible{outline:3px solid var(--coral);outline-offset:2px;}
+.item.chk{grid-template-columns:minmax(0,1fr) 24px;gap:11px;}
+.item .time{
+  font-size:14px;
+  font-weight:800;
+  color:var(--coral-ink);
+  font-variant-numeric:tabular-nums;
+  line-height:1.4;
+  padding-top:1px;
+  white-space:nowrap;
+}
+.item .body{min-width:0;}
+.item .title{
+  display:block;
+  font-size:15px;
+  font-weight:800;
+  color:var(--navy);
+  line-height:1.4;
+  letter-spacing:-.005em;
+}
+.item .desc{
+  display:block;
+  margin-top:3px;
+  font-size:14px;
+  color:var(--sub);
+  line-height:1.5;
+  min-width:0;
+}
+.item .desc b{color:var(--coral-ink);font-weight:800;}
+.item .desc em{font-style:normal;font-weight:800;color:var(--navy);}
+.tick{
+  position:relative;
+  justify-self:end;
+  width:22px;height:22px;
+  margin-top:1px;
+  border:2px solid #DCD2C1;
+  border-radius:50%;
+  background:#fff;
+  flex:0 0 auto;
+}
+.tick::after{
+  content:"";
+  position:absolute;
+  left:50%;top:50%;
+  width:10px;height:5px;
+  margin:-4px 0 0 -5px;
+  border-left:2.5px solid #fff;
+  border-bottom:2.5px solid #fff;
+  transform:rotate(-45deg);
+  opacity:0;
+}
+.item[aria-checked="true"]{
+  background:#FFF8F5;
+  border-color:var(--coral-line);
+}
+.item[aria-checked="true"] .tick{
+  background:var(--coral);
+  border-color:var(--coral);
+}
+.item[aria-checked="true"] .tick::after{opacity:1;}
+.item[aria-checked="true"] .title{
+  color:#5F6878;
+  text-decoration:line-through;
+  text-decoration-thickness:1.5px;
+  text-decoration-color:rgba(232,111,82,.45);
+}
+.item[aria-checked="true"] .desc{color:#5F6878;}
+.pick{
+  display:inline-block;
+  margin-right:6px;
+  padding:1px 7px;
+  border-radius:999px;
+  background:var(--gold-soft);
+  border:1px solid var(--gold-line);
+  font-size:14px;
+  font-weight:800;
+  color:#8A6A1E;
+  vertical-align:1px;
+}
+
+/* ---------- 안내 상자 ---------- */
+.note{
+  display:block;
+  margin:10px 0 0;
+  padding:11px 12px;
+  border-radius:12px;
+  background:var(--card);
+  border:1px dashed var(--line);
+  font-size:14px;
+  color:var(--sub);
+  line-height:1.55;
+  min-width:0;
+}
+.note b{color:var(--navy);font-weight:800;}
+.note .key{color:var(--coral-ink);font-weight:800;}
+
+/* ---------- 1/1 영업·휴무 ---------- */
+.facts{display:grid;gap:8px;margin:0 0 12px;min-width:0;}
+.fact{border-radius:14px;padding:11px 12px;min-width:0;}
+.fact.no{background:#FFF6F1;border:1px solid var(--coral-line);}
+.fact.ok{background:var(--cream-deep);border:1px solid var(--gold-line);}
+.fact .ft{display:block;font-size:14px;font-weight:800;color:var(--navy);margin-bottom:5px;}
+.fact .ft .mk{font-weight:800;}
+.fact.no .ft .mk{color:var(--coral-ink);}
+.fact.ok .ft .mk{color:#7A5C15;}
+.fact ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;min-width:0;}
+.fact li{position:relative;padding-left:11px;font-size:14px;line-height:1.5;color:var(--sub);min-width:0;}
+.fact li::before{
+  content:"";
+  position:absolute;
+  left:0;top:7px;
+  width:4px;height:4px;
+  border-radius:50%;
+  background:currentColor;
+  opacity:.55;
+}
+.fact li b{color:var(--navy);font-weight:800;}
+
+/* ---------- 맛집 카드 ---------- */
+.shop{
+  margin:0 0 9px;
+  padding:13px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  min-width:0;
+}
+.shop .stop{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:3px 8px;
+  min-width:0;
+}
+.shop .sname{
+  font-size:16px;
+  font-weight:800;
+  color:var(--navy);
+  line-height:1.35;
+  min-width:0;
+}
+.shop .stag{
+  flex:0 0 auto;
+  font-size:14px;
+  font-weight:800;
+  color:var(--coral-ink);
+  background:var(--coral-soft);
+  border:1px solid var(--coral-line);
+  border-radius:999px;
+  padding:1px 8px;
+  line-height:1.5;
+}
+.shop .sdesc{
+  margin:6px 0 0;
+  font-size:14px;
+  color:var(--sub);
+  line-height:1.55;
+}
+.shop .sdesc b{color:var(--navy);font-weight:800;}
+.shop .sdesc .key{color:var(--coral-ink);font-weight:800;}
+.shop .meta{
+  list-style:none;
+  margin:8px 0 0;
+  padding:8px 0 0;
+  border-top:1px dashed var(--line);
+  display:grid;
+  gap:4px;
+  min-width:0;
+}
+.shop .meta li{
+  position:relative;
+  padding-left:11px;
+  font-size:14px;
+  color:var(--sub);
+  line-height:1.5;
+  min-width:0;
+}
+.shop .meta li::before{
+  content:"";
+  position:absolute;
+  left:0;top:7px;
+  width:4px;height:4px;
+  border-radius:50%;
+  background:var(--gold);
+}
+.shop .meta li b{color:var(--navy);font-weight:800;}
+.shop .meta li .key{color:var(--coral-ink);font-weight:800;}
+
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:0;
+  padding:0;
+  list-style:none;
+  min-width:0;
+}
+.chips li{
+  font-size:14px;
+  font-weight:700;
+  color:var(--navy);
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:4px 10px;
+  line-height:1.4;
+}
+.prods{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin:6px 0 0;
+  padding:0;
+  list-style:none;
+  min-width:0;
+}
+.prods li{
+  font-size:14px;
+  font-weight:700;
+  color:#8A6A1E;
+  background:var(--gold-soft);
+  border:1px solid var(--gold-line);
+  border-radius:8px;
+  padding:3px 8px;
+  line-height:1.4;
+}
+
+/* ---------- 아코디언 ---------- */
+.acc{
+  margin:0 0 9px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  min-width:0;
+  overflow:hidden;
+}
+.acc summary{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-height:48px;
+  padding:11px 13px;
+  cursor:pointer;
+  list-style:none;
+  font-size:15px;
+  font-weight:800;
+  color:var(--navy);
+  line-height:1.4;
+  min-width:0;
+  -webkit-tap-highlight-color:transparent;
+}
+.acc summary::-webkit-details-marker{display:none;}
+.acc summary:focus-visible{outline:3px solid var(--coral);outline-offset:-3px;}
+.acc summary .ico{
+  flex:0 0 auto;
+  width:26px;height:26px;
+  border-radius:9px;
+  background:var(--gold-soft);
+  border:1px solid var(--gold-line);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:14px;
+  line-height:1;
+}
+.acc summary .stxt{min-width:0;}
+.acc summary .arw{
+  margin-left:auto;
+  flex:0 0 auto;
+  font-size:14px;
+  color:var(--sub);
+  transition:transform .15s;
+}
+.acc[open] summary .arw{transform:rotate(180deg);}
+.acc .in{
+  padding:0 13px 13px;
+  border-top:1px solid var(--line);
+  min-width:0;
+}
+.blk{margin:12px 0 0;min-width:0;}
+.blk b.h{
+  display:block;
+  font-size:15px;
+  font-weight:800;
+  color:var(--navy);
+  line-height:1.4;
+}
+.blk p{
+  margin:3px 0 0;
+  font-size:14px;
+  color:var(--sub);
+  line-height:1.55;
+}
+.blk p b{color:var(--navy);font-weight:800;}
+.blk p .key{color:var(--coral-ink);font-weight:800;}
+
+/* ---------- 일본어 ---------- */
+.phr{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px;min-width:0;}
+.phr li{
+  padding:9px 11px;
+  background:var(--cream-deep);
+  border-radius:11px;
+  min-width:0;
+}
+.phr .jp{display:block;font-size:15px;font-weight:800;color:var(--navy);line-height:1.4;}
+.phr .kr{display:block;margin-top:1px;font-size:14px;font-weight:700;color:var(--coral-ink);line-height:1.45;}
+.phr .mean{display:block;margin-top:2px;font-size:14px;color:var(--sub);line-height:1.45;}
+
+/* ---------- 콜아웃 / 단계 ---------- */
+.callout{
+  margin:12px 0 0;
+  padding:14px;
+  background:var(--gold-soft);
+  border:1px solid var(--gold-line);
+  border-radius:18px;
+  min-width:0;
+}
+.callout .ctitle{
+  margin:0 0 3px;
+  font-size:16px;
+  font-weight:800;
+  color:var(--navy);
+  line-height:1.4;
+}
+.callout .csub{
+  margin:0 0 10px;
+  font-size:14px;
+  color:#6E5E3C;
+  line-height:1.5;
+}
+.steps{list-style:none;margin:0;padding:0;counter-reset:st;min-width:0;}
+.steps li{
+  position:relative;
+  margin:0 0 7px;
+  padding:0 0 0 26px;
+  font-size:14px;
+  color:var(--navy);
+  line-height:1.55;
+  min-width:0;
+}
+.steps li:last-child{margin-bottom:0;}
+.steps li::before{
+  counter-increment:st;
+  content:counter(st);
+  position:absolute;
+  left:0;top:1px;
+  width:18px;height:18px;
+  border-radius:50%;
+  background:#fff;
+  border:1px solid var(--gold);
+  color:#8A6A1E;
+  font-size:14px;
+  font-weight:800;
+  line-height:18px;
+  text-align:center;
+}
+.steps li b{font-weight:800;}
+.steps li .k{color:#9C3B23;font-weight:800;}
+
+/* ---------- 푸터 ---------- */
+.foot{
+  margin:16px 2px 0;
+  font-size:14px;
+  color:var(--sub);
+  line-height:1.5;
+  text-align:center;
+}
+
+/* ---------- 와이드 ---------- */
+@media (min-width:700px){
+  html[data-wide] .app{max-width:760px;padding:20px 20px 8px;}
+  html[data-wide] #panel-pre .list{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+  }
+  html[data-wide] #panel-pre .list > li{margin:0;}
+  html[data-wide] .flights{gap:10px;}
+  html[data-wide] .facts{grid-template-columns:1fr 1fr;}
+  html[data-wide] .shopwrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+  }
+  html[data-wide] .shopwrap .shop{margin:0;}
+  html[data-wide] .shopwrap .shop.wide{grid-column:1 / -1;}
+}
+
+/* 좁은 화면(320~359px)에서는 탭을 3+2 그리드로 */
+@media (max-width:359px){
+  .tabs{grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="pass">
+    <div class="pass-top">
+      <span class="pass-label">BOARDING PASS · 탑승권</span>
+      <span class="dday" id="dday">D-day</span>
+    </div>
+    <h1>두근두근 <span class="nw">후쿠오카 ✨</span></h1>
+    <p class="pass-date">2026.12.30(수) ~ 2027.01.01(금)<span class="nb"> · 2박 3일</span></p>
+
+    <div class="booked" aria-label="항공권 예약 확약 정보">
+      <span class="bk-ok">✓ 항공권 확약</span>
+      <span class="bk-no">왕복 직항 확약</span>
+      <span class="bk-sub">예약일 <b>2026-12-14</b> · <b>2명</b> · 예약 확인서는 따로 저장</span>
+      <span class="bk-sub"><span class="nw">가는 편 <span class="em">1시간 10분</span></span><span class="nw"> · 오는 편 <span class="em">1시간 15분</span></span></span>
+    </div>
+
+    <div class="route" aria-label="대구 17:50 출발 후쿠오카 19:00 도착">
+      <div class="pt">
+        <span class="code">TAE</span>
+        <b class="city">대구</b>
+        <span class="tm">17:50</span>
+      </div>
+      <div class="dash" aria-hidden="true"><span class="plane">✈</span></div>
+      <div class="pt right">
+        <span class="code">FUK</span>
+        <b class="city">후쿠오카</b>
+        <span class="tm">19:00</span>
+      </div>
+    </div>
+
+    <div class="perf" aria-hidden="true"></div>
+
+    <dl class="flights">
+      <div class="fl">
+        <dt>가는 편 · TW215</dt>
+        <dd>대구 17:50 <span>→ 후쿠오카 19:00</span><span class="dur">1시간 10분</span><span class="ok">직항 · 확약</span></dd>
+      </div>
+      <div class="fl">
+        <dt>오는 편 · TW216</dt>
+        <dd>후쿠오카 20:00 <span>→ 대구 21:15</span><span class="dur">1시간 15분</span><span class="ok">직항 · 확약</span></dd>
+      </div>
+    </dl>
+    <p class="air-note">트리니티항공 — 티웨이항공에서 사명이 바뀐 같은 항공사예요.</p>
+
+    <div class="hotel">
+      <span class="badge">숙소</span>
+      <span class="hname">리치몬드 호텔 하카타 에키마에</span>
+      <span class="hdesc">조식 포함 · 하카타역 도보 3~4분</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="여행 일정 탭">
+    <button class="tab active" type="button" role="tab" id="tab-pre" aria-selected="true" aria-controls="panel-pre">체크</button>
+    <button class="tab" type="button" role="tab" id="tab-d1" aria-selected="false" aria-controls="panel-d1" tabindex="-1">12/30(수)</button>
+    <button class="tab" type="button" role="tab" id="tab-d2" aria-selected="false" aria-controls="panel-d2" tabindex="-1">12/31(목)</button>
+    <button class="tab" type="button" role="tab" id="tab-d3" aria-selected="false" aria-controls="panel-d3" tabindex="-1">1/1(금)</button>
+    <button class="tab" type="button" role="tab" id="tab-pedia" aria-selected="false" aria-controls="panel-pedia" tabindex="-1">꿀팁</button>
+  </nav>
+
+  <main>
+
+    <!-- ============ 체크리스트 ============ -->
+    <section class="panel" id="panel-pre" role="tabpanel" aria-labelledby="tab-pre">
+      <div class="phead">
+        <div class="tt">
+          <h2>출발 전 체크리스트</h2>
+          <p class="psub">12/14 여권 신청 → 12/30 출발</p>
+        </div>
+        <span class="count">0 / 7</span>
+      </div>
+      <div class="progress" role="progressbar" aria-label="체크리스트 진행률" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><i></i></div>
+
+      <ul class="list">
+        <li>
+          <button class="item chk" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_pre_1">
+            <span class="body">
+              <span class="title">여권 재발급 신청 &amp; 수령</span>
+              <span class="desc">12/14 시청에서 신청 → <b>수령일 꼭 확인하고 새 여권 받아 두기</b></span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item chk" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_pre_2">
+            <span class="body">
+              <span class="title">비짓재팬웹(Visit Japan Web) QR 등록</span>
+              <span class="desc">새 여권 수령 후 여권번호로 등록, 입국·세관 QR은 <b>화면 캡처</b>해 인터넷 없이도 열리게</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item chk" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_pre_3">
+            <span class="body">
+              <span class="title">트래블카드(컨택리스) + 엔화 현금 조금</span>
+              <span class="desc">해외결제 가능 여부·한도 미리 확인, 현금은 면세·택시 대비 <b>조금만</b></span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item chk" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_pre_4">
+            <span class="body">
+              <span class="title">해외 로밍 또는 일본 데이터 eSIM</span>
+              <span class="desc">출발 전에 개통·설치 끝내기 (공항에서 하면 시간이 뺏겨요)</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item chk" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_pre_5">
+            <span class="body">
+              <span class="title">항공권·리치몬드 호텔 예약 확인서 저장</span>
+              <span class="desc">예약 확인서가 보이게 <b>사진이나 PDF</b>로 저장 (오프라인에서도 열리게) · 예약번호는 이 파일에 적지 않아요</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item chk" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_pre_6">
+            <span class="body">
+              <span class="title">돈키호테 면세용 여권 실물 챙기기</span>
+              <span class="desc">2026년 11월 <b>신면세제도</b> — 매장에서 세금 포함 결제 → 공항 세관 확인 후 환급. 여권 실물 없으면 환급 불가</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item chk" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_pre_7">
+            <span class="body">
+              <span class="title">귀국일 세관 환급 준비</span>
+              <span class="desc">구매품·영수증은 캐리어 말고 <b>손가방</b>에, 1/1은 <b>17:30 전 공항 도착</b> 목표</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+      </ul>
+
+      <p class="note"><b>준비물 참고 — 110V 돼지코 어댑터 2개.</b> 일본은 110V·A형 콘센트예요. 폰·보조배터리를 같이 충전하려면 2구 어댑터가 편하고, 목도리·핫팩은 한국에서 챙기면 현지 쇼핑 시간을 아낄 수 있어요.</p>
+    </section>
+
+    <!-- ============ Day 1 ============ -->
+    <section class="panel" id="panel-d1" role="tabpanel" aria-labelledby="tab-d1" hidden>
+      <div class="phead">
+        <div class="tt">
+          <h2>12/30(수) · 도착일</h2>
+          <p class="psub">대구 17:50 TW215 출발 → 19:00 후쿠오카 도착 → 20시 전후 호텔 체크인</p>
+        </div>
+        <span class="count">0 / 6</span>
+      </div>
+      <div class="progress" role="progressbar" aria-label="12월 30일 진행률" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i></i></div>
+
+      <ul class="list">
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d1_1">
+            <span class="time">19:00</span>
+            <span class="body">
+              <span class="title">후쿠오카 공항 도착 · TW215 확약</span>
+              <span class="desc">대구 17:50 출발 → 19:00 도착<br><b class="nw">1시간 10분</b> 직항<br>입국심사·짐 찾기 약 40분 · 비짓재팬 QR 미리 열어 두기</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d1_2">
+            <span class="time">19:40쯤</span>
+            <span class="body">
+              <span class="title"><span class="pick">추천</span> 공항 → 호텔 택시</span>
+              <span class="desc">캐리어 2개는 트렁크에, 약 15분 · 요금은 <b>1,500~2,000엔</b> 정도예요. 셔틀·지하철 환승보다 훨씬 편해요</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d1_3">
+            <span class="time">대안</span>
+            <span class="body">
+              <span class="title">셔틀버스 + 지하철로 가는 길</span>
+              <span class="desc">국제선 1층 <em>[5번 승강장]</em> 무료 셔틀 → 국내선(약 10분) → <b>지하 2층</b> 지하철 표(한국어 → 하카타 <b>260엔</b>) → 공항선 2정거장(5분)</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d1_4">
+            <span class="time">20:10쯤</span>
+            <span class="body">
+              <span class="title">리치몬드 호텔 하카타 에키마에 체크인</span>
+              <span class="desc">하카타역 도보 3~4분 · 조식 포함</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d1_5">
+            <span class="time">20:40쯤</span>
+            <span class="body">
+              <span class="title">저녁 — 신신라멘 · 이치란 · 하카타역 데이토스 멘카이도</span>
+              <span class="desc">세 곳 중 가까운 곳으로 · <b>22시 이후 마감 주의</b></span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d1_6">
+            <span class="time">22:00쯤</span>
+            <span class="body">
+              <span class="title">하카타역 앞 광장 일루미네이션 + 편의점 간식</span>
+              <span class="desc">광장 조명은 <b>24시까지</b> · 편의점에서 간식 사서 호텔에서 휴식</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+      </ul>
+
+      <p class="note">미리 알아 두면 좋아요 — 일본 <b>택시 문은 기사가 자동으로 여닫아요</b>. 손으로 잡아당기지 말고 기다리면 됩니다. (돌아올 때 공항 셔틀은 국내선 1층 <b>1번 승강장</b>에서 타요)</p>
+    </section>
+
+    <!-- ============ Day 2 ============ -->
+    <section class="panel" id="panel-d2" role="tabpanel" aria-labelledby="tab-d2" hidden>
+      <div class="phead">
+        <div class="tt">
+          <h2>12/31(목) · 텐진 집중일</h2>
+          <p class="psub">캐릭터·화장품 쇼핑 → 규카츠 점심 → 나카스 야경</p>
+        </div>
+        <span class="count">0 / 12</span>
+      </div>
+      <div class="progress" role="progressbar" aria-label="12월 31일 진행률" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><i></i></div>
+
+      <p class="warn">섣달그믐이에요. 백화점은 18시(일부 17시) 조기 마감, 야타이는 휴무가 많아요. 쇼핑은 오전에 몰아서, <b>기념품(마잉)은 19시 전에 끝내기</b>!</p>
+
+      <p class="ghead">오전 · 텐진</p>
+      <ul class="list">
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_1">
+            <span class="time">08:30</span>
+            <span class="body">
+              <span class="title">호텔 조식 (일식 정식)</span>
+              <span class="desc">천천히 먹고 9시 반까지 출발</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_2">
+            <span class="time">09:30</span>
+            <span class="body">
+              <span class="title">공항선으로 텐진 이동</span>
+              <span class="desc">하카타 → 텐진 2정거장, 5분 · <b>주황색 공항선</b> 타면 돼요</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_3">
+            <span class="time">10:00</span>
+            <span class="body">
+              <span class="title">텐진 지하상가 — 산리오</span>
+              <span class="desc">비 오거나 추워도 지하로 이어져 편해요</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_4">
+            <span class="time">10:40</span>
+            <span class="body">
+              <span class="title">후쿠오카 파르코 — 키디랜드</span>
+              <span class="desc">치이카와·짱구·애니 굿즈 한 번에 · 바로 아래 <b>신관 B2가 점심집</b>이에요</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+      </ul>
+
+      <p class="ghead">점심 · 오후</p>
+      <ul class="list">
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_5">
+            <span class="time">12:00</span>
+            <span class="body">
+              <span class="title"><span class="pick">추천</span> 점심 — 규카츠 모토무라 (파르코 신관 B2)</span>
+              <span class="desc">쇼핑하던 파르코 건물 안이라 동선이 딱 맞아요. 대안은 <em>키와미야 함바그</em> · <em>멘타이쥬</em> · <em>효탄스시</em> · <em>스시로</em> — 효탄스시는 <b>현금만, 대기 15분~1시간</b></span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_6">
+            <span class="time">13:00</span>
+            <span class="body">
+              <span class="title">백화점 — 이와타야 · 미츠코시</span>
+              <span class="desc"><b>12/31 조기 마감 주의</b> (18시, 일부 17시) · 기념품은 여기서 미리</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_7">
+            <span class="time">14:00</span>
+            <span class="body">
+              <span class="title">텐진 로프트 (미나텐진 4F) — 화장품 · 문구</span>
+              <span class="desc">4층 한 층 전체예요 · 면세 카운터는 보통 19:30까지지만 <b>12/31은 18시 폐점</b> · 여권 실물</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_8">
+            <span class="time">15:00</span>
+            <span class="body">
+              <span class="title">디저트 — 아임도넛 (와타나베도리)</span>
+              <span class="desc">生도넛 전문점 · 텐진미나미역 2분 · <b>19시 마감</b>이라 이 시간이 딱이에요 · 줄 길면 포장만</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_9">
+            <span class="time">15:40</span>
+            <span class="body">
+              <span class="title">돈키호테 — 나카스점(2F 24시간) 또는 텐진 본점</span>
+              <span class="desc">나카스점은 中洲川端역 4번 출구 직결 · 피곤하면 호텔 가는 길에 들러요. 면세는 여권 실물, <b>환급은 공항에서</b></span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_10">
+            <span class="time">16:40</span>
+            <span class="body">
+              <span class="title">하카타 마루이 포켓몬센터(2F) → 마잉 기념품 → 호텔에 짐 놓기</span>
+              <span class="desc">마루이는 <b>12/31 18:30 폐점</b>이라 먼저 들러요 · 하카타역 지하 <b>마잉(MING)</b>에서 명란·과자까지 <b>19시 전에</b> 끝내기 (1/1 휴관) · 짐은 호텔에 두고 다시 나와요</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+      </ul>
+
+      <p class="ghead">저녁 · 밤</p>
+      <ul class="list">
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_11">
+            <span class="time">18:30</span>
+            <span class="body">
+              <span class="title">저녁 — 모츠나베 楽天地 博多駅前점 (12/31 22시까지)</span>
+              <span class="desc">博多口 5분 · 예약 가능 · <b>やま中은 12/31~1/3 전점 휴업</b>이라 이번엔 못 가요<br>야타이도 대부분 쉬어요 · 대안은 캐널시티 식당가(21시까지)·<em>이치란 본점</em>(24시간)</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_12">
+            <span class="time">20:00</span>
+            <span class="body">
+              <span class="title">나카스 강변 야경 산책</span>
+              <span class="desc">조명만 보고 사진 몇 장, 추우면 짧게</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ Day 3 ============ -->
+    <section class="panel" id="panel-d3" role="tabpanel" aria-labelledby="tab-d3" hidden>
+      <div class="phead">
+        <div class="tt">
+          <h2>1/1(금) · 귀국일</h2>
+          <p class="psub">16:45 호텔 출발 → 20:00 TW216 → 21:15 대구 도착</p>
+        </div>
+        <span class="count">0 / 8</span>
+      </div>
+      <div class="progress" role="progressbar" aria-label="1월 1일 진행률" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><i></i></div>
+
+      <p class="warn">신년이라 <b>문 닫은 곳이 많아요.</b> 아래 '영업 확실'한 곳으로만 움직이면 실패가 없어요.</p>
+
+      <div class="facts">
+        <div class="fact no">
+          <span class="ft"><span class="mk">✕</span> 1/1 휴무 · 가지 마세요</span>
+          <ul>
+            <li>하카타 한큐 백화점</li>
+            <li>하카타역 지하 <b>마잉(MING)</b> · 하카타 마루이(포켓몬센터)</li>
+            <li>후쿠오카 파르코 · 미나텐진(텐진 로프트·3COINS)</li>
+            <li>텐진 이와타야 · 미츠코시 · 다이마루</li>
+            <li>텐진 지하상가 대부분 (1/1은 매년 휴무)</li>
+            <li>가와바타 상점가 일반 상점</li>
+          </ul>
+        </div>
+        <div class="fact ok">
+          <span class="ft"><span class="mk">○</span> 1/1 영업 확실 · 안심</span>
+          <ul>
+            <li><b>쿠시다 신사</b> (참배·푸드트럭)</li>
+            <li><b>캐널시티 하카타</b> (10:00~21:00 · 1/1도 정상)</li>
+            <li>돈키호테 나카스점(2F 24시간)·텐진본점</li>
+            <li><b>하카타역 데이토스 미야게몬시장</b> (9:00~18:00) · いっぴん通り</li>
+            <li>오호리 공원 &amp; 스타벅스</li>
+          </ul>
+        </div>
+      </div>
+
+      <ul class="list">
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d3_1">
+            <span class="time">08:30</span>
+            <span class="body">
+              <span class="title">호텔 조식 후 체크아웃 &amp; 짐 보관</span>
+              <span class="desc">캐리어는 프런트에 맡기고 가볍게 출발 · 면세 물품은 <b>손가방</b>에 모아 두기</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d3_2">
+            <span class="time">09:30</span>
+            <span class="body">
+              <span class="title">쿠시다 신사 새해 참배 분위기 구경</span>
+              <span class="desc">호텔 도보 10분 (나나쿠마선 <em>쿠시다신사앞역</em> 바로 앞) · 푸드트럭·포장마차 간식 구경, 줄이 길면 가볍게</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d3_3">
+            <span class="time">10:40</span>
+            <span class="body">
+              <span class="title">캐널시티 하카타 도착</span>
+              <span class="desc">신사에서 도보 5~7분 · <b>연중무휴</b>라 1/1에도 문 열려 있어요</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d3_4">
+            <span class="time">11:30</span>
+            <span class="body">
+              <span class="title">점심 — 라멘 스타디움(5F) 또는 B1 스시·덮밥</span>
+              <span class="desc">5F 라멘 스타디움 8집, B1 <em>일란</em>·스시(<em>츠키지 아오조 산다이메</em>) — <b>회전초밥 전문점은 없어요</b> · 줄 길면 하카타역 <b>킷테 9~10층</b>으로</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d3_5">
+            <span class="time">13:00</span>
+            <span class="body">
+              <span class="title">캐널시티 — 전날 못 본 캐릭터 샵 · 가챠 · 분수쇼</span>
+              <span class="desc">산리오·디즈니·지브리 도토리숲·짱구·커비카페·가챠 · <b>B1 선플라자 분수쇼</b> 시간 확인</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d3_6">
+            <span class="time">14:30</span>
+            <span class="body">
+              <span class="title">선택 — 오호리 공원 스타벅스 / 모모치 해변 / 다이묘 거리</span>
+              <span class="desc">날씨 좋으면 <em>오호리 공원</em> 호수 산책(택시 10분, 연중무휴) · 비 오면 캐널시티 카페에서 쉬기</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d3_7">
+            <span class="time">15:40</span>
+            <span class="body">
+              <span class="title">호텔 복귀 — 짐 찾고 면세 물품 정리</span>
+              <span class="desc">구매품·영수증은 손가방에 · 16:45 택시 전에 프런트에서 캐리어 받기</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d3_8">
+            <span class="time">16:45</span>
+            <span class="body">
+              <span class="title">택시로 공항 → 17:15~17:30 국제선 도착</span>
+              <span class="desc">호텔 앞 탑승 · 도착하면 <b>세관 신면세 확인·환급</b> → 체크인<br>귀국편 <b>TW216</b> 20:00 출국 → 21:15 대구 도착<br><b class="nw">1시간 15분</b> 직항<br><b>공항에서 저녁</b> 먹고 출국</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ 맛집 · 꿀팁 ============ -->
+    <section class="panel" id="panel-pedia" role="tabpanel" aria-labelledby="tab-pedia" hidden>
+      <div class="phead">
+        <div class="tt">
+          <h2>여행백과 · 맛집 &amp; 꿀팁</h2>
+          <p class="psub">일차별 식사 후보 + 현장에서 바로 쓰는 정보</p>
+        </div>
+      </div>
+
+      <p class="psub">위치·영업시간·가격은 2026년 12월 14일 확인 기준이에요. 연말엔 매장이 일찍 닫거나 쉬는 날이 있으니 나가기 전에 한 번만 더 확인하세요.</p>
+
+      <h3>🍜 라멘</h3>
+      <p class="psub">12/30 도착일 저녁은 <b>하카타역 안</b>에서 끝내는 게 가장 안전해요</p>
+      <div class="shopwrap">
+        <div class="shop">
+          <div class="stop">
+            <span class="sname">이치란 본점 (中洲)</span>
+            <span class="stag">24시간</span>
+          </div>
+          <p class="sdesc">中洲 5-3-2 · <b>中洲川端역 2번 출구에서 30m</b>. 1·2층 40석. 24시간이라 <span class="key">첫날 밤에도, 1/1에도</span> 문이 열려 있어요.</p>
+          <ul class="meta">
+            <li>天然豚骨라멘 <b>1,080엔</b> · 替玉 210엔 · 반 150엔 · 반숙란 140엔</li>
+            <li>입구 식권 자판기에서 먼저 결제 — 현금 위주(점포에 따라 전자결제)</li>
+            <li><span class="key">22:00~06:00은 심야요금</span> · 이 시간대 10대 혼자 입점은 제한될 수 있어요</li>
+          </ul>
+        </div>
+
+        <div class="shop">
+          <div class="stop">
+            <span class="sname">이치란 캐널시티 하카타점</span>
+            <span class="stag">캐널 한정</span>
+          </div>
+          <p class="sdesc">캐널시티 <b>노스빌 B1F</b> · 23석. 전국 이치란에서 여기서만 파는 <b>和風豚骨라멘</b>이 있어요.</p>
+          <ul class="meta">
+            <li>9:30~23:00 (주문 22:00) · 和風豚骨 1,180엔</li>
+            <li>카드·전자머니·QR 결제 가능 · 예약 불가</li>
+            <li>12/31은 시설이 19시에 닫아 조기 마감될 수 있어요 → 낮에 들르기</li>
+          </ul>
+        </div>
+
+        <div class="shop wide">
+          <div class="stop">
+            <span class="sname">신신라멘 (博多らーめん ShinShin)</span>
+            <span class="stag">역 안 2곳</span>
+          </div>
+          <p class="sdesc">돼지뼈를 오래 끓인 <b>博多純情라멘</b>. 잡내가 적어 10대도 편하게 먹어요. 하카타역 안에 두 곳, 텐진·파르코에도 있어요.</p>
+          <ul class="meta">
+            <li><b>하카타 데이토스점</b> — 博多デイトス 2F '博多めん街道', 11:00~24:00(주문 23:30), 연중무휴 · 역에서 바로</li>
+            <li>KITTE博多 B1F · 후쿠오카 파르코 본관 B1F (11:00~23:00)</li>
+            <li>텐진본점은 中央区天神3-2-19, 11:00~翌3:00 · <span class="key">수요일 휴무로 안내</span>되니 12/30(수)엔 역 안 지점으로</li>
+            <li>ShinShin라멘 920엔 · 카드·교통IC·QR 가능</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🍲 모츠나베 · 함바그</h3>
+      <div class="shopwrap">
+        <div class="shop">
+          <div class="stop">
+            <span class="sname">키와미야 함바그 — 후쿠오카 파르코점</span>
+            <span class="stag">파르코 본관 B1F</span>
+          </div>
+          <p class="sdesc">겉만 익혀 나온 함바그를 <b>돌판에 한 입씩 구워</b> 먹어요. 파르코 <b>본관 B1F</b>(신관 아님!)라 파르코 쇼핑과 동선이 붙어요. 밥·샐러드·소프트아이스크림은 리필.</p>
+          <ul class="meta">
+            <li>11:00~22:00 · <b>접수 마감 20:30</b> · 19~22석이라 줄이 기본</li>
+            <li>함바그 S 120g <b>979엔</b>부터 · 세트 1,000~2,000엔대</li>
+            <li>예약 불가 · 카드·교통IC OK · <span class="key">QR 결제 불가</span></li>
+            <li>12/31 파르코 18시 폐관 → 17시 전 도착 · 1/1 휴무 · 파르코는 2027년 2월 말 문을 닫아요</li>
+          </ul>
+        </div>
+
+        <div class="shop">
+          <div class="stop">
+            <span class="sname">やま中 博多점 (모츠나베)</span>
+            <span class="stag">이번엔 휴업</span>
+          </div>
+          <p class="sdesc">미소 모츠나베를 처음 만든 집. 博多駅東 2-4-6 하카타빌딩 2F, <b>筑紫口 3분</b>. 맛은 확실하지만 <span class="key">2026/12/31~2027/1/3 전점 휴업</span>이에요.</p>
+          <ul class="meta">
+            <li>11:30~14:00 / 16:00~23:00 (주문 22:30) · 12/30은 22:00 마감</li>
+            <li>鍋은 <b>2인분부터</b> · 예약 필수 · 테이블차지 1인 440엔(초등생 이상)</li>
+            <li>다음 여행 때 후보로만 기억해 두세요</li>
+          </ul>
+        </div>
+
+        <div class="shop wide">
+          <div class="stop">
+            <span class="sname">모츠나베 楽天地 博多駅前점</span>
+            <span class="stag">12/31 저녁 대안</span>
+          </div>
+          <p class="sdesc">창업 50년 노포. 博多駅前 3-20-5, <b>博多口 5분</b> · 178석이라 2명도 들어가기 쉬워요. 12/31은 <b>22시까지</b> 영업해요.</p>
+          <ul class="meta">
+            <li>17:00~翌1:00 · 12/30 24:00, <b>12/31 22:00 마감</b> · <span class="key">1/1은 이 점포 휴무</span></li>
+            <li>모츠나베 1인분 <b>1,628엔</b>부터 · 카드 OK · 예약 가능(전화·웹)</li>
+            <li>1/1 저녁이 필요하면 今泉総本店·요도바시博多駅점이 영업해요</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🍰 디저트 · 카페</h3>
+      <div class="shopwrap">
+        <div class="shop">
+          <div class="stop">
+            <span class="sname">아임도넛 후쿠오카 (I'm donut?)</span>
+            <span class="stag">줄서는 생도넛</span>
+          </div>
+          <p class="sdesc">와타나베도리 5-24-30 1F · <b>텐진미나미역 2번 출구 2분</b>. 쫀득한 생도넛이 유명해요. 텐진 로프트에서 걸어 8~10분.</p>
+          <ul class="meta">
+            <li>10:00~19:00 · 부정휴 · <b>다 팔리면 조기 마감</b></li>
+            <li>도넛 1개 300~500엔대 · 2명 1,000~2,000엔</li>
+            <li>줄이 길면 포장만 하고 호텔에서 먹어도 좋아요</li>
+          </ul>
+        </div>
+
+        <div class="shop wide">
+          <div class="stop">
+            <span class="sname">풀풀 (FULL FULL) — 명란프랑스 원조</span>
+            <span class="stag">캐널 옆 · 텐진</span>
+          </div>
+          <p class="sdesc">2002년에 명란프랑스를 만든 집. <b>博多점(THE FULL FULL HAKATA)</b>은 祇園町 9-3, 櫛田神社前역 7번 출구 2분으로 <span class="key">캐널시티 바로 옆</span>이에요. <b>텐진점</b>은 天神 3-3-5, 10:00~20:00.</p>
+          <ul class="meta">
+            <li>博多점 10:00~19:00 / 텐진점 10:00~20:00 · <b>둘 다 화요일 휴무</b> → 12/30·31·1/1은 영업</li>
+            <li>명란프랑스 1본 <b>500엔 안팎</b> · 10등분 컷 또는 통으로만</li>
+            <li>텐진점은 카드·전자·QR OK, 이트인 카운터 조금 · 보통 줄이 있어요</li>
+          </ul>
+        </div>
+
+        <div class="shop">
+          <div class="stop">
+            <span class="sname">미뇽 (il FORNO del MIGNON) 하카타역점</span>
+            <span class="stag">역 1F · 테이크아웃</span>
+          </div>
+          <p class="sdesc">JR하카타역 구내 <b>1F 중앙개찰구 앞</b>. 미니 크루아상을 <b>무게로 달아</b> 팔아요. 기차 타기 전 5분이면 사요.</p>
+          <ul class="meta">
+            <li>7:00~23:00 · 연중무휴 · 테이크아웃만</li>
+            <li>플레인 100g <b>172엔</b> · 초코 194엔 · 고구마 205엔 (6개 430엔 안팎)</li>
+            <li><span class="key">카드 불가</span> · 교통IC 가능하지만 현금이 안전해요</li>
+          </ul>
+        </div>
+
+        <div class="shop">
+          <div class="stop">
+            <span class="sname">나나스 그린티 (nana's green tea) 파르코점</span>
+            <span class="stag">말차 아이스크림</span>
+          </div>
+          <p class="sdesc">후쿠오카 파르코 <b>신관 B1F</b> · 16석. 말차 아이스크림·파르페가 진해요. 키와미야(본관 B1F)와 층이 다르니 헷갈리지 마세요.</p>
+          <ul class="meta">
+            <li>10:00~20:30 · 말차 파르페 1,150엔 · 말차라떼 750~850엔</li>
+            <li>카드·전자·QR 가능 · 예약 불가</li>
+            <li>12/31은 18시 폐관 전에 · 1/1 휴무 → 그날은 <b>JR하카타시티점</b>(10:00~21:00)이나 텐진 솔라리아점</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🏪 편의점 야식</h3>
+      <div class="shop">
+        <div class="stop">
+          <span class="sname">세븐일레븐 · 로손</span>
+          <span class="stag">24시간</span>
+        </div>
+        <p class="sdesc">하카타역 주변에 24시간 점포가 많아요. 호텔 들어가기 전에 들러서 다음 날 아침까지 사 두면 편해요.</p>
+        <ul class="meta">
+          <li><b>세븐일레븐</b> — 타마고산도(계란샌드위치) 292엔 · 세븐 프리미엄 저지밀크 푸딩 · 명란마요 오니기리 · 나나치키(치킨)</li>
+          <li><b>로손</b> — 모찌롤(모찌쇼칸롤) 210~220엔 · 프리미엄 롤케이크 214엔 · 우지말차·딸기 다이후쿠 · 카라아게군</li>
+          <li>12/31 밤·1/1 새벽엔 진열이 비는 점포가 있어요 → <span class="key">12/31 저녁에 미리 사 두기</span></li>
+        </ul>
+      </div>
+
+      <h3>🍣 스시</h3>
+      <div class="shopwrap">
+        <div class="shop">
+          <div class="stop">
+            <span class="sname">효탄스시 텐진 본점</span>
+            <span class="stag">스시 1순위</span>
+          </div>
+          <p class="sdesc">텐진 한복판, <b>니시테츠 텐진역 북쪽 출구 1분</b>. 초밥 인기 1위라 점심엔 줄이 기본이에요. 2층 입구에 <span class="key">한국어 메뉴판</span>이 있어요.</p>
+          <ul class="meta">
+            <li>11:30~15:00 (주문 14:30) / 17:00~21:30</li>
+            <li><b>현금만</b> · 예약 불가, 줄서기</li>
+            <li>대기 15분~1시간 · <span class="key">14시 전 도착 권장</span></li>
+          </ul>
+        </div>
+
+        <div class="shop">
+          <div class="stop">
+            <span class="sname">스시로 텐진 (회전초밥)</span>
+            <span class="stag">10대와 편한 곳</span>
+          </div>
+          <p class="sdesc">태블릿으로 주문하고 화면을 <b>한국어로 바꿀 수 있어요</b>. 한 접시 120~150엔부터라 부담 없이 먹고 나오기 좋아요.</p>
+          <ul class="meta">
+            <li>텐진에 3곳 — 사잔도리(텐진 2-7-6 B1) · 니시도리(텐진루체 4F) · 오야후코도리(마이즈루)</li>
+            <li>우오베이는 후쿠오카 <b>시내에 없어요</b> (가까운 곳은 다자이후·가스가) → 시내에선 스시로가 답</li>
+          </ul>
+        </div>
+
+        <div class="shop wide">
+          <div class="stop">
+            <span class="sname">하카타역 킷테 (KITTE博多)</span>
+            <span class="stag">역 직결</span>
+          </div>
+          <p class="sdesc">역에 바로 붙어 있어 비 오거나 짐 많을 때 최고. <b>B1 '하카타 1번가'</b>와 <b>9~10층 레스토랑가</b>에 해산물 덮밥·스시·정식이 모여 있어요. 회전초밥은 아니고 자리에서 주문하는 식당이에요.</p>
+          <ul class="meta">
+            <li>10F <em>스시야 하레노히</em> 런치 1,090~2,090엔 · 9F <em>키스이마루</em>·<em>마르모키친</em>(덮밥)</li>
+            <li>1/1에도 하카타역 안 일부 식당가는 영업해요</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🥩 규카츠</h3>
+      <div class="shopwrap">
+        <div class="shop">
+          <div class="stop">
+            <span class="sname">규카츠 모토무라 — 후쿠오카 파르코점</span>
+            <span class="stag">12/31 점심 추천</span>
+          </div>
+          <p class="sdesc">겉만 바삭하게 튀겨 나온 규카츠를 <b>돌판에 직접 구워</b> 먹어요. 파르코 <b>신관 B2</b>라 키디랜드 쇼핑과 동선이 딱 붙어요.</p>
+          <ul class="meta">
+            <li>11:00~22:00 (주문 21:30) · <b>18석뿐</b>이라 12시 전이나 13시 반 이후</li>
+            <li>예약 불가 · 카드·QR 결제 가능 · 2,000~3,000엔대</li>
+          </ul>
+        </div>
+
+        <div class="shop">
+          <div class="stop">
+            <span class="sname">교토 가츠규 — 텐진 니시도리</span>
+            <span class="stag">규카츠 2순위</span>
+          </div>
+          <p class="sdesc">교토 발 규카츠 전문점. 니시도리 쪽이라 <b>로프트·돈키호테 동선</b>과 가까워요. 하카타역 안에는 없어요.</p>
+          <ul class="meta">
+            <li>다이묘 2-1-52 쇼분도빌 1F · 11:00~22:00 (주문 21:30)</li>
+            <li>텐진역 3~4분 · 예약 가능</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>일정에 이미 들어 있는 맛집</h3>
+      <ul class="chips">
+        <li>신신라멘 (데이토스 2F)</li>
+        <li>이치란 (본점·캐널시티)</li>
+        <li>멘카이도 (하카타역 데이토스)</li>
+        <li>키와미야 함바그</li>
+        <li>멘타이쥬</li>
+        <li>モツ나베 楽天地</li>
+        <li>아임도넛</li>
+        <li>풀풀 명란프랑스</li>
+        <li>미뇽 크루아상</li>
+        <li>나나스 그린티
+      </ul>
+
+      <p class="note"><b>12/31은 문 닫는 시간이 빨라요.</b> 백화점·상점이 18시(일부 17시)에 닫으니, 점심은 <span class="key">11:30~12:00에 들어가면</span> 여유 있어요. 기념품(마잉)은 19시 전에 끝내고 저녁으로 넘어가세요.</p>
+
+      <h3>🧴 10대 취향 쇼핑 (화장품 · 소품샵)</h3>
+
+      <details class="acc" open>
+        <summary>
+          <span class="ico" aria-hidden="true">💄</span>
+          <span class="stxt">여중생 화장품 — 어디서 살까</span>
+          <span class="arw" aria-hidden="true">▾</span>
+        </summary>
+        <div class="in">
+          <div class="blk">
+            <b class="h">텐진 로프트 (LOFT) — 미나텐진 4F</b>
+            <p>전에는 '텐진 로프트빌'에 있었지만 지금은 <b>미나텐진 4층 한 층</b>이에요(天神역 3분). 10:00~20:00, 면세 카운터는 19:30까지. <span class="key">12/31은 18시 폐점, 1/1은 휴관</span>.</p>
+            <ul class="prods">
+              <li>캔메이크 블러셔·파우더</li>
+              <li>세잔느</li>
+              <li>케이트 립몬스터</li>
+              <li>키스미 마스카라</li>
+              <li>캐릭터 콜라보 립밤</li>
+              <li>츠바키·피노 헤어팩</li>
+            </ul>
+          </div>
+          <div class="blk">
+            <b class="h">돈키호테 나카스점 — 24시간</b>
+            <p>中洲 3-7-24 gate's 건물 1·2·7층, <b>나카스카와바타역 4번 출구 직결</b>. 2층은 24시간이라 밤에 몰아 사기 좋아요. <span class="key">1/1에도 영업</span>. 면세는 여권 실물 + <b>세전 5,000엔</b> 이상(환급은 공항에서).</p>
+            <ul class="prods">
+              <li>니베아 복숭아 립밤</li>
+              <li>메구리즘 수면안대</li>
+              <li>퍼펙트휩</li>
+              <li>시루콧토 화장솜</li>
+              <li>&amp;honey 헤어오일</li>
+              <li>비오레 선크림</li>
+            </ul>
+          </div>
+          <div class="blk">
+            <b class="h">텐진 지하상가 마츠모토키요시 — 서11번가 025호</b>
+            <p>9:00~22:30으로 늦게까지 해요. 순한 스킨케어·잡화가 많고 지하라 비 와도 편해요. <span class="key">12/31은 지하상가가 17시(일부 19시) 마감, 1/1은 휴무</span>.</p>
+            <ul class="prods">
+              <li>하다라보</li>
+              <li>메라노CC</li>
+              <li>여드름 패치</li>
+              <li>일본 한정 립밤</li>
+            </ul>
+          </div>
+          <div class="blk">
+            <b class="h">살 때 순서</b>
+            <p>12/31은 파르코·로프트 18시, 지하상가 17시에 단아요. 화장품·소품은 <span class="key">오전~점심</span>에 몰아 사고, 저녁엔 기념품(마잉)만 남기세요. 면세는 여권 실물.</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>
+          <span class="ico" aria-hidden="true">🎀</span>
+          <span class="stxt">소품샵 · 캐릭터 매장</span>
+          <span class="arw" aria-hidden="true">▾</span>
+        </summary>
+        <div class="in">
+          <div class="blk">
+            <b class="h">후쿠오카 파르코 본관 8F '텐진 캐러파크'</b>
+            <p>키디랜드 안에 <b>치이카와랜드·산리오·스누피타운·릴락쿠마·미피</b>가 모여 있어요. 같은 8F에 애니메이트도 있어요. 10:00~20:30 · <span class="key">12/31 18시, 1/1 휴관</span>.</p>
+          </div>
+          <div class="blk">
+            <b class="h">파르코 본관 7F — 짱구·원피스</b>
+            <p><b>크레용 짱구 스토어</b>와 <b>원피스 맥와라 스토어</b>가 같은 층이에요. 7F와 신관 최상층은 통로로 이어져요.</p>
+          </div>
+          <div class="blk">
+            <b class="h">텐진 로프트 4F · 3COINS는 같은 건물 B1F</b>
+            <p>로프트 한 층에 다꾸(다이어리 꾸미기)·문구·캐릭터·화장품이 다 있어요. 아래 B1F <b>3COINS+plus</b>는 10:00~21:00. 둘 다 12/31 18시, 1/1 휴관.</p>
+          </div>
+          <div class="blk">
+            <b class="h">텐진 지하상가 산리오 · THREEPPY</b>
+            <p>산리오는 <b>동2번가 304호</b>, 10:00~20:00 (12/31 17시, 1/1 휴무). 쓰리피(THREEPPY)는 <b>라시크(후쿠오카 미츠코시 지하)</b>에 있어요 — 백화점 시간을 따라 12/31 18시, 1/1 휴관.</p>
+          </div>
+          <div class="blk">
+            <b class="h">캐널시티 하카타 — 1/1에도 영업</b>
+            <p>센터워크 <b>B1F</b>에 산리오 갤러리·지브리 도토리공화국·점프숍·짱구 시네마퍼레이드·무민샵·시나몬롤 카페, <b>2F</b>에 디즈니스토어. 사우스빌 B1F <b>반다이남코 크로스스토어</b>에 가샤폰·피규어, 5F에 TAITO STATION이 있어요. 10:00~21:00 · 12/31은 상점 19시까지.</p>
+          </div>
+          <div class="blk">
+            <b class="h">하카타 마루이 2F 포켓몬센터</b>
+            <p>역에서 3분, 10:00~21:00. <b>12/31은 18:30, 1/1은 휴관</b>이에요. 카드 게임 스테이션·포토스팟도 있어요.</p>
+          </div>
+        </div>
+      </details>
+
+      <h3>🍫 간식 · 기념품</h3>
+      <div class="shopwrap">
+        <div class="shop wide">
+          <div class="stop">
+            <span class="sname">어디서 살까 — 하카타역 vs 공항</span>
+            <span class="stag">마감 시간 주의</span>
+          </div>
+          <p class="sdesc">기념품은 <b>12/31 저녁 마잉</b>에서 끝내고, 못 산 것만 <b>1/1 데이토스</b>나 <b>공항 면세점</b>에서 채우는 순서가 안전해요.</p>
+          <ul class="meta">
+            <li>하카타역 지하 <b>마잉</b> — 9:00~21:00 · 12/31 19:00 · <span class="key">1/1 휴관</span></li>
+            <li>하카타 데이토스 <b>미야게몬시장</b> — <span class="key">1/1 9:00~18:00 영업</span> · 12/31 8:00~19:00</li>
+            <li>공항 국제선 면세점 <b>'오미야게코마치'</b> — 후쿠야·이치란·히요코·로이즈·도쿄바나나까지 한 번에</li>
+          </ul>
+        </div>
+
+        <div class="shop">
+          <div class="stop">
+            <span class="sname">명란마요 · 이치란 봉지라면</span>
+            <span class="stag">실패 없는 기본</span>
+          </div>
+          <p class="sdesc">밤에 비벼 먹는 <b>명란마요</b>는 냉장이라 마지막 날 사는 게 좋아요. 이치란 봉지라면은 이치란 매장·공항 면세점에서 팔아요.</p>
+          <ul class="meta">
+            <li>후쿠야(ふくや) 공항점 6:30~21:00 · 명란키슈 400엔 · 博多の小瓶 1,500엔</li>
+            <li>명란마요·명란프랑스는 보냉백이 있으면 안전</li>
+            <li>이치란 봉지라면은 무거워요 — 캐리어 무게 먼저 확인</li>
+          </ul>
+        </div>
+
+        <div class="shop">
+          <div class="stop">
+            <span class="sname">로이즈 · 히요코 · 도쿄바나나</span>
+            <span class="stag">공항에서</span>
+          </div>
+          <p class="sdesc">로이즈는 후쿠오카 시내에 상설점이 없어요. <b>공항 국제선 출국장 면세점</b>에서 사요. 생초콜릿 오레 20입 1,125엔.</p>
+          <ul class="meta">
+            <li>생초콜릿은 아이스팩이 필요해요 → 출국 직전에 사기</li>
+            <li>히요코만주·도쿄바나나도 같은 면세점에 있어요</li>
+            <li>주류·담배는 별도 카운터 · 면세 한도는 술 2병까지</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🗓 연말연시 영업 한눈에</h3>
+      <div class="facts">
+        <div class="fact no">
+          <span class="ft"><span class="mk">12/31</span> 이 날은 일찍 닫아요</span>
+          <ul>
+            <li>후쿠오카 파르코 <b>18:00</b> (키와미야·로프트·나나스 포함)</li>
+            <li>미나텐진(텐진 로프트·3COINS) <b>18:00</b></li>
+            <li>텐진 지하상가 <b>17:00</b> (일부 19:00)</li>
+            <li>하카타 마루이 <b>18:30</b> · 마잉 <b>19:00</b></li>
+            <li>캐널시티 상점 <b>19:00</b> / 식당 <b>21:00</b> (작년 기준)</li>
+            <li>楽天地 博多駅前 <b>22:00</b> · やま中은 휴업</li>
+          </ul>
+        </div>
+        <div class="fact ok">
+          <span class="ft"><span class="mk">1/1</span> 여기만 열어요</span>
+          <ul>
+            <li><b>캐널시티 10:00~21:00</b> (이치란·커비·도토리공화국·디즈니)</li>
+            <li><b>돈키호테 나카스점</b> 24시간 · <b>이치란 본점</b> 24시간</li>
+            <li>미뇽 하카타역 1F · <b>데이토스 미야게몬시장</b> 9:00~18:00</li>
+            <li>楽天地 今泉総本店·요도바시博多駅점 (博多駅前점은 휴무)</li>
+            <li>파르코·미나텐진·지하상가·마루이·마잉은 <b>휴무</b></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>여행 꿀팁</h3>
+
+      <details class="acc" open>
+        <summary>
+          <span class="ico" aria-hidden="true">🚕</span>
+          <span class="stxt">교통 · 길치 맞춤 가이드</span>
+          <span class="arw" aria-hidden="true">▾</span>
+        </summary>
+        <div class="in">
+          <div class="blk">
+            <b class="h">공항 ↔ 호텔 택시</b>
+            <p>약 <span class="key">1,500~2,000엔</span>, 15분 안팎. 캐리어 2개면 셔틀·지하철보다 이게 편해요. 심야엔 할증이 붙어요.</p>
+          </div>
+          <div class="blk">
+            <b class="h">시내 택시</b>
+            <p>기본요금 600~700엔대. 텐진↔하카타는 <span class="key">1,000엔 안쪽</span>이고, 나카스는 걸어서 갈 만해요.</p>
+          </div>
+          <div class="blk">
+            <b class="h">택시 문은 손대지 마세요</b>
+            <p>일본 택시는 기사가 <span class="key">자동으로 여닫아요</span>. 손으로 잡아당기면 고장 나요. 짐은 트렁크에 맡기면 됩니다.</p>
+          </div>
+          <div class="blk">
+            <b class="h">지하철은 두 줄만 구분</b>
+            <p><b>공항선 = 주황색</b> (공항 → 하카타 → 텐진) · <b>나나쿠마선 = 초록색</b> (하카타 → 쿠시다신사앞 → 텐진미나미). 쿠시다 신사는 <em>쿠시다신사앞역</em> 바로 앞이에요.</p>
+          </div>
+          <div class="blk">
+            <b class="h">표 뽑기, 이 순서만</b>
+            <p>발권기에서 <span class="key">한국어</span> → <span class="key">하카타</span> → <span class="key">2장</span> → <span class="key">표 회수</span>. 나갈 때 표를 다시 넣어야 하니 손에 들고 다니세요. 헷갈리면 역무원 창구에 표를 보여 주면 됩니다.</p>
+          </div>
+          <div class="blk">
+            <b class="h">공항 무료 셔틀 (택시가 아니면 이 길)</b>
+            <p>국제선 1층 <span class="key">5번 승강장</span>에서 국내선행 셔틀(약 10분) → 국내선 도착 후 <span class="key">지하 2층</span> 후쿠오카공항역 → 공항선 2정거장(260엔). 돌아올 땐 국내선 1층 <b>1번 승강장</b>이에요.</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>
+          <span class="ico" aria-hidden="true">💳</span>
+          <span class="stxt">결제 · 환전 · 신면세</span>
+          <span class="arw" aria-hidden="true">▾</span>
+        </summary>
+        <div class="in">
+          <div class="blk">
+            <b class="h">트래블카드 + 현금 조금</b>
+            <p>대부분 가게는 <b>컨택리스 카드</b>로 결제돼요. 편의점 ATM에서 엔화를 출금할 수도 있어요. 다만 자판기·신사·소형 맛집(<em>효탄스시는 현금만</em>)은 현금이라 <span class="key">동전 지갑</span> 하나 챙기세요.</p>
+          </div>
+          <div class="blk">
+            <b class="h">2026년 11월 1일부터 '리펀드' 방식</b>
+            <p>매장에서 <b>세금 포함 금액으로 결제</b>하고, 출국할 때 <b>세관 확인</b>을 받은 뒤 <span class="key">결제한 매장에서</span> 세금을 돌려받는 구조예요. 매장에서 바로 빼 주던 예전 방식과 달라요.</p>
+          </div>
+          <div class="callout">
+            <p class="ctitle">공항 환급, 이렇게 진행돼요</p>
+            <p class="csub">국세청 안내(2026년 11월 시행) 기준</p>
+            <ol class="steps">
+              <li><b>매장에서 세금 포함 결제</b> — 하한은 <b>세전 5,000엔</b>, 화장품·식품 구분 없이 합산해요</li>
+              <li><b>여권 실물 제시</b> — 면세점에서 여권을 읽고 구매 기록을 남겨요. 사본·사진은 안 됩니다</li>
+              <li><b>출국일 세관 확인</b> — 구매일부터 <b>90일 이내</b>, <b>짐 부치기 전</b>에 물품을 들고 확인. 한 영수증에 하나라도 없으면 그 영수증 전체가 환급 불가예요</li>
+              <li><b>환급 받기</b> — 세관 확인 후 매장 절차대로(현금·카드 등 매장별) 돌려받아요. 줄이 길어 <span class="k">17:30 전 도착</span>을 권해요</li>
+            </ol>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>
+          <span class="ico" aria-hidden="true">🛍</span>
+          <span class="stxt">쇼핑몰 층별 · 포인트</span>
+          <span class="arw" aria-hidden="true">▾</span>
+        </summary>
+        <div class="in">
+          <div class="blk">
+            <b class="h">후쿠오카 파르코 (본관·신관)</b>
+            <p><b>본관 8F</b> 키디랜드(치이카와·산리오·스누피·릴락쿠마)와 애니메이트, <b>7F</b> 짱구·원피스. <b>본관 B1F</b> 키와미야·신신, <b>신관 B2</b> 모토무라, <b>신관 B1F</b> 나나스 그린티. 10:00~20:30 · 12/31 18:00 · 1/1 휴관.</p>
+          </div>
+          <div class="blk">
+            <b class="h">텐진 로프트 — 미나텐진 4F</b>
+            <p>화장품·문구·잡화가 한 층에. 10:00~20:00 · 면세 카운터 19:30까지 · <span class="key">12/31 18:00, 1/1 휴관</span>.</p>
+          </div>
+          <div class="blk">
+            <b class="h">하카타 마루이 — 포켓몬센터 (2F)</b>
+            <p>역에서 3분, 10:00~21:00. <b>12/31은 18:30, 1/1은 휴관</b>이에요.</p>
+          </div>
+          <div class="blk">
+            <b class="h">캐널시티 하카타 — 1/1도 정상</b>
+            <p>센터워크 <b>B1F</b> 산리오·도토리공화국·짱구·무민, <b>2F</b> 디즈니스토어, 노스빌 <b>B1F</b> 커비카페·이치란, <b>5F</b> 라멘 스타디움(8집, 11:00~23:00). B1 선플라자 분수쇼도 확인하세요. 10:00~21:00 · 12/31 상점 19:00.</p>
+          </div>
+          <div class="blk">
+            <b class="h">하카타역 지하 마잉 · 데이토스</b>
+            <p>명란·과자 기념품, 9:00~21:00. <span class="key">12/31은 19시 전에</span>, <b>1/1은 휴관</b>이에요. 대신 1/1엔 <b>데이토스 미야게몬시장</b>(9:00~18:00)이 열어요.</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>
+          <span class="ico" aria-hidden="true">🗣</span>
+          <span class="stxt">초간단 여행 일본어</span>
+          <span class="arw" aria-hidden="true">▾</span>
+        </summary>
+        <div class="in">
+          <ul class="phr">
+            <li>
+              <span class="jp">これをください</span>
+              <span class="kr">고레 구다사이</span>
+              <span class="mean">이거 주세요 (메뉴를 손으로 가리키면 끝)</span>
+            </li>
+            <li>
+              <span class="jp">お会計お願いします</span>
+              <span class="kr">오카이케이 오네가이시마스</span>
+              <span class="mean">계산할게요</span>
+            </li>
+            <li>
+              <span class="jp">免税できますか</span>
+              <span class="kr">멘제이 데키마스카?</span>
+              <span class="mean">면세 되나요?</span>
+            </li>
+            <li>
+              <span class="jp">韓国語のメニューありますか</span>
+              <span class="kr">칸코쿠고 메뉴 아리마스카?</span>
+              <span class="mean">한국어 메뉴판 있나요?</span>
+            </li>
+            <li>
+              <span class="jp">持ち帰りできますか</span>
+              <span class="kr">모치카에리 데키마스카?</span>
+              <span class="mean">포장 되나요?</span>
+            </li>
+            <li>
+              <span class="jp">二人です</span>
+              <span class="kr">후타리 데스</span>
+              <span class="mean">두 명이에요</span>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>
+          <span class="ico" aria-hidden="true">🧣</span>
+          <span class="stxt">겨울 옷차림 · 준비물 · 비상연락처</span>
+          <span class="arw" aria-hidden="true">▾</span>
+        </summary>
+        <div class="in">
+          <div class="blk">
+            <b class="h">옷차림</b>
+            <p>12월 말~1월 초 후쿠오카는 <b>영상 3~10°C</b>에 바람이 불어요. 경량패딩·목도리·핫팩·따뜻한 양말. 실내는 난방으로 더우니 <b>얇게 겹쳐입기</b>가 편해요.</p>
+          </div>
+          <div class="blk">
+            <b class="h">준비물</b>
+            <p><span class="key">110V 돼지코 어댑터</span>(A형, 2구면 편해요) · 보조배터리 · 상비약 · 여권 실물과 사본 사진.</p>
+          </div>
+          <div class="blk">
+            <b class="h">비상연락처</b>
+            <p>경찰 <b>110</b> · 구급·화재 <b>119</b> · 주후쿠오카 대한민국 총영사관 <b>+81-92-771-0461</b>. 여권을 잃어버리면 영사관으로 먼저 연락하세요.</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <p class="foot">체크한 내용은 이 기기 브라우저에만 저장돼요 · 인터넷 없이 열립니다</p>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var PREFIX = 'fukuoka_chk_';
+
+  function readKey(k) {
+    try {
+      return window.localStorage.getItem(k);
+    } catch (e) {
+      return null;
+    }
+  }
+  function writeKey(k) {
+    try {
+      window.localStorage.setItem(k, '1');
+    } catch (e) {
+      /* 저장 공간을 못 쓰는 환경이면 화면 상태만 유지한다 */
+    }
+  }
+  function dropKey(k) {
+    try {
+      window.localStorage.removeItem(k);
+    } catch (e) {
+      /* 위와 같음 */
+    }
+  }
+  function isOn(v) {
+    if (v === null || typeof v === 'undefined') { return false; }
+    var s = String(v).trim().toLowerCase();
+    return s === '1' || s === 'true' || s === 'yes' || s === 'on';
+  }
+
+  function panelOf(el) {
+    return el.closest ? el.closest('[role="tabpanel"]') : null;
+  }
+
+  function paintPanel(panel) {
+    if (!panel) { return; }
+    var all = panel.querySelectorAll('[data-k]');
+    var done = panel.querySelectorAll('[data-k][aria-checked="true"]');
+    var total = all.length;
+    var n = done.length;
+    var count = panel.querySelector('.count');
+    var bar = panel.querySelector('.progress i');
+    var box = panel.querySelector('.progress');
+    if (count) { count.textContent = n + ' / ' + total; }
+    if (bar) { bar.style.width = (total ? (n / total) * 100 : 0) + '%'; }
+    if (box) {
+      box.setAttribute('aria-valuenow', String(n));
+      box.setAttribute('aria-valuemax', String(total));
+    }
+  }
+
+  function apply(el, on) {
+    el.setAttribute('aria-checked', on ? 'true' : 'false');
+    if (on) { el.classList.add('on'); } else { el.classList.remove('on'); }
+  }
+
+  /* 저장된 값을 읽어 화면만 복원한다. 이 단계에서는 아무것도 쓰지 않는다. */
+  var items = document.querySelectorAll('[data-k]');
+  var i;
+  for (i = 0; i < items.length; i += 1) {
+    apply(items[i], isOn(readKey(items[i].getAttribute('data-k'))));
+  }
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target && ev.target.closest ? ev.target.closest('[data-k]') : null;
+    if (!el) { return; }
+    var key = el.getAttribute('data-k');
+    if (!key || key.indexOf(PREFIX) !== 0) { return; }
+    var on = el.getAttribute('aria-checked') !== 'true';
+    apply(el, on);
+    if (on) { writeKey(key); } else { dropKey(key); }
+    paintPanel(panelOf(el));
+  });
+
+  /* 탭 */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function show(id) {
+    var p;
+    for (p = 0; p < tabs.length; p += 1) {
+      var t = tabs[p];
+      var on = t.getAttribute('aria-controls') === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.setAttribute('tabindex', on ? '0' : '-1');
+      if (on) { t.classList.add('active'); } else { t.classList.remove('active'); }
+    }
+    var panels = document.querySelectorAll('[role="tabpanel"]');
+    for (p = 0; p < panels.length; p += 1) {
+      panels[p].hidden = panels[p].id !== id;
+    }
+    paintPanel(document.getElementById(id));
+  }
+  function onTabKey(ev) {
+    var idx = tabs.indexOf(this);
+    if (idx < 0) { return; }
+    var next = -1;
+    if (ev.key === 'ArrowRight') { next = (idx + 1) % tabs.length; }
+    if (ev.key === 'ArrowLeft') { next = (idx - 1 + tabs.length) % tabs.length; }
+    if (next < 0) { return; }
+    ev.preventDefault();
+    tabs[next].focus();
+    show(tabs[next].getAttribute('aria-controls'));
+  }
+  for (i = 0; i < tabs.length; i += 1) {
+    tabs[i].addEventListener('click', function () {
+      show(this.getAttribute('aria-controls'));
+    });
+    tabs[i].addEventListener('keydown', onTabKey);
+  }
+
+  var panels0 = document.querySelectorAll('[role="tabpanel"]');
+  for (i = 0; i < panels0.length; i += 1) { paintPanel(panels0[i]); }
+
+  /* 여행까지 남은 날 + 여행 중이면 그날 일정을 먼저 보여 준다 */
+  (function () {
+    var badge = document.getElementById('dday');
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var start = new Date(2026, 11, 30);
+    var end = new Date(2027, 0, 2);
+    var day = 86400000;
+    var first = 'panel-pre';
+    if (today < start) {
+      if (badge) { badge.textContent = 'D-' + Math.round((start - today) / day); }
+    } else if (today < end) {
+      var n = Math.round((today - start) / day) + 1;
+      if (badge) { badge.textContent = '여행 ' + n + '일차'; }
+      first = 'panel-d' + n;
+    } else {
+      if (badge) { badge.textContent = '다녀온 여행'; }
+    }
+    show(first);
+  })();
+})();
+</script>
+</body>
+</html>
