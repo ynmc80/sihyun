@@ -1140,10 +1140,10 @@ h3{
 /* 항목 안 핀 번호 */
 .pnum{
   display:inline-flex;align-items:center;justify-content:center;
-  min-width:22px;height:22px;margin-right:5px;padding:0 5px;
+  min-width:24px;height:24px;margin-right:5px;padding:0 6px;
   border-radius:999px;
   background:var(--navy);color:#fff;
-  font-size:13px;font-weight:800;line-height:1;
+  font-size:14px;font-weight:800;line-height:1;
   vertical-align:1px;
   font-variant-numeric:tabular-nums;
 }
@@ -1268,8 +1268,8 @@ h3{
 .plist li:last-child{border-bottom:0;}
 .plist .pl-num{
   flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
-  min-width:28px;height:24px;padding:0 6px;border-radius:999px;
-  background:var(--navy);color:#fff;font-size:13px;font-weight:800;
+  min-width:30px;height:26px;padding:0 7px;border-radius:999px;
+  background:var(--navy);color:#fff;font-size:14px;font-weight:800;
   font-variant-numeric:tabular-nums;
 }
 .plist .pl-num.g-spot{background:#1F6F4A;}
@@ -1463,6 +1463,41 @@ h3{
   .kv > li > .k{font-size:14px;}
 }
 
+
+/* ---------- 쇼핑 추천템 제품 사진 썸네일 ---------- */
+.item.chk.hasthumb{grid-template-columns:60px minmax(0,1fr) 24px;gap:10px;}
+.item .pthumb{
+  display:flex;align-items:center;justify-content:center;
+  width:60px;height:60px;padding:3px;
+  border:1px solid var(--line);border-radius:10px;background:#fff;
+  overflow:hidden;cursor:zoom-in;-webkit-tap-highlight-color:transparent;
+}
+.item .pthumb img{display:block;max-width:100%;max-height:100%;object-fit:contain;}
+.item .pthumb:active{transform:scale(.97);}
+.sp .item.shopit.hasthumb .price{white-space:normal;overflow-wrap:anywhere;}
+@media (max-width:380px){
+  .item.chk.hasthumb{grid-template-columns:48px minmax(0,1fr) 24px;gap:8px;}
+  .item .pthumb{width:48px;height:48px;}
+}
+/* 확대 모달 */
+.pzoom{
+  position:fixed;inset:0;z-index:90;display:none;
+  align-items:center;justify-content:center;
+  padding:16px;background:rgba(12,20,32,.72);backdrop-filter:blur(2px);
+}
+.pzoom.on{display:flex;}
+.pzoom .box{
+  width:min(100%,420px);max-height:88vh;overflow:auto;
+  padding:14px;border-radius:18px;background:var(--card);
+  box-shadow:0 18px 50px rgba(0,0,0,.35);
+}
+.pzoom img{display:block;width:100%;height:auto;border-radius:12px;background:#fff;}
+.pzoom .cap{display:block;margin:10px 2px 0;font-size:14px;font-weight:800;color:var(--navy);line-height:1.5;}
+.pzoom .x{
+  display:block;width:100%;margin-top:12px;padding:11px 12px;
+  border:0;border-radius:12px;background:var(--navy);color:#fff;
+  font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;
+}
 </style>
 </head>
 <body>
@@ -2853,7 +2888,8 @@ h3{
                 </button>
               </li>
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_06">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_06">
+                  <span class="pthumb"><img src="img/shop_donki_kitkat.jpg" alt="일본 한정 킷캣 말차 패키지" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">일본 지역 · 기간 한정 킷캣</span>
                     <span class="desc">지역·기간 한정 맛은 그때그때 진열이 달라요 — 선물용으로 골라 담기.</span>
@@ -2911,7 +2947,8 @@ h3{
             <div class="sgroup">뷰티 · 잡화 · 상비약</div>
             <ul class="slist">
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_12">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_12">
+                  <span class="pthumb"><img src="img/shop_donki_melanocc.jpg" alt="멜라노CC 약용 미용액 패키지" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">멜라노CC 프리미엄 미용액 <span class="price">약 1,628엔</span></span>
                     <span class="desc">돈키호테에서 사는 가성비 CC 미용액.</span>
@@ -2920,7 +2957,8 @@ h3{
                 </button>
               </li>
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_13">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_13">
+                  <span class="pthumb"><img src="img/shop_donki_kyusoku.jpg" alt="휴족시간 발 냉각시트 패키지" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">휴족시간 발 냉각시트</span>
                     <span class="desc">많이 걸은 날 밤 붙이면 시원한 발 시트 — 여행 필수템.</span>
@@ -2929,7 +2967,8 @@ h3{
                 </button>
               </li>
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_14">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_14">
+                  <span class="pthumb"><img src="img/shop_donki_megrhythm.jpg" alt="메구리즘 증기 온열 아이마스크 패키지" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">메구리즘 증기 온열 아이마스크 <span class="tagi">유자 / 라벤더 / 무향</span></span>
                     <span class="desc">눈을 따뜻하게 덮는 증기 아이마스크 — 기내·호텔에서 쓰기 좋아요.</span>
@@ -2956,7 +2995,8 @@ h3{
                 </button>
               </li>
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_17">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_17">
+                  <span class="pthumb"><img src="img/shop_donki_1teki.jpg" alt="1방울 소취제 패키지" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">고바야시 1방울 소취제</span>
                     <span class="desc">한 방울 떨어뜨리는 냄새 제거제 — 신발·화장실·옷장용.</span>
@@ -2974,7 +3014,8 @@ h3{
                 </button>
               </li>
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_19">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_19">
+                  <span class="pthumb"><img src="img/shop_donki_ohtaisan.jpg" alt="오타이산S 위장약 통" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">오타이산 <span class="tagi">소화제</span></span>
                     <span class="desc">먹고 배부를 때 쓰는 소화제 — 상비약으로 한 통.</span>
@@ -3008,7 +3049,8 @@ h3{
             <div class="sgroup">스킨케어 · 선케어</div>
             <ul class="slist">
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_01">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_01">
+                  <span class="pthumb"><img src="img/shop_drug_anessa.jpg" alt="아넷사 퍼펙트UV 스킨케어 밀크" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">아넷사 퍼펙트 UV 스킨케어 밀크 <span class="price">약 3,058엔</span></span>
                     <span class="desc">자외선 차단 밀크 스테디셀러 — 리필도 함께 보세요.</span>
@@ -3017,7 +3059,8 @@ h3{
                 </button>
               </li>
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_02">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_02">
+                  <span class="pthumb"><img src="img/shop_drug_biore_uv.jpg" alt="비오레 UV 아쿠아리치 워터리 에센스" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">비오레 UV 아쿠아리치 워터리 에센스 <span class="tagi">2025 리뉴얼</span></span>
                     <span class="desc">수분 에센스 타입 선크림 — 2025 리뉴얼 버전.</span>
@@ -3026,7 +3069,8 @@ h3{
                 </button>
               </li>
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_03">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_03">
+                  <span class="pthumb"><img src="img/shop_drug_curel.jpg" alt="큐렐 유액 케어 메이크업 리무버" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">큐렐 유액 케어 메이크업 리무버</span>
                     <span class="desc">민감성 피부에도 순한 클렌징 — 메이크업 오프용.</span>
@@ -3035,7 +3079,8 @@ h3{
                 </button>
               </li>
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_04">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_04">
+                  <span class="pthumb"><img src="img/shop_drug_lululun.jpg" alt="루루룬 하이드라 EX 마스크 28매 박스" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">루루룬 하이드라 EX 마스크 <span class="tagi">28매 박스</span></span>
                     <span class="desc">매일 쓰기 좋은 보습 마스크 — 28매 박스.</span>
@@ -3066,7 +3111,8 @@ h3{
             <div class="sgroup">색조 · 메이크업 (가성비 명품)</div>
             <ul class="slist">
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_07">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_07">
+                  <span class="pthumb"><img src="img/shop_drug_canmake_powder.jpg" alt="캔메이크 마쉬멜로우 피니쉬 파우더" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">캔메이크 마쉬멜로우 피니쉬 파우더</span>
                     <span class="desc">부드럽게 마무리되는 가성비 파우더.</span>
@@ -3075,7 +3121,8 @@ h3{
                 </button>
               </li>
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_08">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_08">
+                  <span class="pthumb"><img src="img/shop_drug_canmake_tint.jpg" alt="캔메이크 무찌푸루 틴트" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">캔메이크 무찌푸루 틴트 <span class="tagi">02 모모 · 05 피그퓨레 · 07 프루츠 오레</span></span>
                     <span class="desc">말랑한 젤리 틴트 — 세 가지 컬러 중 취향대로.</span>
@@ -3084,7 +3131,8 @@ h3{
                 </button>
               </li>
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_09">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_09">
+                  <span class="pthumb"><img src="img/shop_drug_canmake_highlighter.jpg" alt="캔메이크 무뉴또 하이라이터" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">캔메이크 무뉴또 하이라이터</span>
                     <span class="desc">은은하게 빛나는 하이라이터.</span>
@@ -3102,7 +3150,8 @@ h3{
                 </button>
               </li>
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_11">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_11">
+                  <span class="pthumb"><img src="img/shop_drug_canmake_remover.jpg" alt="캔메이크 토카세루 마스카라 리무버" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">캔메이크 토카세루 마스카라 리무버 <span class="price">550엔</span></span>
                     <span class="desc">마스카라 전용 리무버 — 550엔 가성비.</span>
@@ -3111,7 +3160,8 @@ h3{
                 </button>
               </li>
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_12">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_12">
+                  <span class="pthumb"><img src="img/shop_drug_cezanne_powder.jpg" alt="세잔느 모공리스 픽스 파우더" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">세잔느 모공리스 픽스 파우더 <span class="price">858엔</span></span>
                     <span class="desc">모공을 가려 주는 픽스 파우더 — 858엔.</span>
@@ -3163,7 +3213,8 @@ h3{
             <div class="sgroup">로프트 2026 베스트 뷰티 · 헤어</div>
             <ul class="slist">
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_loft_01">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_loft_01">
+                  <span class="pthumb"><img src="img/shop_loft_refa_brush.jpg" alt="리파 하트 브러시 로즈골드" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">리파(ReFa) 하트 코움 아이론 / 하트 브러시 <span class="tagi">로즈골드 · 아쿠아블루</span> <span class="price">2,970엔</span></span>
                     <span class="desc">하트 모양 미니 아이론과 브러시 — 2,970엔.</span>
@@ -3246,7 +3297,8 @@ h3{
             <div class="sgroup">후쿠오카 대표 과자 · 명란</div>
             <ul class="slist">
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_gift_01">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_gift_01">
+                  <span class="pthumb"><img src="img/shop_gift_torimon.jpg" alt="하카타 토리몬 만주 상자" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">하카타 토리몬 <span class="tagi">명월당 · 대표 만주</span></span>
                     <span class="desc">후쿠오카 대표 만주 — 명월당 토리몬.</span>
@@ -3255,7 +3307,8 @@ h3{
                 </button>
               </li>
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_gift_02">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_gift_02">
+                  <span class="pthumb"><img src="img/shop_gift_menbei.jpg" alt="후쿠타로 멘베이 봉지" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">후쿠타로 멘베이 <span class="tagi">명란 센베이 · 개별포장</span></span>
                     <span class="desc">명란맛 센베이 — 개별 포장이라 나눠 주기 좋아요.</span>
@@ -3264,7 +3317,8 @@ h3{
                 </button>
               </li>
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_gift_03">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_gift_03">
+                  <span class="pthumb"><img src="img/shop_gift_tirolian.jpg" alt="치도리야 티롤리안 상자" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">치도리야 티롤리안 <span class="tagi">아마오우 딸기 · 야메차 세트</span></span>
                     <span class="desc">후쿠오카 딸기와 야메차 세트 — 치도리야 과자.</span>
@@ -3584,7 +3638,8 @@ h3{
                 </button>
               </li>
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_dept_23">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_dept_23">
+                  <span class="pthumb"><img src="img/shop_dept_dojima_roll.jpg" alt="몽셰르 도지마롤" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">몽셰르 시즌즈 도지마롤〜아마오 <span class="price">¥2,268 (하프 ¥1,201)</span></span>
                     <span class="desc">하카타 한큐에만 있는 매장 — 아마오 딸기 롤케이크. 피낭시에 ¥303도 있어요.</span>
@@ -3977,7 +4032,8 @@ h3{
             <div class="sgroup">🏪 세븐일레븐 6종</div>
             <ul class="slist">
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_cvs_01">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_cvs_01">
+                  <span class="pthumb"><img src="img/shop_cvs_tamago_sando.jpg" alt="계란 샌드위치" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">계란 샌드위치 <span class="tagi">たまごサンド</span> <span class="price">¥248</span></span>
                     <span class="desc">3사 계란 샌드위치 중 가장 저렴하고 달걀 맛이 진해요 — 아침 대용으로 최고. 샌드위치 냉장 진열대.</span>
@@ -4124,7 +4180,8 @@ h3{
                 </button>
               </li>
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_cvs_16">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_cvs_16">
+                  <span class="pthumb"><img src="img/shop_cvs_yuzukosho.jpg" alt="유즈코쇼 병" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">유즈코쇼 <span class="tagi">柚胡椒</span> <span class="price">¥355~600 (30g)</span></span>
                     <span class="desc">규슈 발상 향신 조미료 — 나베·구이·우동·교자에 조금씩. 하카타 하나미도리 30g ¥355.</span>
@@ -4151,7 +4208,8 @@ h3{
                 </button>
               </li>
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_cvs_19">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_cvs_19">
+                  <span class="pthumb"><img src="img/shop_cvs_amaou.jpg" alt="아마오 딸기 상자" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">아마오 딸기 1팩(250~270g) <span class="price">¥680~980</span></span>
                     <span class="desc">후쿠오카에서만 재배하는 브랜드 딸기 — 12~5월 유통, <b>1~2월이 제철</b>이라 지금 시즌에 딱. 과일 코너.</span>
@@ -4248,7 +4306,8 @@ h3{
                 </button>
               </li>
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_med_02">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_med_02">
+                  <span class="pthumb"><img src="img/shop_med_salonpas.jpg" alt="살롱파스 40매 상자" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">살롱파스 <span class="tagi">サロンパス</span> <span class="price">40매 ¥650~750 / 80매 ¥900~1,200</span></span>
                     <span class="desc">살리실산메틸 10% 배합의 국민 파스(2026년 8월 가격 인상 반영). Ae 140매 ¥1,350~2,070도 있어요. 습진·상처·눈 주위에 붙이지 마세요.</span>
@@ -4257,7 +4316,8 @@ h3{
                 </button>
               </li>
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_med_03">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_med_03">
+                  <span class="pthumb"><img src="img/shop_med_bantelin.jpg" alt="반테린코와 크림" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">반테린 코와 크림 / 액 <span class="price">¥1,000~2,200</span></span>
                     <span class="desc">인도메타신 10mg/g — 어깨·허리·무릎·테니스 엘보에 바르는 소염진통제. 크림 35g, 액 45g ¥1,000~1,400·90g ¥1,800~2,200. <b>11세 미만 금지</b>, 천식 병력자·임신 중 상담.</span>
@@ -4266,7 +4326,8 @@ h3{
                 </button>
               </li>
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_med_04">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_med_04">
+                  <span class="pthumb"><img src="img/shop_med_cabagin.jpg" alt="카베진코와 알파 100정" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">카베진 코와 α <span class="price">100정 ¥1,000~1,570 / 300정 ¥2,000~2,750</span></span>
                     <span class="desc">양배추 유래 MMSC 150mg(6정 중)으로 위 점막 보호 — 속쓰림·위부 불쾌감·소화불량·과식에. 2주 복용해도 낫지 않으면 전문가 상담.</span>
@@ -4293,7 +4354,8 @@ h3{
                 </button>
               </li>
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_med_07">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_med_07">
+                  <span class="pthumb"><img src="img/shop_med_eve.jpg" alt="이브 쓰리샷 프리미엄 상자" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">이브 쓰리샷 프리미엄 <span class="tagi">이브 A정·퀵 대신 이것</span> <span class="price">36정 ¥600~750대</span></span>
                     <span class="desc"><b class="tagw">이브 A정·이브 퀵은 사지 마세요</b> — AIAU 60mg이 들어 반입이 제한돼요. 이브 쓰리샷 프리미엄은 AIAU 무첨가(이부프로펜+아세트아미노펜) 공식 확인 제품이에요. 구매 전 성분표 재확인.</span>
@@ -4329,7 +4391,8 @@ h3{
                 </button>
               </li>
               <li>
-                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_med_11">
+                <button class="item chk shopit hasthumb" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_med_11">
+                  <span class="pthumb"><img src="img/shop_med_oronine.jpg" alt="오로나인H 연고" loading="lazy" decoding="async" onerror="if(this.parentNode){this.parentNode.style.display='none';}var b=this.closest('.item');if(b){b.classList.remove('hasthumb');}this.style.display='none'"></span>
                   <span class="body">
                     <span class="title">오로나인 H 연고 <span class="price">11g ¥300~400 / 30g ¥470~530 / 100g ¥800~1,080</span></span>
                     <span class="desc">클로르헥시딘 배합 살균 연고 — 작은 상처·튼살·갈라진 피부·가벼운 화상에. 습진·벌레 물린 곳·메이크업 베이스로는 쓰지 마세요.</span>
@@ -4753,7 +4816,7 @@ h3{
             <span class="sname">풀풀 (FULL FULL) — 명란프랑스 원조</span>
             <span class="stag">캐널 옆 · 텐진</span>
           </div>
-          <p class="sdesc">2002년에 명란프랑스를 만든 집. <b>博多점(THE FULL FULL HAKATA)</b>은 祇園町 9-3, 櫛田神社前역 7번 출구 2분으로 <span class="key">캐널시티 바로 옆</span>이에요. <b>텐진점</b>은 天神 3-3-5, 10:00~20:00.</p>
+          <p class="sdesc">2002년에 명란프랑스를 만든 집. <b>博多점(THE FULL FULL HAKATA)</b>은 祇園町 9-3, <span class="key">캐널시티 바로 옆</span>이에요. 지하철로는 기온(祇園)역 쪽이 가까워요. <b>텐진점</b>은 天神 3-3-5, 10:00~20:00.</p>
           <ul class="meta">
             <li>博多점 10:00~19:00 / 텐진점 10:00~20:00 · <b>둘 다 화요일 휴무</b> → 12/30·31·1/1은 영업</li>
             <li>명란프랑스 1본 <b>500엔 안팎</b> · 10등분 컷 또는 통으로만</li>
@@ -6065,10 +6128,7 @@ h3{
     var snap = snapshots[day];
     expandLists(panel);
     if (snap) {
-      snap.forEach(function (s) {
-        if (s.next && s.next.parentNode === s.parent) { s.parent.insertBefore(s.li, s.next); }
-        else { s.parent.appendChild(s.li); }
-      });
+      snap.forEach(function (s) { s.parent.appendChild(s.li); });
       snapshots[day] = null;
     } else {
       applySavedOrder(panel, day);
@@ -6750,5 +6810,49 @@ h3{
 })();
 </script>
 
+
+<div class="pzoom" id="pzoom" role="dialog" aria-modal="true" aria-label="제품 사진 확대" hidden>
+  <div class="box">
+    <img id="pzoomImg" src="" alt="">
+    <span class="cap" id="pzoomCap"></span>
+    <button class="x" type="button" id="pzoomClose">닫기</button>
+  </div>
+</div>
+<script>
+(function () {
+  var wrap = document.getElementById('pzoom');
+  var img = document.getElementById('pzoomImg');
+  var cap = document.getElementById('pzoomCap');
+  if (!wrap || !img || !cap) { return; }
+  function close() {
+    wrap.classList.remove('on');
+    wrap.hidden = true;
+    img.removeAttribute('src');
+  }
+  function open(src, text) {
+    img.src = src;
+    img.alt = text || '';
+    cap.textContent = text || '';
+    wrap.hidden = false;
+    wrap.classList.add('on');
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('.pthumb') : null;
+    if (!t) { return; }
+    var im = t.querySelector('img');
+    if (!im || !im.getAttribute('src')) { return; }
+    e.preventDefault();
+    e.stopPropagation();
+    open(im.getAttribute('src'), im.getAttribute('alt'));
+  }, true);
+  wrap.addEventListener('click', function (e) {
+    if (e.target === wrap) { close(); }
+  });
+  document.getElementById('pzoomClose').addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !wrap.hidden) { close(); }
+  });
+})();
+</script>
 </body>
 </html>
