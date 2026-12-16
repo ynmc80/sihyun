@@ -1039,6 +1039,34 @@ h3{
   line-height:1.4;
 }
 
+/* ---------- 구글맵 링크 · 장소 안내 ---------- */
+.maps{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:6px 3px 0;
+  min-width:0;
+}
+.maps a{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  min-height:34px;
+  padding:5px 12px;
+  border-radius:999px;
+  background:var(--card);
+  border:1px solid var(--gold-line);
+  color:#6E5314;
+  font-size:14px;
+  font-weight:800;
+  line-height:1.35;
+  text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.maps a:active{background:var(--gold-soft);}
+.shop .maps{margin:9px 0 0;}
+.maps a .ic{font-size:14px;line-height:1;}
+
 /* ---------- 와이드 ---------- */
 @media (min-width:700px){
   html[data-wide] .app{max-width:760px;padding:20px 20px 8px;}
@@ -1134,18 +1162,18 @@ h3{
       <div class="phead">
         <div class="tt">
           <h2>출발 전 체크리스트</h2>
-          <p class="psub">12/14 여권 신청 → 12/30 출발</p>
+          <p class="psub">12/14 여권 신청 → 12/30 출발 · 준비물 11개</p>
         </div>
-        <span class="count">0 / 7</span>
+        <span class="count">0 / 11</span>
       </div>
-      <div class="progress" role="progressbar" aria-label="체크리스트 진행률" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><i></i></div>
+      <div class="progress" role="progressbar" aria-label="체크리스트 진행률" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0"><i></i></div>
 
       <ul class="list">
         <li>
           <button class="item chk" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_pre_1">
             <span class="body">
-              <span class="title">여권 재발급 신청 &amp; 수령</span>
-              <span class="desc">12/14 여권 신청 → <b>수령일 꼭 확인하고 새 여권 받아 두기</b></span>
+              <span class="title">여권 — 유효기간 확인 &amp; 실물 소지</span>
+              <span class="desc">출발일 기준 <b>6개월 이상</b> 남았는지 확인 · 면세·택스리펀드는 <b>여권 실물</b>만 인정(사본·사진 불가)</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
           </button>
@@ -1154,7 +1182,7 @@ h3{
           <button class="item chk" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_pre_2">
             <span class="body">
               <span class="title">비짓재팬웹(Visit Japan Web) QR 등록</span>
-              <span class="desc">새 여권 수령 후 여권번호로 등록, 입국·세관 QR은 <b>화면 캡처</b>해 인터넷 없이도 열리게</span>
+              <span class="desc">새 여권 수령 후 여권번호로 등록, <b>입국·세관 QR은 화면 캡처</b>해 인터넷 없이도 열리게 · 세관 환급 확인도 VJW로 가능해요</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
           </button>
@@ -1162,8 +1190,8 @@ h3{
         <li>
           <button class="item chk" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_pre_3">
             <span class="body">
-              <span class="title">트래블카드(컨택리스) + 엔화 현금 조금</span>
-              <span class="desc">해외결제 가능 여부·한도 미리 확인, 현금은 면세·택시 대비 <b>조금만</b></span>
+              <span class="title">결제 — 토스뱅크 외화통장 연결 체크카드 + 비상용 엔화</span>
+              <span class="desc">토스뱅크 <b>외화통장에 엔화를 채우고 연결 체크카드</b>로 결제하면 환전·해외이용 수수료 부담이 적어요 · 현금은 면세·택시·소형 맛집 대비 <b>3~5만원어치</b>만</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
           </button>
@@ -1172,13 +1200,22 @@ h3{
           <button class="item chk" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_pre_4">
             <span class="body">
               <span class="title">해외 로밍 또는 일본 데이터 eSIM</span>
-              <span class="desc">출발 전에 개통·설치 끝내기 (공항에서 하면 시간이 뺏겨요)</span>
+              <span class="desc">출발 전에 개통·설치 끝내기 (공항에서 하면 시간이 뺏겨요) · 하루 1GB면 지도·택시앱 쓰기 충분해요</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
           </button>
         </li>
         <li>
           <button class="item chk" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_pre_5">
+            <span class="body">
+              <span class="title">여행자보험 가입</span>
+              <span class="desc">2박 3일 2인이면 몇 천원대 · <b>해외 의료비·휴대품 손해·항공기 지연</b> 담보까지 확인하고 증서는 PDF로 저장</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item chk" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_pre_6">
             <span class="body">
               <span class="title">항공권·리치몬드 호텔 예약 확인서 저장</span>
               <span class="desc">예약 확인서가 보이게 <b>사진이나 PDF</b>로 저장 (오프라인에서도 열리게) · 예약번호는 이 파일에 적지 않아요</span>
@@ -1187,26 +1224,51 @@ h3{
           </button>
         </li>
         <li>
-          <button class="item chk" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_pre_6">
+          <button class="item chk" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_pre_7">
             <span class="body">
-              <span class="title">돈키호테 면세용 여권 실물 챙기기</span>
-              <span class="desc">2026년 11월 <b>신면세제도</b> — 매장에서 세금 포함 결제 → 공항 세관 확인 후 환급. 여권 실물 없으면 환급 불가</span>
+              <span class="title">2026년 11월 신면세제도 — 공항 세관 환급 준비</span>
+              <span class="desc">매장에서 <b>세금 포함 결제</b> → 출국 때 <b>세관 확인</b> → 환급. 하한 <b>세전 5,000엔</b>, 구매일부터 90일 이내 · 면세품·영수증은 캐리어 말고 <b>손가방</b>에 분리 보관</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
           </button>
         </li>
         <li>
-          <button class="item chk" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_pre_7">
+          <button class="item chk" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_pre_8">
             <span class="body">
-              <span class="title">귀국일 세관 환급 준비</span>
-              <span class="desc">구매품·영수증은 캐리어 말고 <b>손가방</b>에, 1/1은 <b>17:30 전 공항 도착</b> 목표</span>
+              <span class="title">백화점 5% 게스트 쿠폰 발급</span>
+              <span class="desc">하카타 한큐 <b>1F 안내데스크</b>, 이와타야 <b>신관 7F 면세 카운터</b>에서 여권 보여주면 바로 발급 · 발급일 포함 <b>7일·횟수 제한 없음</b> · 까르띠에·에르메스·롤렉스 등 하이엔드 브랜드는 제외</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item chk" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_pre_9">
+            <span class="body">
+              <span class="title">12/31 단축영업 · 1/1 휴무 대비</span>
+              <span class="desc">12/31 — 백화점·파르코 <b>18:00</b>, 텐진 지하상가 <b>17:00</b>, 마루이 <b>18:30</b>, 마잉 <b>19:00</b> · 1/1 — 백화점·파르코·미나텐진·마루이·마잉 <b>모두 휴무</b>라 <b>캐널시티·데이토스</b>만 열어요</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item chk" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_pre_10">
+            <span class="body">
+              <span class="title">110V 돼지코 어댑터 2개 + 보조배터리</span>
+              <span class="desc">일본은 <b>110V·A형</b> 콘센트 · 폰·보조배터리를 같이 충전하려면 <b>2구 어댑터</b>가 편해요 · 보조배터리는 기내 가방에</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="item chk" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_pre_11">
+            <span class="body">
+              <span class="title">여권 사본·사진 + 비상연락처 저장</span>
+              <span class="desc">여권 사진을 폰에 저장해 두면 분실 때 영사관 절차가 빨라요 · 주후쿠오카 총영사관 <b>+81-92-771-0461</b> · 목도리·핫팩은 한국에서 챙기면 현지 쇼핑 시간이 남아요</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
           </button>
         </li>
       </ul>
-
-      <p class="note"><b>준비물 참고 — 110V 돼지코 어댑터 2개.</b> 일본은 110V·A형 콘센트예요. 폰·보조배터리를 같이 충전하려면 2구 어댑터가 편하고, 목도리·핫팩은 한국에서 챙기면 현지 쇼핑 시간을 아낄 수 있어요.</p>
     </section>
 
     <!-- ============ Day 1 ============ -->
@@ -1214,31 +1276,32 @@ h3{
       <div class="phead">
         <div class="tt">
           <h2>12/30(수) · 도착일</h2>
-          <p class="psub">17:50 TW215 출발 → 19:00 후쿠오카 도착 → 20시 전후 호텔 체크인</p>
+          <p class="psub">17:50 TW215 → 19:00 도착 → 20:00~20:10 체크인 → 20:40 저녁</p>
         </div>
         <span class="count">0 / 6</span>
       </div>
       <div class="progress" role="progressbar" aria-label="12월 30일 진행률" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i></i></div>
 
-      <p class="note">🚕 이 날은 <b>택시 우선</b> — 2인 기준 지하철과 500~1,300엔 차이예요. 카드는 기사님께 화면째 보여 주세요.</p>
+      <p class="note">🚕 이 날은 <b>택시 우선</b> — 공항에서 호텔까지 구글맵 <b>12분·3.5km</b>예요. 2인 지하철(520엔)과 <b>900~1,200엔</b> 차이라 캐리어 2개면 그만한 값이에요. 영업시간은 각 시설 <b>공식 연말 안내</b>로 확인했어요.</p>
 
       <ul class="list">
         <li>
           <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d1_1">
             <span class="time">19:00</span>
             <span class="body">
-              <span class="title">후쿠오카 공항 도착 · TW215 확약</span>
-              <span class="desc">17:50 출발 → 19:00 도착<br><b class="nw">1시간 10분</b> 직항<br>입국심사·짐 찾기 약 40분 · 비짓재팬 QR 미리 열어 두기</span>
+              <span class="title">후쿠오카 공항 국제선 도착 · TW215 확약</span>
+              <span class="desc">17:50 출발 → 19:00 도착 · <b class="nw">1시간 10분</b> 직항<br>입국심사·짐 찾기 약 40분 · 비짓재팬 QR 미리 열어 두기 · 국제선은 시내와 <b>3.5km</b>뿐이라 금방 나와요</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
           </button>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A6%8F%E5%B2%A1%E7%A9%BA%E6%B8%AF%20%E5%9B%BD%E9%9A%9B%E7%B7%9A%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB" target="_blank" rel="noopener">📍 공항 국제선 지도</a></div>
         </li>
         <li>
           <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d1_2">
             <span class="time">19:40쯤</span>
             <span class="body">
-              <span class="title"><span class="pick">추천</span> 공항 → 호텔 택시</span>
-              <span class="desc">약 15분 · <b>1,400~1,800엔</b> (지하철 2인은 520엔) · 캐리어 2개는 트렁크에</span>
+              <span class="title"><span class="pick">추천</span> 공항 → 호텔 택시 (구글맵 12분)</span>
+              <span class="desc">약 <b>12분 · 3.5km · 1,400~1,700엔</b> (2인 지하철 520엔) · 캐리어 2개는 트렁크에<br>공항에서 하카타역까지 길이 단순해 <b>택시가 가장 빨라요</b></span>
             </span>
             <span class="tick" aria-hidden="true"></span>
             <span class="howto">
@@ -1247,7 +1310,7 @@ h3{
               <span class="hs"><span class="n">2</span><span class="t">정면 <b>자동문</b> 나가면 <b>바로 앞 10초</b>가 <b>TAXI(のりば)</b> — 횡단보도 안 건너요</span></span>
               <span class="hs"><span class="n">3</span><span class="t">줄 선 택시 <b>맨 앞 차</b>부터 타기</span></span>
               <span class="hs"><span class="n">4</span><span class="t">뒷문은 <b>기사님이 자동으로</b> — 손대지 말고 기다리기</span></span>
-              <span class="cmp">지하철 2인 <b>520엔</b>(무료 셔틀 + 5분) · 택시가 <b>900~1,300엔</b> 더 — 캐리어 2개면 그만한 값</span>
+              <span class="cmp">지하철 2인 <b>520엔</b>(무료 셔틀 + 5분) · 택시가 <b>900~1,200엔</b> 더 — 캐리어 2개면 그만한 값</span>
               <span class="jpc">
                 <span class="cap">타자마자 이 화면을 보여 주세요</span>
                 <span class="jp">リッチモンドホテル博多駅前までお願いします</span>
@@ -1255,6 +1318,7 @@ h3{
               </span>
             </span>
           </button>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A6%8F%E5%B2%A1%E7%A9%BA%E6%B8%AF%20%E5%9B%BD%E9%9A%9B%E7%B7%9A%20%E3%82%BF%E3%82%AF%E3%82%B7%E3%83%BC%E3%81%AE%E3%82%8A%E3%81%B0" target="_blank" rel="noopener">📍 공항 택시 승강장</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%AA%E3%83%83%E3%83%81%E3%83%A2%E3%83%B3%E3%83%89%E3%83%9B%E3%83%86%E3%83%AB%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%89%8D" target="_blank" rel="noopener">📍 리치몬드 호텔</a></div>
         </li>
         <li>
           <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d1_3">
@@ -1264,56 +1328,59 @@ h3{
               <span class="desc">국제선 1층 <em>[5번 승강장]</em> 무료 셔틀 → 국내선(약 10분) → <b>지하 2층</b> 지하철 표(한국어 → 하카타 <b>260엔</b>) → 공항선 2정거장(5분)</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
-          
+
             <span class="ride">
               <span class="rtop"><span class="rmark walk">보조</span><span class="rtime">택시가 안 잡힐 때만</span></span>
-              <span class="cmp">지하철 2인 <b>520엔</b> · 셔틀 기다려 <b>약 20분</b> · 택시(1,400~1,800엔)와 <b>900~1,300엔 차이</b></span>
+              <span class="cmp">지하철 2인 <b>520엔</b> · 셔틀 기다려 <b>약 20분</b> · 택시(1,400~1,700엔)와 <b>900~1,200엔 차이</b></span>
               <span class="jpc"><span class="cap">그래도 택시를 타면 — 같은 카드</span><span class="jp">リッチモンドホテル博多駅前までお願いします</span></span>
             </span>
           </button>
         </li>
         <li>
           <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d1_4">
-            <span class="time">20:10쯤</span>
+            <span class="time">20:00~<br>20:10</span>
             <span class="body">
               <span class="title">리치몬드 호텔 하카타 에키마에 체크인</span>
-              <span class="desc">하카타역 도보 3~4분 · 조식 포함</span>
+              <span class="desc">하카타역 <b>博多口</b> 도보 3~4분 · 조식 포함 · 짐 풀고 <b>가벼운 옷</b>으로 다시 나와요</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
           </button>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%AA%E3%83%83%E3%83%81%E3%83%A2%E3%83%B3%E3%83%89%E3%83%9B%E3%83%86%E3%83%AB%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%89%8D" target="_blank" rel="noopener">📍 리치몬드 호텔 하카타 에키마에</a></div>
         </li>
         <li>
           <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d1_5">
             <span class="time">20:40쯤</span>
             <span class="body">
-              <span class="title"><span class="pick">추천</span> 저녁 — 하카타역 KITTE 9~10F (돈카츠·스시·함바그)</span>
-              <span class="desc">호텔에서 도보 6~7분 · 역 직결 · <b>11:00~23:00(L.O.22:00)</b>이라 20:40에 들어가도 여유 있어요<br>바로 옆 <em>아뮤플라자 쿠우텐(9~10F)</em>은 22:00 마감(L.O.21:30) · <b>1/1은 둘 다 휴무</b></span>
+              <span class="title"><span class="pick">추천</span> 저녁 — 하카타역 KITTE 9~10F (23:00 마감)</span>
+              <span class="desc">호텔에서 도보 6~7분 · 역 직결 · <b>11:00~23:00 (L.O.22:00)</b>이라 20:40에 들어가도 한 시간 여유<br>바로 옆 <em>아뮤플라자 쿠우텐(9~10F)</em>은 12/30 정상영업 <b>22:00 마감(L.O.21:30)</b> · <b>1/1은 둘 다 휴무</b></span>
             </span>
             <span class="tick" aria-hidden="true"></span>
 
             <span class="howto">
               <span class="hl">역 안에서 고르는 세 가지</span>
-              <span class="hs"><span class="n">1</span><span class="t"><b>KITTE 9~10F</b> — 돈카츠 <em>さぼてん</em> · 스시·덴푸라 <em>鮨やハレの日</em> · 함바그 <em>2910</em> · L.O.22:00</span></span>
+              <span class="hs"><span class="n">1</span><span class="t"><b>KITTE 9~10F</b> — 돈카츠 <em>さぼてん</em>(L.O.22:00) · 스시·덴푸라 <em>鮨やハレの日</em>(L.O.22:00) · 함바그 <em>2910</em> · 모츠나베 <em>おおやま</em>(L.O.22:30)</span></span>
               <span class="hs"><span class="n">2</span><span class="t"><b>쿠우텐 9~10F</b> — 돈카츠 <em>黒かつ亭</em>(L.O.21:30) · 우동 <em>和八</em>(L.O.21:00) · 해산물정식 <em>喜水亭</em></span></span>
-              <span class="hs"><span class="n">3</span><span class="t"><b>모츠나베 楽天地 博多駅前점</b> — 호텔에서 도보 10분 · 12/30은 <b>24:00까지</b> (12/31 저녁에도 이 집)</span></span>
+              <span class="hs"><span class="n">3</span><span class="t"><b>모츠나베 楽天地 博多駅前店</b> — 호텔에서 도보 10분 · 12/30은 <b>24:00까지</b> (12/31 저녁에도 이 집, 1/1 휴무)</span></span>
               <span class="cmp">가볍게 먹으려면 <b>세븐일레븐·로손</b>에서 사서 호텔에서 — 도착일엔 이게 제일 편해요</span>
             </span>
           </button>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=KITTE%E5%8D%9A%E5%A4%9A" target="_blank" rel="noopener">📍 KITTE 하카타</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B7%E3%83%86%E3%82%A3%E3%83%80%E3%82%A4%E3%83%8B%E3%83%B3%E3%82%B0%E3%81%8F%E3%81%86%E3%81%A6%E3%82%93" target="_blank" rel="noopener">📍 쿠우텐</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%82%E3%81%A4%E9%8D%8B%E6%A5%BD%E5%A4%A9%E5%9C%B0%20%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%89%8D%E5%BA%97" target="_blank" rel="noopener">📍 楽天地 博多駅前店</a></div>
         </li>
         <li>
           <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d1_6">
             <span class="time">22:00쯤</span>
             <span class="body">
               <span class="title">하카타역 앞 광장 일루미네이션 + 편의점 간식</span>
-              <span class="desc">광장 조명은 <b>24시까지</b> · 편의점에서 간식 사서 호텔에서 휴식</span>
+              <span class="desc">博多口 광장 조명은 <b>24시까지</b> · 편의점에서 간식 사서 호텔에서 휴식</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
-          
+
             <span class="ride">
               <span class="rtop"><span class="rmark walk">도보</span><span class="rtime">역 앞 광장 5분 · 택시 불필요</span></span>
               <span class="cmp">짐이 많거나 비 오면 하카타역까지 <b>기본요금 600~700엔</b> · 카드는 위 항목 그대로</span>
             </span>
           </button>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%9A%E5%A4%9A%E9%A7%85%20%E5%8D%9A%E5%A4%9A%E5%8F%A3%E9%A7%85%E5%89%8D%E5%BA%83%E5%A0%B4" target="_blank" rel="noopener">📍 하카타역 博多口 광장</a></div>
         </li>
       </ul>
 
@@ -1325,15 +1392,15 @@ h3{
       <div class="phead">
         <div class="tt">
           <h2>12/31(목) · 텐진 집중일</h2>
-          <p class="psub">캐릭터·화장품 쇼핑 → 규카츠 점심 → 나카스 야경</p>
+          <p class="psub">10:00 파르코 오픈런 → 11:15 이른 점심 → 텐진 쇼핑 → 하카타 → 나카스 밤 코스</p>
         </div>
-        <span class="count">0 / 12</span>
+        <span class="count">0 / 13</span>
       </div>
-      <div class="progress" role="progressbar" aria-label="12월 31일 진행률" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><i></i></div>
+      <div class="progress" role="progressbar" aria-label="12월 31일 진행률" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0"><i></i></div>
 
       <p class="note">🚕 텐진 안은 걸어도 되지만, 짐이 있으면 <b>택시 우선</b>(3~7분·600~1,000엔). 22시가 넘으면 요금이 2할증이에요.</p>
 
-      <p class="warn">섣달그믐이에요. 백화점은 18시(일부 17시) 조기 마감, 야타이는 휴무가 많아요. 쇼핑은 오전에 몰아서, <b>기념품(마잉)은 19시 전에 끝내기</b>!</p>
+      <p class="warn">섣달그믐이에요. 12/31은 <b>백화점·파르코 18:00, 텐진 지하상가 17:00, 마루이 18:30, 마잉 19:00</b>에 닫아요. 쇼핑은 <b>오전~오후 4시</b>에 몰아서 끝내고, 기념품은 <b>19시 전에</b> 마무리해요!</p>
 
       <p class="ghead">오전 · 텐진</p>
       <ul class="list">
@@ -1342,7 +1409,7 @@ h3{
             <span class="time">08:30</span>
             <span class="body">
               <span class="title">호텔 조식 (일식 정식)</span>
-              <span class="desc">천천히 먹고 9시 반까지 출발</span>
+              <span class="desc">천천히 먹고 <b>09:30 출발</b> · 오늘은 <b>문 닫는 시간이 빨라서</b> 아침을 넉넉히</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
           </button>
@@ -1351,186 +1418,216 @@ h3{
           <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_2">
             <span class="time">09:30</span>
             <span class="body">
-              <span class="title"><span class="pick">택시</span> 텐진 이동 — 지하철은 보조</span>
-              <span class="desc">호텔 앞에서 바로 타면 <b>10~14분</b> · 지하철(주황색 공항선)은 비 올 때 보조</span>
+              <span class="title"><span class="pick">택시</span> 호텔 → 텐진 파르코 (지하철은 보조)</span>
+              <span class="desc">호텔 앞에서 바로 타면 <b>10~14분</b> · 10:00 파르코 오픈에 맞춰 도착해요 · 지하철(주황색 공항선)은 비 올 때 보조</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
-          
+
             <span class="ride">
               <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">약 10~14분 · 1,200~1,600엔</span></span>
               <span class="cmp">지하철 2인 <b>420엔</b>(5분) · <b>2인 차이 800~1,200엔</b> — 짐·환승 생각하면 택시</span>
-              <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">ミーナ天神までお願いします</span><span class="kr">미나텐진(텐진 로프트·지하상가)까지 부탁합니다</span></span>
+              <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">福岡パルコまでお願いします</span><span class="kr">후쿠오카 파르코까지 부탁합니다</span></span>
             </span>
           </button>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A6%8F%E5%B2%A1%E3%83%91%E3%83%AB%E3%82%B3" target="_blank" rel="noopener">📍 후쿠오카 파르코</a></div>
         </li>
         <li>
           <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_3">
             <span class="time">10:00</span>
             <span class="body">
-              <span class="title">텐진 지하상가 — 산리오</span>
-              <span class="desc">비 오거나 추워도 지하로 이어져 편해요</span>
+              <span class="title">후쿠오카 파르코 — 키디랜드 오픈런</span>
+              <span class="desc">10:00 오픈과 동시에 <b>본관 8F 키디랜드</b> — 치이카와랜드·산리오·스누피타운·릴락쿠마·미피, 같은 층 <b>애니메이트</b> · <b>7F</b> 짱구·원피스 · <b>12/31은 18:00 폐관</b></span>
             </span>
             <span class="tick" aria-hidden="true"></span>
-          
+
             <span class="ride">
-              <span class="rtop"><span class="rmark walk">도보</span><span class="rtime">텐진역에서 지하로 바로 · 3분</span></span>
-              <span class="cmp">지하상가 <b>東2번가 304호</b> · 비·추위 걱정 없는 코스</span>
-              <span class="jpc"><span class="cap">택시로 바로 올 때</span><span class="jp">天神地下街までお願いします</span><span class="kr">텐진 지하상가까지 부탁합니다</span></span>
+              <span class="rtop"><span class="rmark walk">건물 안</span><span class="rtime">10:00 오픈 직후가 가장 한산해요</span></span>
+              <span class="cmp">굿즈는 <b>오전에 몰아 사기</b> — 오후엔 계산 줄이 길어져요 · 면세는 1F 카운터, 여권 실물</span>
             </span>
           </button>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A6%8F%E5%B2%A1%E3%83%91%E3%83%AB%E3%82%B3" target="_blank" rel="noopener">📍 후쿠오카 파르코</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AD%E3%83%87%E3%82%A3%E3%83%A9%E3%83%B3%E3%83%89%20%E7%A6%8F%E5%B2%A1%E3%83%91%E3%83%AB%E3%82%B3" target="_blank" rel="noopener">📍 키디랜드(본관 8F)</a></div>
         </li>
         <li>
           <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_4">
-            <span class="time">10:40</span>
+            <span class="time">11:15</span>
             <span class="body">
-              <span class="title">후쿠오카 파르코 — 키디랜드</span>
-              <span class="desc">치이카와·짱구·애니 굿즈 한 번에 · 바로 아래 <b>신관 B2가 점심집</b>이에요</span>
+              <span class="title"><span class="pick">추천</span> 이른 점심 — 규카츠 모토무라 (파르코 신관 B2·18석)</span>
+              <span class="desc">11:00 오픈 직후가 줄이 가장 짧아요 · <b>18석뿐</b>이라 12시를 넘기면 대기가 길어져요 · 돌판에 직접 구워 먹는 규카츠 2,000~3,000엔대<br>대안 — <em>키와미야 함바그</em>(본관 B1F·19석·접수 마감 20:30) · <em>멘타이쥬</em> · <em>효탄스시</em>(현금만, 대기 15분~1시간)</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
-          
-            <span class="ride">
-              <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">호텔에서 바로 오면 약 12분 · 1,200~1,600엔</span></span>
-              <span class="cmp">지하상가에서 <b>도보 3분 직결</b> · 지하철 2인 420엔</span>
-              <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">福岡パルコまでお願いします</span><span class="kr">후쿠오카 파르코까지 부탁합니다</span></span>
+
+            <span class="howto">
+              <span class="hl">줄 최소화 순서</span>
+              <span class="hs"><span class="n">1</span><span class="t">10:00 키디랜드 → <b>11:05에 신관 B2로 내려가</b> 줄 서기</span></span>
+              <span class="hs"><span class="n">2</span><span class="t">모토무라 줄이 이미 길면 <b>키와미야(본관 B1F)</b>로 — 예약 불가, 카드·교통IC OK·QR 불가</span></span>
+              <span class="hs"><span class="n">3</span><span class="t">둘 다 길면 <em>멘타이쥬</em>(명란)로 바로 — 앉는 시간이 빨라요</span></span>
+              <span class="cmp">식사는 <b>12:20까지</b> 끝내면 오후 동선이 편해요 (지하상가 17:00 마감)</span>
             </span>
           </button>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%89%9B%E3%81%8B%E3%81%A4%E3%82%82%E3%81%A8%E6%9D%91%20%E7%A6%8F%E5%B2%A1%E3%83%91%E3%83%AB%E3%82%B3%E5%BA%97" target="_blank" rel="noopener">📍 牛かつもと村 파르코점</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A5%B5%E5%91%B3%E3%82%84%20%E7%A6%8F%E5%B2%A1%E3%83%91%E3%83%AB%E3%82%B3%E5%BA%97" target="_blank" rel="noopener">📍 極味や 파르코점</a></div>
         </li>
       </ul>
 
-      <p class="ghead">점심 · 오후</p>
+      <p class="ghead">오후 · 텐진 → 하카타</p>
       <ul class="list">
         <li>
           <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_5">
-            <span class="time">12:00</span>
+            <span class="time">12:40</span>
             <span class="body">
-              <span class="title"><span class="pick">추천</span> 점심 — 규카츠 모토무라 (파르코 신관 B2)</span>
-              <span class="desc">쇼핑하던 파르코 건물 안이라 동선이 딱 맞아요. 대안은 <em>키와미야 함바그</em> · <em>멘타이쥬</em> · <em>효탄스시</em> · <em>스시로</em> — 효탄스시는 <b>현금만, 대기 15분~1시간</b></span>
+              <span class="title">텐진 지하상가 — 산리오 · 잡화</span>
+              <span class="desc">비 오거나 추워도 지하로 이어져 편해요 · 산리오 <b>동2번가 304호</b> · 마츠모토키요시 <b>서11번가 025호</b> · <b>12/31 17:00 마감</b>(음식점 일부 19:00)</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
-          
+
             <span class="ride">
-              <span class="rtop"><span class="rmark walk">건물 안</span><span class="rtime">파르코 신관 B2 · 엘리베이터로 바로</span></span>
-              <span class="cmp">같은 건물이라 <b>택시·지하철 안 타요</b></span>
+              <span class="rtop"><span class="rmark walk">도보</span><span class="rtime">파르코에서 지하로 바로 · 3분</span></span>
+              <span class="cmp">지하상가 <b>12:40~14:00</b>까지만 보고 올라와요 · 17:00에 닫으니 마지막에 몰아 넣지 말기</span>
+              <span class="jpc"><span class="cap">택시로 바로 올 때</span><span class="jp">天神地下街までお願いします</span><span class="kr">텐진 지하상가까지 부탁합니다</span></span>
             </span>
           </button>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A9%E7%A5%9E%E5%9C%B0%E4%B8%8B%E8%A1%97" target="_blank" rel="noopener">📍 텐진 지하상가</a></div>
         </li>
         <li>
           <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_6">
-            <span class="time">13:00</span>
+            <span class="time">13:40</span>
             <span class="body">
               <span class="title">백화점 — 이와타야 · 미츠코시</span>
-              <span class="desc"><b>12/31 조기 마감 주의</b> (18시) · 신관 1F <b>까르띠에·에르메스는 12/31 휴무</b> · 기념품은 여기서 미리</span>
+              <span class="desc"><b>12/31 18:00 마감</b> · 신관 1F <b>까르띠에·에르메스는 12/31 휴무</b> → 이와타야에선 <b>바오바오만</b> 볼 수 있어요 · 기념품·과자는 여기서 미리 · 5% 게스트 카드는 <b>신관 7F 면세 카운터</b></span>
             </span>
             <span class="tick" aria-hidden="true"></span>
-          
+
             <span class="ride">
               <span class="rtop"><span class="rmark walk">도보</span><span class="rtime">파르코에서 4~6분 · 지하상가로 이어져요</span></span>
-              <span class="cmp">택시는 <b>기본요금 600~700엔</b>(3분) — 걸을 만해요</span>
+              <span class="cmp">택시는 <b>기본요금 600~700엔</b>(3분) — 걸을 만해요 · 면세 절차는 <b>같은 날 안에</b> 끝내야 해요</span>
               <span class="jpc"><span class="cap">택시로 갈 때</span><span class="jp">岩田屋本店までお願いします</span><span class="kr">이와타야 본점까지 부탁합니다</span></span>
             </span>
           </button>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B2%A9%E7%94%B0%E5%B1%8B%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">📍 이와타야 본점</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A6%8F%E5%B2%A1%E4%B8%89%E8%B6%8A" target="_blank" rel="noopener">📍 후쿠오카 미츠코시</a></div>
         </li>
         <li>
           <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_7">
-            <span class="time">14:00</span>
+            <span class="time">14:50</span>
             <span class="body">
               <span class="title">텐진 로프트 (미나텐진 4F) — 화장품 · 문구</span>
-              <span class="desc">4층 한 층 전체예요 · 면세 카운터는 보통 19:30까지지만 <b>12/31은 18시 폐점</b> · 여권 실물</span>
+              <span class="desc">4층 한 층 전체 — 화장품·문구·다꾸·캐릭터 · 아래 <b>B1F 3COINS+plus</b> · 면세 카운터는 보통 19:30까지지만 <b>12/31은 18:00 폐점</b> · 여권 실물</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
-          
+
             <span class="ride">
               <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">약 3~5분 · 600~800엔</span></span>
-              <span class="cmp">미츠코시에서 <b>도보 6~8분</b> · 지하철 2인 420엔</span>
+              <span class="cmp">미츠코시에서 <b>도보 6~8분</b> · 지하철 2인 420엔 · 17:40엔 나와서 <b>16:00 택시</b> 준비</span>
               <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">ミーナ天神までお願いします</span><span class="kr">미나텐진(텐진 로프트)까지 부탁합니다</span></span>
             </span>
           </button>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9F%E3%83%BC%E3%83%8A%E5%A4%A9%E7%A5%9E" target="_blank" rel="noopener">📍 미나텐진</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A9%E7%A5%9E%E3%83%AD%E3%83%95%E3%83%88%20%E3%83%9F%E3%83%BC%E3%83%8A%E5%A4%A9%E7%A5%9E" target="_blank" rel="noopener">📍 텐진 로프트</a></div>
         </li>
         <li>
           <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_8">
-            <span class="time">15:00</span>
+            <span class="time">선택</span>
             <span class="body">
               <span class="title">디저트 — 아임도넛 (와타나베도리)</span>
-              <span class="desc">生도넛 전문점 · 텐진미나미역 2분 · <b>19시 마감</b>이라 이 시간이 딱이에요 · 줄 길면 포장만</span>
+              <span class="desc">生도넛 전문점 · 텐진미나미역 2분 · 로프트에서 도보 8~10분 · <b>19:00 마감</b>이고 다 팔리면 더 일찍 닫아요 · 시간이 빠듯하면 <b>포장만</b> 하고 16:00 택시</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
-          
+
             <span class="ride">
               <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">약 5분 · 700~900엔</span></span>
-              <span class="cmp">로프트에서 <b>도보 8~10분</b> · 지하철 2인 420엔(텐진미나미 2분)</span>
+              <span class="cmp">로프트에서 <b>도보 8~10분</b> · 지하철 2인 420엔(텐진미나미 2분) · <b>넣을지 말지는 현장에서</b> 시간 보고 결정</span>
               <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">渡辺通五丁目までお願いします</span><span class="kr">와타나베도리 5초메(I'm donut?)까지 부탁합니다</span></span>
             </span>
           </button>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=I%20am%20donut%20%E7%A6%8F%E5%B2%A1%20%E6%B8%A1%E8%BE%BA%E9%80%9A" target="_blank" rel="noopener">📍 아임도넛 후쿠오카</a></div>
         </li>
         <li>
           <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_9">
-            <span class="time">15:40</span>
+            <span class="time">16:00</span>
             <span class="body">
-              <span class="title">돈키호테 — 나카스점(2F 24시간) 또는 텐진 본점</span>
-              <span class="desc">나카스점은 中洲川端역 4번 출구 직결 · 피곤하면 호텔 가는 길에 들러요. 면세는 여권 실물, <b>환급은 공항에서</b></span>
+              <span class="title"><span class="pick">택시</span> 텐진 → 하카타 (연말 오후 정체 감안 20분)</span>
+              <span class="desc">평소 구글맵 <b>14분·3.0km</b>지만 12/31 오후는 <b>약 20분</b> 잡아요 · 하카타 마루이 <b>18:30</b>, 마잉 <b>19:00</b> 마감이라 이 시간에 출발해야 해요</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
-          
+
             <span class="ride">
-              <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">약 5~7분 · 800~1,000엔</span></span>
-              <span class="cmp">지하철 나나쿠마선 <b>2인 420엔</b>(2분, 텐진미나미→나카스카와바타) — 비 오면 택시</span>
-              <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">ドン・キホーテ中洲店までお願いします</span><span class="kr">돈키호테 나카스점까지 부탁합니다</span></span>
-            </span>
-          </button>
-        </li>
-        <li>
-          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_10">
-            <span class="time">16:40</span>
-            <span class="body">
-              <span class="title">하카타 마루이 포켓몬센터(2F) → 마잉 기념품 → 호텔에 짐 놓기</span>
-              <span class="desc">마루이는 <b>12/31 18:30 폐점</b>이라 먼저 들러요 · 하카타역 지하 <b>마잉(MING)</b>에서 명란·과자까지 <b>19시 전에</b> 끝내기 (1/1 휴관) · 짐은 호텔에 두고 다시 나와요</span>
-            </span>
-            <span class="tick" aria-hidden="true"></span>
-          
-            <span class="ride">
-              <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">나카스에서 약 6~8분 · 900~1,200엔</span></span>
-              <span class="cmp">마루이·마잉·호텔은 <b>도보 3~5분</b> 거리 · 지하철 2인 420엔</span>
+              <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">약 20분 · 1,200~1,700엔</span></span>
+              <span class="cmp">지하철 2인 <b>420엔</b>(5분)이지만 쇼핑백 들고 환승은 번거로워요 · 비 오면 지하철</span>
               <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">博多マルイまでお願いします</span><span class="kr">하카타 마루이까지 부탁합니다</span></span>
             </span>
           </button>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%9A%E5%A4%9A%E3%83%9E%E3%83%AB%E3%82%A4" target="_blank" rel="noopener">📍 博多마루이</a></div>
+        </li>
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_10">
+            <span class="time">16:30</span>
+            <span class="body">
+              <span class="title">하카타 마루이 2F — 포켓몬센터</span>
+              <span class="desc">역에서 3분 · 카드게임 스테이션·포토스팟·한정 굿즈 · <b>12/31은 18:30 폐점</b>(KITTE 건물은 21:00까지라 헷갈리지 마세요) · <b>1/1 휴관</b></span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+
+            <span class="ride">
+              <span class="rtop"><span class="rmark walk">건물 안</span><span class="rtime">KITTE 1~7F가 博多마루이예요</span></span>
+              <span class="cmp">포켓몬 굿즈는 <b>18:10엔 계산 줄</b>에 서야 해요 · 면세는 1F 카운터</span>
+            </span>
+          </button>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9D%E3%82%B1%E3%83%A2%E3%83%B3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%95%E3%82%AF%E3%82%AA%E3%82%AB" target="_blank" rel="noopener">📍 포켓몬센터 후쿠오카</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%9A%E5%A4%9A%E3%83%9E%E3%83%AB%E3%82%A4" target="_blank" rel="noopener">📍 博多마루이</a></div>
+        </li>
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_11">
+            <span class="time">17:40</span>
+            <span class="body">
+              <span class="title">하카타역 지하 — 마잉 · 데이토스 미야게몬시장 (기념품 끝내기)</span>
+              <span class="desc">명란·과자·기념품을 한 번에 · 마잉 <b>12/31 19:00</b> · 데이토스 미야게몬시장 <b>12/31 8:00~19:00</b> · <b>1/1은 마잉이 휴관</b>이라 오늘 끝내야 해요</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+
+            <span class="ride">
+              <span class="rtop"><span class="rmark walk">도보</span><span class="rtime">마루이에서 지하로 바로 · 3~5분</span></span>
+              <span class="cmp">명란마요·명란프랑스는 <b>냉장</b>이라 마지막에 사고 보냉백 챙기기 · 19:00에 셔터 내려요</span>
+            </span>
+          </button>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9E%E3%82%A4%E3%83%B3%E3%82%B0%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%90%8D%E5%BA%97%E8%A1%97" target="_blank" rel="noopener">📍 마잉</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%9A%E5%A4%9A%E3%83%87%E3%82%A4%E3%83%88%E3%82%B9%20%E3%81%BF%E3%82%84%E3%81%92%E3%82%82%E3%82%93%E5%B8%82%E5%A0%B4" target="_blank" rel="noopener">📍 데이토스 미야게몬시장</a></div>
         </li>
       </ul>
 
       <p class="ghead">저녁 · 밤</p>
       <ul class="list">
         <li>
-          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_11">
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_12">
             <span class="time">18:30</span>
             <span class="body">
-              <span class="title">저녁 — 모츠나베 楽天地 博多駅前점 (12/31 22시까지)</span>
-              <span class="desc">博多口 5분 · 예약 가능 · <b>やま中은 12/31~1/3 전점 휴업</b>이라 이번엔 못 가요<br>야타이도 대부분 쉬어요 · 대안은 <em>캐널시티 식당가</em>(21시까지)·<em>KITTE 9~10F</em>(전관 21시까지)</span>
+              <span class="title">저녁 — 모츠나베 楽天地 博多駅前점 (12/31 17:00~22:00)</span>
+              <span class="desc">博多口 5분 · 호텔 도보 10분 · 178석이라 2명도 들어가기 쉬워요 · <b>12/31은 22:00 마감</b>(평소 17:00~翌1:00) · <b>1/1 휴무</b><br><em>やま中</em>은 12/31~1/3 전점 휴업 · 야타이도 대부분 쉬어요</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
-          
+
             <span class="ride">
               <span class="rtop"><span class="rmark walk">도보</span><span class="rtime">호텔에서 도보 10분 · 택시는 4~5분 600~800엔</span></span>
-              <span class="cmp">하카타역 博多口에서 <b>5분</b> · 지하철 2인 420엔(기온역 1정거장)</span>
+              <span class="cmp">모츠나베 1인분 <b>1,947엔</b>부터 · 코스 3,729엔~ · 카드 OK, <b>예약 가능</b>(전화·웹) — 연말엔 미리 걸어 두면 안전해요</span>
               <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">もつ鍋楽天地 博多駅前店までお願いします</span><span class="kr">모츠나베 라쿠텐치 하카타역앞점까지 부탁합니다</span></span>
             </span>
           </button>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%82%E3%81%A4%E9%8D%8B%E6%A5%BD%E5%A4%A9%E5%9C%B0%20%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%89%8D%E5%BA%97" target="_blank" rel="noopener">📍 楽天地 博多駅前店</a></div>
         </li>
         <li>
-          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_12">
-            <span class="time">20:00</span>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_13">
+            <span class="time">20:30</span>
             <span class="body">
-              <span class="title">나카스 강변 야경 산책</span>
-              <span class="desc">조명만 보고 사진 몇 장, 추우면 짧게</span>
+              <span class="title">돈키호테 나카스점 — 24시간 (1/1도 정상)</span>
+              <span class="desc">2F가 <b>24시간</b>이라 밤에 몰아 사기 좋아요 · 나카스카와바타역 4번 출구 직결 · 화장품·과자·잡화·가챠까지 한 번에 · 면세는 여권 실물 + <b>세전 5,000엔</b>, <b>환급은 공항에서</b></span>
             </span>
             <span class="tick" aria-hidden="true"></span>
-          
+
             <span class="ride">
-              <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">약 7~10분 · 1,000~1,300엔</span></span>
-              <span class="cmp">지하철 2인 <b>420엔</b>(3분) · 돌아올 때 택시 <b>900~1,200엔</b> · 22시 넘으면 2할증</span>
-              <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">中洲川端駅までお願いします</span><span class="kr">나카스카와바타역까지 부탁합니다</span></span>
+              <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">약 5~7분 · 800~1,000엔 (22시 넘으면 2할증)</span></span>
+              <span class="cmp">지하철 나나쿠마선 <b>2인 420엔</b>(2분, 기온→나카스카와바타) · 사고 나서 <b>나카스 강변 야경</b>은 5분 거리</span>
+              <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">ドン・キホーテ中洲店までお願いします</span><span class="kr">돈키호테 나카스점까지 부탁합니다</span></span>
             </span>
           </button>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86%E4%B8%AD%E6%B4%B2%E5%BA%97" target="_blank" rel="noopener">📍 돈키호테 나카스점</a></div>
         </li>
       </ul>
+
+      <p class="note">12/31 밤 — <b>편의점 진열이 비는 날</b>이에요. 다음 날 아침·새벽 간식은 오늘 저녁에 미리 사 두세요. 1/1은 백화점·파르코·마루이·마잉이 모두 쉬고 <b>캐널시티·데이토스·돈키호테</b>만 열어요.</p>
     </section>
 
     <!-- ============ Day 3 ============ -->
@@ -1538,13 +1635,13 @@ h3{
       <div class="phead">
         <div class="tt">
           <h2>1/1(금) · 귀국일</h2>
-          <p class="psub">16:45 호텔 출발 → 20:00 TW216 → 21:15 도착</p>
+          <p class="psub">쿠시다 신사 → 캐널시티 → 데이토스 → 16:45 호텔 출발 → 20:00 TW216</p>
         </div>
         <span class="count">0 / 8</span>
       </div>
       <div class="progress" role="progressbar" aria-label="1월 1일 진행률" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><i></i></div>
 
-      <p class="note">🚕 이 날도 <b>택시 우선</b> — 1/1은 신사·캐널 주변이 붐벼서 큰길에서 내리는 게 더 빨라요.</p>
+      <p class="note">🚕 이 날도 <b>택시 우선</b> — 1/1은 신사·캐널 주변이 붐벼서 큰길에서 내리는 게 더 빨라요. 호텔→신사 <b>5~7분</b>, 캐널→호텔 <b>5~7분</b>, 호텔→공항 <b>10~12분·3.0km</b>예요.</p>
 
       <p class="warn">신년이라 <b>문 닫은 곳이 많아요.</b> 아래 '영업 확실'한 곳으로만 움직이면 실패가 없어요.</p>
 
@@ -1552,12 +1649,12 @@ h3{
         <div class="fact no">
           <span class="ft"><span class="mk">✕</span> 1/1 휴무 · 가지 마세요</span>
           <ul>
-            <li>하카타 한큐 백화점</li>
+            <li>하카타 한큐 · 아뮤플라자 博多(쿠우텐) · KITTE 하카타(9~10F)</li>
             <li>하카타역 지하 <b>마잉(MING)</b> · 하카타 마루이(포켓몬센터)</li>
             <li>후쿠오카 파르코 · 미나텐진(텐진 로프트·3COINS)</li>
             <li>텐진 이와타야 · 미츠코시 · 다이마루</li>
-            <li>텐진 지하상가 대부분 (1/1은 매년 휴무)</li>
-            <li>가와바타 상점가 일반 상점</li>
+            <li>텐진 지하상가 (1/1은 매년 휴무)</li>
+            <li>모츠나베 楽天地 <b>博多駅前점</b> (今泉総本店·요도바시점은 영업)</li>
           </ul>
         </div>
         <div class="fact ok">
@@ -1567,7 +1664,7 @@ h3{
             <li><b>캐널시티 하카타</b> (10:00~21:00 · 1/1도 정상)</li>
             <li>돈키호테 나카스점(2F 24시간)·텐진본점</li>
             <li><b>하카타역 데이토스 미야게몬시장</b> (9:00~18:00) · いっぴん通り</li>
-            <li>오호리 공원 &amp; 스타벅스</li>
+            <li>공항 국제선 면세점 (7:00~마지막 편)</li>
           </ul>
         </div>
       </div>
@@ -1587,106 +1684,112 @@ h3{
           <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d3_2">
             <span class="time">09:30</span>
             <span class="body">
-              <span class="title">쿠시다 신사 새해 참배 분위기 구경</span>
-              <span class="desc">호텔 도보 10분 (나나쿠마선 <em>쿠시다신사앞역</em> 바로 앞) · 푸드트럭·포장마차 간식 구경, 줄이 길면 가볍게</span>
+              <span class="title">쿠시다 신사 — 새해 첫 참배</span>
+              <span class="desc">하카타 총진수(總鎭守) '오쿠시다상' · 1/1 0시 세단제, 三が日 약 <b>15만 명</b> · <b>福みくじ</b>(1/1~1/7·500엔) · 授与所 9:00~17:00 · 호텔 <b>도보 10분</b>(쿠시다신사앞역 2분)</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
-          
+
             <span class="ride">
               <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">약 5~7분 · 700~900엔</span></span>
-              <span class="cmp">지하철 나나쿠마선 <b>2인 420엔</b>(3분) · <b>1/1 오전은 신사 앞이 붐벼</b> 큰길에서 내려 3분 걸어요</span>
+              <span class="cmp">지하철 나나쿠마선 <b>2인 420엔</b>(3분) · <b>1/1 오전은 신사 앞이 붐벼</b> 큰길에서 내려 3분 걸어요 · 줄이 길면 사진만 찍고 넘어가요</span>
               <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">櫛田神社までお願いします</span><span class="kr">쿠시다 신사까지 부탁합니다</span></span>
             </span>
           </button>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%AB%9B%E7%94%B0%E7%A5%9E%E7%A4%BE" target="_blank" rel="noopener">📍 쿠시다 신사</a></div>
         </li>
         <li>
           <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d3_3">
             <span class="time">10:40</span>
             <span class="body">
-              <span class="title">캐널시티 하카타 도착</span>
-              <span class="desc">신사에서 도보 5~7분 · <b>연중무휴</b>라 1/1에도 문 열려 있어요</span>
+              <span class="title">캐널시티 하카타 도착 (1/1 10:00~21:00)</span>
+              <span class="desc">신사에서 <b>도보 5~7분</b> · 연중무휴라 1/1에도 정상영업 · 센터워크 B1 산리오·지브리 도토리공화국·짱구·무민, 2F 디즈니스토어, 사우스빌 B1 반다이남코(가챠)</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
-          
+
             <span class="ride">
               <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">약 4~5분 · 600~800엔</span></span>
-              <span class="cmp">신사에서 <b>도보 5~7분</b> · 지하철 2인 420엔(1정거장)</span>
+              <span class="cmp">신사에서 <b>도보 5~7분</b> · 지하철 2인 420엔(1정거장) · 비 오면 지하로</span>
               <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">キャナルシティ博多までお願いします</span><span class="kr">캐널시티 하카타까지 부탁합니다</span></span>
             </span>
           </button>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AD%E3%83%A3%E3%83%8A%E3%83%AB%E3%82%B7%E3%83%86%E3%82%A3%E5%8D%9A%E5%A4%9A" target="_blank" rel="noopener">📍 캐널시티 하카타</a></div>
         </li>
         <li>
           <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d3_4">
             <span class="time">11:30</span>
             <span class="body">
               <span class="title">점심 — 캐널시티 B1 스시 · 돈카츠</span>
-              <span class="desc">그랜드빌 B1 <em>築地青空三代目</em>(스시 11:00~15:00 · L.O.14:00) · 노스빌 B1 <em>とんかつ新宿さぼてん</em> — <b>회전초밥 전문점은 없어요</b><br>1/1엔 <b>하카타역 쿠우텐·KITTE가 문을 닫아요</b> → 캐널시티 안에서 끝내세요</span>
+              <span class="desc">그랜드빌 B1 <em>築地青空三代目</em>(스시 11:00~15:00·L.O.14:00) · 노스빌 B1 <em>とんかつ新宿さぼてん</em> · <em>星乃珈琲</em> — <b>회전초밥 전문점은 없어요</b><br>1/1엔 <b>하카타역 쿠우텐·KITTE가 문을 닫아요</b> → 캐널시티 안에서 끝내세요</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
-          
+
             <span class="ride">
               <span class="rtop"><span class="rmark walk">건물 안</span><span class="rtime">캐널시티 B1 — 이동 없음</span></span>
-              <span class="cmp">비 와도 <b>실내로 다 이어져요</b></span>
+              <span class="cmp">비 와도 <b>실내로 다 이어져요</b> · 11:30에 들어가면 웨이팅이 짧아요</span>
             </span>
           </button>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AD%E3%83%A3%E3%83%8A%E3%83%AB%E3%82%B7%E3%83%86%E3%82%A3%E5%8D%9A%E5%A4%9A" target="_blank" rel="noopener">📍 캐널시티 하카타</a></div>
         </li>
         <li>
           <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d3_5">
             <span class="time">13:00</span>
             <span class="body">
-              <span class="title">캐널시티 — 전날 못 본 캐릭터 샵 · 가챠 · 분수쇼</span>
-              <span class="desc">산리오·디즈니·지브리 도토리숲·짱구·커비카페·가챠 · <b>B1 선플라자 분수쇼</b> 시간 확인</span>
+              <span class="title">캐널시티 — 못 본 캐릭터 샵 · 가챠 · 분수쇼</span>
+              <span class="desc">산리오·디즈니·지브리 도토리숲·짱구·커비카페·가챠 · <b>B1 선플라자 분수쇼</b> 시간 확인 · 5F TAITO STATION</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
           </button>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AD%E3%83%A3%E3%83%8A%E3%83%AB%E3%82%B7%E3%83%86%E3%82%A3%E5%8D%9A%E5%A4%9A" target="_blank" rel="noopener">📍 캐널시티 하카타</a></div>
         </li>
         <li>
           <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d3_6">
             <span class="time">14:30</span>
             <span class="body">
-              <span class="title">선택 — 오호리 공원 스타벅스 / 모모치 해변 / 다이묘 거리</span>
-              <span class="desc">날씨 좋으면 <em>오호리 공원</em> 호수 산책(택시 12~18분, 연중무휴) · 비 오면 캐널시티 카페에서 쉬기</span>
+              <span class="title">하카타 데이토스 미야게몬시장 — 못 산 기념품</span>
+              <span class="desc"><b>1/1 9:00~18:00 영업</b> · 마잉·마루이·백화점이 다 쉬는 날이라 <b>기념품은 여기서만</b> · 명란·明太フランス·과자·히요코까지 · <b>1/1은 いっぴん通り</b>도 열어요</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
-          
+
             <span class="ride">
-              <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">캐널에서 약 15~20분 · 1,800~2,100엔</span></span>
-              <span class="cmp">지하철은 <b>두 번 갈아타 25분 · 2인 600엔 안팎</b> — 택시가 훨씬 편해요. 유료도로로 가면 통행료 <b>630엔</b>이 더 붙어요<br>모모치면 <b>ももち浜までお願いします</b> · 다이묘면 <b>大名までお願いします</b></span>
-              <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">大濠公園までお願いします</span><span class="kr">오호리 공원까지 부탁합니다</span></span>
+              <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">캐널에서 약 5~7분 · 800~1,000엔</span></span>
+              <span class="cmp">지하철 2인 420엔(2정거장·5분) · <b>짐이 늘어서 택시가 편해요</b> · 데이토스는 하카타역 <b>지하 1F</b></span>
+              <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">博多デイトスまでお願いします</span><span class="kr">하카타 데이토스까지 부탁합니다</span></span>
             </span>
           </button>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%9A%E5%A4%9A%E3%83%87%E3%82%A4%E3%83%88%E3%82%B9" target="_blank" rel="noopener">📍 하카타 데이토스</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%9A%E5%A4%9A%E3%83%87%E3%82%A4%E3%83%88%E3%82%B9%20%E3%81%BF%E3%82%84%E3%81%92%E3%82%82%E3%82%93%E5%B8%82%E5%A0%B4" target="_blank" rel="noopener">📍 미야게몬시장(1F)</a></div>
         </li>
         <li>
           <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d3_7">
             <span class="time">15:40</span>
             <span class="body">
               <span class="title">호텔 복귀 — 짐 찾고 면세 물품 정리</span>
-              <span class="desc">구매품·영수증은 손가방에 · 16:45 택시 전에 프런트에서 캐리어 받기</span>
+              <span class="desc">데이토스에서 <b>도보 5분</b> · 구매품·영수증은 손가방에 · <b>16:45 택시 전에</b> 프런트에서 캐리어 받기</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
-          
+
             <span class="ride">
-              <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">캐널 5~7분 800~1,000엔 · 오호리 15~20분 1,800~2,100엔</span></span>
-              <span class="cmp">지하철 2인 <b>520엔</b>(오호리→하카타 15분) · 짐 찾고 공항 갈 거라 택시 권장</span>
-              <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">リッチモンドホテル博多駅前までお願いします</span><span class="kr">리치몬드 호텔 하카타 에키마에까지 부탁합니다</span></span>
+              <span class="rtop"><span class="rmark walk">도보</span><span class="rtime">하카타역 → 호텔 3~4분</span></span>
+              <span class="cmp">캐리어 2개 + 쇼핑백이면 역에서 <b>기본요금 600~700엔</b> 택시도 OK</span>
             </span>
           </button>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%AA%E3%83%83%E3%83%81%E3%83%A2%E3%83%B3%E3%83%89%E3%83%9B%E3%83%86%E3%83%AB%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%89%8D" target="_blank" rel="noopener">📍 리치몬드 호텔 하카타 에키마에</a></div>
         </li>
         <li>
           <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d3_8">
             <span class="time">16:45</span>
             <span class="body">
-              <span class="title">택시로 공항 → 17:15~17:30 국제선 도착</span>
-              <span class="desc">호텔 앞 탑승 · 도착하면 <b>세관 신면세 확인·환급</b> → 체크인<br>귀국편 <b>TW216</b> 20:00 출국 → 21:15 도착<br><b class="nw">1시간 15분</b> 직항<br><b>공항에서 저녁</b> 먹고 출국</span>
+              <span class="title">택시로 공항 → 17:10~17:20 국제선 도착</span>
+              <span class="desc">구글맵 <b>10~12분 · 3.0km · 1,300~1,600엔</b> · 도착하면 <b>세관 환급 확인(짐 부치기 전)</b> → 체크인<br>귀국편 <b>TW216</b> 20:00 출국 → 21:15 도착 · <b class="nw">1시간 15분</b> 직항 · <b>공항에서 저녁</b> 먹고 출국</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
-          
+
             <span class="ride">
-              <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">약 13~16분 · 1,400~1,800엔</span></span>
-              <span class="cmp">지하철은 <b>2인 520엔이지만 환승 2번·40분</b> — 캐리어 있으면 택시</span>
+              <span class="rtop"><span class="rmark">🚕 택시</span><span class="rtime">약 10~12분 · 1,300~1,600엔</span></span>
+              <span class="cmp">지하철은 <b>2인 520엔이지만 환승 2번·40분</b> — 캐리어 있으면 택시 · <b>17:30 전 도착</b>이 목표예요</span>
               <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">福岡空港国際線ターミナルまでお願いします</span><span class="kr">후쿠오카 공항 국제선 터미널까지 부탁합니다</span></span>
             </span>
           </button>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A6%8F%E5%B2%A1%E7%A9%BA%E6%B8%AF%20%E5%9B%BD%E9%9A%9B%E7%B7%9A%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB" target="_blank" rel="noopener">📍 공항 국제선 지도</a></div>2
         </li>
       </ul>
     </section>
@@ -1700,7 +1803,7 @@ h3{
         </div>
       </div>
 
-      <p class="psub">위치·영업시간·가격은 2026년 12월 14일 확인 기준이에요. 연말엔 매장이 일찍 닫거나 쉬는 날이 있으니 나가기 전에 한 번만 더 확인하세요. 택시 요금은 <b>2026년 7월 1일 인상 요금</b>으로 계산한 어림값이에요. 이번 일정은 <b>스시·우동·규카츠·함바그·모츠나베</b>로만 짰어요.</p>
+      <p class="psub">위치·영업시간·가격은 2026년 12월 16일 확인 기준이에요. 연말연시 시간은 각 시설 <b>공식 안내(11~12월 공지)</b>로 다시 확인했어요. 연말엔 매장이 일찍 닫거나 쉬는 날이 있으니 나가기 전에 한 번만 더 확인하세요. 택시 요금은 <b>2026년 7월 1일 인상 요금</b>으로 계산한 어림값이에요. 이번 일정은 <b>스시·우동·규카츠·함바그·모츠나베</b>로만 짰어요.</p>
 
       <h3>🚕 택시 타러 가는 길 &amp; 타는 법</h3>
       <p class="psub">길치 모드용 — 공항은 <b>문 나가서 10초</b>, 시내는 <b>빨간 空車</b>, 이 두 개만 기억하면 돼요. 이번 여행은 <b>큰 금액 차이가 아니면 택시</b>로 다녀요(2인 지하철 420~520엔 vs 택시 600~1,600엔).</p>
@@ -1794,6 +1897,7 @@ h3{
             <li><b>현금만</b> · 예약 불가, 줄서기</li>
             <li>대기 15분~1시간 · <span class="key">14시 전 도착 권장</span></li>
           </ul>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%A4%A9%E7%A5%9E2-15-1" target="_blank" rel="noopener">📍 효탄스시 텐진 본점</a></div>
         </div>
 
         <div class="shop">
@@ -1846,6 +1950,7 @@ h3{
             <li>11:00~22:00 (주문 21:30) · <b>18석뿐</b>이라 12시 전이나 13시 반 이후</li>
             <li>예약 불가 · 카드·QR 결제 가능 · 2,000~3,000엔대</li>
           </ul>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%89%9B%E3%81%8B%E3%81%A4%E3%82%82%E3%81%A8%E6%9D%91%20%E7%A6%8F%E5%B2%A1%E3%83%91%E3%83%AB%E3%82%B3%E5%BA%97" target="_blank" rel="noopener">📍 牛かつもと村 파르코점</a></div>
         </div>
 
         <div class="shop">
@@ -1872,11 +1977,12 @@ h3{
           </div>
           <p class="sdesc">겉만 익혀 나온 함바그를 <b>돌판에 한 입씩 구워</b> 먹어요. 파르코 <b>본관 B1F</b>(신관 아님!)라 파르코 쇼핑과 동선이 붙어요. 밥·샐러드·소프트아이스크림은 리필.</p>
           <ul class="meta">
-            <li>11:00~22:00 · <b>접수 마감 20:30</b> · 19~22석이라 줄이 기본</li>
+            <li>11:00~22:00 · <b>접수 마감 20:30</b> · 19석(공식 안내)이라 줄이 기본</li>
             <li>함바그 S 120g <b>979엔</b>부터 · 세트 1,000~2,000엔대</li>
             <li>예약 불가 · 카드·교통IC OK · <span class="key">QR 결제 불가</span></li>
             <li>12/31 파르코 18시 폐관 → 17시 전 도착 · 1/1 휴무 · 파르코는 2027년 2월 말 문을 닫아요</li>
           </ul>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A5%B5%E5%91%B3%E3%82%84%20%E7%A6%8F%E5%B2%A1%E3%83%91%E3%83%AB%E3%82%B3%E5%BA%97" target="_blank" rel="noopener">📍 極味や 파르코점</a></div>
         </div>
 
         <div class="shop">
@@ -1915,6 +2021,7 @@ h3{
             <li>모츠나베 1인분 <b>1,947엔</b>부터 · 코스는 3,729엔~ · 카드 OK · 예약 가능(전화·웹)</li>
             <li>1/1 저녁이 필요하면 今泉総本店·요도바시博多駅점이 영업해요</li>
           </ul>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%82%E3%81%A4%E9%8D%8B%E6%A5%BD%E5%A4%A9%E5%9C%B0%20%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%89%8D%E5%BA%97" target="_blank" rel="noopener">📍 楽天地 博多駅前店</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%82%E3%81%A4%E9%8D%8B%E6%A5%BD%E5%A4%A9%E5%9C%B0%20%E4%BB%8A%E6%B3%89%E7%B7%8F%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">📍 今泉総本店</a></div>
         </div>
       </div>
 
@@ -1960,7 +2067,9 @@ h3{
             <li>10:00~19:00 · 부정휴 · <b>다 팔리면 조기 마감</b></li>
             <li>도넛 1개 300~500엔대 · 2명 1,000~2,000엔</li>
             <li>줄이 길면 포장만 하고 호텔에서 먹어도 좋아요</li>
+            <li>12/31은 영업(재료 소진 시 조기 마감) · <b>1/1은 휴무</b>(지난해 공식 안내 기준)</li>
           </ul>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=I%E2%80%99m%20donut%3F%20%E7%A6%8F%E5%B2%A1%20%E6%B8%A1%E8%BE%BA%E9%80%9A" target="_blank" rel="noopener">📍 아임도넛 후쿠오카</a></div>
         </div>
 
         <div class="shop wide">
@@ -1974,6 +2083,7 @@ h3{
             <li>명란프랑스 1본 <b>500엔 안팎</b> · 10등분 컷 또는 통으로만</li>
             <li>텐진점은 카드·전자·QR OK, 이트인 카운터 조금 · 보통 줄이 있어요</li>
           </ul>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=THE%20FULL%20FULL%20HAKATA%20%E7%A5%87%E5%9C%92%E7%94%BA" target="_blank" rel="noopener">📍 풀풀 博多점</a></div>
         </div>
 
         <div class="shop">
@@ -1987,6 +2097,7 @@ h3{
             <li>플레인 100g <b>172엔</b> · 초코 194엔 · 고구마 205엔 (6개 430엔 안팎)</li>
             <li><span class="key">카드 불가</span> · 교통IC 가능하지만 현금이 안전해요</li>
           </ul>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%83%AB%E3%83%95%E3%82%A9%E3%83%AB%E3%83%8E%20%E3%83%89%E3%83%A0%20%E3%83%9F%E3%83%8B%E3%83%A8%E3%83%B3%20%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%BA%97" target="_blank" rel="noopener">📍 미뇽 하카타역점</a></div>
         </div>
 
         <div class="shop">
@@ -2016,6 +2127,219 @@ h3{
           <li>12/31 밤·1/1 새벽엔 진열이 비는 점포가 있어요 → <span class="key">12/31 저녁에 미리 사 두기</span></li>
         </ul>
       </div>
+
+      <h3>🍽️ 권역·카테고리별 맛집 총정리 (35곳)</h3>
+      <p class="psub">가든 안 가든 골라 갈 수 있게 숙소 기준 이동시간·연말연시(12/31·1/1) 영업·현금/카드 여부까지 모두 모았어요. <b>안즈 하카타점·후르츠가든 신SUN 이와타야점·야마야 하카타점</b>은 폐점, <b>교토카츠규</b>는 후쿠오카 시내 점포가 없어 제외했어요.</p>
+
+      <div class="facts">
+        <div class="fact ok">
+          <span class="ft"><span class="mk">○</span> 12/31 · 1/1 영업 확정 (점포 공지 기준)</span>
+          <ul>
+            <li><b>오오야마 하카타 데이토스</b> — 12/31·1/1 모두 11:00~20:00 (L.O.19:30)</li>
+            <li><b>라쿠텐치 텐진총본점(이마이즈미)</b> — 12/31 ~22:00 · 1/1 영업 (270석)</li>
+            <li><b>미뇽 하카타역점</b> — 07:00~23:00 (연중무휴)</li>
+            <li><b>고마사바야</b> — 12/31 정상 · 1/1 런치 11:00~14:00</li>
+          </ul>
+        </div>
+        <div class="fact no">
+          <span class="ft"><span class="mk">✕</span> 연말연시 휴무 확정 (가지 마세요)</span>
+          <ul>
+            <li><b>치카에</b>(12/30~1/4) · <b>히키니쿠토코메 이즈미</b>(12/30~1/2)</li>
+            <li><b>라쿠텐치 아크로스점</b>(12/31~1/2) · <b>하나미도리 하카타에키마에점</b>(12/31·1/1)</li>
+            <li><b>니쿠야 니쿠이치</b>(1/1 휴무, 12/31 영업) · <b>우동 타이라·하가쿠레</b>(1/1 휴무)</li>
+          </ul>
+        </div>
+      </div>
+
+      <details class="acc">
+        <summary>
+          <span class="ico" aria-hidden="true">🍣</span>
+          <span class="stxt">스시 · 해산물 (7곳)</span>
+          <span class="arw" aria-hidden="true">▾</span>
+        </summary>
+        <div class="in">
+          <div class="blk">
+            <b class="h">1. 히요탄노 카이텐즈시 (ひょうたんの回転寿司) · 텐진</b>
+            <p>솔라리아스테이지 B2F (택시 17분 / 지하철 텐진역 직결) · 활고등어·구운 아나고 명물 · 1인 3,000~3,999엔 · 11:00~20:00 · <span class="key">12/31·1/1 시설 영업시간 확인</span> · 예약 불가(16~17시 한산, 테이크아웃 추천) · 카드·PayPay OK.</p>
+          </div>
+          <div class="blk">
+            <b class="h">2. 효탄스시 본점 (ひょうたん寿司) · 텐진</b>
+            <p>텐진 2-10-20 (택시 17분) · 대중 스시·게크림고로케 · 11:30~15:00 / 17:00~21:30 · <span class="key">연말 영업 확인 필요</span> · 예약 불가(개점 전 대기 길음) · <span class="key">주간 현금만</span>(야간 5,000엔 이상만 카드).</p>
+          </div>
+          <div class="blk">
+            <b class="h">3. 타츠미스시 총본점 (たつみ寿司 総本店) · 나카스</b>
+            <p>시모카와바타 8-5 (택시 13~15분) · 스시 백명점 · 런치 코스 1,900엔~ · 화~일 11:00~22:00(월 휴무) · 예약 가능(개인실 2~12명) · 카드 OK · 연말 특별영업 확인 필요.</p>
+          </div>
+          <div class="blk">
+            <b class="h">4. 하카타 료테이 치카에 (博多料亭 稚加榮) · 아카사카</b>
+            <p>다이묘 2-2-17 (택시 18분) · <span class="key">12/30~1/4 전부 휴무 확정</span> (다음 여행 후보).</p>
+          </div>
+          <div class="blk">
+            <b class="h">5. 하카타 고마사바야 (博多ごまさば屋) · 아카사카</b>
+            <p>마이즈루 1-2-11 (택시 15~18분) · 고등어 회(고마사바동 1,100엔) · 월~토 11:00~14:00 / 17:30~21:30 · <b>1/1 공휴일 런치 11:00~14:00</b> · 런치 예약 불가 · <span class="key">현금만</span>.</p>
+          </div>
+          <div class="blk">
+            <b class="h">6. 하카타 우오가시 시장회관점 (博多魚がし) · 나가하마</b>
+            <p>시장회관 1F (택시 14분·약 1,500엔) · 아침 시장 해산물동 · 07:00~14:00 · <span class="key">1/1 시장 휴장 확인 필요</span> · 카드 불가(PayPay만).</p>
+          </div>
+          <div class="blk">
+            <b class="h">7. 오키요 (おきよ) · 나가하마</b>
+            <p>시장회관 1F (택시 14분) · 1947년 창업 회 정식·해산물동(1,000~1,999엔) · 월~토 09:00~15:00 / 18:00~21:30 · 온라인 예약 가능 · 카드(JCB·AMEX·Diners)·QR OK · 1/1 시장 확인 필요.</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>
+          <span class="ico" aria-hidden="true">🥩</span>
+          <span class="stxt">규카츠 · 돈카츠 · 야키니쿠 · 함바그 (6곳)</span>
+          <span class="arw" aria-hidden="true">▾</span>
+        </summary>
+        <div class="in">
+          <div class="blk">
+            <b class="h">8. 규카츠 모토무라 텐진니시도리점 (牛かつもと村) · 텐진</b>
+            <p>다이묘 1-14-5 (택시 17분) · 파르코점 대안 · 11:00~22:00 · 20석 예약 불가 · 카드·QR·교통카드 OK · 연말 확인 필요.</p>
+          </div>
+          <div class="blk">
+            <b class="h">9. 키와미야 하카타점 (極味や 博多店) · 하카타</b>
+            <p>하카타 버스터미널 1F (<span class="key">숙소 도보 10분</span>) · 11:00~22:00(접수 마감 20:00) · 예약 불가(11시 오픈런 권장) · 카드·전자머니 OK(QR 불가) · 연말 확인 필요.</p>
+          </div>
+          <div class="blk">
+            <b class="h">10. 돈카츠 와카바 텐진본점 (とんかつ わか葉) · 텐진</b>
+            <p>텐진 1-15-36 (택시 17분) · 저온유 두꺼운 돈카츠(1,350엔~) · 10:30~14:30 / 17:00~20:45 · 조리 20~30분이라 10:30 오픈런 또는 13시 이후 추천 · 카드·QR OK.</p>
+          </div>
+          <div class="blk">
+            <b class="h">11. 니쿠야 니쿠이치 (にく屋 肉いち) · 하카타</b>
+            <p>하카타에키미나미 1-2-18 (<span class="key">숙소 도보 3분</span>) · 가성비 야키니쿠(3,000~4,999엔) · 16:00~24:00 · <b>12/31 영업 · 1/1 휴무 확정</b> · 사전 예약 필수급 · 카드·PayPay OK.</p>
+          </div>
+          <div class="blk">
+            <b class="h">12. 야키니쿠노 바쿠로 하카타점 (やきにくのバクロ) · 캐널시티 옆</b>
+            <p>스미요시 1-1-9 (도보 18분·쿠시다신사마에역 3분) · 가고시마 흑모와규·생식 유케(6,000~7,999엔) · 11:30~14:30 / 17:00~22:00 · 온라인 예약(개인실 2~8명) · 카드 OK · 연말 확인 필요.</p>
+          </div>
+          <div class="blk">
+            <b class="h">13. 히키니쿠토코메 이즈미 (挽肉と米 今泉) · 텐진</b>
+            <p>이마이즈미 1-4-11 (택시 11분) · <span class="key">12/30~1/2 전부 휴무 확정</span> · 캐시리스 전용(현금 불가).</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>
+          <span class="ico" aria-hidden="true">🍲</span>
+          <span class="stxt">모츠나베 · 미즈타키 · 향토요리 (8곳)</span>
+          <span class="arw" aria-hidden="true">▾</span>
+        </summary>
+        <div class="in">
+          <div class="blk">
+            <b class="h">14. 오오야마 하카타 데이토스점 (博多もつ鍋おおやま) · 하카타</b>
+            <p>하카타 데이토스 B1F (<span class="key">숙소 도보 5분</span>) · 진한 미소 모츠나베 · <b>12/30 정상 · 12/31·1/1 모두 11:00~20:00(L.O.19:30) 영업 확정</b> · 예약 가능 · 카드·QR OK.</p>
+          </div>
+          <div class="blk">
+            <b class="h">15. 야마나카 하카타점 (博多もつ鍋 やま中) · 하카타</b>
+            <p>하카타에키히가시 2-4-6 (<span class="key">숙소 도보 3분</span>) · 미소 모츠나베 발상점 · 2인분부터·예약 필수(연말연시 휴무일 전화 확인 필수) · 카드 OK.</p>
+          </div>
+          <div class="blk">
+            <b class="h">16. 모츠나베 타슈 하카타점 (もつ鍋田しゅう) · 하카타</b>
+            <p>하카타 버스터미널 1F (도보 9분) · 야마나카 출신 셰프 와규 모츠나베(코스 2,860엔~) · 11:00~16:00 / 17:00~23:00(주말 24:00) · 예약 권장 · 카드 OK · 연말 시간 확인 필요.</p>
+          </div>
+          <div class="blk">
+            <b class="h">17. 모츠나베 잇토 하카타점 (もつ鍋 一藤) · 하카타</b>
+            <p>하카타에키마에 2-4-16 (도보 11분) · 흑모와규 모츠나베(코스 4,000엔~) · 17:00~23:00 · 개인실 예약 가능 · 카드·PayPay OK · 연말 확인 필요.</p>
+          </div>
+          <div class="blk">
+            <b class="h">18. 라쿠텐치 아크로스 텐진본점 (元祖もつ鍋楽天地) · 텐진</b>
+            <p>아크로스 후쿠오카 B2F (택시 17분) · <span class="key">12/31·1/1·1/2 빌딩 휴관으로 휴무 확정</span> (12/30만 영업).</p>
+          </div>
+          <div class="blk">
+            <b class="h">19. 라쿠텐치 후쿠오카 텐진총본점 (福岡天神総本店) · 텐진</b>
+            <p>이마이즈미 1-19-18 (택시 15분) · 270석 대형점 · 17:00~24:00 · <b>12/31 22:00까지 · 1/1 영업 확정</b> · 예약 가능(0120-869-107) · 카드·QR OK.</p>
+          </div>
+          <div class="blk">
+            <b class="h">20. 하카타 하나미도리 하카타에키마에점 (博多華味鳥) · 하카타</b>
+            <p>도보 10분 · 닭 미즈타키 · <span class="key">12/31·1/1 휴무 확정</span> (12/30은 22시까지, 12/29~1/3 연말요금 10% 가산).</p>
+          </div>
+          <div class="blk">
+            <b class="h">21. 신미우라 텐진점 (新三浦) · 텐진</b>
+            <p>텐진빌 B1F (택시 17분) · 100년 스프 미즈타키(런치 4,700엔~) · 1인부터 코스 주문 가능 · 화요일 휴무 · 예약 가능 · 카드 OK · 연말 확인 필요.</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>
+          <span class="ico" aria-hidden="true">🍥</span>
+          <span class="stxt">우동 · 소바 · 덴푸라 · 명란요리 (8곳)</span>
+          <span class="arw" aria-hidden="true">▾</span>
+        </summary>
+        <div class="in">
+          <div class="blk">
+            <b class="h">22. 간소 하카타 멘타이주 (元祖博多めんたい重) · 니시나카스</b>
+            <p>니시나카스 6-15 (택시 13분) · 명란덮밥 1,980엔~ · 07:00~22:30(연중무휴 표기, 연말 확인 권장) · 낮은 정리권·17시 이후 예약 가능 · 카드·QR·전자머니 OK.</p>
+          </div>
+          <div class="blk">
+            <b class="h">23. 후쿠타로 텐진테루라점 (福太郎) · 텐진</b>
+            <p>와타나베도리 5-25-18 (택시 15분) · 멘타이 볼(1,000엔 이하·명란 무제한) · 10:00~19:00 · 예약 불가(오전 방문 권장) · 카드·QR OK.</p>
+          </div>
+          <div class="blk">
+            <b class="h">24. 우동 타이라 (うどん平) · 하카타</b>
+            <p>스미요시 5-10-7 (도보 13분) · 고보텐 우동 대표 · 월~토 11:00~15:00 · <span class="key">1/1 공휴일 휴무 · 현금만</span>.</p>
+          </div>
+          <div class="blk">
+            <b class="h">25. 하가쿠레 우동 (葉隠うどん) · 하카타</b>
+            <p>하카타에키미나미 2-3-32 (도보 9분) · 우동 백명점 · 월~토 11:00~15:00 / 17:00~21:00 · <span class="key">1/1·정월 휴무 · 현금만</span>.</p>
+          </div>
+          <div class="blk">
+            <b class="h">26. 다이치노 우동 하카타에키치카텐 (大地のうどん) · 하카타</b>
+            <p>아사히빌 B2F (도보 9분) · 고보텐 왕관 우동(800~900엔) · 10:00~16:00 / 17:00~21:00 · 회전 빠름 · <span class="key">현금만</span> · 연말 확인 필요.</p>
+          </div>
+          <div class="blk">
+            <b class="h">27. 마키노 우동 하카타 버스터미널점 (牧のうどん) · 하카타</b>
+            <p>버스터미널 B1F (도보 9분) · 고보텐 우동 550엔·면 굵기 선택 · 10:00~23:00 · 제공 빠름 · <span class="key">현금만</span> · 연말 확인 필요.</p>
+          </div>
+          <div class="blk">
+            <b class="h">28. 덴푸라도코로 히라오 아크로스점 (天麩羅処ひらお) · 텐진</b>
+            <p>아크로스 후쿠오카 B2F (택시 17분) · 아지와이 정식 1,000엔 전후·명란 무제한 · 10:30~20:30 · <span class="key">부정휴(연말연시 휴무 가능성 높음·확인 필수) · 현금만</span>.</p>
+          </div>
+          <div class="blk">
+            <b class="h">29. 하카타 덴푸라 타카오 파르코점 (博多天ぷら たかお) · 텐진</b>
+            <p>파르코 본관 B1F (택시 17분) · 한 점씩 튀겨주는 덴푸라 정식 · 11:00~22:00(파르코 12/31 18시·1/1 휴관) · 22석 예약 불가 · 카드·QR OK.</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>
+          <span class="ico" aria-hidden="true">🍰</span>
+          <span class="stxt">디저트 · 후르츠산도 · 빵 · 카페 (6곳)</span>
+          <span class="arw" aria-hidden="true">▾</span>
+        </summary>
+        <div class="in">
+          <div class="blk">
+            <b class="h">30. 아임도넛? 텐진 (I'm donut? 天神) · 텐진</b>
+            <p>와타나베도리 5-24-30 (택시 15분) · 생도넛(카페 백명점) · 10:00~20:00 · 11석(테이크아웃 추천) · <span class="key">현금 불가</span>(카드·교통카드·QR만) · 연말 확인 필요.</p>
+          </div>
+          <div class="blk">
+            <b class="h">31. 더 풀풀 하카타 (THE FULL FULL HAKATA) · 캐널시티 옆</b>
+            <p>기온마치 11-14 (도보 17분) · 명란프랑스 원조(빵 백명점) · 10:00~19:00(화 휴무) · 15시 이후 한산 · 카드·QR OK · 연말 확인 필요.</p>
+          </div>
+          <div class="blk">
+            <b class="h">32. 미뇽 하카타역점 (ミニヨン) · 하카타</b>
+            <p>하카타역 중앙개찰구 앞 (<span class="key">도보 6분</span>) · 미니 크루아상 무게 판매 · 07:00~23:00 <b>연중무휴 확정</b> · <span class="key">카드 불가</span>(교통카드 Suica 등 OK).</p>
+          </div>
+          <div class="blk">
+            <b class="h">33. 빵집 무츠카도 카페 아뮤플라자 하카타점 (むつか堂) · 하카타</b>
+            <p>아뮤플라자 5F (도보 7분) · 식빵·후르츠산도·멘타이 토스트 · 10:00~20:00(아뮤플라자 12/31 18시·1/1 휴관 확인 필요) · 카드·QR OK.</p>
+          </div>
+          <div class="blk">
+            <b class="h">34. 나나즈 그린티 솔라리아플라자점 (ナナズグリーンティ) · 텐진</b>
+            <p>솔라리아플라자 4F (택시 17분) · 말차 파르페 1,150엔 · 10:00~20:30(12/31 17시·1/1 휴관) · 카드·QR OK.</p>
+          </div>
+          <div class="blk">
+            <b class="h">35. 블루보틀 커피 텐진 카페 (ブルーボトルコーヒー) · 텐진</b>
+            <p>게고신사 사무소빌딩 1F (택시 17분) · 싱글오리진 드립·콜드폼 · 08:00~20:00 · 오전 한산 · 카드·QR OK · 연말 확인 필요.</p>
+          </div>
+        </div>
+      </details>
 
       <h3>일정에 이미 들어 있는 맛집</h3>
       <ul class="chips">
@@ -2202,8 +2526,8 @@ h3{
               <li><b>등록한 방법으로 환급</b> — 영수증 단위라 <span class="k">하나라도 안 들고 가면 그 영수증 전액 환급 불가</span> · 12/31은 아뮤플라자도 18:00에 닫으니 <b>17:30까지</b> 카운터로</li>
             </ol>
           </div>
-          <p class="note"><b>12/30 도착일엘 못 가요.</b> 19:00 착陸인데 한큐는 20:00에 닫아요. 바오바오·까르띠에는 <b>12/31 안에</b> 끝내는 계획으로 잡아요.</p>
-          <p class="note"><b>12/31 오전을 조금만 당기면 둘 다 돼요.</b> 09:00 한큐 10번 입구 줄 → 10:00 바오바오 → 같은 층 까르띠에 → 아뮤플라자 2F 면세 절차 → 11:30 텐진. 원래 09:30 텐진 출발이라, 이 순서면 점심이 30분쯤 늦어져요.</p>
+          <p class="note"><b>12/30 도착일엔 못 가요.</b> 19:00 착陸인데 한큐는 20:00에 닫아요. 바오바오·까르띠에는 <b>12/31 안에</b> 끝내는 계획으로 잡아요.</p>
+          <p class="note"><b>12/31 바오바오 오픈런을 넣으면 파르코를 포기해야 해요.</b> 09:00 한큐 10번 입구 줄 → 10:00 바오바오 → 같은 층 까르띠에 → 아뮤플라자 2F 면세 절차 → 11:30 텐진, 이 순서면 <b>키디랜드 10:00 오픈런을 못 해요</b>. 아이 굿즈가 먼저면 이번 일정처럼 <b>파르코 10:00 → 11:15 점심</b>이 낫고, 바오바오가 먼저면 이 순서로 바꾸세요. 12/31은 어느 쪽이든 <b>18:00 폐점</b>이라 둘 다는 무리예요.</p>
           <p class="note"><b>세관·선물 계산(800달러)은 바로 아래 🧾 카드에 따로 정리했어요.</b> 명품 영수증은 가방에 따로 모아 두세요.</p>
         </div>
       </details>
