@@ -1339,6 +1339,87 @@ h3{
   .field2{grid-template-columns:1fr;}
 }
 
+
+/* ---------- 샵별 쇼핑 추천템 ---------- */
+.sp{
+  margin:8px 0 16px;
+  padding:12px;
+  background:linear-gradient(180deg,#FFFDF8 0%,#FFF7F1 100%);
+  border:1px solid var(--gold-line);
+  border-radius:18px;
+  min-width:0;
+}
+.sp .sp-top{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:8px;
+  min-width:0;
+}
+.sp .sp-top .tt{min-width:0;}
+.sp .sp-top h3{margin:0;font-size:19px;}
+.sp .sp-sub{margin:4px 0 0;font-size:14px;color:var(--sub);line-height:1.5;}
+.sp .sprog{margin:9px 0 0;}
+.sp .sp-chips{margin-top:9px;}
+.sp details.sacc{margin:8px 0 0;border-radius:14px;}
+.sp details.sacc summary{padding:10px 12px;}
+.sp details.sacc summary .stxt{flex:1 1 auto;}
+.sp details.sacc summary .arw{margin-left:0;flex:0 0 auto;}
+.sp details.sacc .in{padding:0 11px 12px;}
+.sp .snum{
+  flex:0 0 auto;
+  margin-left:auto;
+  padding:1px 8px;
+  border-radius:999px;
+  background:var(--coral-soft);
+  border:1px solid var(--coral-line);
+  color:var(--coral-ink);
+  font-size:14px;
+  font-weight:800;
+  line-height:1.5;
+  white-space:nowrap;
+}
+.sp .scat-note{margin:10px 0 0;font-size:14px;color:var(--sub);line-height:1.55;}
+.sp .scat-note b{color:var(--navy);font-weight:800;}
+.sp .sgroup{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin:13px 2px 6px;
+  font-size:14px;
+  font-weight:800;
+  color:var(--gold-ink);
+  line-height:1.4;
+}
+.sp .sgroup::before{
+  content:"";
+  flex:0 0 auto;
+  width:7px;height:7px;
+  border-radius:50%;
+  background:var(--gold);
+}
+.sp ul.slist{list-style:none;margin:0;padding:0;display:grid;gap:6px;min-width:0;}
+.sp ul.slist > li{margin:0;min-width:0;}
+.sp .item.shopit{
+  padding:8px 10px;
+  border-radius:12px;
+  gap:9px;
+}
+.sp .item.shopit .title{font-size:14px;line-height:1.45;}
+.sp .item.shopit .title .tagi{font-weight:700;color:var(--sub);}
+.sp .item.shopit .desc{margin-top:2px;font-size:14px;line-height:1.5;}
+.sp .item.shopit .tick{width:20px;height:20px;margin-top:2px;}
+.sp .item.shopit .tick::after{width:9px;height:4px;margin:-3px 0 0 -5px;}
+.sp .price{
+  display:inline-block;
+  margin-left:4px;
+  color:var(--coral-ink);
+  font-size:14px;
+  font-weight:800;
+  white-space:nowrap;
+}
+.sp .callout{margin:12px 0 0;}
+
 </style>
 </head>
 <body>
@@ -2143,6 +2224,551 @@ h3{
       </div>
 
       <p class="psub">위치·영업시간·가격은 2026년 12월 16일 확인 기준이에요. 연말연시 시간은 각 시설 <b>공식 안내(11~12월 공지)</b>로 다시 확인했어요. 연말엔 매장이 일찍 닫거나 쉬는 날이 있으니 나가기 전에 한 번만 더 확인하세요. 택시 요금은 <b>2026년 7월 1일 인상 요금</b>으로 계산한 어림값이에요. 이번 일정은 <b>스시·우동·규카츠·함바그·모츠나베</b>로만 짰어요.</p>
+
+      <!-- ============ 샵별 쇼핑 추천템 ============ -->
+      <div class="sp" id="shop-picks">
+        <div class="sp-top">
+          <div class="tt">
+            <h3>🛍 샵별 쇼핑 추천템 — 돈키호테 · 드럭스토어 · 로프트 · 기념품</h3>
+            <p class="sp-sub">어디서 무엇을 살지 한눈에 — 장볼 때 하나씩 눌러 체크하세요(이 기기에만 저장).</p>
+          </div>
+          <span class="count">0 / 49</span>
+        </div>
+        <div class="progress sprog" role="progressbar" aria-label="쇼핑 추천템 체크 진행률" aria-valuemin="0" aria-valuemax="49" aria-valuenow="0"><i></i></div>
+        <ul class="chips sp-chips">
+          <li>🛒 돈키호테 20</li>
+          <li>💊 드럭스토어 15</li>
+          <li>🎀 로프트·캐릭터샵 7</li>
+          <li>🎁 하카타역 기념품 7</li>
+        </ul>
+
+        <details class="acc sacc" open>
+          <summary>
+            <span class="ico" aria-hidden="true">🛒</span>
+            <span class="stxt">1) 돈키호테 — 나카스점 / 텐진본점</span>
+            <span class="snum">20개</span>
+            <span class="arw" aria-hidden="true">▾</span>
+          </summary>
+          <div class="in">
+            <p class="scat-note"><b>나카스점</b>은 1/1에도 열고 2층이 24시간이라 늦은 밤에 몰아 사기 좋아요. <b>텐진본점</b>은 텐진 일정과 묶어서 들러요. 면세는 <b>여권 실물</b> + 세전 5,000엔 이상.</p>
+
+            <div class="sgroup">식품 · 과자 · 젤리</div>
+            <ul class="slist">
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_01">
+                  <span class="body">
+                    <span class="title">자가리코 규슈 간장맛 <span class="tagi">컵 / 봉지</span></span>
+                    <span class="desc">칼비 감자스낵의 큐슈 한정 간장맛 — 컵과 봉지 두 가지 다 있어요.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_02">
+                  <span class="body">
+                    <span class="title">자가비 <span class="tagi">소금 · 버터간장</span></span>
+                    <span class="desc">바삭한 감자 스틱 — 소금은 기본, 버터간장은 고소한 맛.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_03">
+                  <span class="body">
+                    <span class="title">베이크 치즈케이크 <span class="tagi">오리지널 / 말차</span></span>
+                    <span class="desc">돈키호테 인기 간식 — 오리지널과 말차 중 골라 담아요.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_04">
+                  <span class="body">
+                    <span class="title">하카타 마카나 이치고 딸기 랑그드샤</span>
+                    <span class="desc">딸기 크림을 바삭한 랑그드샤에 샌드한 후쿠오카 간식.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_05">
+                  <span class="body">
+                    <span class="title">부르봉 알포트 <span class="tagi">밀크 / 딸기 / 바라이티 아소트</span></span>
+                    <span class="desc">작은 초콜릿 쿠키 — 바라이티 아소트는 여러 맛을 나눠 먹기 좋아요.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_06">
+                  <span class="body">
+                    <span class="title">일본 지역 · 기간 한정 킷캣</span>
+                    <span class="desc">지역·기간 한정 맛은 그때그때 진열이 달라요 — 선물용으로 골라 담기.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_07">
+                  <span class="body">
+                    <span class="title">곤약젤리 <span class="tagi">튜브형</span></span>
+                    <span class="desc">튜브형이라 짜 먹기 편한 쫀득한 곤약젤리.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_08">
+                  <span class="body">
+                    <span class="title">로코코 젤리</span>
+                    <span class="desc">쫀득한 과즙 젤리 — 여러 봉지 담아 두기 좋아요.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_09">
+                  <span class="body">
+                    <span class="title">인절미 과자 <span class="tagi">키나코모찌</span></span>
+                    <span class="desc">콩가루(키나코)를 묻힌 떡 과자 — 한국 인절미 맛과 비슷해요.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_10">
+                  <span class="body">
+                    <span class="title">프레츠 명란맛</span>
+                    <span class="desc">짭짤한 명란맛 프레즐 스틱 — 간식으로 한 봉지.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_11">
+                  <span class="body">
+                    <span class="title">민티아 <span class="tagi">드라이하드 / 콜드스매시</span></span>
+                    <span class="desc">강한 청량 민트 캔디 — 드라이하드와 콜드스매시 중 선택.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+            </ul>
+
+            <div class="sgroup">뷰티 · 잡화 · 상비약</div>
+            <ul class="slist">
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_12">
+                  <span class="body">
+                    <span class="title">멜라노CC 프리미엄 미용액 <span class="price">약 1,628엔</span></span>
+                    <span class="desc">돈키호테에서 사는 가성비 CC 미용액.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_13">
+                  <span class="body">
+                    <span class="title">휴족시간 발 냉각시트</span>
+                    <span class="desc">많이 걸은 날 밤 붙이면 시원한 발 시트 — 여행 필수템.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_14">
+                  <span class="body">
+                    <span class="title">메구리즘 증기 온열 아이마스크 <span class="tagi">유자 / 라벤더 / 무향</span></span>
+                    <span class="desc">눈을 따뜻하게 덮는 증기 아이마스크 — 기내·호텔에서 쓰기 좋아요.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_15">
+                  <span class="body">
+                    <span class="title">DHC 약용 립크림</span>
+                    <span class="desc">건조한 겨울 립케어 — 작고 가벼워 여러 개 담기 좋아요.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_16">
+                  <span class="body">
+                    <span class="title">피노 프리미엄 터치 헤어마스크 <span class="tagi">무게 주의</span></span>
+                    <span class="desc">대용량 헤어마스크 — 무거우니 수하물 무게를 미리 확인하세요.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_17">
+                  <span class="body">
+                    <span class="title">고바야시 1방울 소취제</span>
+                    <span class="desc">한 방울 떨어뜨리는 냄새 제거제 — 신발·화장실·옷장용.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_18">
+                  <span class="body">
+                    <span class="title">동전파스</span>
+                    <span class="desc">동전 크기 파스 — 어깨·종아리 등 걸은 날 붙이기 좋아요.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_19">
+                  <span class="body">
+                    <span class="title">오타이산 <span class="tagi">소화제</span></span>
+                    <span class="desc">먹고 배부를 때 쓰는 소화제 — 상비약으로 한 통.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_donki_20">
+                  <span class="body">
+                    <span class="title">치이카와 · 산리오 랜덤 / 키링 굿즈 <span class="tagi">4F 캐릭터 코너</span></span>
+                    <span class="desc">4F 캐릭터 코너에서 랜덤 굿즈와 키링 — 여학생 취향.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="acc sacc">
+          <summary>
+            <span class="ico" aria-hidden="true">💊</span>
+            <span class="stxt">2) 드럭스토어 — 마츠모토키요시 · 코코카라파인 · 스기약국 등</span>
+            <span class="snum">15개</span>
+            <span class="arw" aria-hidden="true">▾</span>
+          </summary>
+          <div class="in">
+            <p class="scat-note"><b>마츠모토키요시</b>(텐진 지하상가 서11번가 025호 등) · <b>코코카라파인</b> · <b>스기약국</b>에서 만나는 가성비 화장품·스킨케어. 가격은 매장·시기마다 조금씩 달라요.</p>
+
+            <div class="sgroup">스킨케어 · 선케어</div>
+            <ul class="slist">
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_01">
+                  <span class="body">
+                    <span class="title">아넷사 퍼펙트 UV 스킨케어 밀크 <span class="price">약 3,058엔</span></span>
+                    <span class="desc">자외선 차단 밀크 스테디셀러 — 리필도 함께 보세요.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_02">
+                  <span class="body">
+                    <span class="title">비오레 UV 아쿠아리치 워터리 에센스 <span class="tagi">2025 리뉴얼</span></span>
+                    <span class="desc">수분 에센스 타입 선크림 — 2025 리뉴얼 버전.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_03">
+                  <span class="body">
+                    <span class="title">큐렐 유액 케어 메이크업 리무버</span>
+                    <span class="desc">민감성 피부에도 순한 클렌징 — 메이크업 오프용.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_04">
+                  <span class="body">
+                    <span class="title">루루룬 하이드라 EX 마스크 <span class="tagi">28매 박스</span></span>
+                    <span class="desc">매일 쓰기 좋은 보습 마스크 — 28매 박스.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_05">
+                  <span class="body">
+                    <span class="title">이하다 약용 페이스 프로텍트 파우더 <span class="tagi">SPF40</span></span>
+                    <span class="desc">자외선 차단 파우더 — 낮에 덧바르기 편해요.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_06">
+                  <span class="body">
+                    <span class="title">마츠키요 PB W/M AAA 퓨어 VC 세럼 <span class="price">1,980엔</span></span>
+                    <span class="desc">마츠모토키요시 자체 브랜드 비타민C 세럼.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+            </ul>
+
+            <div class="sgroup">색조 · 메이크업 (가성비 명품)</div>
+            <ul class="slist">
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_07">
+                  <span class="body">
+                    <span class="title">캔메이크 마쉬멜로우 피니쉬 파우더</span>
+                    <span class="desc">부드럽게 마무리되는 가성비 파우더.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_08">
+                  <span class="body">
+                    <span class="title">캔메이크 무찌푸루 틴트 <span class="tagi">02 모모 · 05 피그퓨레 · 07 프루츠 오레</span></span>
+                    <span class="desc">말랑한 젤리 틴트 — 세 가지 컬러 중 취향대로.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_09">
+                  <span class="body">
+                    <span class="title">캔메이크 무뉴또 하이라이터</span>
+                    <span class="desc">은은하게 빛나는 하이라이터.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_10">
+                  <span class="body">
+                    <span class="title">캔메이크 크리미 터치 라이너 <span class="tagi">03 다크브라운</span></span>
+                    <span class="desc">부드럽게 그려지는 크리미 아이라이너.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_11">
+                  <span class="body">
+                    <span class="title">캔메이크 토카세루 마스카라 리무버 <span class="price">550엔</span></span>
+                    <span class="desc">마스카라 전용 리무버 — 550엔 가성비.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_12">
+                  <span class="body">
+                    <span class="title">세잔느 모공리스 픽스 파우더 <span class="price">858엔</span></span>
+                    <span class="desc">모공을 가려 주는 픽스 파우더 — 858엔.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_13">
+                  <span class="body">
+                    <span class="title">세잔느 피지 번들 방지 베이스</span>
+                    <span class="desc">피지 번들거림을 잡아 주는 메이크업 베이스.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_14">
+                  <span class="body">
+                    <span class="title">에뛰세 마스카라 베이스 리치</span>
+                    <span class="desc">마스카라 전에 바르는 베이스 — 속눈썹을 또렷하게.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_drug_15">
+                  <span class="body">
+                    <span class="title">마츠키요 nake 브로우 컬러 컨실러 <span class="price">1,100엔</span></span>
+                    <span class="desc">눈썹용 컬러 컨실러 — 1,100엔.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="acc sacc">
+          <summary>
+            <span class="ico" aria-hidden="true">🎀</span>
+            <span class="stxt">3) 텐진 로프트 (미나텐진 4F) &amp; 캐릭터샵 (파르코 · 캐널시티 · 하카타 마루이)</span>
+            <span class="snum">7개</span>
+            <span class="arw" aria-hidden="true">▾</span>
+          </summary>
+          <div class="in">
+            <p class="scat-note"><b>텐진 로프트(미나텐진 4F)</b>는 화장품·문구·다꾸·캐릭터가 한 층에 모여 있어요(12/31 18:00, 1/1 휴관). 캐릭터샵은 <b>파르코 본관 7~8F</b> · <b>캐널시티 B1~2F</b> · <b>하카타 마루이 2F</b>.</p>
+
+            <div class="sgroup">로프트 2026 베스트 뷰티 · 헤어</div>
+            <ul class="slist">
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_loft_01">
+                  <span class="body">
+                    <span class="title">리파(ReFa) 하트 코움 아이론 / 하트 브러시 <span class="tagi">로즈골드 · 아쿠아블루</span> <span class="price">2,970엔</span></span>
+                    <span class="desc">하트 모양 미니 아이론과 브러시 — 2,970엔.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_loft_02">
+                  <span class="body">
+                    <span class="title">리파 록 오일 <span class="price">2,640엔</span></span>
+                    <span class="desc">헤어 오일 — 2,640엔.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_loft_03">
+                  <span class="body">
+                    <span class="title">vim BEAUTY 킵 컨피던스 파우더 <span class="price">2,301엔</span></span>
+                    <span class="desc">로프트 베스트 파우더 — 2,301엔.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_loft_04">
+                  <span class="body">
+                    <span class="title">일본 문구 · 다이어리 · 스티커 · 마스킹테이프</span>
+                    <span class="desc">로프트 문구 코너 — 가볍고 가성비 좋은 기념품.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+            </ul>
+
+            <div class="sgroup">캐릭터샵 (여학생 취향)</div>
+            <ul class="slist">
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_loft_05">
+                  <span class="body">
+                    <span class="title">파르코 본관 7~8F 캐릭터샵 — 한정 키링 · 파우치 · 문구 <span class="tagi">치이카와 랜드 · 산리오 · 원피스 · 스누피 · 키디랜드</span></span>
+                    <span class="desc">층별 캐릭터 매장에서 한정 굿즈 — 12/31 18:00, 1/1 휴관.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_loft_06">
+                  <span class="body">
+                    <span class="title">캐널시티 B1~2F 캐릭터샵 <span class="tagi">지브리 도토리공화국 · 산리오 · 디즈니스토어 · 반다이남코 가챠</span></span>
+                    <span class="desc">1/1에도 영업 — 10:00~21:00(12/31 상점 19:00).</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_loft_07">
+                  <span class="body">
+                    <span class="title">하카타 마루이 2F 포켓몬센터 <span class="tagi">1/1 휴무 주의</span></span>
+                    <span class="desc">포켓몬 굿즈·가챠 — 12/31 18:30 마감, 1/1은 휴관.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="acc sacc">
+          <summary>
+            <span class="ico" aria-hidden="true">🎁</span>
+            <span class="stxt">4) 하카타역 기념품 — 데이토스 미야게몬시장 · 마잉 · 공항 면세</span>
+            <span class="snum">7개</span>
+            <span class="arw" aria-hidden="true">▾</span>
+          </summary>
+          <div class="in">
+            <p class="scat-note"><b>마잉</b>(하카타역 지하)은 12/31 19:00까지만 열고 1/1은 휴관이에요. 1/1에는 <b>데이토스 미야게몬시장</b>(9:00~18:00)과 <b>공항 국제선 면세점</b>에서 채우세요.</p>
+
+            <div class="sgroup">후쿠오카 대표 과자 · 명란</div>
+            <ul class="slist">
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_gift_01">
+                  <span class="body">
+                    <span class="title">하카타 토리몬 <span class="tagi">명월당 · 대표 만주</span></span>
+                    <span class="desc">후쿠오카 대표 만주 — 명월당 토리몬.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_gift_02">
+                  <span class="body">
+                    <span class="title">후쿠타로 멘베이 <span class="tagi">명란 센베이 · 개별포장</span></span>
+                    <span class="desc">명란맛 센베이 — 개별 포장이라 나눠 주기 좋아요.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_gift_03">
+                  <span class="body">
+                    <span class="title">치도리야 티롤리안 <span class="tagi">아마오우 딸기 · 야메차 세트</span></span>
+                    <span class="desc">후쿠오카 딸기와 야메차 세트 — 치도리야 과자.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_gift_04">
+                  <span class="body">
+                    <span class="title">츠쿠시 모치 <span class="tagi">콩가루 + 흑당 시럽</span></span>
+                    <span class="desc">콩가루와 흑당 시럽을 찍어 먹는 떡 — 유통기한 확인.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_gift_05">
+                  <span class="body">
+                    <span class="title">명란 후리카케</span>
+                    <span class="desc">밥 위에 뿌리는 명란 후리카케 — 상온 선물용.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_gift_06">
+                  <span class="body">
+                    <span class="title">명란 마요네즈</span>
+                    <span class="desc">밥에 비벼 먹는 명란 마요 — 냉장 여부를 확인하고 보냉백 챙기기.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="item chk shopit" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_shop_gift_07">
+                  <span class="body">
+                    <span class="title">명란 튜브 <span class="tagi">상온 선물용</span></span>
+                    <span class="desc">짜 먹는 튜브형 명란 — 상온 보관이라 선물용으로 좋아요.</span>
+                  </span>
+                  <span class="tick" aria-hidden="true"></span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <div class="callout">
+          <p class="ctitle">🧾 면세 팁 리마인드 — 2026년 11월 신면세제도</p>
+          <p class="csub">세전 5,000엔 이상 · 매장에서 세금 포함 결제 후 공항 세관에서 환급</p>
+          <ol class="steps">
+            <li><b>여권 실물 필수</b> — 사본·사진은 안 돼요. 세전 5,000엔 이상 사면 면세 대상이에요.</li>
+            <li><b>매장에서 세금 포함 결제</b> → 출국 때 <b>공항 세관 환급</b> — 구매일부터 90일 이내, 짐 부치기 전에 확인받아요.</li>
+            <li><b>면세품·영수증은 손가방 분리</b> — 세관 확인 전까지 손가방에 따로 챙기고, 한 영수증에 하나라도 없으면 환급 불가예요.</li>
+          </ol>
+        </div>
+      </div>
 
       <h3>🚕 택시 타러 가는 길 &amp; 타는 법</h3>
       <p class="psub">길치 모드용 — 공항은 <b>문 나가서 10초</b>, 시내는 <b>빨간 空車</b>, 이 두 개만 기억하면 돼요. 이번 여행은 <b>큰 금액 차이가 아니면 택시</b>로 다녀요(2인 지하철 420~520엔 vs 택시 600~1,600엔).</p>
