@@ -31,6 +31,7 @@
 html{
   margin:0;padding:0;
   overflow-x:hidden;
+  overflow-x:clip;
   -webkit-text-size-adjust:100%;
 }
 body{
@@ -43,6 +44,7 @@ body{
   font-size:15px;
   line-height:1.55;
   overflow-x:hidden;
+  overflow-x:clip;
   -webkit-font-smoothing:antialiased;
   overflow-wrap:anywhere;
   word-break:keep-all;
@@ -1093,7 +1095,7 @@ h3{
   .jpc .jp{font-size:17px;}
 }
 
-/* ================= 인터랙티브 확장 (지도 · 정렬 · 북마크 · 메모 · 장소 추가) ================= */
+/* ================= 인터랙티브 확장 (지도 · 북마크 · 메모 · 장소 추가) ================= */
 /* 탭 6개로 늘어난 만큼 그리드 조정 */
 .tabs{grid-template-columns:repeat(6,minmax(0,1fr));}
 .tab{font-size:14px;padding:6px 2px;}
@@ -1361,6 +1363,27 @@ h3{
 .sp .sp-sub{margin:4px 0 0;font-size:14px;color:var(--sub);line-height:1.5;}
 .sp .sprog{margin:9px 0 0;}
 .sp .sp-chips{margin-top:9px;}
+/* #shop-picks 카테고리 바로가기 버튼 */
+.sp .sp-chips.sp-jump{gap:6px;}
+.sp .sp-chips.sp-jump li{padding:0;border:0;background:none;border-radius:0;}
+.sp .sp-chips .jump{
+  appearance:none;-webkit-appearance:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:3px;
+  min-height:44px;padding:8px 14px;
+  border:1px solid var(--line);border-radius:999px;
+  background:var(--card);color:var(--navy);
+  font-family:inherit;font-size:14px;font-weight:700;line-height:1.3;
+  cursor:pointer;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .15s,border-color .15s,transform .1s;
+}
+.sp .sp-chips .jump:hover{border-color:var(--gold);background:var(--gold-soft);}
+.sp .sp-chips .jump:active{transform:scale(.97);background:var(--cream-deep);}
+.sp .sp-chips .jump:focus-visible{outline:3px solid var(--coral);outline-offset:2px;}
+.sp details.sacc{scroll-margin-top:150px;}
+@media (min-width:700px){
+  .sp details.sacc{scroll-margin-top:96px;}
+}
 .sp details.sacc{margin:8px 0 0;border-radius:14px;}
 .sp details.sacc summary{padding:10px 12px;}
 .sp details.sacc summary .stxt{flex:1 1 auto;}
@@ -1840,7 +1863,7 @@ h3{
       <div class="phead">
         <div class="tt">
           <h2>12/31(목) · 텐진 쇼핑 데이</h2>
-          <p class="psub">09:30 이와타야 오픈런 → 12:00 모토무라 → 13:30 카페 델 솔 → 딸 쇼핑 → 18:30 효탄스시 → 20:30 돈키호테</p>
+          <p class="psub">09:30 이와타야 오픈런 → 12:00 모토무라 → 13:30 카페 델 솔 → 14:30 파르코 → 15:40 지하상가 → 16:30 미나텐진 → 18:30 효탄스시 → 20:30 돈키호테</p>
         </div>
         <span class="count">0 / 10</span>
       </div>
@@ -1947,42 +1970,42 @@ h3{
 
             <span class="ride">
               <span class="rtop"><span class="rmark walk">도보</span><span class="rtime">카페 델 솔에서 도보 8분 · 약 600m</span></span>
-              <span class="cmp">택시는 기본요금 <b>600~700엔</b> · 굿즈는 오후에도 사람이 적은 편 — 16:00 전에 계산 줄 서기</span>
+              <span class="cmp">다음은 파르코 본관 B1에서 지하상가로 바로 내려가요 · 택시는 기본요금 <b>600~700엔</b> · 16:00 전에 계산 줄 서기</span>
             </span>
           </button>
           <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A6%8F%E5%B2%A1%E3%83%91%E3%83%AB%E3%82%B3" target="_blank" rel="noopener">📍 후쿠오카 파르코</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AD%E3%83%87%E3%82%A3%E3%83%A9%E3%83%B3%E3%83%89%20%E7%A6%8F%E5%B2%A1%E3%83%91%E3%83%AB%E3%82%B3" target="_blank" rel="noopener">📍 키디랜드(본관 8F)</a></div>
         </li>
         <li>
-          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_7">
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_8">
             <span class="time">15:40</span>
             <span class="body">
-              <span class="title">미나 텐진 — 대형 로프트·GU·유니클로</span>
-              <span class="desc">4F <b>텐진 로프트</b> 한 층 전체(화장품·문구·다꾸·캐릭터) · <b>GU 3F · 유니클로 1~2F</b> · B1F 3COINS+plus · <b>12/31은 18:00 폐점</b> · 면세 카운터 여권 실물</span>
-            </span>
-            <span class="tick" aria-hidden="true"></span>
-
-            <span class="ride">
-              <span class="rtop"><span class="rmark walk">도보</span><span class="rtime">파르코에서 도보 4~5분</span></span>
-              <span class="cmp"><b>16:30엔 나와야</b> 17:00에 닫는 텐진 지하상가에 들어갈 수 있어요</span>
-            </span>
-          </button>
-          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9F%E3%83%BC%E3%83%8A%E5%A4%A9%E7%A5%9E" target="_blank" rel="noopener">📍 미나텐진</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A9%E7%A5%9E%E3%83%AD%E3%83%95%E3%83%88%20%E3%83%9F%E3%83%BC%E3%83%8A%E5%A4%A9%E7%A5%9E" target="_blank" rel="noopener">📍 텐진 로프트</a></div>
-        </li>
-        <li>
-          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_8">
-            <span class="time">16:30</span>
-            <span class="body">
               <span class="title">텐진 지하상가 — 이토킨구 딸기모찌·악세사리</span>
-              <span class="desc">파르코·미나텐진과 지하로 이어져요 · <b>이토킨구 딸기모찌</b> · 악세사리·잡화 · <b>12/31은 17:00 마감</b>(음식점 일부 19:00) — <b>16:30까지 입장</b> 필수<br>17:00에 셔터가 내려오니 사고 싶은 건 먼저 챙기세요</span>
+              <span class="desc">파르코 본관 B1에서 지하상가로 바로 이어져요 · <b>이토킨구 딸기모찌</b> · 악세사리·잡화 · <b>12/31은 17:00 마감</b>(음식점 일부 19:00) — <b>16:30까지 입장</b> 필수 · <b>15:40~16:20 40분 집중 쇼핑</b><br>17:00에 셔터가 내려오니 사고 싶은 건 먼저 챙기고 미나텐진으로 올라가요</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
 
             <span class="ride">
-              <span class="rtop"><span class="rmark walk">도보</span><span class="rtime">미나텐진에서 지하로 바로 · 3분</span></span>
-              <span class="cmp">17:00 마감이라 <b>20~30분만 집중 쇼핑</b> · 18:30 저녁 전까지 여유</span>
+              <span class="rtop"><span class="rmark walk">지하</span><span class="rtime">파르코 본관 B1에서 지하상가로 바로 · 1~2분</span></span>
+              <span class="cmp">17:00 마감이라 <b>앞 일정보다 먼저</b> 들어와 여유 있게 · 16:20에 나와 지하상가 북쪽 끝(1번 출구)으로</span>
             </span>
           </button>
           <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A9%E7%A5%9E%E5%9C%B0%E4%B8%8B%E8%A1%97" target="_blank" rel="noopener">📍 텐진 지하상가</a></div>
+        </li>
+        <li>
+          <button class="item" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_d2_7">
+            <span class="time">16:30</span>
+            <span class="body">
+              <span class="title">미나 텐진 — 대형 로프트·GU·유니클로</span>
+              <span class="desc">4F <b>텐진 로프트</b> 한 층 전체(화장품·문구·다꾸·캐릭터) · <b>GU 3F · 유니클로 1~2F</b> · B1F 3COINS+plus · <b>12/31은 18:00 폐점</b> · 면세 카운터 여권 실물<br>17:45쯤 나와 효탄스시까지 도보 5~6분 — 18:30 저녁 전에 여유</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+
+            <span class="ride">
+              <span class="rtop"><span class="rmark walk">지하</span><span class="rtime">지하상가 북쪽 끝(1번 출구)에서 미나텐진 B1로 바로 · 3~4분</span></span>
+              <span class="cmp"><b>18:00 폐점</b> · 16:30~17:45 75분이면 로프트·GU·유니클로를 다 볼 수 있어요</span>
+            </span>
+          </button>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9F%E3%83%BC%E3%83%8A%E5%A4%A9%E7%A5%9E" target="_blank" rel="noopener">📍 미나텐진</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A9%E7%A5%9E%E3%83%AD%E3%83%95%E3%83%88%20%E3%83%9F%E3%83%BC%E3%83%8A%E5%A4%A9%E7%A5%9E" target="_blank" rel="noopener">📍 텐진 로프트</a></div>
         </li>
       </ul>
 
@@ -1998,7 +2021,7 @@ h3{
             <span class="tick" aria-hidden="true"></span>
 
             <span class="ride">
-              <span class="rtop"><span class="rmark walk">도보</span><span class="rtime">지하상가에서 3~5분 · 와카바는 도보 8분</span></span>
+              <span class="rtop"><span class="rmark walk">도보</span><span class="rtime">미나텐진에서 도보 5~6분 · 와카바는 도보 9~10분</span></span>
               <span class="cmp">효탄스시는 대기 15분~1시간 — 18:30에 줄이 길면 <b>와카바로 바로</b> · 효탄스시 카드 결제는 <b>5,000엔 이상</b>만</span>
               <span class="jpc"><span class="cap">기사님께 이 화면 그대로</span><span class="jp">ひょうたん寿司 本店までお願いします</span><span class="kr">효탄스시 본점까지 부탁합니다</span></span>
             </span>
@@ -2277,7 +2300,7 @@ h3{
           <span class="arw" aria-hidden="true">▾</span>
         </summary>
         <div class="in">
-          <p class="psub">적어 두면 그날 일정 <b>맨 아래</b>에 붙고, 지도 핀·길찾기·순서 이동·필수/선택·메모가 똑같이 동작해요.</p>
+          <p class="psub">적어 두면 그날 일정 <b>맨 아래</b>에 붙고, 지도 핀·길찾기·필수/선택·메모가 똑같이 동작해요.</p>
           <form class="form" id="addForm" novalidate>
             <div class="field">
               <label for="addName">장소명 *</label>
@@ -2859,18 +2882,18 @@ h3{
           <span class="count">0 / 149</span>
         </div>
         <div class="progress sprog" role="progressbar" aria-label="쇼핑 추천템 체크 진행률" aria-valuemin="0" aria-valuemax="149" aria-valuenow="0"><i></i></div>
-        <ul class="chips sp-chips">
-          <li>🛒 돈키호테 20</li>
-          <li>💊 드럭스토어 15</li>
-          <li>🎀 로프트·캐릭터샵 7</li>
-          <li>🎁 하카타역 기념품 7</li>
-          <li>🏬 백화점 31</li>
-          <li>🎀 잡화 24</li>
-          <li>🍙 편의점·마트 21</li>
-          <li>💊 의약품·생필품 24</li>
+        <ul class="chips sp-chips sp-jump" aria-label="쇼핑 카테고리 바로가기">
+          <li><button type="button" class="jump" data-target="shop-donki" aria-controls="shop-donki">🛒 돈키호테 20</button></li>
+          <li><button type="button" class="jump" data-target="shop-drug" aria-controls="shop-drug">💊 드럭스토어 15</button></li>
+          <li><button type="button" class="jump" data-target="shop-loft" aria-controls="shop-loft">🎀 로프트·캐릭터샵 7</button></li>
+          <li><button type="button" class="jump" data-target="shop-gift" aria-controls="shop-gift">🎁 하카타역 기념품 7</button></li>
+          <li><button type="button" class="jump" data-target="shop-dept" aria-controls="shop-dept">🏬 백화점 31</button></li>
+          <li><button type="button" class="jump" data-target="shop-goods" aria-controls="shop-goods">🎀 잡화 24</button></li>
+          <li><button type="button" class="jump" data-target="shop-cvs" aria-controls="shop-cvs">🍙 편의점·마트 21</button></li>
+          <li><button type="button" class="jump" data-target="shop-med" aria-controls="shop-med">💊 의약품·생필품 24</button></li>
         </ul>
 
-        <details class="acc sacc" open>
+        <details class="acc sacc" id="shop-donki" open>
           <summary>
             <span class="ico" aria-hidden="true">🛒</span>
             <span class="stxt">1) 돈키호테 — 나카스점 / 텐진본점</span>
@@ -3078,7 +3101,7 @@ h3{
           </div>
         </details>
 
-        <details class="acc sacc">
+        <details class="acc sacc" id="shop-drug">
           <summary>
             <span class="ico" aria-hidden="true">💊</span>
             <span class="stxt">2) 드럭스토어 — 마츠모토키요시 · 코코카라파인 · 스기약국 등</span>
@@ -3245,7 +3268,7 @@ h3{
           </div>
         </details>
 
-        <details class="acc sacc">
+        <details class="acc sacc" id="shop-loft">
           <summary>
             <span class="ico" aria-hidden="true">🎀</span>
             <span class="stxt">3) 텐진 로프트 (미나텐진 4F) &amp; 캐릭터샵 (파르코 · 캐널시티 · 하카타 마루이)</span>
@@ -3330,7 +3353,7 @@ h3{
           </div>
         </details>
 
-        <details class="acc sacc">
+        <details class="acc sacc" id="shop-gift">
           <summary>
             <span class="ico" aria-hidden="true">🎁</span>
             <span class="stxt">4) 하카타역 기념품 — 데이토스 미야게몬시장 · 마잉 · 공항 면세</span>
@@ -4668,7 +4691,7 @@ h3{
             <li><b>9F 喜水亭 和樂</b> — 해산물 정식 · 11:00~22:00 · L.O.21:30</li>
             <li><b>10F 博多うどん酒場 和八</b> — 우동 · 11:00~21:30 · L.O.21:00</li>
             <li><b>9F 鮨割烹 やま中</b> — 스시 · 저녁 L.O.가 19:00~21:00로 안내가 갈려요 → <span class="key">20:40엔 늦을 수 있어요</span></li>
-            <li><span class="key">규카츠 전문점은 없어요</span> — 규카츠는 12/31 점심(파르코 모토무라)에 넣었어요</li>
+            <li><span class="key">규카츠 전문점은 없어요</span> — 규카츠는 12/31 점심(텐진니시도리 모토무라)에 넣었어요</li>
           </ul>
         </div>
 
@@ -4818,7 +4841,7 @@ h3{
         <div class="shop wide">
           <div class="stop">
             <span class="sname">모츠나베 楽天地 博多駅前점</span>
-            <span class="stag">12/30 · 12/31 저녁</span>
+            <span class="stag">12/30 · 12/31 영업</span>
           </div>
           <p class="sdesc">창업 50년 노포. 博多駅前 3-20-5 寿ビル, <b>博多口 5분 · 호텔에서 도보 10분(0.8km)</b> · 178석이라 2명도 들어가기 쉬워요. 12/30은 <b>24:00까지</b>, 12/31은 <b>22:00까지</b>예요.</p>
           <ul class="meta">
@@ -5157,7 +5180,7 @@ h3{
         <li>공항 국제선 면세점 (1/1 출국 전)</li>
       </ul>
 
-      <p class="note"><b>12/31은 문 닫는 시간이 빨라요.</b> 백화점·파르코·미나텐진이 18시, 텐진 지하상가가 17시에 닫아요. 점심은 <span class="key">12:00</span>에 모토무라에 들어가고, <span class="key">16:30까지 지하상가</span>에 입장해 골라요. 기념품은 1/1 <b>조스이안·데이토스</b>나 <b>공항 면세점</b>에서 마무리해요.</p>
+      <p class="note"><b>12/31은 문 닫는 시간이 빨라요.</b> 백화점·파르코·미나텐진이 18시, 텐진 지하상가가 17시에 닫아요. 점심은 <span class="key">12:00</span>에 모토무라에 들어가고, 오후에는 <span class="key">파르코 → 지하상가(17시 마감) → 미나텐진</span> 순서로 돌아요. 기념품은 1/1 <b>조스이안·데이토스</b>나 <b>공항 면세점</b>에서 마무리해요.</p>
 
       <h3>🧴 10대 취향 쇼핑 (화장품 · 소품샵)</h3>
 
@@ -5204,7 +5227,7 @@ h3{
           </div>
           <div class="blk">
             <b class="h">살 때 순서</b>
-            <p>12/31은 파르코·미나텐진 18시, 텐진 지하상가 17시에 닫아요. 화장품·소품은 <span class="key">파르코 → 미나텐진 → 지하상가(16:30까지 입장)</span> 순서로 돌고, 기념품은 1/1 <b>조스이안 데이토스점·공항 면세점</b>에서 사세요. 면세는 여권 실물.</p>
+            <p>12/31은 파르코·미나텐진 18시, 텐진 지하상가 17시에 닫아요. 화장품·소품은 <span class="key">파르코 → 텐진 지하상가(17시 마감) → 미나텐진</span> 순서로 돌고, 기념품은 1/1 <b>조스이안 데이토스점·공항 면세점</b>에서 사세요. 면세는 여권 실물.</p>
           </div>
         </div>
       </details>
@@ -5366,7 +5389,7 @@ h3{
             <span class="sname">어디서 살까 — 하카타역 vs 공항</span>
             <span class="stag">마감 시간 주의</span>
           </div>
-          <p class="sdesc">기념품은 <b>12/31 저녁 마잉</b>에서 끝내고, 못 산 것만 <b>1/1 데이토스</b>나 <b>공항 면세점</b>에서 채우는 순서가 안전해요.</p>
+          <p class="sdesc">기념품은 <b>1/1 데이토스(미야게몬시장·조스이안)</b>나 <b>공항 면세점</b>에서 채우는 순서가 안전해요.</p>
           <ul class="meta">
             <li>하카타역 지하 <b>마잉</b> — 9:00~21:00 · 12/31 19:00 · <span class="key">1/1 휴관</span></li>
             <li>하카타 데이토스 <b>미야게몬시장</b> — <span class="key">1/1 9:00~18:00 영업</span> · 12/31 8:00~19:00</li>
@@ -5584,7 +5607,7 @@ h3{
       </details>
     </section>
 
-    <p class="foot">체크 · 순서 · 필수/선택 · 메모 · 추가한 장소는 이 기기 브라우저에만 저장돼요 · 인터넷 없이 열립니다</p>
+    <p class="foot">체크 · 필수/선택 · 메모 · 추가한 장소는 이 기기 브라우저에만 저장돼요 · 인터넷 없이 열립니다</p>
   </main>
 </div>
 
@@ -5734,13 +5757,13 @@ h3{
   var DAYS = ['d1', 'd2', 'd3'];
   var DAY_LABEL = { d1: '12/30(수)', d2: '12/31(목)', d3: '1/1(금)' };
   var CAT_LABEL = { stay: '숙소', spot: '관광지', food: '음식점·카페', shop: '쇼핑', etc: '기타' };
-  var HOTEL = { lat: 33.58808, lng: 130.42207 };
 
   /* ---------- 저장 (실패해도 화면은 계속 동작) ---------- */
   var state = { d1: blank(), d2: blank(), d3: blank(), places: [] };
-  function blank() { return { order: [], mode: '', marks: {}, memos: {} }; }
+  function blank() { return { marks: {}, memos: {} }; }
 
   function readStore() {
+    var legacyOrder = false;
     try {
       var raw = window.localStorage.getItem(STORE_KEY);
       if (!raw) { return; }
@@ -5749,8 +5772,8 @@ h3{
       DAYS.forEach(function (d) {
         var s = o[d];
         if (!s || typeof s !== 'object') { return; }
-        state[d].order = Array.isArray(s.order) ? s.order.filter(function (x) { return typeof x === 'string'; }) : [];
-        state[d].mode = (s.mode === 'sorted') ? 'sorted' : '';
+        /* 예전 순서 변경 버튼·거리순 정렬이 남긴 order/mode는 읽지 않고 버린다 (아래에서 저장값도 정리) */
+        if ('order' in s || 'mode' in s) { legacyOrder = true; }
         state[d].marks = (s.marks && typeof s.marks === 'object') ? s.marks : {};
         state[d].memos = (s.memos && typeof s.memos === 'object') ? s.memos : {};
       });
@@ -5758,6 +5781,8 @@ h3{
         return p && typeof p === 'object' && typeof p.name === 'string';
       }) : [];
     } catch (e) { /* 저장값이 깨져 있으면 기본 상태로 */ }
+    /* 순서 저장값만 지우고 체크·필수/선택·메모·추가한 장소는 그대로 다시 저장 */
+    if (legacyOrder) { writeStore(); }
   }
   function writeStore() {
     try { window.localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* 저장 불가 환경 */ }
@@ -5988,7 +6013,7 @@ h3{
     }
   }
 
-  /* ---------- 일정 항목 확장 (▲▼ · 필수/선택 · 메모 · 길찾기) ---------- */
+  /* ---------- 일정 항목 확장 (필수/선택 · 메모 · 길찾기) ---------- */
   function enhanceItems() {
     DAYS.forEach(function (day) {
       var panel = panelEl(day);
@@ -6007,8 +6032,6 @@ h3{
           var ctl = document.createElement('div');
           ctl.className = 'ictl';
           ctl.innerHTML =
-            '<button type="button" class="ib up" aria-label="위로 이동" title="위로 이동">▲</button>' +
-            '<button type="button" class="ib down" aria-label="아래로 이동" title="아래로 이동">▼</button>' +
             '<button type="button" class="ib mk" data-mark="must" aria-pressed="false">⭐ 필수</button>' +
             '<button type="button" class="ib mk" data-mark="opt" aria-pressed="false">🔖 선택</button>' +
             (li.getAttribute('data-pin') ? '<a class="ib act-dir dir" href="' + dirUrl(P[li.getAttribute('data-pin')]) + '" target="_blank" rel="noopener">🧭 길찾기</a>' : '') +
@@ -6038,10 +6061,6 @@ h3{
     var bar = document.createElement('div');
     bar.className = 'dtool';
     bar.innerHTML =
-      '<div class="fline">' +
-      '<button type="button" class="btn ghost sort">📏 거리순 정렬</button>' +
-      '<button type="button" class="btn reset">↩ 원래 순서</button>' +
-      '</div>' +
       '<div class="fline fchips" role="group" aria-label="필수·선택 필터">' +
       '<button type="button" class="chip on" data-f="all">전체</button>' +
       '<button type="button" class="chip" data-f="must">⭐ 필수</button>' +
@@ -6064,9 +6083,8 @@ h3{
       if (m === 'opt') { opt += 1; }
       if (hasCoord(placeForLi(li))) { coords += 1; }
     });
-    var mode = state[day].mode === 'sorted' ? '거리순 정렬됨' : '일정 순서';
-    return '<b>' + mode + '</b> · 일정 ' + lis.length + '개 · 필수 ' + must + ' · 선택 ' + opt +
-      ' · 지도 핀 ' + coords + '개 <span class="nw">(숙소 기준 가까운 순)</span>';
+    return '<b>일정 ' + lis.length + '개</b> · 필수 ' + must + ' · 선택 ' + opt +
+      ' · 지도 핀 ' + coords + '개 <span class="nw">(일정 순서대로 번호)</span>';
   }
   function refreshStats() {
     DAYS.forEach(function (day) {
@@ -6074,12 +6092,6 @@ h3{
       if (!panel) { return; }
       var st = panel.querySelector('.dtool .dstat');
       if (st) { st.innerHTML = statText(panel, day); }
-      var sortBtn = panel.querySelector('.dtool .sort');
-      if (sortBtn) {
-        sortBtn.textContent = state[day].mode === 'sorted' ? '📏 다시 정렬' : '📏 거리순 정렬';
-      }
-      var resetBtn = panel.querySelector('.dtool .reset');
-      if (resetBtn) { resetBtn.disabled = !(state[day].mode === 'sorted' || (state[day].order && state[day].order.length)); }
     });
   }
 
@@ -6100,128 +6112,6 @@ h3{
       var opt = li.querySelector('.ictl .mk[data-mark="opt"]');
       if (must) { must.classList.toggle('act-must', mark === 'must'); must.setAttribute('aria-pressed', mark === 'must' ? 'true' : 'false'); }
       if (opt) { opt.classList.toggle('act-opt', mark === 'opt'); opt.setAttribute('aria-pressed', mark === 'opt' ? 'true' : 'false'); }
-    });
-    refreshMoveButtons(panel);
-  }
-  function refreshMoveButtons(panel) {
-    var lis = itemsOf(panel);
-    lis.forEach(function (li) {
-      var prev = li.previousElementSibling;
-      while (prev && prev.tagName !== 'LI') { prev = prev.previousElementSibling; }
-      var next = li.nextElementSibling;
-      while (next && next.tagName !== 'LI') { next = next.nextElementSibling; }
-      var up = li.querySelector('.ictl .up'), dn = li.querySelector('.ictl .down');
-      if (up) { up.disabled = !prev; }
-      if (dn) { dn.disabled = !next; }
-    });
-  }
-
-  function currentOrder(panel) {
-    return itemsOf(panel).map(function (li) { return li.getAttribute('data-key'); }).filter(Boolean);
-  }
-  function persistOrder(panel, day) {
-    state[day].order = currentOrder(panel);
-    writeStore();
-    refreshStats();
-  }
-
-  function moveItem(li, dir) {
-    var panel = li.closest('[role="tabpanel"]');
-    if (!panel) { return; }
-    var sib = dir < 0 ? li.previousElementSibling : li.nextElementSibling;
-    while (sib && sib.tagName !== 'LI') { sib = dir < 0 ? sib.previousElementSibling : sib.nextElementSibling; }
-    if (!sib) { return; }
-    if (dir < 0) { sib.parentNode.insertBefore(li, sib); }
-    else { sib.parentNode.insertBefore(li, sib.nextSibling); }
-    persistOrder(panel, dayOfPanel(panel));
-    renumber();
-    refreshMarks(panel);
-  }
-
-  /* 거리순 정렬 */
-  var snapshots = {};
-  function takeSnapshot(panel, day) {
-    if (snapshots[day]) { return; }
-    snapshots[day] = itemsOf(panel).map(function (li) {
-      return { li: li, parent: li.parentNode, next: li.nextSibling };
-    });
-  }
-  function collapseLists(panel) {
-    var uls = panel.querySelectorAll('ul.list');
-    if (!uls.length) { return; }
-    for (var i = 1; i < uls.length; i += 1) { uls[i].hidden = true; uls[i].style.display = 'none'; }
-    Array.prototype.forEach.call(panel.querySelectorAll('.ghead'), function (g) {
-      g.hidden = true; g.style.display = 'none';
-    });
-  }
-  function expandLists(panel) {
-    Array.prototype.forEach.call(panel.querySelectorAll('ul.list'), function (u) {
-      u.hidden = false; u.style.display = '';
-    });
-    Array.prototype.forEach.call(panel.querySelectorAll('.ghead'), function (g) {
-      g.hidden = false; g.style.display = '';
-    });
-  }
-  function sortDay(panel, day) {
-    takeSnapshot(panel, day);
-    var lis = itemsOf(panel);
-    var withCoord = [], noCoord = [];
-    lis.forEach(function (li) {
-      var p = placeForLi(li);
-      if (hasCoord(p)) { withCoord.push({ li: li, p: p }); } else { noCoord.push(li); }
-    });
-    var pool = withCoord.slice(), out = [], cur = HOTEL;
-    while (pool.length) {
-      var bi = 0, bd = Infinity;
-      for (var i = 0; i < pool.length; i += 1) {
-        var d = haversine(cur, pool[i].p);
-        if (d < bd) { bd = d; bi = i; }
-      }
-      var pick = pool.splice(bi, 1)[0];
-      out.push(pick.li);
-      cur = pick.p;
-    }
-    var ordered = out.concat(noCoord);
-    collapseLists(panel);
-    var firstUl = panel.querySelector('ul.list');
-    if (!firstUl) { return; }
-    ordered.forEach(function (li) { firstUl.appendChild(li); });
-    state[day].mode = 'sorted';
-    state[day].order = ordered.map(function (li) { return li.getAttribute('data-key'); });
-    writeStore();
-    renumber();
-    refreshMarks(panel);
-    refreshStats();
-  }
-  function resetDay(panel, day) {
-    var snap = snapshots[day];
-    expandLists(panel);
-    if (snap) {
-      snap.forEach(function (s) { s.parent.appendChild(s.li); });
-      snapshots[day] = null;
-    } else {
-      applySavedOrder(panel, day);
-    }
-    state[day].mode = '';
-    state[day].order = [];
-    writeStore();
-    renumber();
-    refreshMarks(panel);
-    refreshStats();
-  }
-  function applySavedOrder(panel, day) {
-    var keys = state[day].order;
-    if (!keys || !keys.length) { return; }
-    var map = {};
-    itemsOf(panel).forEach(function (li) { map[li.getAttribute('data-key')] = li; });
-    var prev = null;
-    keys.forEach(function (k) {
-      var li = map[k];
-      if (!li) { return; }
-      if (prev && prev.parentNode === li.parentNode) {
-        if (li.previousElementSibling !== prev) { prev.parentNode.insertBefore(li, prev.nextSibling); }
-      }
-      prev = li;
     });
   }
 
@@ -6266,8 +6156,6 @@ h3{
         '</div>' +
         '</div>' +
         '<div class="ictl">' +
-        '<button type="button" class="ib up" aria-label="위로 이동" title="위로 이동">▲</button>' +
-        '<button type="button" class="ib down" aria-label="아래로 이동" title="아래로 이동">▼</button>' +
         '<button type="button" class="ib mk" data-mark="must" aria-pressed="false">⭐ 필수</button>' +
         '<button type="button" class="ib mk" data-mark="opt" aria-pressed="false">🔖 선택</button>' +
         '<a class="ib act-dir dir" href="' + dirUrl(p) + '" target="_blank" rel="noopener">🧭 길찾기</a>' +
@@ -6310,6 +6198,7 @@ h3{
         var p = placeForLi(li);
         if (!p || !hasCoord(p) || seen[p.name]) { return; }
         seen[p.name] = 1;
+        p.__itin = true;
         out.push({ p: p, day: li.closest('[role="tabpanel"]').id.replace('panel-d', '') });
       });
     });
@@ -6354,11 +6243,13 @@ h3{
     list.forEach(function (p) {
       if (!p || done.indexOf(p) >= 0) { return; }
       done.push(p);
+      if (!hasCoord(p)) { p.onMap = false; return; }
       var near = false;
       for (var i = 0; i < kept.length; i += 1) {
         if (haversine(kept[i], p) < 0.06) { near = true; break; }
       }
-      p.onMap = !near && hasCoord(p);
+      /* 일정 장소는 60m 안에 겹쳐도 번호 핀을 그대로 둔다 (가까우면 지도에서 자동으로 묶여 보임) */
+      p.onMap = p.__itin ? true : !near;
       if (p.onMap) { kept.push(p); }
     });
     return kept;
@@ -6596,8 +6487,6 @@ h3{
   function onDelegatedClick(ev) {
     var t = ev.target;
     if (!t || !t.closest) { return; }
-    var dayBtn = t.closest('.dtool .sort');
-    var resetBtn = t.closest('.dtool .reset');
     var chip = t.closest('.dtool .chip');
     var ib = t.closest('.ictl .ib');
     var mapChip = t.closest('#mapDays .chip');
@@ -6621,14 +6510,6 @@ h3{
       applyFilter(panel, chip.getAttribute('data-f'));
       return;
     }
-    if (dayBtn && panel) {
-      sortDay(panel, dayOfPanel(panel));
-      return;
-    }
-    if (resetBtn && panel) {
-      resetDay(panel, dayOfPanel(panel));
-      return;
-    }
     if (del) {
       var liDel = del.closest('li[data-add]');
       if (liDel) {
@@ -6643,8 +6524,6 @@ h3{
       var li = ib.closest('li[data-key]');
       if (!li || !panel) { return; }
       ev.preventDefault();
-      if (ib.classList.contains('up')) { moveItem(li, -1); return; }
-      if (ib.classList.contains('down')) { moveItem(li, 1); return; }
       if (ib.classList.contains('mk')) {
         var want = ib.getAttribute('data-mark');
         var cur = getMark(li);
@@ -6774,26 +6653,6 @@ h3{
     readStore();
     enhanceItems();
     enhanceCards();
-    // 저장된 순서·정렬 상태 복원
-    DAYS.forEach(function (day) {
-      var panel = panelEl(day);
-      if (!panel) { return; }
-      if (state[day].mode === 'sorted') {
-        takeSnapshot(panel, day);
-        var keys = state[day].order || [];
-        applySavedOrder(panel, day);
-        collapseLists(panel);
-        if (keys.length) {
-          var firstUl = panel.querySelector('ul.list');
-          keys.forEach(function (k) {
-            var li = panel.querySelector('ul.list > li[data-key="' + k.replace(/"/g, '') + '"]');
-            if (li && firstUl) { firstUl.appendChild(li); }
-          });
-        }
-      } else if (state[day].order && state[day].order.length) {
-        applySavedOrder(panel, day);
-      }
-    });
     renderAdded();
     DAYS.forEach(function (day) {
       var panel = panelEl(day);
@@ -6824,8 +6683,7 @@ h3{
 
     window.__fuk = {
       state: state, places: function () { return allPlaces(); }, rest: REST,
-      renumber: renumber, sort: function (d) { sortDay(panelEl(d), d); },
-      reset: function (d) { resetDay(panelEl(d), d); },
+      renumber: renumber,
       draw: drawMarkers, mapReady: function () { return mapReady; },
       zoom: function () { return mapObj ? mapObj.getZoom() : null; },
       setR: function (r) { clusterR = r; renderPins(); },
@@ -6920,6 +6778,55 @@ h3{
   document.getElementById('pzoomClose').addEventListener('click', close);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !wrap.hidden) { close(); }
+  });
+})();
+</script>
+<script>
+/* ===== #shop-picks 카테고리 버튼: 접힌 코너는 펼치고 그 위치로 스크롤 ===== */
+(function () {
+  'use strict';
+  var box = document.getElementById('shop-picks');
+  if (!box || !box.querySelectorAll) { return; }
+  var chips = Array.prototype.slice.call(box.querySelectorAll('.sp-jump .jump'));
+  if (!chips.length) { return; }
+  var reduce = false;
+  try {
+    reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  } catch (e) { /* 무시 */ }
+
+  function targetOf(btn) {
+    var id = btn.getAttribute('data-target') || '';
+    var el = id ? document.getElementById(id) : null;
+    return (el && box.contains(el)) ? el : null;
+  }
+  chips.forEach(function (btn) {
+    var target = targetOf(btn);
+    if (!target) { return; }
+    var isDetails = target.tagName === 'DETAILS';
+    function sync() {
+      if (isDetails) { btn.setAttribute('aria-expanded', target.open ? 'true' : 'false'); }
+    }
+    sync();
+    if (isDetails) {
+      target.addEventListener('toggle', sync);
+    }
+    btn.addEventListener('click', function () {
+      if (isDetails && !target.open) { target.open = true; }
+      sync();
+      /* 스티키 탭바 높이를 실측해 그만큼 띄우고 이동 */
+      var tabs = document.querySelector('.tabs');
+      var gap = tabs ? Math.ceil(tabs.getBoundingClientRect().height) + 14 : 96;
+      target.style.scrollMarginTop = gap + 'px';
+      try {
+        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      } catch (e2) {
+        target.scrollIntoView(true);
+      }
+      var sum = target.querySelector('summary');
+      if (sum && sum.focus) {
+        try { sum.focus({ preventScroll: true }); } catch (e3) { /* 무시 */ }
+      }
+    });
   });
 })();
 </script>
