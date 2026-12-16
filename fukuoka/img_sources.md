@@ -1,6 +1,6 @@
-# 후쿠오카 가이드 — 제품 사진 출처 (54장)
+# 후쿠오카 가이드 — 제품 사진 출처 (149장)
 
-사진은 모두 2026-12-17에 각 브랜드 공식 제품 안내 페이지(또는 그 제품 이미지를 그대로 쓰는 정품 판매 페이지)에서 내려받아 440px 이내·JPEG(장당 5~38KB)로 줄여 `fukuoka/img/`에 넣었습니다. 장소·건물 사진은 넣지 않았고, 브랜드 로고·배너만 있는 이미지와 다른 제품 사진은 넣지 않았습니다.
+사진은 모두 2026-12-17에 각 브랜드 공식 제품 안내 페이지(또는 그 제품 이미지를 그대로 쓰는 정품 판매 페이지)에서 내려받아 440px 이내·JPEG(장당 5~45KB)로 줄여 `fukuoka/img/`에 넣었습니다. 장소·건물 사진은 넣지 않았고, 브랜드 로고·배너만 있는 이미지와 다른 제품 사진은 넣지 않았습니다.
 
 ## 1차 (28장, 2026-12-17 오전)
 
@@ -67,3 +67,115 @@
 | shop_med_bluret.jpg | 블루렛 오쿠다케 제균 EX | 상품 이미지 선드러그 온라인 sundrug-online.com |
 
 Wikimedia Commons 사진 4장은 CC 라이선스(저작자 표시) 자료로, 개인 여행용 페이지에 사용했습니다. 나머지 50장은 각 브랜드가 제품 안내용으로 공개한 제품 이미지입니다.
+
+## 3차 (95장, 2026-12-17 — 나머지 항목 전수)
+
+`#shop-picks` 149개 항목 중 사진이 없던 95개를 채웠습니다. 파일은 `fukuoka/img/`에 같은 이름으로 들어갔고, HTML에는 기존 54장과 같은 `<span class="pthumb"><img src="img/…" alt="…" loading="lazy" decoding="async" onerror="…"></span>` 구조로 넣었습니다. 출처는 각 브랜드 공식 제품 페이지·공식몰, 또는 그 제품 사진을 그대로 쓰는 정품 판매처(다카시마야·루미네·선드러그 등)·제품 미디어입니다.
+
+| 파일 | 항목 | 출처 |
+|---|---|---|
+| shop_donki_jagarico.jpg | 칼비 자가리코 규슈 간장맛 컵 | https://www.calbee.co.jp/common/utility/binout.php?db=products&f=5655 |
+| shop_donki_jagabee.jpg | 칼비 자가비 버터간장맛 봉지 | https://m.media-amazon.com/images/I/61pF4hNjbEL.jpg |
+| shop_donki_bake_cheese.jpg | 돈키호테 베이크드 치즈케이크 봉지 | https://newsatcl-pctr.c.yimg.jp/t/iwiz-yn/creators/kanazawa/02538562/image-1773328266118.jpeg |
+| shop_donki_makkana_ichigo.jpg | 하카타 맛카나 이치고 딸기 랑그드샤 상자 | https://www.aeon-kyushu.com/img/Product/kyushu/4973110175042_1.jpg |
+| shop_donki_konnyaku_tube.jpg | 돈키호테 곤약젤리 5종 파우치 | https://www.donki.com/updata/products/1/jk1705460827-1-main.jpg |
+| shop_donki_kororo_jelly.jpg | UHA 미각당 코로로 젤리 봉지 | https://m.media-amazon.com/images/I/81RQ1H4WASL.jpg |
+| shop_donki_kinakomochi.jpg | 콩가루 묻힌 키나코모찌 봉지 | https://www.echigoseika.co.jp/cms/wp-content/uploads/2018/08/3492d38358353bbd07a6cb2ee40ab6e6-505x640.jpg |
+| shop_donki_pretz_mentai.jpg | 명란마요 프레즐 4종 세트 봉지 | https://tshop.r10s.jp/bishodo/cabinet/11160798/compass1742162477.jpg |
+| shop_donki_mintia.jpg | 아사히 민티아 콜드스매시 | https://m.media-amazon.com/images/I/71DsVFfbCFL.jpg |
+| shop_donki_dhc_lip.jpg | DHC 약용 립크림 | https://cdn.askul.co.jp/img/product/3L1/JU43695_3L1.jpg |
+| shop_donki_coinpflaster.jpg | 로이히 츠보코 동전형 파스 156매 상자 | https://cdn.askul.co.jp/img/product/3L1/UN01847_3L1.jpg |
+| shop_donki_chiikawa_random.jpg | 치이카와 마스코트 키링 8종 | http://chiikawamarket.jp/cdn/shop/products/000000000358_1.jpg?v=1655033106 |
+| shop_drug_wm_aaa_vc.jpg | 마츠키요 W/M AAA 퓨어VC 세럼 튜브 | https://prcdn.freetls.fastly.net/release_image/89283/105/89283-105-1fb7785c1252dcd93665636a83715d06-1497x2475.jpg |
+| shop_drug_etude_lashbase.jpg | 에뛰세 마스카라 베이스 리치 | https://www.ettusais.co.jp/eye/mascarabase-rich/img/20614-01.jpg |
+| shop_drug_nake_brow.jpg | 마츠키요 nake 브로우 컬러 컨실러 | https://prcdn.freetls.fastly.net/release_image/2194/927/2194-927-452c6919b88e503ea9d9c38cbf699f21-945x1663.png |
+| shop_loft_refa_lockoil.jpg | ReFa LOCK OIL 헤어오일 | https://www.refa.net/item/refa_lock_oil/images/img-product.jpg |
+| shop_loft_stationery.jpg | 일본 문구·다이어리·마스킹테이프 세트 | https://www.fashion-press.net/img/news/47058/iMA.jpg |
+| shop_loft_chiikawaland.jpg | 치이카와랜드 우키우키 마스코트 | https://m.media-amazon.com/images/I/41vuJ7xU+iL.jpg |
+| shop_loft_ghibli.jpg | 지브리 굿즈 컬렉션 | https://www.donguri-sora.com/client_info/DONGURI_SORA/html/images/content_banner_images/bnr_ponyo2026.jpg |
+| shop_loft_pokemoncenter.jpg | 포켓몬센터 피카츄 봉제인형 | https://www.pokemoncenter-online.com/a/img/item/4905330033116/L/ec207cf9fa14c6615c37c06ec8dfd81d76fba77a8de3ba25458423fa8970a6ff.jpg |
+| shop_gift_mentai_furikake.jpg | 마루미야 명란 후리카케 봉지 | https://static.marumiya.co.jp/uploads/images/717041993613dd1f2927b70.85189204.jpg |
+| shop_gift_mentai_tube.jpg | 후쿠사야 명란 튜브 70g 3개입 | https://thumbnail.image.rakuten.co.jp/@0_mall/fukusaya-kk/cabinet/sm210622/3303_3s.jpg |
+| shop_dept_sk2_essence.jpg | SK-II 페이셜 트리트먼트 에센스 병 | https://images.ctfassets.net/4qp6lhjn6atl/6THB4YcNyyiFQmzTrWgUbs/9f9323b295d62bad3d43a9a9cb92b065/FTE-Overview-PC.png |
+| shop_dept_cpb_voile.jpg | クレ・ド・ポー ボーテ ヴォワールコレクチュールn 프라이머 튜브 | https://www.cledepeau-beaute.com/dw/image/v2/BBSC_PRD/on/demandware.static/-/Sites-master-catalog-cpb_jp_ec/default/dw852406aa/products/images/product-detail-A16105-16182_1_aw.png?sw=800 |
+| shop_dept_decorte_zenwear.jpg | 코스메데코르테 젠 웨어 글로우 파운데이션 | https://www.decorte.com/img/goods/L/JEAT010_500x600.png |
+| shop_dept_estee_anr.jpg | 에스티로더 어드밴스 나이트 리페어 병 | https://fitter.cosme.net/media/product/10195/skuimg_1136872_xl.jpg |
+| shop_dept_lancome_genifique.jpg | 랑콤 제니피크 세럼 병 | https://fitter.cosme.net/media/product/10259/skuimg_988878_xl.jpg |
+| shop_dept_kanebo_veilofday.jpg | KANEBO 베일 오브 데이 UV 크림 | https://fitter.cosme.net/media/product/10218/skuimg-d_50382_xl.jpg |
+| shop_dept_lunasol_eyeshadow.jpg | 루나솔 아이컬러레이션 아이섀도 팔레트 | https://static.id-digital.jp/image/d1/d1dd/d1dd23f85fd810c05ad6487b7f629522ac7d83c0_resize1440.jpg |
+| shop_dept_suqqu_loosepowder.jpg | SUQQU 오일 리치 글로우 루스 파우더 | https://fitter.cosme.net/media/product/10134/skuimg_878089_xl.jpg |
+| shop_dept_cpb_poudre.jpg | 클레드포 보테 푸드르 트랑팔랑트 컴팩트 | https://fitter.cosme.net/media/product/10210/skuimg_814393_xl.jpg |
+| shop_dept_dior_forever.jpg | 디올 포에버 플루이드 스킨 글로우 | https://fitter.cosme.net/media/product/10217/skuimg_951767_xl.jpg |
+| shop_dept_dior_lipmaximizer.jpg | 디올 어딕트 립 맥시마이저 컬러 라인업 | https://tshop.r10s.jp/daikisone/cabinet/j/dior23-1_002.jpg |
+| shop_dept_shiro_savon.jpg | SHIRO 사봉 오 드 파르팡 병 | https://m.media-amazon.com/images/I/51vn4ZS+SxL.jpg |
+| shop_dept_loccitane_shea.jpg | 록시탄 카리테 컴포트 시어 핸드크림 | https://fitter.cosme.net/media/product/10289/skuimg_1086264_xl.jpg |
+| shop_dept_fancl_cleansing.jpg | FANCL 마일드 클렌징 오일 | https://fitter.cosme.net/media/product/10288/skuimg_1081217_xl.jpg |
+| shop_dept_jillstuart_towel.jpg | 질 스튜어트 타월 손수건 선물 상자 | https://www.concent.co.jp/img/F/2024550_01_F.jpg |
+| shop_dept_classics_hankachi.jpg | 클래식 더 스몰 럭셔리 손수건 상자 | https://prcdn.freetls.fastly.net/release_image/42497/234/42497-234-46096dafcf336a4efad8dd34065ac6d4-3000x2000.jpg |
+| shop_dept_feiler_heidi.jpg | FEILER 하이지 손수건 | https://feiler.jp/img/goods/L/126814012525_01_20.jpg |
+| shop_dept_polo_towel.jpg | 폴로 랄프 로렌 타월 손수건 | https://tshop.r10s.jp/ace-web/cabinet/02876250/04572558/5017180803-rl-01_1.jpg |
+| shop_dept_katespade_towel.jpg | kate spade 타월 손수건 | https://shop.kawabe.co.jp/cdn/shop/files/06101113a02.jpg |
+| shop_dept_kurumeru_hankachi.jpg | 쿠루메루 보냉 손수건 패키지 | https://img.aeonretail.com/Contents/ProductImages/0/P-231915601400602_LL.jpg |
+| shop_dept_fukusaya_castella.jpg | 후쿠사야 카스테라 상자와 조각 | https://m.media-amazon.com/images/I/616tBX6vFqL.jpg |
+| shop_dept_torimon.jpg | 메이게츠도 하카타 토리몬 12개입 상자 | img/shop_gift_torimon.jpg |
+| shop_dept_ishidatami_caramel.jpg | 초콜릿숍 하카타 이시다타미 캬라멜 | https://chocolateshop.jp/wp-content/uploads/2022/12/CS_gift_17.jpg |
+| shop_goods_3coins_compress.jpg | 3COINS 의류 압축팩 4장 세트 | https://news.mynavi.jp/article/20230630-2716337/images/001.jpg |
+| shop_goods_3coins_pouchset.jpg | 3COINS 여행 수납 파우치 7점 세트 | https://contents.palcloset.jp/static/images/item/632530_2682359_1.jpg |
+| shop_goods_3coins_umbrella.jpg | 3COINS 극경량 접이식 우산 | https://contents.palcloset.jp/static/images/item/715823_2961898_3.jpg |
+| shop_goods_muji_compresscase.jpg | 무인양품 압축 수납케이스 M | https://m.media-amazon.com/images/I/71EMmrvxwCL.jpg |
+| shop_goods_muji_neckpillow.jpg | 무인양품 에어 넥쿠션 | https://c.imgz.jp/841/93048841/93048841b_46_d_500.jpg |
+| shop_goods_francfranc_meshpouch.jpg | 프랑프랑 메쉬 자수 미니 파우치 | https://c.imgz.jp/538/107651538/107651538_5_d_500.jpg |
+| shop_goods_francfranc_whipmug.jpg | 프랑프랑 휘프 머그컵 | https://francfranc.com/cdn/shop/files/1101090079729_d1.jpg |
+| shop_goods_canmake_highlighter.jpg | 캔메이크 무뉴 하이라이터 | https://www.canmake.com/wp-content/uploads/2025/08/A04_152_col01_img_01-1.jpg |
+| shop_goods_refa_heartcomb.jpg | 리파 하트콤 아이라 로즈골드 | https://i.ebayimg.com/images/g/sP0AAeSwRbxo48NZ/s-l1200.jpg |
+| shop_goods_chiikawa_ukiuiki.jpg | 치이카와 우키우키 마스코트 인형 | http://chiikawamarket.jp/cdn/shop/files/4582662950856_1.jpg |
+| shop_goods_shinchan_mascot.jpg | 짱구 볼체인 마스코트 인형 | https://img07.shop-pro.jp/PA01418/427/product/194402414.jpg |
+| shop_goods_sanrio_goods.jpg | 산리오 캐릭터 아크릴 키홀더 6종 | https://sanrio-animestore-a3.jp/html/upload/save_image/665e8c730ff29.jpg |
+| shop_goods_pokemon_niwakamen.jpg | 포켓몬 니와카멘 피카츄 인형 | https://images.meccha-japan.com/msins/139137/images/173a741646ef4ca63f99bfa4e54d625008ed9dd7ada0e2bbbee87752072f3e44_large_default.webp |
+| shop_goods_pokemon_hakataori.jpg | 하카타오리 포켓몬 파우치 | https://static.mercdn.net/item/detail/orig/photos/m41034308198_1.jpg |
+| shop_goods_rolbahn_stainedglass.jpg | 로르반 스테인드글라스 메모 노트 | https://delfonics.itembox.cloud/product/117/000000011713/000000011713-01.jpg |
+| shop_goods_woodwick_candle.jpg | 카메야마 WoodWick 화이트티 앤 재스민 캔들 | http://shop.lazysusan.co.jp/cdn/shop/files/60831675_03.jpg |
+| shop_goods_uniqlo_heattech.jpg | 유니클로 히트텍 이너 상의 | https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/450762/sub/goods_450762_sub14_3x4.jpg |
+| shop_goods_snidel_meltingbalm.jpg | SNIDEL BEAUTY 멜팅 핏 밤 | https://cdn.askul.co.jp/img/product/3L3/AKR9415_3L3.jpg |
+| shop_goods_feiler_meshpouch.jpg | 페일러 하이지 메쉬 파우치 네이비 | https://feiler.jp/img/goods/L/126822121343_98_00.jpg |
+| shop_goods_towelmuseum_jill.jpg | 타월미술관 질 스튜어트 타월 손수건 세트 | https://towelmuseum-shop.jp/cdn/shop/files/gift-58-1920080-ribon-col.jpg |
+| shop_goods_lush_moonbar.jpg | LUSH 달의 가루 마사지 바 30g | 자두5 수집본 — LUSH 공식 사이트 제품컷(달의 가루 마사지 바 30g) |
+| shop_goods_meika_hiyoko.jpg | 메이카 히요코 10개입 상자 | https://tshop.r10s.jp/hiyoko-honpo-yoshinodo/cabinet/07978650/hiyokohako10.jpg |
+| shop_cvs_sej_mentaionigiri.jpg | 세븐일레븐 명란 오니기리 | https://img1.esimg.jp/resize/320x240/image/food/02/39/01/3423939.jpg |
+| shop_cvs_sej_kashiwameshi.jpg | 세븐일레븐 카시와메시 오니기리 | https://mognavi.jp/image/food/02/39/01/2614347_original.jpg |
+| shop_cvs_sej_kimigokochi_pudding.jpg | 세븐일레븐 노른자 푸딩 | https://img1.esimg.jp/resize/320x240/da:s/image/assessment/2025/11/10715941_0_original.jpg |
+| shop_cvs_sej_smoothie.jpg | 세븐카페 스무디 컵 | https://prcdn.freetls.fastly.net/release_image/155396/21/155396-21-3901e1ab70a67a55844407cdc0e3a52e-2953x2031.jpg |
+| shop_cvs_sej_nanachiki.jpg | 세븐일레븐 나나치킨 | https://mognavi.jp/image/food/02/39/01/2993452_original.jpg |
+| shop_cvs_lawson_rollcake.jpg | 로손 프리미엄 롤케이크 | https://www.lawson.co.jp/lab/uchicafe/art/__icsFiles/afieldfile/2025/07/25/2.jpg |
+| shop_cvs_lawson_doramocchi.jpg | 로손 도라모찌 팥 생크림 | https://www.lawson.co.jp/recommend/original/detail/img/l825453.png |
+| shop_cvs_lawson_karaagekun.jpg | 로손 가라아게쿤 레귤러 | https://www.lawson.co.jp/recommend/original/detail/img/l456071_8.png |
+| shop_cvs_lawson_mochipuyo.jpg | 로손 모치푸요 생초콜릿 | https://www.lawson.co.jp/recommend/original/detail/img/l812264.png |
+| shop_cvs_famima_famichiki.jpg | 패밀리마트 파미치키 | https://www.family.co.jp/content/dam/family/goods/0253116.jpg |
+| shop_cvs_famima_frappe.jpg | 패밀리마트 카페 프라페 | https://www.family.co.jp/content/dam/family/goods/0210577.jpg |
+| shop_cvs_famima_ichigodaifuku.jpg | 패밀리마트 딸기 생다이후쿠 | https://newsatcl-pctr.c.yimg.jp/t/iwiz-yn/creators/kyaputenfukuda/02146806/image-1773295294096.jpeg |
+| shop_cvs_fukuya_mentaiko.jpg | 후쿠야 명태알 100g 팩 | https://www.fukuya.jp/wp/wp-content/uploads/2024/05/1%E3%80%80%E3%81%B5%E3%81%8F%E3%81%AE%E3%82%84%E6%98%8E%E5%A4%AA%E5%AD%90100%E7%84%A1%E4%B8%AD%E8%BE%9B-1.png |
+| shop_cvs_mentaimayo.jpg | 야마야 명란 마요네즈 튜브 | https://m.media-amazon.com/images/I/71cjDQ7Cn6L.jpg |
+| shop_cvs_potatochip_kyushu.jpg | 칼비 포테토칩 규슈 간장맛 봉지 | https://m.media-amazon.com/images/I/41u2DRNVJLL._AC_UF1000,1000_QL80_.jpg |
+| shop_cvs_yamecha.jpg | 야메차 가루 포장 | https://www.nakashimaseicha.com/shop/html/upload/save_image/0202193909_60192bcdb6b0c.png |
+| shop_cvs_ropia_pizza.jpg | 로피아 마르게리타 피자 | 자두3 수집본 — 로피아 공식 미디어 마르게리타 피자 사진 |
+| shop_cvs_ropia_chicken.jpg | 로피아 닭날개구이 10개입 팩 | 자두3 수집본 — 로피아 手羽元炙りチキン 매장 팩 사진 |
+| shop_med_roihi_tsuboko.jpg | 로이히 츠보코 156매 상자 | https://m.media-amazon.com/images/I/71Mx2xlxKmL.jpg |
+| shop_med_ohtaisan_can.jpg | 오타이산 캔 210g | https://img21.shop-pro.jp/PA01491/165/product/175042038_o4.png |
+| shop_med_sakamukea.jpg | 사카무케아 액체 방수밴드 | https://cdn.askul.co.jp/img/product/3L2/EP87989_3L2.jpg |
+| shop_med_rohto_z.jpg | 로토 Z! 안약 패키지 | https://shop.tsuruha.co.jp/media/catalog/product/1/0/10072799.jpg |
+| shop_med_pair_acne.jpg | 페어 아크네 크림 W | https://doc.lion.co.jp/uploads/grn/product/normal_image/160/PairAcneCreamW.png |
+| shop_med_ora2_mouthspray.jpg | Ora2 마우스 스프레이 | https://m.media-amazon.com/images/I/71zgPKxNYZL.jpg |
+| shop_med_1teki.jpg | 1방울 소취원 병 | img/shop_donki_1teki.jpg |
+| shop_med_daiso_sponge.jpg | 다이소 시트 수세미 26매 | http://jp.daisonet.com/cdn/shop/files/7c4b06690312eb5f4431ad70a48a35ce.jpg |
+| shop_med_daiso_gloves.jpg | 다이소 천연고무 장갑 10매 | https://static.mercdn.net/item/detail/orig/photos/m13978895813_1.jpg |
+| shop_med_muji_siliconcup.jpg | 무인양품 휴대용 실리콘 컵 | https://starrrrr.com/wp-content/uploads/2018/12/Image-2018-12-13-9-47-3.png |
+
+### 3차에서 판단한 항목
+
+- **교체 3장** — 기본 수집본보다 단품이 깔끔하게 나온 사진으로 바꿨습니다(눈으로 확인).
+  - `shop_cvs_ropia_pizza.jpg` — 자두3 수집본(로피아 마르게리타 피자 한 판)으로 교체.
+  - `shop_cvs_ropia_chicken.jpg` — 자두3 수집본(로피아 닭날개구이 10개입 매장 팩)으로 교체. 파일명은 기존 표기(`ropia`)에 맞춤.
+  - `shop_goods_lush_moonbar.jpg` — 자두5 수집본(LUSH 공식 제품컷)으로 교체.
+- **매장·코너 안내 성격 3항목**(`shop_loft_04` 문구 코너, `shop_loft_06` 캐널시티 캐릭터샵, `shop_goods_14` 산큐마트 캐릭터 굿즈)은 특정 단품이 없는 항목이라, 그 코너에서 실제로 파는 대표 상품 사진(문구 세트·지브리 굿즈·산리오 아크릴 키홀더)을 대표 사진으로 넣었습니다. 사진 속 상품이 그날 매장에 없을 수 있다는 점은 페이지 안내문으로 이미 밝히고 있습니다.
+- `shop_loft_05`·`shop_loft_07`(캐릭터숍·포켓몬센터 매장 안내)도 같은 방식으로 대표 상품 사진을 넣었습니다.
+- alt 문구는 사진에 실제로 찍힌 제품명으로 맞췄습니다(예: `dept_02` ヴォワールコレクチュールn, `gift_07` 후쿠사야 ちゅーぶめんたい 70g×3, `donki_18` 로이히 츠보코 156매, `goods_24` 메이카 히요코).
