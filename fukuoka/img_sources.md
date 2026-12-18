@@ -189,3 +189,26 @@ Wikimedia Commons 사진 4장은 CC 라이선스(저작자 표시) 자료로, �
 
 - 두 장 모두 440px 이내 JPEG로 줄이고 눈으로 확인했습니다. 낫토김밥은 패키지+단면이 함께 나온 공식 제품컷, 사란랩은 22cm×30m 상자 단품컷(여백만 잘라냄)입니다.
 - 사란랩 가격(¥200~400대)은 22cm·30cm·길이별 매장가 차이를 반영한 참고 범위이고, 공식 사이트는 소매가를 표시하지 않습니다(희망소매가 오픈 가격).
+
+## 5차 (12장, 2026-12-18 — 편의점 추천템 보강)
+
+편의점 3사 공식 상품 페이지에서 제품컷을 내려받아 440px 이내 JPEG로 줄이고 눈으로 확인했습니다(패키지·단품이 함께 나오는 공식 컷만 사용).
+
+| 파일 | 항목 | 출처 |
+|---|---|---|
+| shop_cvs_sej_kin_shokupan.jpg | 세븐일레븐 7PG 골드 식빵 4매입 | https://img-afd.7api-01.dp1.sej.co.jp/item-image/290590/125C4883A8D2295CE4F57D100B6808EF.jpg (세븐일레븐 공식 상품 290590) |
+| shop_cvs_sej_brulee_ice.jpg | 오하요 브륄레 초콜릿 아이스크림 | https://img-afd.7api-01.dp1.sej.co.jp/item-image/450380/9CFFD87A36F090CE48B65CF1221D1DD1.jpg (450380) |
+| shop_cvs_sej_hot_cafelatte.jpg | 세븐카페 핫 카페라떼 R | https://img-afd.7api-01.dp1.sej.co.jp/item-image/140481/6AA7B2BE977D1AE45A6A5C29C03DDDDF.jpg (140481) |
+| shop_cvs_sej_gyuniku_korokke.jpg | 혹자카 소고기 콜로케 | https://img-afd.7api-01.dp1.sej.co.jp/item-image/150742/70971DDD2A034B8D1C4701BA3AB14671.jpg (150742) |
+| shop_cvs_lawson_lchiki.jpg | 로손 L치킨 레귤러 | https://www.lawson.co.jp/recommend/original/detail/img/l534447_3.jpg (1390578_1996) |
+| shop_cvs_lawson_currypan.jpg | 로손 유럽식 카레빵 | https://www.lawson.co.jp/recommend/original/detail/img/l829543.jpg (1535579_1996) |
+| shop_cvs_lawson_twinshu.jpg | 로손 큰 트윈슈 | https://www.lawson.co.jp/recommend/original/detail/img/l725158_1.jpg (1530647_1996) |
+| shop_cvs_lawson_warabimochi.jpg | 로손 녹는 와라비모치 | https://www.lawson.co.jp/recommend/original/detail/img/l814213.jpg (1530742_1996) |
+| shop_cvs_famima_cheesecake.jpg | 패밀리마트 토로나마 치즈케이크 | https://www.family.co.jp/content/dam/family/goods/1951103.jpg (1951103) |
+| shop_cvs_famima_crepe_choco.jpg | 패밀리마트 파미마 자 크레페 생초코 | https://www.family.co.jp/content/dam/family/goods/1944006.jpg (1944006) |
+| shop_cvs_famima_pudding.jpg | 패밀리마트 가마식 녹는 푸딩 | https://www.family.co.jp/content/dam/family/goods/1945027.jpg (1945027) |
+| shop_cvs_famima_yakitori.jpg | 패밀리마트 빅야키토리 닭다리살(타레) | https://www.family.co.jp/content/dam/family/goods/0254786.jpg (0254786) |
+
+- 가격은 같은 공식 상품 페이지의 **세금 포함(경감 8%) 표시가**를 기준으로 했고, 세전가는 설명에 괄호로 적었습니다. 7-Eleven은 공식 페이지가 세전가를 크게 표시하므로(예: 398엔 → 세금 포함 429엔) 매대 표시와 같은 세전가를 본문에 함께 적었습니다.
+- 판매 지역은 7-Eleven 상품 페이지의 판매지역(전국 또는 후쿠오카현 포함), 패밀리마트 상품 페이지의 발매지역(규슈 포함)으로 확인했습니다. 로손은 전국 판매(오키나와·나추라루로손 제외 안내)입니다.
+- `shop_cvs_lawson_currypan.jpg`의 제품은 12/22 발매 예정이라 여행 기간(12/30~1/1)에는 판매됩니다. 발매일이 미뤄지면 매대에서 다른 카레빵으로 대체됩니다.
