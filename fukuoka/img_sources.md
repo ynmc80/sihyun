@@ -213,3 +213,27 @@ Wikimedia Commons 사진 4장은 CC 라이선스(저작자 표시) 자료로, �
 - 가격은 같은 공식 상품 페이지의 **세금 포함(경감 8%) 표시가**를 기준으로 했고, 세전가는 설명에 괄호로 적었습니다. 7-Eleven은 공식 페이지가 세전가를 크게 표시하므로(예: 398엔 → 세금 포함 429엔) 매대 표시와 같은 세전가를 본문에 함께 적었습니다.
 - 판매 지역은 7-Eleven 상품 페이지의 판매지역(전국 또는 후쿠오카현 포함), 패밀리마트 상품 페이지의 발매지역(규슈 포함)으로 확인했습니다. 로손은 전국 판매(오키나와·나추라루로손 제외 안내)입니다.
 - `shop_cvs_lawson_currypan.jpg`의 제품은 12/22 발매 예정이라 여행 기간(12/30~1/1)에는 판매됩니다. 발매일이 미뤄지면 매대에서 다른 카레빵으로 대체됩니다.
+
+## 6차 (14장, 2026-12-19 — 일본 3대 편의점 추천 간식 14종)
+
+세븐일레븐·로손·패밀리마트(및 제조사 닛신) 공식 상품 페이지의 대표 제품 이미지를 원본 그대로 `fukuoka/img/`에 넣었습니다(가공·리사이즈 없음, 2026-12-19 확인). 가격은 각 사 공식 페이지의 세금 포함(경감 8%) 표시가 기준, 원화는 100엔 = 835원으로 백원 단위 반올림했습니다.
+
+| 파일 | 항목 | 출처 |
+|---|---|---|
+| shop_cvs_donbei_kitsune.png | 돈베이 키츠네 우동 [서일본](日清のどん兵衛 きつねうどん [西]) | https://cdn.nissin.com/image?id=13921&s=720 (닛신 공식 상품 13921) |
+| shop_cvs_ufo_yakisoba.png | 닛신 야키소바 U.F.O. 오오모리(日清焼そばU.F.O.大盛) | https://cdn.nissin.com/image?id=13772&s=720 (닛신 공식 상품 13772) |
+| shop_cvs_sej_tunamayo.jpg | 세븐 참치마요 오니기리(手巻おにぎり ツナマヨネーズ) | https://img-afd.7api-01.dp1.sej.co.jp/item-image/041909/201A1DA5B585427250BB0BF190378261.jpg (041909) |
+| shop_cvs_sej_currypan.jpg | 매장에서 튀긴 카레빵(お店で揚げたカレーパン) | https://img-afd.7api-01.dp1.sej.co.jp/item-image/150416/73A9CB644E78B141FC0B7195883AA835.jpg (150416) |
+| shop_cvs_sej_jersey_pudding.jpg | 오하요 저지우유 푸딩 150g(オハヨー ジャージー牛乳プリン 150g) | https://img-afd.7api-01.dp1.sej.co.jp/item-image/113714/564746309659E61DEE4EB079BBD269ED.jpg (113714) |
+| shop_cvs_lawson_tanmen.png | 명점 탄멘토나리 감수 신격탄멘(名店 タンメントナリ監修 辛激タンメン) | https://www.lawson.co.jp/recommend/original/detail/img/l790224_4.png (1509990_1996) |
+| shop_cvs_lawson_sake.png | 로손 아부리 숙성 홍연어 오니기리(手巻おにぎり 炙り熟成紅鮭) | https://www.lawson.co.jp/recommend/original/detail/img/l819884.png (1532764_1996) |
+| shop_cvs_lawson_egg_sando.png | 로손 고집 타마고산도(こだわりたまごサンド) | https://www.lawson.co.jp/recommend/original/detail/img/l820823.png (1532666_1996) |
+| shop_cvs_lawson_mochi_roll.png | 로손 모찌식감 롤(もち食感ロール(北海道産生クリーム入り)) | https://www.lawson.co.jp/recommend/original/detail/img/l814228.png (1530059_1996) |
+| shop_cvs_fm_shio_omusubi.jpg | 패밀리마트 소금오무스비(塩おむすび) | https://www.family.co.jp/content/dam/family/goods/0411554.jpg (0411554) |
+| shop_cvs_fm_egg_sando.jpg | 패밀리마트 고쿠마 타마고산도(コク旨たまごサンド) | https://www.family.co.jp/content/dam/family/goods/0910538.jpg (0910538) |
+| shop_cvs_fm_famikoro.jpg | 패밀리마트 파미코로(ファミコロ) | https://www.family.co.jp/content/dam/family/goods/0250818.jpg (0250818) |
+| shop_cvs_fm_sufle_pudding.jpg | 패밀리마트 수플레 푸딩(スフレ・プリン) | https://www.family.co.jp/content/dam/family/goods/1940145.jpg (1940145) |
+| shop_cvs_fm_bokujo_milk.jpg | 아카기 타베루 목장 밀크(赤城 たべる牧場ミルク) | https://www.family.co.jp/content/dam/family/goods/3451830.jpg (3451830) |
+
+- 로손 홍연어 오니기리 사진의 패키지 라벨에는 이전 가격(195円)이 찍혀 있으나, 공식 상세 페이지 표시 가격은 211円(税込) 기준입니다.
+- 로손 모찌식감 롤은 공식 표시가 354円(税込)이며, 본문 다른 곳의 구가(210~220엔) 표기를 이 가격으로 고쳤습니다.
