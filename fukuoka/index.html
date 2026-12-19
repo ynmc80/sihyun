@@ -1523,6 +1523,23 @@ h3{
   border:0;border-radius:12px;background:var(--navy);color:#fff;
   font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;
 }
+
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.5;margin-right:4px}
+.badge.exit{background:#E0F2FE;color:#075985;border:1px solid #7DD3FC}
+.badge.warn{background:#FEF3C7;color:#92400E;border:1px solid #FCD34D}
+.badge.info{background:#EDE9FE;color:#4C1D95;border:1px solid #C4B5FD}
+.exitline{display:block;margin:6px 0 0;line-height:1.8}
+.pp-addr{display:block;margin-top:2px;font-size:12px;color:#64748B;line-height:1.35}
+.fmap-box{margin:12px 0 18px;padding:14px;background:#FFFDF9;border:1.5px solid #E5DEC9;border-radius:16px}
+.fmap-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.fmap-head h3{margin:0;font-size:16px;color:#0F2C4C}
+.fmap-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.fmap-tab{border:1px solid #CBD5E1;background:#F8FAFC;color:#334155;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.fmap-tab.on{background:#0F2C4C;color:#FFF;border-color:#0F2C4C}
+.fmap-view img{width:100%;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block}
+.fmap-cap{margin:8px 0 0;font-size:12px;color:#64748B;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fmap-cap a{color:#0F766E;font-weight:700;text-decoration:none}
+
 </style>
 </head>
 <body>
@@ -1638,8 +1655,8 @@ h3{
         <li>
           <button class="item chk" type="button" role="checkbox" aria-checked="false" data-k="fukuoka_chk_pre_4">
             <span class="body">
-              <span class="title">해외 로밍 또는 일본 데이터 eSIM</span>
-              <span class="desc">출발 전에 개통·설치 끝내기 (공항에서 하면 시간이 뺏겨요) · 하루 1GB면 지도·택시앱 쓰기 충분해요</span>
+              <span class="title">통신 — SKT baro 로밍 + 가족로밍 (대표 1명에게만 청구)</span>
+              <span class="desc"><b>baro 8GB(39,000원) + 가족로밍(3,000원) = 총 42,000원</b> (3GB는 총 32,000원 · 최대 30일 · 대표 포함 최대 5명 공유). 출국 전 114 무료 전화나 T world 앱에서 대표 신청 후 가족 폰으로 온 <b>동의 문자(MMS)</b>까지 마쳐야 해요. 일본 도착 후엔 <b>데이터 로밍 ON</b>, 무료 통화는 <b>에이닷 전화(파란 버튼)</b>로!</span>
             </span>
             <span class="tick" aria-hidden="true"></span>
           </button>
@@ -1780,7 +1797,7 @@ h3{
             <span class="time">20:00~<br>20:10</span>
             <span class="body">
               <span class="title">리치몬드 호텔 하카타 에키마에 체크인</span>
-              <span class="desc">하카타역 <b>博多口</b> 도보 3~4분 · 조식 포함 · 짐 풀고 <b>가벼운 옷</b>으로 다시 나와요</span>
+              <span class="desc">JR 하카타역 <b>筑紫口(지쿠시구치)</b> 도보 4분 · 지하철 <b>東5번 출구</b> 도보 3분 · 조식 포함 · 짐 풀고 <b>가벼운 옷</b>으로 다시 나와요<span class="exitline"><span class="badge exit">출구: 筑紫口(지쿠시구치)</span><span class="badge warn">⚠️ 博多口는 반대편(도보 6분)</span></span></span>
             </span>
             <span class="tick" aria-hidden="true"></span>
           </button>
@@ -2259,8 +2276,28 @@ h3{
       <div class="phead">
         <div class="tt">
           <h2>지도 · 장소</h2>
-          <p class="psub">일정 16곳 + 맛집·카페를 번호 핀으로 · 핀을 누르면 길찾기</p>
+          <p class="psub">길치용 평면도 3종 + 일정·맛집 번호 핀 (핀을 누르면 구글 지도 길찾기)</p>
         </div>
+      </div>
+
+      <div class="fmap-box" id="fmapBox">
+        <div class="fmap-head">
+          <h3>🗺️ 길치용 한눈에 보는 평면도 (3곳)</h3>
+        </div>
+        <div class="fmap-tabs" role="tablist">
+          <button type="button" class="fmap-tab on" data-fmap="img/map_airport_taxi.png" data-label="① 공항 1F → 택시 승강장 (A3 출구 오른쪽 약 1분)">① 공항 택시</button>
+          <button type="button" class="fmap-tab" data-fmap="img/map_hakata_hotel.png" data-label="② 하카타역 筑紫口 → 리치몬드 호텔 (도보 3~4분 직진)">② 하카타 → 호텔</button>
+          <button type="button" class="fmap-tab" data-fmap="img/map_tenjin_shopping.png" data-label="③ 텐진 쇼핑 핵심 동선 (미나텐진 ↔ 파르코 ↔ 지하상가 ↔ 이와타야 ↔ 돈키호테)">③ 텐진 쇼핑 동선</button>
+        </div>
+        <div class="fmap-view">
+          <a id="fmapLink" href="img/map_airport_taxi.png" target="_blank" rel="noopener">
+            <img id="fmapImg" src="img/map_airport_taxi.png" alt="길치용 후쿠오카 평면도">
+          </a>
+        </div>
+        <p class="fmap-cap">
+          <span id="fmapCap">① 공항 1F → 택시 승강장 (A3 출구 오른쪽 약 1분)</span>
+          <a id="fmapZoom" href="img/map_airport_taxi.png" target="_blank" rel="noopener">🔍 크게 보기</a>
+        </p>
       </div>
 
       <div class="mapbar">
@@ -5431,18 +5468,18 @@ h3{
         <div class="txh">
           <span class="num">1</span>
           <span class="ttl">공항 국제선 도착 → 택시 타는 곳</span>
-          <span class="eta">문 나가서 10초</span>
+          <span class="eta">A3 출구 오른쪽 약 1분</span>
         </div>
         <ol class="steps">
-          <li>짐 찾고 <b>1층 도착 로비</b>로 나와요.</li>
-          <li>정면 <b>자동문</b>으로 나가면 <b>바로 앞 10초 거리</b>가 택시 타는 곳(<b>TAXI</b> · のりば) — <span class="k">횡단보도 안 건너도 돼요.</span></li>
-          <li>줄 서 있는 택시 <b>맨 앞 차</b>부터 타요.</li>
+          <li>짐 찾고 <b>1층 도착 로비</b>로 나와 <b>A3 출구(자동문)</b>로 나가요.</li>
+          <li>밖으로 나가서 <b>오른쪽(같은 쪽 보도)으로 약 1분</b> 걸으면 <b>TAXI(のりば) 2·3·4번 승강장</b> — <span class="k">바로 앞 횡단보도는 주차장 방향이니 건너지 마세요!</span></li>
+          <li>2·3번은 일반 택시, 4번은 프리미엄 택시예요. <b>맨 앞 차</b>부터 타요.</li>
           <li>뒷문은 <b>기사님이 자동으로</b> 여닫아요 — 손대지 말고 기다리면 열어 줘요.</li>
-          <li>타자마자 아래 카드를 보여 주세요. 호텔까지 <b>약 15분 · 1,400~1,800엔<span class="krw">(약 11,700~15,000원)</span></b>.</li>
+          <li>타자마자 아래 카드를 보여 주세요. 호텔까지 <b>약 15~20분 · 1,500~1,800엔<span class="krw">(약 12,500~15,000원)</span></b>.</li>
         </ol>
         <div class="jpcard">
-          <span class="cap">기사님께 이 화면을 그대로 보여 주세요</span>
-          <span class="jp">リッチモンドホテル博多駅前までお願いします</span>
+          <span class="cap">기사님께 이 화면을 그대로 보여 주세요 (주소 포함)</span>
+          <span class="jp">リッチモンドホテル博多駅前（博多区博多駅中央街6-17）までお願いします</span>
           <span class="kr">리치몬드 호텔 하카타 에키마에까지 부탁합니다</span>
         </div>
       </div>
@@ -5599,7 +5636,7 @@ h3{
             <li>11:00~22:00 · <b>접수 마감 20:30</b> · 19석(공식 안내)이라 줄이 기본</li>
             <li>함바그 S 120g <b>979엔<span class="krw">(약 8,200원)</span></b>부터 · 세트 1,000~2,000엔대<span class="krw">(약 8,400~16,700원대)</span></li>
             <li>예약 불가 · 카드·교통IC OK · <span class="key">QR 결제 불가</span></li>
-            <li>12/31 파르코 18시 폐관 → 17시 전 도착 · 1/1 휴무 · 파르코는 2027년 2월 말 문을 닫아요</li>
+            <li>12/31 파르코 음식점 11:00~18:00(공식) → <b>16:00~16:30 도착 권장</b> · 1/1 휴관 · 파르코는 2027년 2월 말 문을 닫아요</li>
           </ul>
           <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A5%B5%E5%91%B3%E3%82%84%20%E7%A6%8F%E5%B2%A1%E3%83%91%E3%83%AB%E3%82%B3%E5%BA%97" target="_blank" rel="noopener">📍 極味や 파르코점</a></div>
         </div>
@@ -5637,10 +5674,10 @@ h3{
           <p class="sdesc">창업 50년 노포. 博多駅前 3-20-5 寿ビル, <b>博多口 5분 · 호텔에서 도보 10분(0.8km)</b> · 178석이라 2명도 들어가기 쉬워요. 12/30은 <b>24:00까지</b>, 12/31은 <b>22:00까지</b>예요.</p>
           <ul class="meta">
             <li>평소 17:00~翌1:00 (L.O.24:30) · <b>12/30은 24:00 폐점</b> · <b>12/31은 22:00 폐점</b> · <span class="key">1/1은 이 점포 휴무</span></li>
-            <li>모츠나베 1인분 <b>1,947엔<span class="krw">(약 16,300원)</span></b>부터 · 코스는 3,729엔~<span class="krw">(약 31,100원~)</span> · 카드 OK · 예약 가능(전화·웹)</li>
+            <li>모츠나베 1인분 <b>1,947엔<span class="krw">(약 16,300원)</span></b>부터 · 코스는 3,729엔~<span class="krw">(약 31,100원~)</span> · 카드 OK · <b>12/31 온라인은 17:00만 열려</b> 다른 시간은 전화(0120-869-107 / 092-451-8970) 확인</li>
             <li>1/1 저녁이 필요하면 今泉総本店·요도바시博多駅점이 영업해요</li>
           </ul>
-          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%82%E3%81%A4%E9%8D%8B%E6%A5%BD%E5%A4%A9%E5%9C%B0%20%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%89%8D%E5%BA%97" target="_blank" rel="noopener">📍 楽天地 博多駅前店</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%82%E3%81%A4%E9%8D%8B%E6%A5%BD%E5%A4%A9%E5%9C%B0%20%E4%BB%8A%E6%B3%89%E7%B7%8F%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">📍 今泉総本店</a></div>
+          <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%82%E3%81%A4%E9%8D%8B%E6%A5%BD%E5%A4%A9%E5%9C%B0%20%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%89%8D%E5%BA%97" target="_blank" rel="noopener">📍 楽天地 博多駅前店</a><a href="https://drsv.gnavi.co.jp/015548/reserve/" target="_blank" rel="noopener">📅 공식 예약</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%82%E3%81%A4%E9%8D%8B%E6%A5%BD%E5%A4%A9%E5%9C%B0%20%E4%BB%8A%E6%B3%89%E7%B7%8F%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">📍 今泉総本店</a></div>
         </div>
       </div>
 
@@ -6057,6 +6094,36 @@ h3{
         </div>
       </details>
 
+      <details class="acc">
+        <summary>
+          <span class="ico" aria-hidden="true">✨</span>
+          <span class="stxt">시현이 취향 최신 핫플 5곳 (12/31 낮 동선 추천)</span>
+          <span class="arw" aria-hidden="true">▾</span>
+        </summary>
+        <div class="in">
+          <div class="blk">
+            <b class="h">1. 닌텐도 후쿠오카 (Nintendo FUKUOKA · 아뮤플라자 하카타 8F)</b>
+            <p>규슈 첫 상설 직영점! 입구 <b>대형 마리오 포토스팟</b>, FUKUOKA 한정 굿즈(로고 티셔츠 5,500엔<span class="krw">(약 45,930원)</span>·멀티펜 1,650엔<span class="krw">(약 13,780원)</span>), Switch 2 체험. <b>12/31 10:00~18:00 · 1/1 휴업</b>.</p>
+          </div>
+          <div class="blk">
+            <b class="h">2. 파파부블레 후쿠오카점 (PAPABUBBLE · 텐진 지하상가 東6번가 110호)</b>
+            <p>2026년 리뉴얼한 극장형 키친에서 <b>라이브 캔디 커팅 쇼</b>·무료 시식! 갓 만든 캔디 BAG 740엔<span class="krw">(약 6,180원)</span>, 캔디 커트 체험 2,000엔<span class="krw">(약 16,700원)</span>. <b>12/31 10:00~18:00 · 1/1 휴관</b>.</p>
+          </div>
+          <div class="blk">
+            <b class="h">3. 젤라또 피케 카페 (솔라리아 플라자 1F)</b>
+            <p>후쿠오카 유일 매장. 곰 샹들리에·대형 곰인형 포토스팟, 피케 블루 소프트 690엔<span class="krw">(약 5,760원)</span>, 점포 한정 하카타 명란 치즈 크레페 1,290엔<span class="krw">(약 10,770원)</span>. <b>12/31 10:00~17:00 · 1/1 휴관</b>.</p>
+          </div>
+          <div class="blk">
+            <b class="h">4. 캐라트라 스테이션 후쿠오카점 (텐진 지하상가 東2번가 307호)</b>
+            <p>2026년 9월 오픈한 캐릭터×여행용품 셀렉트숍(몽치치·글루미·퍼펫 썬썬·산리오·치이카와 등). 파우치·선행 콜라보 굿즈 가득! <b>12/31 10:00~17:00 · 1/1 휴관</b>.</p>
+          </div>
+          <div class="blk">
+            <b class="h">5. 카페 키츠네 후쿠오카 &amp; 픽셀 트리 (ONE FUKUOKA BLDG. 2F)</b>
+            <p>규슈 첫 카페 키츠네. 여우 사블레 400엔<span class="krw">(약 3,340원)</span>·겨울 한정 붉은 여우 케이크 1,200엔<span class="krw">(약 10,020원)</span>·후쿠오카 한정 프렌치토스트! 건물 밖 광장 <b>5.7m 픽셀 트리</b> 무료 포토스팟(12/31 단축·1/1 휴관 흐름, 방문 전 확인).</p>
+          </div>
+        </div>
+      </details>
+
       <h3>💎 까르띠에 &amp; 👜 바오바오 명품 쇼핑</h3>
       <p class="psub">둘 다 <b>하카타 한큐 1층</b>에 있어요. 호텔에서 도보 4분이라 동선은 쉬운데, <b>12/31·1/1 영업시간</b>이 관건이에요.</p>
 
@@ -6225,7 +6292,7 @@ h3{
             <li>미나텐진(텐진 로프트·3COINS) <b>18:00</b></li>
             <li>텐진 지하상가 <b>17:00</b> (일부 19:00)</li>
             <li>하카타 마루이 <b>18:30</b> · 마잉 <b>19:00</b></li>
-            <li>캐널시티 상점 <b>19:00</b> / 식당 <b>21:00</b> (작년 기준)</li>
+            <li>캐널시티 쇼핑 <b>19:00</b> · 면세 <b>19:30</b> · 식당 <b>21:00</b> (공식 확정)</li>
             <li>楽天地 博多駅前 <b>22:00</b> · やま中은 휴업</li>
           </ul>
         </div>
@@ -6234,7 +6301,7 @@ h3{
           <ul>
             <li><b>라라포트 후쿠오카</b> 10:00~19:00 (식당·푸드코트 11:00~20:00)</li>
             <li><b>조스이안 하카타 데이토스점</b> 9:00~18:00 · <b>데이토스 미야게몬시장</b> 9:00~18:00</li>
-            <li><b>캐널시티 10:00~21:00</b> (커비카페·도토리공화국·산리오·디즈니)</li>
+            <li><b>캐널시티 정상 영업 (쇼핑 10:00~21:00 · 식당 11:00~23:00)</b> — 사보텐·星乃珈琲 21:00 단축, 일부 휴무(공식 공지)</li>
             <li><b>돈키호테 나카스점</b> 2층 24시간 · <b>텐진본점</b> 24시간 · <b>세븐일레븐·로손</b> 24시간</li>
             <li>楽天地 今泉総本店·요도바시博多駅점 (博多駅前점은 휴무)</li>
             <li>하카타 한큐·이와타야·미츠코시 <b>백화점 모두 휴무</b></li>
@@ -6384,7 +6451,7 @@ h3{
         <div class="in">
           <div class="blk">
             <b class="h">옷차림</b>
-            <p>12월 말~1월 초 후쿠오카는 <b>영상 3~10°C</b>에 바람이 불어요. 경량패딩·목도리·핫팩·따뜻한 양말. 실내는 난방으로 더우니 <b>얇게 겹쳐입기</b>가 편해요.</p>
+            <p>12월 말~1월 초 후쿠오카 평년은 <b>낮 11°C 안팎 / 밤 4°C 안팎</b>이지만 바람 때문에 체감이 2~3°C 낮고 <b>해가 지면(일몰 17:20 전후) 바로 추워져요.</b> 실내는 난방(22~25°C)이 강하니 얇은 니트+경량패딩으로 <b>벗기 쉽게 겹쳐 입고</b>, 맛집 웨이팅 대비해 <b>목도리·장갑·핫팩·접이식 우산</b>을 챙기세요(출발 2~3일 전 예보 재확인!).</p>
           </div>
           <div class="blk">
             <b class="h">준비물</b>
@@ -6581,21 +6648,22 @@ h3{
 
   /* ---------- 장소 데이터 (좌표: OpenStreetMap 기준) ---------- */
   var P = {
-    airport: { name: '후쿠오카 공항 국제선 터미널', cat: 'spot', lat: 33.58482, lng: 130.44429, q: '福岡空港 国際線ターミナル', day: 1 },
-    hotel: { name: '리치몬드 호텔 하카타 에키마에', cat: 'stay', lat: 33.58808, lng: 130.42207, q: 'リッチモンドホテル博多駅前', day: 1 },
+    airport: { name: '후쿠오카 공항 국제선 1F 택시 승강장(2번)', cat: 'spot', lat: 33.585447, lng: 130.442626, q: '福岡空港 国際線 タクシー乗り場', day: 1, addrJp: '〒812-0851 福岡県福岡市博多区青木739 1F A3出入口外' },
+    hotel: { name: '리치몬드 호텔 하카타 에키마에', cat: 'stay', lat: 33.588108, lng: 130.422064, q: 'リッチモンドホテル博多駅前', day: 1, addrJp: '〒812-0012 福岡県福岡市博多区博多駅中央街6-17 (筑紫口 도보 4분)' },
     kitte: { name: 'KITTE 하카타 (9~10F)', cat: 'food', lat: 33.58889, lng: 130.41944, q: 'KITTE博多', day: 1 },
     hplaza: { name: '하카타역 博多口 광장', cat: 'spot', lat: 33.59004, lng: 130.41855, q: '博多駅 博多口駅前広場', day: 1 },
-    parco: { name: '후쿠오카 파르코', cat: 'shop', lat: 33.59074, lng: 130.39862, q: '福岡パルコ', day: 2 },
-    chika: { name: '텐진 지하상가', cat: 'shop', lat: 33.58961, lng: 130.40010, q: '天神地下街', day: 2 },
-    iwataya: { name: '이와타야 본점', cat: 'shop', lat: 33.58870, lng: 130.39739, q: '岩田屋本店', day: 2 },
+    parco: { name: '후쿠오카 파르코', cat: 'shop', lat: 33.590745, lng: 130.398665, q: '福岡パルコ', day: 2, addrJp: '〒810-0001 福岡県福岡市中央区天神2丁目11-1' },
+    chika: { name: '텐진 지하상가', cat: 'shop', lat: 33.589569, lng: 130.399932, q: '天神地下街', day: 2, addrJp: '〒810-0001 福岡県福岡市中央区天神2丁目1 地下1~3号' },
+    iwataya: { name: '이와타야 본점', cat: 'shop', lat: 33.588842, lng: 130.397425, q: '岩田屋本店', day: 2, addrJp: '〒810-8680 福岡県福岡市中央区天神2丁目5-35' },
+    iwatayaShin: { name: '이와타야 본점 신관 (오픈런)', cat: 'shop', lat: 33.589419, lng: 130.397716, q: '岩田屋本店 新館', day: 2, addrJp: '〒810-8680 福岡県福岡市中央区天神2丁目5-35 新館' },
     mitsukoshi: { name: '후쿠오카 미츠코시', cat: 'shop', lat: 33.58865, lng: 130.40019, q: '福岡三越', day: 2 },
-    mina: { name: '미나텐진 (텐진 로프트 4F)', cat: 'shop', lat: 33.59329, lng: 130.39823, q: 'ミーナ天神', day: 2 },
+    mina: { name: '미나텐진 (텐진 로프트 4F)', cat: 'shop', lat: 33.592974, lng: 130.398374, q: 'ミーナ天神', day: 2, addrJp: '〒810-0001 福岡県福岡市中央区天神4丁目3-8 ミーナ天神 4F' },
     imdonut: { name: '아임도넛 후쿠오카 (와타나베도리)', cat: 'food', lat: 33.58560, lng: 130.40320, q: 'I am donut 福岡 渡辺通', day: 2 },
     marui: { name: '하카타 마루이 · 포켓몬센터 2F', cat: 'shop', lat: 33.58891, lng: 130.41919, q: '博多マルイ', day: 2 },
     ming: { name: '마잉 (하카타역 지하)', cat: 'shop', lat: 33.58990, lng: 130.41990, q: 'マイング博多駅名店街', day: 2 },
-    rakueki: { name: '모츠나베 楽天地 博多駅前점', cat: 'food', lat: 33.59004, lng: 130.41662, q: 'もつ鍋楽天地 博多駅前店', day: 2 },
-    donki: { name: '돈키호테 나카스점', cat: 'shop', lat: 33.59377, lng: 130.40610, q: 'ドン・キホーテ中洲店', day: 1 },
-    canal: { name: '캐널시티 하카타', cat: 'shop', lat: 33.58967, lng: 130.41114, q: 'キャナルシティ博多', day: 3 },
+    rakueki: { name: '모츠나베 楽天地 博多駅前점', cat: 'food', lat: 33.588801, lng: 130.415981, q: 'もつ鍋楽天地 博多駅前店', day: 2, addrJp: '〒812-0011 福岡県福岡市博多区博多駅前3丁目20-5 寿ビル' },
+    donki: { name: '돈키호테 나카스점', cat: 'shop', lat: 33.593765, lng: 130.406100, q: 'ドン・キホーテ中洲店', day: 1, addrJp: '〒810-0801 福岡県福岡市博多区中洲3丁目7-24' },
+    canal: { name: '캐널시티 하카타', cat: 'shop', lat: 33.589759, lng: 130.411218, q: 'キャナルシティ博多', day: 3, addrJp: '〒812-0018 福岡県福岡市博多区住吉1丁目2-2' },
     deitos: { name: '하카타 데이토스 · 미야게몬시장', cat: 'shop', lat: 33.58970, lng: 130.42030, q: '博多デイトス', day: 3 },
     nakasu: { name: '나카스 강변 (那珂川 산책로)', cat: 'spot', lat: 33.59220, lng: 130.40516, q: '福博であい橋 中洲', day: 1 },
     yakiniku: { name: '하카타역 근처 야키니쿠 (후보: 니쿠이치)', cat: 'food', lat: 33.58700, lng: 130.42100, q: 'にく屋 肉いち 博多', day: 1 },
@@ -6608,7 +6676,7 @@ h3{
   };
   var ITEM_PLACE = {
     d1_1: 'airport', d1_2: 'hotel', d1_4: 'hotel', d1_5: 'yakiniku', d1_6: 'nakasu', d1_7: 'donki', d1_8: 'hotel',
-    d2_1: 'hotel', d2_2: 'iwataya', d2_3: 'iwataya', d2_4: 'motomura', d2_5: 'cafedelsol',
+    d2_1: 'hotel', d2_2: 'iwataya', d2_3: 'iwatayaShin', d2_4: 'motomura', d2_5: 'cafedelsol',
     d2_6: 'parco', d2_7: 'mina', d2_8: 'chika', d2_9: 'hyotan', d2_10: 'donkitenjin',
     d3_1: 'hotel', d3_2: 'lalaport', d3_3: 'lalaport', d3_4: 'lalaport', d3_5: 'lalaport',
     d3_6: 'lalaport', d3_7: 'deitos', d3_8: 'josuian', d3_9: 'hotel', d3_10: 'airport'
@@ -6653,7 +6721,7 @@ h3{
     { kw: '블루보틀', name: '블루보틀 커피 텐진 카페', cat: 'food', lat: 33.58739, lng: 130.39960, q: 'ブルーボトルコーヒー 天神' },
     { kw: '스시로', name: '스시로 텐진', cat: 'food', lat: 33.59166, lng: 130.39524, q: 'スシロー 天神' },
     { kw: 'やま中 博多점', name: 'やま中 博多점 (모츠나베)', cat: 'food', lat: 33.59070, lng: 130.42460, q: 'やま中 博多店' },
-    { kw: '모츠나베 楽天地 博多駅前점', name: '楽天地 博多駅前점', cat: 'food', lat: 33.59004, lng: 130.41662, q: 'もつ鍋楽天地 博多駅前店' },
+    { kw: '모츠나베 楽天地 博多駅前점', name: '楽天地 博多駅前점', cat: 'food', lat: 33.588801, lng: 130.415981, q: 'もつ鍋楽天地 博多駅前店' },
     { kw: '쿠우텐', name: '아뮤플라자 하카타 쿠우텐', cat: 'food', lat: 33.58960, lng: 130.42020, q: 'アミュプラザ博多 くうてん' },
     { kw: 'KITTE 하카타', name: 'KITTE 하카타', cat: 'food', lat: 33.58889, lng: 130.41944, q: 'KITTE博多' },
     { kw: '규카츠 모토무라', name: '규카츠 모토무라 파르코점', cat: 'food', lat: 33.59074, lng: 130.39862, q: '牛かつもと村 福岡パルコ店' },
@@ -7176,6 +7244,7 @@ h3{
     var memo = memoForPlace(p);
     return '<span class="pp-name">' + esc(p.name) + '</span>' +
       '<span class="pp-cat">' + (CAT_LABEL[p.cat] || '기타') + (p.day && DAY_LABEL[p.day] ? ' · ' + DAY_LABEL[p.day] : '') + '</span>' +
+      (p.addrJp ? '<span class="pp-addr">' + esc(p.addrJp) + '</span>' : '') +
       (memo ? '<span class="pp-memo">📝 ' + esc(memo) + '</span>' : '') +
       '<a class="pp-dir" href="' + dirUrl(p) + '" target="_blank" rel="noopener">🧭 구글 지도 길찾기</a>';
   }
@@ -7620,6 +7689,30 @@ h3{
     });
   });
 })();
+
+  /* ---------- 길치용 평면도 탭 전환 ---------- */
+  (function () {
+    var box = document.getElementById('fmapBox');
+    if (!box) return;
+    var tabs = box.querySelectorAll('.fmap-tab');
+    var img = document.getElementById('fmapImg');
+    var link = document.getElementById('fmapLink');
+    var zoom = document.getElementById('fmapZoom');
+    var cap = document.getElementById('fmapCap');
+    tabs.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        tabs.forEach(function (b) { b.classList.remove('on'); });
+        btn.classList.add('on');
+        var src = btn.getAttribute('data-fmap');
+        var lbl = btn.getAttribute('data-label');
+        img.src = src;
+        link.href = src;
+        zoom.href = src;
+        cap.textContent = lbl;
+      });
+    });
+  })();
+
 </script>
 </body>
 </html>
