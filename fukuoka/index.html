@@ -1539,6 +1539,14 @@ h3{
 .fmap-view img{width:100%;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block}
 .fmap-cap{margin:8px 0 0;font-size:12px;color:#64748B;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .fmap-cap a{color:#0F766E;font-weight:700;text-decoration:none}
+.fmap-real{margin-top:14px;padding-top:12px;border-top:1px dashed #E2D8C3}
+.fmap-real-title{margin:0 0 8px;font-size:14px;font-weight:700;color:#0F2C4C}
+.fmap-real-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:600px){.fmap-real-grid{grid-template-columns:repeat(2,1fr)}}
+.fmap-real-card{background:#FFF;border:1px solid #E2E8F0;border-radius:12px;overflow:hidden}
+.fmap-real-card img{width:100%;height:210px;object-fit:cover;display:block}
+.fmap-real-card figcaption{padding:8px 10px;font-size:13px;font-weight:600;color:#1E293B;line-height:1.35}
+.fmap-real-credit{margin:8px 0 0;font-size:11px;color:#94A3B8}
 
 </style>
 </head>
@@ -2285,9 +2293,9 @@ h3{
           <h3>🗺️ 길치용 한눈에 보는 평면도 (3곳)</h3>
         </div>
         <div class="fmap-tabs" role="tablist">
-          <button type="button" class="fmap-tab on" data-fmap="img/map_airport_taxi.png" data-label="① 공항 1F → 택시 승강장 (A3 출구 오른쪽 약 1분)">① 공항 택시</button>
-          <button type="button" class="fmap-tab" data-fmap="img/map_hakata_hotel.png" data-label="② 하카타역 筑紫口 → 리치몬드 호텔 (도보 3~4분 직진)">② 하카타 → 호텔</button>
-          <button type="button" class="fmap-tab" data-fmap="img/map_tenjin_shopping.png" data-label="③ 텐진 쇼핑 핵심 동선 (미나텐진 ↔ 파르코 ↔ 지하상가 ↔ 이와타야 ↔ 돈키호테)">③ 텐진 쇼핑 동선</button>
+          <button type="button" class="fmap-tab on" data-fmap="img/map_airport_taxi.png" data-group="airport" data-label="① 공항 1F → 택시 승강장 (A3 출구 오른쪽 약 1분)">① 공항 택시</button>
+          <button type="button" class="fmap-tab" data-fmap="img/map_hakata_hotel.png" data-group="hakata" data-label="② 하카타역 筑紫口 → 리치몬드 호텔 (도보 3~4분 직진)">② 하카타 → 호텔</button>
+          <button type="button" class="fmap-tab" data-fmap="img/map_tenjin_shopping.png" data-group="tenjin" data-label="③ 텐진 쇼핑 핵심 동선 (미나텐진 ↔ 파르코 ↔ 지하상가 ↔ 이와타야 ↔ 돈키호테)">③ 텐진 쇼핑 동선</button>
         </div>
         <div class="fmap-view">
           <a id="fmapLink" href="img/map_airport_taxi.png" target="_blank" rel="noopener">
@@ -2298,6 +2306,28 @@ h3{
           <span id="fmapCap">① 공항 1F → 택시 승강장 (A3 출구 오른쪽 약 1분)</span>
           <a id="fmapZoom" href="img/map_airport_taxi.png" target="_blank" rel="noopener">🔍 크게 보기</a>
         </p>
+
+        <div class="fmap-real" id="fmapReal">
+          <p class="fmap-real-title">👀 눈으로 확인하는 현장 실사 사진 (누르면 크게 보기)</p>
+          <div class="fmap-real-grid" data-real-group="airport">
+            <figure class="fmap-real-card"><a href="img/real_airport_arrival_lobby.jpg" target="_blank" rel="noopener"><img src="img/real_airport_arrival_lobby.jpg" alt="후쿠오카 공항 국제선 1F 도착 로비" loading="lazy"></a><figcaption>1) 세관 나오면 보이는 도착 로비 (Welcome to Fukuoka)</figcaption></figure>
+            <figure class="fmap-real-card"><a href="img/real_airport_exit_a3.jpg" target="_blank" rel="noopener"><img src="img/real_airport_exit_a3.jpg" alt="후쿠오카 공항 A3 출구" loading="lazy"></a><figcaption>2) A3 출구 자동문 — 이 문으로 나가서 바로 오른쪽!</figcaption></figure>
+            <figure class="fmap-real-card"><a href="img/real_airport_taxi_stand.jpg" target="_blank" rel="noopener"><img src="img/real_airport_taxi_stand.jpg" alt="후쿠오카 공항 택시 승강장 2·3·4번" loading="lazy"></a><figcaption>3) 외부 택시 승강장 2·3·4번 기둥 (횡단보도 건너지 말기)</figcaption></figure>
+          </div>
+          <div class="fmap-real-grid" data-real-group="hakata" hidden>
+            <figure class="fmap-real-card"><a href="img/real_hakata_chikushiguchi.jpg" target="_blank" rel="noopener"><img src="img/real_hakata_chikushiguchi.jpg" alt="하카타역 지쿠시구치 동쪽 출구" loading="lazy"></a><figcaption>1) 하카타역 동쪽 출구 筑紫口 (나와서 오른쪽 큰길 직진)</figcaption></figure>
+            <figure class="fmap-real-card"><a href="img/real_richmond_hotel.jpg" target="_blank" rel="noopener"><img src="img/real_richmond_hotel.jpg" alt="리치몬드 호텔 하카타 에키마에 정문" loading="lazy"></a><figcaption>2) 리치몬드 호텔 1층 정문 간판 (도보 3~4분)</figcaption></figure>
+            <figure class="fmap-real-card"><a href="img/real_richmond_hotel_2.jpg" target="_blank" rel="noopener"><img src="img/real_richmond_hotel_2.jpg" alt="리치몬드 호텔 건물 전체" loading="lazy"></a><figcaption>3) 호텔 건물 전체 모습 (갈색 벽돌 건물)</figcaption></figure>
+          </div>
+          <div class="fmap-real-grid" data-real-group="tenjin" hidden>
+            <figure class="fmap-real-card"><a href="img/real_01_mina_tenjin.jpg" target="_blank" rel="noopener"><img src="img/real_01_mina_tenjin.jpg" alt="미나 텐진" loading="lazy"></a><figcaption>① 미나 텐진 (LOFT·유니클로·GU 간판 건물)</figcaption></figure>
+            <figure class="fmap-real-card"><a href="img/real_02_fukuoka_parco.jpg" target="_blank" rel="noopener"><img src="img/real_02_fukuoka_parco.jpg" alt="후쿠오카 PARCO 본관" loading="lazy"></a><figcaption>② 후쿠오카 PARCO 본관 (8층 키디랜드·치이카와)</figcaption></figure>
+            <figure class="fmap-real-card"><a href="img/real_03_tenjin_underground.jpg" target="_blank" rel="noopener"><img src="img/real_03_tenjin_underground.jpg" alt="텐진 지하상가" loading="lazy"></a><figcaption>③ 텐진 지하상가 (TEN CHIKA · 아치형 천장)</figcaption></figure>
+            <figure class="fmap-real-card"><a href="img/real_04_iwataya.jpg" target="_blank" rel="noopener"><img src="img/real_04_iwataya.jpg" alt="이와타야 백화점 본관" loading="lazy"></a><figcaption>④ 이와타야 백화점 (IWATAYA 본관·손수건 명소)</figcaption></figure>
+            <figure class="fmap-real-card"><a href="img/real_05_donki_nakasu.jpg" target="_blank" rel="noopener"><img src="img/real_05_donki_nakasu.jpg" alt="돈키호테 나카스점" loading="lazy"></a><figcaption>⑤ 돈키호테 나카스점 (gate's 빌딩 노란 간판 · 24시간)</figcaption></figure>
+          </div>
+          <p class="fmap-real-credit">현장 사진 출처: 공항 공식 안내 및 Wikimedia Commons (新幹線 · MaedaAkihiko · そらみみ · Hirho, CC BY-SA 4.0)</p>
+        </div>
       </div>
 
       <div class="mapbar">
@@ -7699,16 +7729,21 @@ h3{
     var link = document.getElementById('fmapLink');
     var zoom = document.getElementById('fmapZoom');
     var cap = document.getElementById('fmapCap');
+    var realGroups = box.querySelectorAll('[data-real-group]');
     tabs.forEach(function (btn) {
       btn.addEventListener('click', function () {
         tabs.forEach(function (b) { b.classList.remove('on'); });
         btn.classList.add('on');
         var src = btn.getAttribute('data-fmap');
         var lbl = btn.getAttribute('data-label');
+        var grp = btn.getAttribute('data-group');
         img.src = src;
         link.href = src;
         zoom.href = src;
         cap.textContent = lbl;
+        realGroups.forEach(function (g) {
+          g.hidden = (g.getAttribute('data-real-group') !== grp);
+        });
       });
     });
   })();
