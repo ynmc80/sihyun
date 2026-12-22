@@ -1,4 +1,4 @@
-# 후쿠오카 가이드 — 제품 사진 출처 (151장)
+# 후쿠오카 가이드 — 제품 사진 출처 (189장)
 
 사진은 모두 2026-12-17에 각 브랜드 공식 제품 안내 페이지(또는 그 제품 이미지를 그대로 쓰는 정품 판매 페이지)에서 내려받아 440px 이내·JPEG(장당 5~45KB)로 줄여 `fukuoka/img/`에 넣었습니다. 장소·건물 사진은 넣지 않았고, 브랜드 로고·배너만 있는 이미지와 다른 제품 사진은 넣지 않았습니다.
 
@@ -237,3 +237,23 @@ Wikimedia Commons 사진 4장은 CC 라이선스(저작자 표시) 자료로, �
 
 - 로손 홍연어 오니기리 사진의 패키지 라벨에는 이전 가격(195円)이 찍혀 있으나, 공식 상세 페이지 표시 가격은 211円(税込) 기준입니다.
 - 로손 모찌식감 롤은 공식 표시가 354円(税込)이며, 본문 다른 곳의 구가(210~220엔) 표기를 이 가격으로 고쳤습니다.
+
+## 7차 (11장, 2026-12-23 — 돈키호테 情熱価格(JONETZ) PB 11종)
+
+돈키호테 공식 PB 「情熱価格」 상품 페이지의 대표 제품 이미지를 원본 그대로 `fukuoka/img/`에 넣었습니다(가공·리사이즈 없음, 2026-12-23 확인). 가격은 공개 참고가이며 원화는 100엔 = 829원으로 계산했습니다.
+
+| 파일 | 항목 | 출처 |
+|---|---|---|
+| shop_donki_ariake_nori.jpg | 아리아케산 조미김 卓上10切80枚 (JAN 4902122014001) | https://www.donki.com/updata/products/1/jk1712639158-1-main.jpg (상품 4390) |
+| shop_donki_pb_goma_ninjin.jpg | 참깨 마늘 후리카케 ごまにんにく 100g (JAN 4900325026869) | https://www.donki.com/updata/products/1/jk1737510263-1-main.jpg (상품 3508) |
+| shop_donki_pb_noriten.jpg | 노리텐 한국맛 조미김 튀김 のり天 韓国味付け海苔風味 90g (JAN 4978576197287) | https://www.donki.com/updata/products/1/jk1750217552-1-main.jpg (상품 4979) |
+| shop_donki_pb_ikaten.jpg | 이카텐 참깨 마늘 イカ天 ごまニンニク風味 78g (JAN 4978576197294) | https://www.donki.com/updata/products/1/jk1750217580-1-main.jpg (상품 4980) |
+| shop_donki_pb_shiitake.jpg | 표고버섯 스낵 しいたけスナック 110g (JAN 4978441335219) | https://www.donki.com/updata/products/1/jk1671774985-1-main.jpg (상품 3482) |
+| shop_donki_pb_ebi_cashew.jpg | 작은 새우와 캐슈넛 小エビとカシューナッツ 140g (JAN 4979317884015) | https://www.donki.com/updata/products/1/jk1736501425-1-main.jpg (상품 4784) |
+| shop_donki_pb_tkg.jpg | 초간편 계란간장밥 소스 TKG 秒でどこでもTKG！？卵かけ風ご飯のたれ (JAN 4901577032998) | https://www.donki.com/updata/products/1/jk1741669476-1-main.jpg (상품 4739) |
+| shop_donki_pb_almond_kozakana.jpg | 아몬드 소멸치 アーモンド小魚大容量 350g (JAN 4979317008657) | https://www.donki.com/updata/products/1/jk1756449373-1-main.jpg (상품 5044) |
+| shop_donki_pb_canister_chips.jpg | 캐니스터 감자칩 사워크림 キャニスターポテトチップス サワークリーム 150g (JAN 4549777401123) | https://www.donki.com/updata/products/1/jk1662689413-1-main.jpg (상품 3740) |
+| shop_donki_pb_tenpura_veg.jpg | 야채 튀김 스낵 야채편 揚げ揚げ天ぷらスナック ～めんつゆ仕立て～ 野菜編 100g (JAN 4979317008107) | https://www.donki.com/updata/products/1/jk1765775089-1-main.jpg (상품 4072) |
+| shop_donki_pb_mahou_tebukuro.jpg | 마법의 청소 장갑 まほうのてぶくろ 10매 (JAN 4989409102644) | https://www.donki.com/updata/products/1/jk1729644798-1-main.jpg (상품 4675) |
+
+- JAN 코드는 각 돈키호테 공식 상품 페이지의 표기와 대조했습니다(장갑·야채튀김·감자칩은 상품 페이지 또는 TV 소개 페이지 표기).
