@@ -1665,6 +1665,69 @@ h3{
   .ye-row{grid-template-columns:52px minmax(0,1fr);}
   .sp158 .item.shopit.sp158-it{gap:8px;}
 }
+
+/* ---------- 2026-12-27 추가: 비행시간·티켓 정보 카드 ---------- */
+.fli-sec{margin:8px 0 14px;}
+.fli-tag,.df-tag{
+  flex:0 0 auto;margin-left:auto;padding:2px 10px;border-radius:999px;
+  background:#1F6F4A;color:#fff;font-size:14px;font-weight:800;line-height:1.5;white-space:nowrap;
+}
+.fli-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;min-width:0;}
+.fli-card{margin:0;padding:11px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;min-width:0;}
+.fli-head{display:flex;align-items:center;flex-wrap:wrap;gap:5px 7px;min-width:0;}
+.fli-dir{display:inline-block;padding:1px 9px;border-radius:999px;font-size:14px;font-weight:800;line-height:1.5;white-space:nowrap;}
+.fli-dir.go{background:#1F6F4A;color:#fff;}
+.fli-dir.back{background:var(--gold-soft);color:var(--gold-ink);border:1px solid var(--gold-line);}
+.fli-no{font-size:15px;font-weight:800;color:var(--navy);letter-spacing:.02em;}
+.fli-date{margin-left:auto;font-size:14px;font-weight:700;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums;}
+.fli-route{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;margin:8px 0 0;padding:9px 10px;background:var(--cream-deep);border-radius:12px;min-width:0;}
+.fli-pt{display:flex;flex-direction:column;min-width:0;}
+.fli-pt.right{align-items:flex-end;text-align:right;}
+.fli-code{font-size:14px;font-weight:800;color:var(--gold-ink);letter-spacing:.08em;line-height:1.3;}
+.fli-city{font-size:14px;font-weight:800;color:var(--navy);line-height:1.35;}
+.fli-tm{font-size:21px;font-weight:800;color:var(--coral-ink);line-height:1.25;font-variant-numeric:tabular-nums;letter-spacing:.01em;}
+.fli-dash{display:flex;align-items:center;justify-content:center;min-width:30px;color:var(--gold);font-size:15px;line-height:1;}
+.fli-meta{display:flex;flex-wrap:wrap;gap:4px 6px;margin:8px 0 0;min-width:0;}
+.fli-meta span{display:inline-block;padding:1px 7px;border-radius:8px;background:#FFFDF8;border:1px solid var(--gold-line);font-size:14px;font-weight:700;color:var(--sub);line-height:1.5;}
+.fli-check{margin:10px 0 0;padding:10px 12px;background:#F3F8F4;border:1px solid #CFE3D5;border-radius:14px;min-width:0;}
+.fli-check-t{margin:0;font-size:15px;font-weight:800;color:#1F6F4A;line-height:1.45;}
+.fli-check-t b{color:var(--navy);font-weight:800;}
+.fli-check-l{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px;min-width:0;}
+.fli-check-l li{position:relative;padding-left:12px;font-size:14px;line-height:1.5;color:var(--sub);min-width:0;}
+.fli-check-l li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:#1F6F4A;opacity:.6;}
+.fli-check-l li b{color:var(--navy);font-weight:800;}
+.fli-key{color:var(--coral-ink);font-weight:800;white-space:nowrap;}
+.fli-privacy{margin:9px 0 0;font-size:14px;line-height:1.55;color:var(--sub);}
+.fli-more,.df-more{
+  display:block;width:100%;margin-top:10px;min-height:44px;padding:9px 12px;
+  border:0;border-radius:12px;background:#1F6F4A;color:#fff;
+  font-family:inherit;font-size:14px;font-weight:800;line-height:1.3;cursor:pointer;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+.fli-more:active,.df-more:active{transform:scale(.99);}
+.fli-more:focus-visible,.df-more:focus-visible{outline:3px solid var(--coral);outline-offset:2px;}
+
+/* ---------- 2026-12-27 추가: 쇼핑팁 · 면세 받는 법 카드 ---------- */
+.df-sec{margin:8px 0 14px;}
+.df-steps{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;min-width:0;counter-reset:dfs;}
+.df-step{position:relative;margin:0;padding:11px 12px 11px 46px;background:var(--card);border:1px solid var(--line);border-radius:14px;min-width:0;counter-increment:dfs;}
+.df-step::before{
+  content:counter(dfs);position:absolute;left:11px;top:11px;width:26px;height:26px;border-radius:50%;
+  background:#1F6F4A;color:#fff;font-size:14px;font-weight:800;line-height:26px;text-align:center;
+}
+.df-h{margin:0;font-size:15px;font-weight:800;color:var(--navy);line-height:1.45;}
+.df-h .df-em{color:#1F6F4A;}
+.df-body{margin:4px 0 0;font-size:14px;color:var(--sub);line-height:1.55;}
+.df-body b{color:var(--navy);font-weight:800;}
+.df-list{list-style:none;margin:5px 0 0;padding:0;display:grid;gap:4px;min-width:0;}
+.df-list li{position:relative;padding-left:12px;font-size:14px;line-height:1.5;color:var(--sub);min-width:0;}
+.df-list li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:var(--gold);}
+.df-list li b{color:var(--navy);font-weight:800;}
+.df-key{color:var(--coral-ink);font-weight:800;}
+@media (max-width:360px){
+  .df-step{padding-left:42px;}
+  .fli-tm{font-size:20px;}
+}
 </style>
 </head>
 <body>
@@ -1718,18 +1781,18 @@ h3{
     <dl class="flights">
       <div class="fl">
         <dt>가는 편 · TW215</dt>
-        <dd>17:50 <span>→ 후쿠오카 19:00</span><span class="dur">1시간 10분</span><span class="ok">직항 · 확약</span></dd>
+        <dd>2026-12-30(수) <span>대구(TAE) 17:50 → 후쿠오카(FUK) 19:00</span><span class="dur">1시간 10분</span><span class="ok">직항 · 확약</span></dd>
       </div>
       <div class="fl">
         <dt>오는 편 · TW216</dt>
-        <dd>후쿠오카 20:00 <span>→ 21:15 도착</span><span class="dur">1시간 15분</span><span class="ok">직항 · 확약</span></dd>
+        <dd>2027-01-01(금) <span>후쿠오카(FUK) 20:00 → 대구(TAE) 21:15</span><span class="dur">1시간 15분</span><span class="ok">직항 · 확약</span></dd>
       </div>
     </dl>
     <p class="air-note">트리니티항공 — 티웨이항공에서 사명이 바뀐 같은 항공사예요.</p>
     <p class="air-note krw-rate">※ 환율 기준: 100엔 ≈ 835원 (2026.12.17) — 엔화 가격 옆 괄호는 백원 단위로 반올림한 원화 어림값이에요.</p>
     <ul class="airfacts" aria-label="항공편 요약">
       <li><b>터미널</b> 출발·도착 모두 <b>국제선 터미널</b>이에요</li>
-      <li><b>체크인</b> 출발 <b>2시간 전</b> 공항 도착 권장 · 예약 확인서는 PDF·사진으로 저장</li>
+      <li><b>체크인</b> 출발 <b>2시간~2시간 30분 전</b> 공항 도착 권장 (12/30 <b>15:30경</b> 대구 · 1/1 <b>17:30 전</b> 후쿠오카) · 예약 확인서는 PDF·사진으로 저장</li>
       <li><b>수하물</b> 위탁 무게·개수는 예약 확인서에서 확인 (이 파일에는 적지 않았어요)</li>
       <li><b>개인정보</b> 예약번호·이름·연락처는 이 파일에 넣지 않았어요</li>
     </ul>
@@ -1754,6 +1817,74 @@ h3{
 
     <!-- ============ 체크리스트 ============ -->
     <section class="panel" id="panel-pre" role="tabpanel" aria-labelledby="tab-pre">
+      <!-- ============ 비행시간 · 티켓 정보 (2026-12-27 추가) ============ -->
+      <div class="sp fli-sec" id="flight-info">
+        <div class="sp-top">
+          <div class="tt">
+            <h3>✈️ 비행시간 · 티켓 정보</h3>
+            <p class="sp-sub">왕복 직항 확약 · 트리니티항공 <span class="nw">(구 티웨이항공)</span> · 한국과 일본 시차 없음</p>
+          </div>
+          <span class="fli-tag">확약</span>
+        </div>
+
+        <ol class="fli-list" aria-label="왕복 항공편">
+          <li class="fli-card">
+            <div class="fli-head">
+              <span class="fli-dir go">가는 편</span>
+              <b class="fli-no">TW215</b>
+              <span class="fli-date">2026-12-30(수)</span>
+            </div>
+            <div class="fli-route" aria-label="대구 17:50 출발 후쿠오카 19:00 도착">
+              <div class="fli-pt">
+                <span class="fli-code">TAE</span>
+                <b class="fli-city">대구</b>
+                <span class="fli-tm">17:50</span>
+              </div>
+              <div class="fli-dash" aria-hidden="true"><span>✈</span></div>
+              <div class="fli-pt right">
+                <span class="fli-code">FUK</span>
+                <b class="fli-city">후쿠오카</b>
+                <span class="fli-tm">19:00</span>
+              </div>
+            </div>
+            <p class="fli-meta"><span>직항</span><span>1시간 10분</span><span>트리니티항공 (구 티웨이항공)</span></p>
+          </li>
+          <li class="fli-card">
+            <div class="fli-head">
+              <span class="fli-dir back">오는 편</span>
+              <b class="fli-no">TW216</b>
+              <span class="fli-date">2027-01-01(금)</span>
+            </div>
+            <div class="fli-route" aria-label="후쿠오카 20:00 출발 대구 21:15 도착">
+              <div class="fli-pt">
+                <span class="fli-code">FUK</span>
+                <b class="fli-city">후쿠오카</b>
+                <span class="fli-tm">20:00</span>
+              </div>
+              <div class="fli-dash" aria-hidden="true"><span>✈</span></div>
+              <div class="fli-pt right">
+                <span class="fli-code">TAE</span>
+                <b class="fli-city">대구</b>
+                <span class="fli-tm">21:15</span>
+              </div>
+            </div>
+            <p class="fli-meta"><span>직항</span><span>1시간 15분</span><span>트리니티항공 (구 티웨이항공)</span></p>
+          </li>
+        </ol>
+
+        <div class="fli-check">
+          <p class="fli-check-t">⏰ 공항 도착은 출발 <b>2시간~2시간 30분 전</b> 권장</p>
+          <ul class="fli-check-l">
+            <li><b>12/30(수)</b> · <span class="fli-key">15:30경</span> 대구공항 <b>국제선 청사</b> 도착 (늦어도 16:30 · 국내선과 다른 건물)</li>
+            <li><b>1/1(금)</b> · <span class="fli-key">17:30 전</span> 후쿠오카공항 <b>3층</b> 도착 → 세관 확인·환급 후 체크인</li>
+          </ul>
+        </div>
+
+        <p class="fli-privacy">🔒 공개용 페이지라 예약번호·이름·여권번호·연락처·보험 정보는 적지 않았어요. 예약 확인서는 PDF·사진으로 따로 저장해 두세요.</p>
+
+        <button type="button" class="fli-more" id="flightAirBtn" data-goto-tab="panel-pedia" data-goto-id="airport-guide">✈️ 공항 출입국 4단계 자세히 보기 →</button>
+      </div>
+
       <div class="phead">
         <div class="tt">
           <h2>출발 전 체크리스트</h2>
@@ -2567,6 +2698,51 @@ h3{
 
       <p class="psub">위치·영업시간·가격은 2026년 12월 16일 확인 기준이에요. 연말연시 시간은 각 시설 <b>공식 안내(11~12월 공지)</b>로 다시 확인했어요. 연말엔 매장이 일찍 닫거나 쉬는 날이 있으니 나가기 전에 한 번만 더 확인하세요. 택시 요금은 <b>2026년 7월 1일 인상 요금</b>으로 계산한 어림값이에요. 이번 일정은 <b>스시·우동·규카츠·함바그</b> 위주로 짰어요.</p>
 
+      <!-- ============ 쇼핑팁 · 면세 받는 법 (2026-12-27 추가) ============ -->
+      <div class="sp df-sec" id="dutyfree-guide">
+        <div class="sp-top">
+          <div class="tt">
+            <h3>🧾 쇼핑팁 · 면세 받는 법</h3>
+            <p class="sp-sub">2026-11-01 신(新) 면세제도(리펀드형) — 위에서부터 4단계만 따라 하면 돼요.</p>
+          </div>
+          <span class="df-tag">면세 4단계</span>
+        </div>
+
+        <ol class="df-steps" aria-label="쇼핑팁 · 면세 받는 법 4단계">
+          <li class="df-step">
+            <p class="df-h"><span class="df-em">매장에서 결제</span> — 세금 포함가로 먼저 선결제</p>
+            <p class="df-body">2026-11-01부터 <b>리펀드형</b> 신 면세제도예요. 매장에서는 <b>세금 포함 가격</b>으로 먼저 결제하고, 출국 때 <b>공항 세관 확인 → 환급</b> 절차를 거쳐 소비세를 돌려받아요.</p>
+          </li>
+          <li class="df-step">
+            <p class="df-h"><span class="df-em">면세 조건</span> — 세전 5,000엔 이상 + 여권 실물</p>
+            <ul class="df-list">
+              <li><b>같은 날 · 같은 매장</b> 세전 <b>5,000엔 이상</b> <span class="df-key">(약 41,750원~ · 100엔 ≈ 835원)</span></li>
+              <li><b>여권 실물</b> 필수 — 사본·사진은 인정되지 않아요</li>
+              <li>구매일부터 <b>90일 이내</b> 출국 때 세관 확인 · 물품·영수증은 손가방에 따로</li>
+            </ul>
+          </li>
+          <li class="df-step">
+            <p class="df-h"><span class="df-em">백화점 5% 게스트 쿠폰</span> — 여권 보여주고 바로 받기</p>
+            <ul class="df-list">
+              <li><b>하카타 한큐 1층 안내데스크</b> · <b>텐진 이와타야</b>에서 <b>여권 제시</b> → 바로 발급</li>
+              <li>발급일 포함 <b>7일 무제한</b>(횟수 제한 없음) · 일부 <b>명품 · 식품관</b> 제외</li>
+            </ul>
+          </li>
+          <li class="df-step">
+            <p class="df-h"><span class="df-em">수하물 · 세관</span> — 한국에 돌아올 때까지 체크</p>
+            <ul class="df-list">
+              <li><b>액체류</b>(소스 · 헤어마스크 · 간장 등)는 <b>위탁 수하물</b> 필수 — 기내 반입 불가</li>
+              <li><b>보조배터리</b>는 <b>기내 가방</b>에 (위탁 수하물 불가)</li>
+              <li>한국 입국 시 <b>1인당 $800(약 110만 원)</b> 초과분은 세관 신고 필요</li>
+              <li><b>신선과일</b>(아마오우 딸기)은 반입 규정 주의</li>
+              <li>후쿠오카 파르코 <b>8F 캐릭터파크</b>는 <b>면세 제외</b></li>
+            </ul>
+          </li>
+        </ol>
+
+        <button type="button" class="df-more" data-goto-tab="panel-pedia" data-goto-id="airport-guide">✈️ 공항 세관 확인 · 환급 절차 자세히 보기 →</button>
+      </div>
+
       <!-- ============ 연말연시 쇼핑 · 영업시간 · 핵심 유의사항 (2026-12-27) ============ -->
       <div class="sp ye-sec" id="yearend-shop">
         <div class="sp-top">
@@ -2624,13 +2800,13 @@ h3{
         </div>
 
         <div class="ye-box ye-tip">
-          <p class="ye-bt">💴 면세 방식 변경 — 2026-11-01부터</p>
-          <p class="ye-bd"><b>선결제 후 출국 시 환급(리펀드)</b> 방식이에요. 같은 날·같은 매장 <b>세전 5,000엔<span class="krw">(약 41,800원)</span> 이상</b>, <b>여권 실물</b> 필수. 매장에서 세금 포함 금액으로 먼저 결제하고, 출국 때 세관 확인을 거쳐 돌려받아요.</p>
+          <p class="ye-bt">💴 면세 방식 변경 — 2026-11-01부터 (위 카드에 4단계 정리)</p>
+          <p class="ye-bd"><b>선결제 후 출국 시 환급(리펀드)</b> 방식이에요. 같은 날·같은 매장 <b>세전 5,000엔 이상</b>, <b>여권 실물</b> 필수. 자세한 순서는 바로 위 <b>🧾 쇼핑팁 · 면세 받는 법</b> 카드를 보세요.</p>
         </div>
 
         <div class="ye-box ye-tip">
           <p class="ye-bt">✈️ 공항 한정 · 수하물 주의</p>
-          <p class="ye-bd">후쿠야 <b>하카타노코빈</b>·<b>멘타이키슈</b>는 후쿠오카공항 <b>국내선 2F점 한정</b>이에요. <b>아마오우 딸기</b>는 신선과일 반입 규정을 확인하세요. <b>액체류</b>(TKG 소스·헤어마스크·간장 등)는 기내 반입이 안 되니 <b>위탁 수하물</b>에 넣으세요.</p>
+          <p class="ye-bd">후쿠야 <b>하카타노코빈</b>·<b>멘타이키슈</b>는 후쿠오카공항 <b>국내선 2F점 한정</b>이에요. <b>아마오우 딸기</b>는 신선과일 반입 규정을 확인하세요. <b>액체류</b>(TKG 소스·헤어마스크·간장 등)는 기내 반입이 안 되니 <b>위탁 수하물</b>에 넣으세요 — 자세한 건 위 <b>쇼핑팁 · 면세 받는 법</b> 4단계.</p>
         </div>
 
         <div class="ye-box ye-ask">
@@ -10910,6 +11086,36 @@ h3{
       }, 40);
     });
   }
+})();
+</script>
+<script>
+/* ===== 2026-12-27 추가: 비행·면세 카드 바로가기 버튼 — 해당 탭으로 전환 후 이동 ===== */
+(function () {
+  'use strict';
+  var reduce = false;
+  try {
+    reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  } catch (e) { /* 무시 */ }
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest('[data-goto-tab]') : null;
+    if (!btn) { return; }
+    var panelId = btn.getAttribute('data-goto-tab');
+    var targetId = btn.getAttribute('data-goto-id');
+    var tab = document.querySelector('[role="tab"][aria-controls="' + panelId + '"]');
+    if (tab) { tab.click(); }
+    var target = targetId ? document.getElementById(targetId) : null;
+    if (!target) { return; }
+    window.setTimeout(function () {
+      var tabs = document.querySelector('.tabs');
+      var gap = tabs ? Math.ceil(tabs.getBoundingClientRect().height) + 14 : 96;
+      target.style.scrollMarginTop = gap + 'px';
+      try {
+        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      } catch (e2) {
+        target.scrollIntoView(true);
+      }
+    }, 40);
+  });
 })();
 </script>
 </body>
