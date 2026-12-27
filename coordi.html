@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FBF1F3">
+<meta name="theme-color" content="#FAFAF8">
 <meta name="robots" content="noindex, nofollow">
 <title>시현이 데일리 코디룸</title>
 <script>
@@ -16,79 +16,82 @@ try{
 </script>
 <style>
 /* ==========================================================
-   시현이 데일리 코디룸 — pastel diary theme
+   시현이 데일리 코디룸 — editorial lookbook theme
    ========================================================== */
 :root{
-  --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
-  --serif:"Hahmlet","Nanum Myeongjo","Apple SD Gothic Neo",Georgia,serif;
+  --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  --serif:"Nanum Myeongjo","Noto Serif CJK KR","Noto Serif KR",Georgia,"Times New Roman",serif;
 
-  --bg:#FBF1F3;
-  --paper:#FFFBF8;
+  --bg:#FAFAF8;
+  --paper:#F4F3EF;
   --card:#FFFFFF;
-  --card-2:#FDF4F7;
-  --glass:rgba(251,241,243,.88);
+  --card-2:#F6F5F1;
+  --glass:rgba(250,250,248,.92);
 
-  --ink:#4B3540;
-  --ink-2:#806B77;
-  --ink-3:#B4A2AD;
+  --tx:#141414;
+  --tx-2:#4A4A46;
+  --tx-3:#666660;
 
-  --line:#F3E6EA;
-  --line-2:#EBD9DF;
-  --line-strong:#E2C9D3;
+  --line:#E5E3DC;
+  --line-2:#D6D4CC;
+  --line-3:#B9B7AE;
 
-  --pink:#F4A9BC;
-  --pink-deep:#D5677F;
-  --pink-soft:#FCE7ED;
-  --lav:#BBA8E4;
-  --lav-deep:#8A70C6;
-  --lav-soft:#EFE9FB;
-  --cream:#F8E7C9;
-  --cream-deep:#9C7630;
-  --cream-soft:#FDF6E7;
-  --mint:#A9D9C8;
-  --mint-deep:#3F8E75;
-  --mint-soft:#E7F6F0;
+  --fill:#141414;
+  --on-fill:#FAFAF8;
 
-  --hero-1:rgba(187,168,228,.32);
-  --hero-2:rgba(244,169,188,.3);
-  --dot:rgba(196,150,170,.16);
-  --shadow:0 2px 2px rgba(160,110,130,.05),0 14px 30px -18px rgba(160,110,130,.5);
-  --shadow-soft:0 1px 1px rgba(160,110,130,.04),0 8px 18px -14px rgba(160,110,130,.4);
-  --radius:22px;
+  --mood-bg:#141414;
+  --mood-tx:#FAFAF8;
+  --mood-sub:#C9C7BE;
+  --mood-line:rgba(250,250,248,.18);
+
+  --stage-1:#F7F6F2;
+  --stage-2:#EBE9E2;
+  --sk1:rgba(20,20,20,.16);
+  --sk2:rgba(20,20,20,.34);
+  --skin:#D8C5B6;
+  --hair:#25231F;
+  --shadow-c:rgba(20,20,20,.10);
+
+  --toast-bg:#141414;
+  --toast-tx:#FAFAF8;
+  --focus:#141414;
+  --sel:rgba(20,20,20,.08);
 }
 [data-theme="dark"]{
-  --bg:#191520;
-  --paper:#211B27;
-  --card:#261F2D;
-  --card-2:#2C2433;
-  --glass:rgba(25,21,32,.9);
+  --bg:#101011;
+  --paper:#18181A;
+  --card:#1B1B1D;
+  --card-2:#232325;
+  --glass:rgba(16,16,17,.90);
 
-  --ink:#F3E7EF;
-  --ink-2:#C6B4C1;
-  --ink-3:#8C7B88;
+  --tx:#F3F2EC;
+  --tx-2:#C6C4BC;
+  --tx-3:#9D9B93;
 
-  --line:#342B3B;
-  --line-2:#3F3347;
-  --line-strong:#544260;
+  --line:#2B2B2E;
+  --line-2:#3A3A3E;
+  --line-3:#56565B;
 
-  --pink:#F0A6BA;
-  --pink-deep:#F7BFCE;
-  --pink-soft:#3B2630;
-  --lav:#C6B4EE;
-  --lav-deep:#D6C7F7;
-  --lav-soft:#2F2742;
-  --cream:#3A3021;
-  --cream-deep:#E7C783;
-  --cream-soft:#2C2418;
-  --mint:#9FD6C4;
-  --mint-deep:#8FD6BF;
-  --mint-soft:#20302B;
+  --fill:#F3F2EC;
+  --on-fill:#111112;
 
-  --hero-1:rgba(90,70,140,.3);
-  --hero-2:rgba(130,70,95,.26);
-  --dot:rgba(255,255,255,.05);
-  --shadow:0 2px 2px rgba(0,0,0,.3),0 16px 32px -18px rgba(0,0,0,.85);
-  --shadow-soft:0 1px 1px rgba(0,0,0,.25),0 10px 20px -16px rgba(0,0,0,.8);
+  --mood-bg:#F3F2EC;
+  --mood-tx:#111112;
+  --mood-sub:#4B4B47;
+  --mood-line:rgba(17,17,18,.16);
+
+  --stage-1:#2B2B2E;
+  --stage-2:#1E1E20;
+  --sk1:rgba(255,255,255,.16);
+  --sk2:rgba(255,255,255,.34);
+  --skin:#B7A393;
+  --hair:#5B544D;
+  --shadow-c:rgba(0,0,0,.5);
+
+  --toast-bg:#F3F2EC;
+  --toast-tx:#111112;
+  --focus:#F3F2EC;
+  --sel:rgba(255,255,255,.10);
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -96,28 +99,17 @@ try{
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;min-height:100vh;
-  font-family:var(--sans);font-size:15px;line-height:1.6;letter-spacing:-.01em;
-  color:var(--ink);
-  background:
-    radial-gradient(85vw 50vh at 50% -12%,var(--hero-1) 0%,transparent 62%),
-    radial-gradient(70vw 45vh at 104% 102%,var(--hero-2) 0%,transparent 60%),
-    radial-gradient(60vw 40vh at -10% 60%,rgba(248,231,201,.42) 0%,transparent 65%),
-    var(--bg);
-  background-attachment:fixed;
+  font-family:var(--sans);font-size:15px;line-height:1.62;letter-spacing:-.01em;
+  color:var(--tx);background:var(--bg);
   -webkit-tap-highlight-color:transparent;
   overflow-x:hidden;
 }
-body::before{
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:radial-gradient(var(--dot) 1px,transparent 1px);
-  background-size:22px 22px;opacity:.75;
-}
-h1,h2,h3,h4,p,ul,ol,li,figure{margin:0}
+h1,h2,h3,h4,p,ul,ol,li,figure,dl,dd,dt{margin:0}
 ul,ol{padding:0;list-style:none}
-button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button{font-family:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 input{font-family:inherit}
-::selection{background:var(--lav-soft);color:var(--ink)}
-:focus-visible{outline:2.5px solid var(--lav-deep);outline-offset:2px;border-radius:8px}
+::selection{background:var(--sel);color:var(--tx)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 svg{display:block}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .app{position:relative;z-index:1}
@@ -125,243 +117,271 @@ svg{display:block}
 /* ---------- header ---------- */
 .app-header{
   position:sticky;top:0;z-index:40;
-  padding:calc(9px + env(safe-area-inset-top)) 0 9px;
+  padding:calc(env(safe-area-inset-top) + 0px) 0 0;
   background:var(--glass);
-  -webkit-backdrop-filter:blur(16px) saturate(1.15);
-  backdrop-filter:blur(16px) saturate(1.15);
+  -webkit-backdrop-filter:blur(14px) saturate(1.1);
+  backdrop-filter:blur(14px) saturate(1.1);
   border-bottom:1px solid var(--line);
 }
-.header-inner{max-width:720px;margin:0 auto;padding:0 12px;display:flex;align-items:center;gap:9px}
+.header-inner{max-width:720px;margin:0 auto;height:58px;padding:0 16px;display:flex;align-items:center;gap:8px}
+.home-link{
+  flex:0 0 auto;display:inline-flex;align-items:center;min-height:40px;padding:0 2px;
+  font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--tx);text-decoration:none;white-space:nowrap;
+}
+.home-link:active{opacity:.6}
+.brand{flex:1;min-width:0;text-align:center;line-height:1.2}
+.brand-en{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--tx);text-indent:.22em;white-space:nowrap}
+.brand-ko{margin-top:2px;font-size:13px;font-weight:500;letter-spacing:.02em;color:var(--tx-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .icon-btn{
-  width:42px;height:42px;flex:0 0 42px;border-radius:14px;
-  border:1.5px solid var(--line-2);background:var(--card);
-  display:grid;place-items:center;color:var(--ink-2);text-decoration:none;
+  width:40px;height:40px;flex:0 0 40px;border-radius:2px;
+  border:1px solid var(--line-2);background:var(--card);
+  display:grid;place-items:center;color:var(--tx);
   transition:transform .12s,background .15s,color .15s;
 }
-.icon-btn:active{transform:scale(.94)}
-.icon-btn svg{width:19px;height:19px}
-.icon-btn.back{color:var(--lav-deep);background:var(--lav-soft);border-color:rgba(187,168,228,.45)}
-[data-theme="dark"] .icon-btn.back{border-color:var(--line-strong)}
+.icon-btn:active{transform:scale(.95)}
+.icon-btn svg{width:18px;height:18px}
 [data-theme="dark"] .ico-sun{display:none}
 [data-theme="light"] .ico-moon{display:none}
-.brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
-.brand-badge{
-  width:40px;height:40px;flex:0 0 40px;border-radius:13px;display:grid;place-items:center;
-  font-size:20px;line-height:1;
-  background:linear-gradient(140deg,#E3D8F8 0%,#F3CFE0 55%,#F8E3CC 100%);
-  box-shadow:0 6px 14px -9px rgba(138,112,198,.8), inset 0 1px 0 rgba(255,255,255,.65);
-}
-.brand-text{min-width:0}
-.brand h1{
-  font-size:16px;font-weight:900;line-height:1.25;letter-spacing:-.03em;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);
-}
-.brand-sub{font-size:10px;font-weight:700;color:var(--ink-3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.header-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 
 /* ---------- page ---------- */
-.page{max-width:720px;margin:0 auto;padding:14px 12px calc(46px + env(safe-area-inset-bottom))}
-.view{animation:fadein .3s ease both}
-@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.page{max-width:720px;margin:0 auto;padding:0 16px calc(46px + env(safe-area-inset-bottom))}
+.view{animation:fadein .28s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 
-/* ---------- hero ---------- */
-.hero{position:relative;padding:10px 4px 12px}
-.hero h2{
-  font-family:var(--serif);font-size:clamp(20px,5.8vw,25px);font-weight:800;
-  line-height:1.35;letter-spacing:-.035em;color:var(--ink);word-break:keep-all;
+/* ---------- masthead ---------- */
+.masthead{padding:26px 2px 20px}
+.mast-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--tx)}
+.mast-k{font-size:13px;font-weight:800;letter-spacing:.2em;color:var(--tx)}
+.mast-issue{font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--tx-3);white-space:nowrap}
+.masthead h2{
+  margin-top:18px;
+  font-family:var(--serif);font-size:clamp(29px,8.2vw,40px);font-weight:700;
+  line-height:1.26;letter-spacing:-.035em;color:var(--tx);word-break:keep-all;
 }
-.hero h2 em{font-style:normal;color:var(--lav-deep);box-shadow:inset 0 -.42em 0 var(--lav-soft);padding:0 2px}
-.hero p{margin-top:7px;font-size:12px;font-weight:600;line-height:1.6;color:var(--ink-2);word-break:keep-all}
-.hero-deco{position:absolute;right:2px;top:0;font-size:27px;opacity:.55;transform:rotate(8deg);pointer-events:none}
+.mast-sub{margin-top:12px;font-size:14px;font-weight:400;line-height:1.7;color:var(--tx-2);word-break:keep-all;max-width:32em}
+.mast-tags{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:18px;padding-top:12px;border-top:1px solid var(--line-2)}
+.mast-tags span{font-size:13px;font-weight:700;letter-spacing:.07em;color:var(--tx-3)}
 
-/* ---------- card ---------- */
-.card{
-  position:relative;margin-top:12px;padding:16px;
-  background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
-  box-shadow:var(--shadow-soft);
+/* ---------- section head ---------- */
+.sec-head{display:flex;align-items:flex-start;gap:12px;padding-bottom:13px;margin-bottom:15px;border-bottom:1px solid var(--tx)}
+.sec-no{flex:0 0 auto;font-family:var(--serif);font-style:italic;font-size:26px;line-height:1;font-weight:700;letter-spacing:-.02em;color:var(--tx)}
+.sec-titles{flex:1;min-width:0}
+.sec-en{display:block;font-size:13px;font-weight:800;letter-spacing:.16em;line-height:1.35;color:var(--tx-3)}
+.sec-titles h2{margin-top:2px;font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.38;color:var(--tx);word-break:keep-all}
+.sec-cap{flex:0 0 auto;align-self:flex-end;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--tx-3);white-space:nowrap}
+
+/* ---------- panel ---------- */
+.panel{margin-top:14px;padding:20px 18px;background:var(--card);border:1px solid var(--line);border-radius:4px}
+.sec{margin-top:26px}
+.sec .sec-head{margin-left:2px;margin-right:2px}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:48px;padding:0 18px;border-radius:2px;
+  border:1px solid var(--tx);background:var(--fill);color:var(--on-fill);
+  font-size:14px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
+  transition:transform .12s,opacity .15s,background .15s,color .15s;
 }
-.card-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.card-head .ci{font-size:17px;line-height:1}
-.card-head h3{font-size:14px;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
-.card-head .cap{margin-left:auto;font-size:10px;font-weight:800;color:var(--ink-3)}
-.bullets li{position:relative;padding:4px 0 4px 14px;font-size:11.5px;line-height:1.62;font-weight:600;color:var(--ink-2);word-break:keep-all}
-.bullets li::before{content:"";position:absolute;left:2px;top:11px;width:5px;height:5px;border-radius:50%;background:var(--lav)}
-.bullets li b{color:var(--ink)}
+.btn:active{transform:scale(.985)}
+.btn-block{width:100%}
+.btn-ghost{background:transparent;color:var(--tx);border-color:var(--line-3)}
 
 /* ---------- temperature ---------- */
-.temp-row{display:flex;gap:6px;align-items:stretch}
-.temp-input{
-  flex:1;min-width:0;display:flex;align-items:center;gap:6px;padding:0 12px;
-  border:1.5px solid var(--line-2);border-radius:14px;background:var(--paper);
+.temp-row{display:flex;gap:8px;align-items:stretch}
+.temp-field{
+  flex:1;min-width:0;display:block;padding:8px 14px 6px;
+  border:1px solid var(--line-2);border-radius:2px;background:var(--paper);
 }
-.temp-input input{
-  flex:1;min-width:0;min-height:46px;border:0;background:none;color:var(--ink);
-  font-size:16px;font-weight:900;letter-spacing:-.02em;text-align:left;outline:none;
+.field-label{display:block;font-size:13px;font-weight:600;line-height:1.35;color:var(--tx-3)}
+.temp-val{display:flex;align-items:baseline;gap:4px}
+.temp-val input{
+  flex:1;min-width:0;width:100%;height:38px;padding:0;border:0;background:none;
+  color:var(--tx);font-size:24px;font-weight:800;letter-spacing:-.02em;outline:none;
   -moz-appearance:textfield;
 }
-.temp-input input::placeholder{font-size:13px;font-weight:700;color:var(--ink-3);letter-spacing:-.02em}
-.temp-input input::-webkit-outer-spin-button,
-.temp-input input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.temp-input .unit{font-size:14px;font-weight:900;color:var(--ink-3)}
-.temp-row .btn{flex:0 0 auto;padding:10px 16px}
-.btn{
-  min-height:46px;padding:10px 14px;border-radius:14px;
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  font-size:12.5px;font-weight:900;letter-spacing:-.02em;
-  border:1.5px solid var(--line-2);background:var(--card);color:var(--ink-2);
-  transition:transform .12s,background .15s;
-}
-.btn:active{transform:scale(.97)}
-.btn svg{width:15px;height:15px}
-.btn.primary{background:linear-gradient(135deg,#C9B7F1 0%,#A992DE 55%,#E39EBE 100%);color:#fff;border-color:transparent;box-shadow:0 8px 16px -12px rgba(138,112,198,.95)}
-.btn.soft{background:var(--lav-soft);color:var(--lav-deep);border-color:rgba(187,168,228,.42)}
-.btn.ghost{background:transparent}
-.btn.grow{flex:1}
-.btn.sm{min-height:38px;padding:8px 12px;font-size:11.5px;border-radius:12px}
-
+.temp-val input::placeholder{font-size:20px;font-weight:500;color:var(--tx-3);opacity:1}
+.temp-val input::-webkit-outer-spin-button,
+.temp-val input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.temp-val .unit{font-size:15px;font-weight:700;color:var(--tx-3)}
+.temp-row .btn{flex:0 0 auto;padding:0 16px;align-self:stretch;height:auto}
 .temp-out{
-  margin-top:11px;padding:13px 14px;border-radius:16px;
-  background:linear-gradient(152deg,var(--lav-soft) 0%,var(--card) 82%);
-  border:1.5px solid rgba(187,168,228,.45);
+  margin-top:12px;padding:16px;
+  background:var(--paper);border:1px solid var(--line-2);border-top:2px solid var(--tx);border-radius:2px;
 }
-.temp-out .tline{display:flex;align-items:center;gap:8px}
-.temp-out .big{font-family:var(--serif);font-size:23px;font-weight:800;letter-spacing:-.03em;color:var(--lav-deep);line-height:1.1}
-.temp-out .tname{font-size:11px;font-weight:900;color:var(--ink-2);letter-spacing:-.02em}
-.temp-out ul{margin-top:8px}
-.temp-out li{display:flex;gap:7px;padding:3px 0;font-size:11.5px;line-height:1.55;font-weight:600;color:var(--ink);word-break:keep-all}
-.temp-out li b{flex:0 0 42px;font-size:10px;font-weight:900;color:var(--ink-3);padding-top:2px}
-.temp-out .tnote{margin-top:7px;font-size:10.5px;font-weight:700;color:var(--lav-deep)}
-.temp-empty{font-size:11.5px;font-weight:700;color:var(--ink-3);line-height:1.65;padding:4px 0}
+.tline{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.temp-out .big{font-family:var(--serif);font-size:34px;font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--tx)}
+.temp-out .tname{font-size:15px;font-weight:700;color:var(--tx)}
+.temp-out ul{margin-top:12px;border-top:1px solid var(--line-2)}
+.temp-out li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.55;color:var(--tx)}
+.temp-out li b{flex:0 0 40px;font-size:13px;font-weight:700;color:var(--tx-3)}
+.temp-out .tnote{margin-top:10px;font-size:13px;line-height:1.65;color:var(--tx-2);word-break:keep-all}
+.temp-empty{padding:2px 0;font-size:14px;line-height:1.65;color:var(--tx-2);word-break:keep-all}
 
 /* ---------- filters ---------- */
-.filters{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:0 -2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.filters{
+  display:flex;gap:6px;overflow-x:auto;padding:2px 16px 12px;margin:0 -16px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
 .filters::-webkit-scrollbar{display:none}
 .chip{
-  flex:0 0 auto;min-height:40px;padding:8px 13px;border-radius:999px;
-  font-size:11.5px;font-weight:800;letter-spacing:-.02em;
-  border:1.5px solid var(--line-2);background:var(--card);color:var(--ink-2);
-  transition:background .16s,border-color .16s,color .16s,transform .12s;
+  flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:999px;
+  border:1px solid var(--line-2);background:var(--card);color:var(--tx-2);
+  font-size:14px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s,transform .12s;
 }
 .chip:active{transform:scale(.97)}
-.chip[aria-pressed="true"]{background:var(--lav-soft);border-color:var(--lav);color:var(--lav-deep)}
-.chip.fav[aria-pressed="true"]{background:var(--cream-soft);border-color:rgba(248,231,201,.9);color:var(--cream-deep)}
+.chip[aria-pressed="true"]{background:var(--fill);border-color:var(--fill);color:var(--on-fill);font-weight:700}
 
-/* ---------- coordi cards ---------- */
-.look-grid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:10px;margin-top:2px}
-.look{
-  position:relative;padding:14px;border-radius:19px;text-align:left;
-  background:var(--card);border:1.5px solid var(--line);box-shadow:var(--shadow-soft);
-  transition:transform .14s,border-color .18s;
+/* ---------- look cards ---------- */
+.look-grid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:10px}
+.look{position:relative;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:4px}
+.look-top{display:flex;align-items:baseline;gap:8px;padding-right:40px}
+.look-no{flex:0 0 auto;font-family:var(--serif);font-style:italic;font-size:15px;font-weight:700;color:var(--tx-3)}
+.look-name{font-size:16px;font-weight:800;line-height:1.4;letter-spacing:-.03em;color:var(--tx);word-break:keep-all}
+.look-meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin-top:5px;font-size:13px;font-weight:600;color:var(--tx-3);letter-spacing:.01em}
+.look-meta span{display:inline-flex;align-items:center;gap:10px}
+.look-meta span + span::before{content:"";width:1px;height:11px;background:var(--line-3)}
+.look-spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.look-spec div{display:flex;align-items:baseline;gap:8px;min-width:0}
+.look-spec dt{flex:0 0 28px;font-size:13px;font-weight:500;color:var(--tx-3)}
+.look-spec dd{min-width:0;font-size:14px;font-weight:600;line-height:1.5;color:var(--tx);overflow-wrap:anywhere}
+.look-tip{margin-top:10px;font-size:13px;line-height:1.65;color:var(--tx-2);word-break:keep-all}
+.mark-btn{
+  position:absolute;top:9px;right:9px;width:36px;height:36px;border-radius:50%;
+  border:1px solid transparent;display:grid;place-items:center;color:var(--tx-3);
+  transition:color .15s,background .15s,border-color .15s,transform .12s;
 }
-.look:active{transform:scale(.99)}
-.look-top{display:flex;align-items:flex-start;gap:9px;padding-right:34px}
-.look-emo{flex:0 0 40px;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:var(--card-2);border:1px solid var(--line)}
-.look-name{font-size:14px;font-weight:900;letter-spacing:-.03em;color:var(--ink);line-height:1.35;word-break:keep-all}
-.look-when{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-.mt{font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:999px;background:var(--card-2);color:var(--ink-2);border:1px solid var(--line)}
-.mt.temp{background:var(--mint-soft);color:var(--mint-deep);border-color:rgba(169,217,200,.5)}
-.mt.occ{background:var(--lav-soft);color:var(--lav-deep);border-color:rgba(187,168,228,.4)}
-.look-items{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
-.itm{
-  display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:9px;
-  font-size:10.5px;font-weight:700;color:var(--ink);background:var(--card-2);border:1px solid var(--line);
+.mark-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.mark-btn[aria-pressed="true"]{color:var(--tx);background:var(--sel);border-color:var(--line-2)}
+.mark-btn[aria-pressed="true"] svg{fill:currentColor}
+.mark-btn:active{transform:scale(.9)}
+.look-empty{
+  grid-column:1 / -1;padding:28px 12px;text-align:center;
+  font-size:14px;line-height:1.7;color:var(--tx-2);word-break:keep-all;
+  background:var(--card);border:1px dashed var(--line-2);border-radius:4px;
 }
-.itm b{font-size:9px;font-weight:900;color:var(--ink-3);letter-spacing:.02em}
-.look-tip{margin-top:8px;font-size:10.5px;line-height:1.6;font-weight:600;color:var(--ink-3);word-break:keep-all}
-.star{
-  position:absolute;top:8px;right:7px;width:34px;height:34px;border-radius:50%;
-  display:grid;place-items:center;color:var(--ink-3);
-  transition:color .15s,background .15s,transform .12s;
-}
-.star svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
-.star[aria-pressed="true"] svg{fill:currentColor;stroke:none}
-.star[aria-pressed="true"]{color:#E6A93E;background:var(--cream-soft)}
-.star:active{transform:scale(.9)}
-[data-theme="dark"] .star[aria-pressed="true"]{color:var(--cream-deep)}
 
-/* ---------- simulator ---------- */
-.sim{display:grid;grid-template-columns:126px minmax(0,1fr);gap:12px;align-items:start;margin-top:6px}
-.stage{
-  position:relative;padding:8px;border-radius:18px;
-  background:radial-gradient(120% 90% at 50% 0%,var(--lav-soft) 0%,var(--card-2) 70%);
-  border:1.5px solid var(--line-2);
-}
-.stage svg{width:100%;height:auto}
-.stage .floor{stroke:var(--line-strong)}
-.sim-right{min-width:0}
-.pal-row{margin-top:6px}
-.pal-row:first-child{margin-top:0}
-.pal-label{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10px;font-weight:900;letter-spacing:-.01em;color:var(--ink-2);margin-bottom:4px}
-.pal-label span{color:var(--ink-3);font-weight:800;font-size:9.5px}
-.swatches{display:flex;gap:4px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.swatches::-webkit-scrollbar{display:none}
+/* ---------- studio / simulator ---------- */
+.studio-grid{display:block}
+.lookbook{border:1px solid var(--line-2);border-radius:3px;background:var(--card);overflow:hidden}
+.lookbook-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.lookbook-top span{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--tx-3);white-space:nowrap}
+.lookbook-top #lookMoodEn{color:var(--tx);letter-spacing:.12em;overflow:hidden;text-overflow:ellipsis}
+.lookbook-stage{display:flex;justify-content:center;padding:8px 0 0;background:linear-gradient(180deg,var(--stage-1) 0%,var(--stage-2) 100%)}
+.croquis{width:auto;height:286px;max-width:100%}
+.fig-floor{fill:var(--shadow-c)}
+.fig-hair{fill:var(--hair)}
+.fig-skin{fill:var(--skin)}
+.fig-shape{stroke:var(--sk1);stroke-width:1;stroke-linejoin:round}
+.fig-shoe{stroke:var(--sk2)}
+.fig-line{fill:none;stroke:var(--sk2);stroke-width:1;stroke-linecap:round}
+.lookbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:10px 12px 6px;border-top:1px solid var(--line)}
+.lookbar i{display:block;height:14px;border-radius:2px;box-shadow:inset 0 0 0 1px var(--sk1)}
+.lookbar-labels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:0 12px 12px}
+.lookbar-labels span{font-size:13px;font-weight:600;color:var(--tx-3);text-align:left}
+
+.mood{margin-top:12px;padding:16px;border-radius:3px;background:var(--mood-bg);color:var(--mood-tx)}
+.mood-k{font-size:13px;font-weight:800;letter-spacing:.18em;color:var(--mood-sub)}
+.mood-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin-top:4px}
+.mood-row strong{font-size:22px;font-weight:800;line-height:1.3;letter-spacing:-.03em;color:var(--mood-tx)}
+.mood-en{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--mood-sub);white-space:nowrap}
+.mood-tip{margin-top:10px;padding-top:10px;border-top:1px solid var(--mood-line);font-size:14px;line-height:1.65;color:var(--mood-tx);word-break:keep-all}
+.mood-ratio{margin-top:6px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--mood-sub)}
+
+.pickers{margin-top:14px}
+.picker{padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}
+.picker:first-child{margin-top:0;padding-top:2px;border-top:0}
+.picker-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:9px}
+.picker-slot{font-size:13px;font-weight:700;letter-spacing:.05em;color:var(--tx-3)}
+.picker-name{font-size:14px;font-weight:700;color:var(--tx)}
+.swatches{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
 .sc{
-  flex:0 0 auto;width:26px;height:26px;border-radius:9px;
-  border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(120,90,105,.14);
-  transition:transform .12s,border-color .15s;
+  position:relative;width:100%;aspect-ratio:1 / 1;min-height:32px;border-radius:3px;
+  box-shadow:inset 0 0 0 1px var(--sk1);
+  transition:transform .1s,box-shadow .15s;
 }
-.sc[aria-pressed="true"]{border-color:var(--lav-deep);transform:scale(1.06)}
-.sc:active{transform:scale(.94)}
-.preview{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;
-  margin-top:11px;padding:10px 11px;border-radius:13px;
-  background:var(--card-2);border:1px dashed var(--line-strong);
+.sc:active{transform:scale(.93)}
+.sc[aria-pressed="true"]{z-index:1;box-shadow:inset 0 0 0 1px var(--sk1),0 0 0 1.5px var(--card),0 0 0 3px var(--tx)}
+
+.mood-pick{margin-top:18px;padding-top:16px;border-top:1px solid var(--line-2)}
+.block-label{margin-bottom:8px;font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--tx-3)}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.seg-btn{
+  min-height:42px;padding:0 2px;border:1px solid var(--line-2);border-radius:2px;
+  background:var(--card);color:var(--tx-2);font-size:14px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s,transform .12s;
 }
-.preview .pv{display:flex;align-items:center;gap:5px;min-width:0}
-.preview .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.preview .dot{width:14px;height:14px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(120,90,105,.18);flex:0 0 14px}
-.preview .nm{font-size:10.5px;font-weight:800;color:var(--ink-2)}
-.harmony{margin-top:8px;padding:10px 12px;border-radius:13px;background:var(--lav-soft);border:1px solid rgba(187,168,228,.4);font-size:11px;line-height:1.6;font-weight:700;color:var(--lav-deep);word-break:keep-all}
-[data-theme="dark"] .harmony{border-color:var(--line-strong)}
-.sim-btns{display:flex;gap:6px;margin-top:11px}
-.saved{margin-top:10px}
-.saved-head{display:flex;align-items:center;gap:7px;margin:14px 0 4px}
-.saved-head .ci{font-size:14px;line-height:1}
-.saved-head h3{font-size:12.5px;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
-.saved-head .cap{margin-left:auto;font-size:10px;font-weight:800;color:var(--ink-3)}
-.saved-item{
-  display:flex;align-items:center;gap:8px;padding:9px 2px;border-top:1px dashed var(--line-2);
-}
-.saved-item:first-child{border-top:0}
-.saved-dots{display:flex;gap:3px;flex:0 0 auto}
-.saved-dots i{width:13px;height:13px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(120,90,105,.18)}
-.saved-nm{flex:1;min-width:0;font-size:11px;font-weight:800;color:var(--ink);overflow-wrap:anywhere;line-height:1.45}
-.saved-del{flex:0 0 30px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:var(--ink-3)}
-.saved-del:active{background:var(--pink-soft);color:var(--pink-deep)}
-.saved-del svg{width:13px;height:13px}
-.empty{padding:14px 8px;text-align:center;font-size:11px;font-weight:700;color:var(--ink-3);line-height:1.65}
+.seg-btn:active{transform:scale(.97)}
+.seg-btn[aria-pressed="true"]{background:var(--fill);border-color:var(--fill);color:var(--on-fill);font-weight:700}
+.mood-pick .btn{margin-top:8px}
+
+.sim-actions{margin-top:14px}
+.sim-actions .btn[aria-pressed="true"]{background:transparent;border-color:var(--tx);color:var(--tx)}
+
+.liked{margin-top:22px;padding-top:16px;border-top:1px solid var(--tx)}
+.liked-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.liked-head h3{font-size:16px;font-weight:800;letter-spacing:-.03em;color:var(--tx)}
+.liked-head .cap{font-size:13px;font-weight:600;color:var(--tx-3)}
+.liked-empty{margin-top:10px;font-size:13px;line-height:1.65;color:var(--tx-2);word-break:keep-all}
+.liked-list{margin-top:4px}
+.liked-item{display:flex;align-items:stretch;gap:4px;border-bottom:1px solid var(--line)}
+.liked-load{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:12px 2px;text-align:left}
+.liked-load:active{opacity:.65}
+.liked-bars{flex:0 0 auto;display:flex;gap:2px}
+.liked-bars i{display:block;width:16px;height:28px;border-radius:2px;box-shadow:inset 0 0 0 1px var(--sk1)}
+.liked-info{flex:1;min-width:0}
+.liked-legend{margin-top:6px;font-size:13px;font-weight:500;line-height:1.5;color:var(--tx-3)}
+.liked-nm{display:block;font-size:13px;font-weight:700;line-height:1.45;color:var(--tx);word-break:keep-all;overflow-wrap:normal}
+.liked-sub{display:block;margin-top:2px;font-size:13px;font-weight:500;line-height:1.45;color:var(--tx-3)}
+.liked-del{flex:0 0 42px;width:42px;display:grid;place-items:center;color:var(--tx-3);border-left:1px solid var(--line);transition:color .15s,background .15s}
+.liked-del:active{background:var(--sel);color:var(--tx)}
+.liked-del svg{width:14px;height:14px}
+
+/* ---------- notes ---------- */
+.notes-list li{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.65;color:var(--tx-2);word-break:keep-all}
+.notes-list li:first-child{border-top:0;padding-top:2px}
+.notes-list li:last-child{padding-bottom:2px}
+.notes-list .n{flex:0 0 22px;font-family:var(--serif);font-style:italic;font-size:14px;font-weight:700;line-height:1.65;color:var(--tx-3)}
+.notes-list span:last-child{flex:1;min-width:0}
+.notes-list b{font-weight:700;color:var(--tx)}
+
+/* ---------- footer ---------- */
+.foot{margin-top:26px;padding:16px 0 4px;border-top:1px solid var(--tx);text-align:center}
+.foot-note{display:block;font-size:13px;font-weight:500;line-height:1.7;letter-spacing:.02em;color:var(--tx-3)}
 
 /* ---------- toast ---------- */
 .toast{
-  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:90;
-  transform:translate(-50%,14px);opacity:0;pointer-events:none;
-  padding:10px 16px;border-radius:999px;max-width:88vw;text-align:center;
-  background:rgba(75,53,64,.94);color:#FFF6F8;font-size:11.5px;font-weight:800;
-  box-shadow:0 12px 24px -14px rgba(0,0,0,.7);
-  transition:opacity .22s,transform .22s;
+  position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:90;
+  transform:translate(-50%,12px);opacity:0;pointer-events:none;
+  max-width:calc(100vw - 40px);padding:11px 18px;border-radius:2px;text-align:center;
+  background:var(--toast-bg);color:var(--toast-tx);font-size:14px;font-weight:600;line-height:1.4;
+  box-shadow:0 12px 26px -14px rgba(0,0,0,.55);
+  transition:opacity .2s,transform .2s;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
-
-.foot{margin-top:22px;text-align:center}
-.foot p{font-size:10.5px;line-height:1.7;font-weight:700;color:var(--ink-3)}
 
 @media (min-width:560px){
   .look-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (min-width:640px){
-  .page{padding-left:20px;padding-right:20px}
-  .sim{grid-template-columns:150px minmax(0,1fr);gap:16px}
+  .page{padding-left:24px;padding-right:24px}
+  .header-inner{padding:0 24px}
+  .filters{margin:0 -24px;padding-left:24px;padding-right:24px}
+  .studio-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:start}
+  .studio-grid .mood{margin-top:0}
+  .croquis{height:300px}
 }
 @media (max-width:360px){
-  .page{padding-left:10px;padding-right:10px}
-  .header-inner{padding:0 10px;gap:7px}
-  .brand-badge{width:36px;height:36px;flex:0 0 36px;font-size:18px}
-  .brand h1{font-size:14.5px}
-  .brand-sub{font-size:9.5px}
-  .icon-btn{width:40px;height:40px;flex:0 0 40px}
-  .sim{grid-template-columns:108px minmax(0,1fr);gap:9px}
-  .sc{width:24px;height:24px}
-  .look{padding:12px}
+  .page{padding-left:12px;padding-right:12px}
+  .header-inner{padding:0 12px}
+  .filters{margin:0 -12px;padding-left:12px;padding-right:12px}
+  .panel{padding:16px 14px}
+  .croquis{height:248px}
+  .brand-en{letter-spacing:.16em;text-indent:.16em}
+  .sec-titles h2{font-size:18px}
+  .sec-no{font-size:23px}
+  .swatches{gap:5px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -369,29 +389,36 @@ svg{display:block}
 </style>
 </head>
 <body>
-<!-- 🔒 공부 도장 4개 전 잠금 가드 -->
+<!-- 공부 도장 4개 전 잠금 가드 -->
 <script>
 (function(){
   var NEED = 4, n = 0;
   try { n = parseInt(localStorage.getItem('sihyun_stamps') || '0', 10); } catch(e){ n = 0; }
   if (isNaN(n) || n < 0) { n = 0; }
   if (n >= NEED) { return; }
+  var SANS = '"Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif';
+  var SERIF = '"Nanum Myeongjo","Noto Serif CJK KR","Noto Serif KR",Georgia,"Times New Roman",serif';
   var css = document.createElement('style');
   css.textContent =
-    '#sihyunLock{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:2147482001;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(255,247,250,.96);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-family:inherit}'
-    + '#sihyunLock .lk-card{width:100%;max-width:330px;padding:26px 22px;border-radius:24px;background:#fff;border:1.5px solid #F4D9E3;box-shadow:0 18px 40px -22px rgba(120,70,100,.45);text-align:center}'
-    + '#sihyunLock .lk-ico{font-size:40px;line-height:1;display:block;margin-bottom:10px}'
-    + '#sihyunLock h2{font-size:17px;font-weight:900;color:#4B3540;line-height:1.35;letter-spacing:-.02em;word-break:keep-all}'
-    + '#sihyunLock p{margin-top:8px;font-size:12px;font-weight:700;color:#8B6E7C;line-height:1.55;word-break:keep-all}'
-    + '#sihyunLock .lk-bar{display:flex;gap:5px;justify-content:center;margin-top:14px}'
-    + '#sihyunLock .lk-bar i{width:16px;height:16px;border-radius:50%;background:#F3E3EA;border:1.5px dashed #E3C4D1}'
-    + '#sihyunLock .lk-bar i.on{background:#F4A9BC;border-style:solid;border-color:#D5677F}'
-    + '#sihyunLock a{margin-top:18px;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:14px;background:linear-gradient(135deg,#F4A9BC,#BBA8E4);color:#fff;font-size:13px;font-weight:900;text-decoration:none}'
-    + '[data-theme="dark"] #sihyunLock{background:rgba(28,21,32,.96)}'
-    + '[data-theme="dark"] #sihyunLock .lk-card{background:#2A2132;border-color:#4A3B54}'
-    + '[data-theme="dark"] #sihyunLock h2{color:#F6E9F1}'
-    + '[data-theme="dark"] #sihyunLock p{color:#C9B3C1}'
-    + '[data-theme="dark"] #sihyunLock .lk-bar i{background:#3A2E42;border-color:#54435F}';
+    '#sihyunLock{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:2147482001;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(250,250,248,.97);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-family:' + SANS + '}'
+    + '#sihyunLock .lk-card{width:100%;max-width:330px;padding:28px 22px;border-radius:4px;background:#fff;border:1px solid #141414;text-align:center}'
+    + '#sihyunLock .lk-k{font-size:13px;font-weight:800;letter-spacing:.22em;color:#666660}'
+    + '#sihyunLock .lk-lock{width:34px;height:34px;margin:14px auto 12px;display:block;color:#141414}'
+    + '#sihyunLock h2{margin-top:10px;font-family:' + SERIF + ';font-size:19px;font-weight:700;color:#141414;line-height:1.45;letter-spacing:-.03em;word-break:keep-all}'
+    + '#sihyunLock p{margin-top:8px;font-size:14px;font-weight:500;color:#4A4A46;line-height:1.65;word-break:keep-all}'
+    + '#sihyunLock .lk-bar{display:flex;gap:6px;justify-content:center;margin-top:16px}'
+    + '#sihyunLock .lk-bar i{width:34px;height:6px;border-radius:1px;background:#E5E3DC;border:1px solid #D6D4CC}'
+    + '#sihyunLock .lk-bar i.on{background:#141414;border-color:#141414}'
+    + '#sihyunLock a{margin-top:20px;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:2px;background:#141414;color:#FAFAF8;font-size:14px;font-weight:700;text-decoration:none}'
+    + '[data-theme="dark"] #sihyunLock{background:rgba(16,16,17,.97)}'
+    + '[data-theme="dark"] #sihyunLock .lk-card{background:#1B1B1D;border-color:#F3F2EC}'
+    + '[data-theme="dark"] #sihyunLock .lk-k{color:#9D9B93}'
+    + '[data-theme="dark"] #sihyunLock .lk-lock{color:#F3F2EC}'
+    + '[data-theme="dark"] #sihyunLock h2{color:#F3F2EC}'
+    + '[data-theme="dark"] #sihyunLock p{color:#C6C4BC}'
+    + '[data-theme="dark"] #sihyunLock .lk-bar i{background:#2B2B2E;border-color:#3A3A3E}'
+    + '[data-theme="dark"] #sihyunLock .lk-bar i.on{background:#F3F2EC;border-color:#F3F2EC}'
+    + '[data-theme="dark"] #sihyunLock a{background:#F3F2EC;color:#111112}';
   document.head.appendChild(css);
   function build(){
     var d = document.createElement('div');
@@ -401,165 +428,234 @@ svg{display:block}
     d.setAttribute('aria-label', '공부 도장 잠금');
     var bar = '';
     for (var i = 0; i < NEED; i++) { bar += '<i' + (i < n ? ' class="on"' : '') + '></i>'; }
-    d.innerHTML = '<div class="lk-card"><span class="lk-ico">🔒</span>'
-      + '<h2>공부 도장 4개를 모으면 열려요!</h2>'
+    d.innerHTML = '<div class="lk-card">'
+      + '<p class="lk-k">STUDY ROOM</p>'
+      + '<svg class="lk-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="1.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>'
+      + '<h2>공부 도장 4개를 모으면 열려요</h2>'
       + '<p>지금 ' + n + '/' + NEED + '개 · 공부방에서 오늘 미션을 마치면 도장이 하나씩 쌓여요.</p>'
       + '<div class="lk-bar" aria-hidden="true">' + bar + '</div>'
-      + '<a href="index.html">&lt; 홈으로</a></div>';
+      + '<a href="index.html">‹ 홈으로</a></div>';
     (document.body || document.documentElement).appendChild(d);
     document.documentElement.style.overflow = 'hidden';
   }
   if (document.body) { build(); } else { document.addEventListener('DOMContentLoaded', build); }
 })();
 </script>
-<div class="app">
+
+<div class="app" id="app">
 
   <header class="app-header">
     <div class="header-inner">
-      <a class="icon-btn back" href="index.html" aria-label="메인 화면으로 돌아가기">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
-      </a>
+      <a class="home-link" href="index.html" aria-label="메인 화면으로 돌아가기">‹ 홈으로</a>
       <div class="brand">
-        <span class="brand-badge" aria-hidden="true">👗</span>
-        <div class="brand-text">
-          <h1>시현이 데일리 코디룸</h1>
-          <p class="brand-sub">오늘 기온에 맞는 옷 고르기</p>
-        </div>
+        <p class="brand-en">COORDI ROOM</p>
+        <h1 class="brand-ko">시현이 데일리 코디룸</h1>
       </div>
-      <div class="header-actions">
-        <button class="icon-btn" id="btnTheme" type="button" aria-label="다크 모드로 바꾸기">
-          <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.4A8.4 8.4 0 1 1 9.6 4a6.8 6.8 0 0 0 10.4 10.4z"/></svg>
-          <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
-        </button>
-      </div>
+      <button class="icon-btn" id="btnTheme" type="button" aria-label="다크 모드로 바꾸기">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.4A8.4 8.4 0 1 1 9.6 4a6.8 6.8 0 0 0 10.4 10.4z"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+      </button>
     </div>
   </header>
 
   <main class="page">
 
-    <section class="hero">
-      <span class="hero-deco" aria-hidden="true">🧥</span>
-      <h2>오늘 몇 도인지 보고,<br><em>옷장 문</em>을 열어요</h2>
-      <p>기온에 맞는 옷차림부터 상황별 코디, 색 조합까지 한곳에서.</p>
+    <!-- ================= 마스트헤드 ================= -->
+    <section class="masthead view" aria-labelledby="mastTitle">
+      <div class="mast-row">
+        <span class="mast-k">DAILY LOOKBOOK</span>
+        <span class="mast-issue">ISSUE 01</span>
+      </div>
+      <h2 id="mastTitle">오늘의 온도에 맞춰,<br>옷장을 엽니다.</h2>
+      <p class="mast-sub">기온별 옷차림부터 상황별 데일리 코디 12, 그리고 컬러 조합 스튜디오까지 한 화면에.</p>
+      <div class="mast-tags" aria-hidden="true">
+        <span>LAYERING</span><span>OFF-DUTY</span><span>CHIC</span><span>PREPPY</span>
+      </div>
     </section>
 
-    <!-- ================= 기온 ================= -->
-    <section class="card" style="margin-top:2px">
-      <div class="card-head"><span class="ci" aria-hidden="true">🌡️</span><h3>오늘 기온 체크</h3><span class="cap" id="tempSaved">—</span></div>
+    <!-- ================= 01 기온 ================= -->
+    <section class="panel" id="temp" aria-labelledby="hTemp">
+      <div class="sec-head">
+        <span class="sec-no" aria-hidden="true">01</span>
+        <div class="sec-titles">
+          <span class="sec-en">TODAY'S TEMPERATURE</span>
+          <h2 id="hTemp">오늘 기온 체크</h2>
+        </div>
+        <span class="sec-cap" id="tempSaved"></span>
+      </div>
       <div class="temp-row">
-        <label class="temp-input">
-          <input type="number" id="tempInput" inputmode="numeric" min="-30" max="45" step="1" placeholder="기온" aria-label="오늘 기온 입력(섭씨)">
-          <span class="unit">°C</span>
+        <label class="temp-field">
+          <span class="field-label">오늘 아침 기온</span>
+          <span class="temp-val">
+            <input type="number" id="tempInput" inputmode="numeric" min="-30" max="45" step="1" placeholder="기온" aria-label="오늘 기온 입력(섭씨)">
+            <span class="unit">°C</span>
+          </span>
         </label>
-        <button class="btn primary" type="button" id="tempGo">옷차림 보기</button>
+        <button class="btn" type="button" id="tempGo">옷차림 보기</button>
       </div>
       <div class="temp-out" id="tempOut" hidden></div>
-      <div class="temp-empty" id="tempEmpty">기온을 넣으면 겉옷·상의·하의·신발까지 딱 맞게 골라 줄게요. (아침 기준이 좋아요)</div>
+      <p class="temp-empty" id="tempEmpty">기온을 넣으면 겉옷·상의·하의·신발까지 맞춰 골라 드려요. 아침 기준으로 확인해 보세요.</p>
     </section>
 
-    <!-- ================= 상황별 코디 ================= -->
-    <section style="margin-top:18px">
-      <div class="card-head" style="margin:0 2px 6px"><span class="ci" aria-hidden="true">🧸</span><h3>상황별 데일리 코디</h3><span class="cap" id="lookCount">12개</span></div>
+    <!-- ================= 02 상황별 코디 ================= -->
+    <section class="sec" id="looks" aria-labelledby="hLooks">
+      <div class="sec-head">
+        <span class="sec-no" aria-hidden="true">02</span>
+        <div class="sec-titles">
+          <span class="sec-en">DAILY LOOKS</span>
+          <h2 id="hLooks">상황별 데일리 코디</h2>
+        </div>
+        <span class="sec-cap" id="lookCount">12개</span>
+      </div>
       <div class="filters" role="group" aria-label="코디 상황 필터">
         <button class="chip" type="button" data-cat="all" aria-pressed="true">전체</button>
-        <button class="chip" type="button" data-cat="school" aria-pressed="false">🏫 학원·학교</button>
-        <button class="chip" type="button" data-cat="weekend" aria-pressed="false">☕ 주말·외출</button>
-        <button class="chip" type="button" data-cat="weather" aria-pressed="false">🌧️ 날씨</button>
-        <button class="chip" type="button" data-cat="special" aria-pressed="false">🎉 특별한 날</button>
-        <button class="chip fav" type="button" data-cat="fav" aria-pressed="false">⭐ 찜한 코디</button>
+        <button class="chip" type="button" data-cat="school" aria-pressed="false">학원·학교</button>
+        <button class="chip" type="button" data-cat="weekend" aria-pressed="false">주말·외출</button>
+        <button class="chip" type="button" data-cat="weather" aria-pressed="false">날씨</button>
+        <button class="chip" type="button" data-cat="special" aria-pressed="false">특별한 날</button>
+        <button class="chip" type="button" data-cat="fav" aria-pressed="false">찜한 코디</button>
       </div>
       <div class="look-grid" id="lookGrid"></div>
     </section>
 
-    <!-- ================= 색 조합 ================= -->
-    <section class="card">
-      <div class="card-head"><span class="ci" aria-hidden="true">🎨</span><h3>컬러 조합 시뮬레이터</h3><span class="cap">미리보기</span></div>
-      <p class="harmony" style="margin-top:0;background:var(--card-2);border-color:var(--line);color:var(--ink-2)">색을 골라 보면 위 코디가 바로 바뀌어요. 마음에 들면 저장!</p>
-
-      <div class="sim">
-        <div class="stage" aria-hidden="true">
-          <svg viewBox="0 0 200 300" role="img" aria-label="코디 미리보기 인형">
-            <ellipse class="floor" cx="100" cy="283" rx="58" ry="7" fill="none" stroke-width="1.6" opacity=".7"/>
-            <!-- hair back -->
-            <path d="M70 44c0-18 13-30 30-30s30 12 30 30c0 12-3 20-6 26H76c-3-6-6-14-6-26Z" fill="#4B3540" opacity=".92"/>
-            <!-- legs (bottom) -->
-            <g id="gBottom">
-              <rect x="74" y="148" width="52" height="28" rx="10" fill="#B7D3F2"/>
-              <rect x="78" y="170" width="19" height="76" rx="9" fill="#B7D3F2"/>
-              <rect x="103" y="170" width="19" height="76" rx="9" fill="#B7D3F2"/>
-            </g>
-            <!-- shoes -->
-            <g id="gShoes">
-              <rect x="72" y="244" width="28" height="18" rx="8" fill="#FDFDFB" stroke="#E2C9D3" stroke-width="1"/>
-              <rect x="100" y="244" width="28" height="18" rx="8" fill="#FDFDFB" stroke="#E2C9D3" stroke-width="1"/>
-            </g>
-            <!-- torso (top) -->
-            <g id="gTop">
-              <rect x="70" y="80" width="60" height="76" rx="14" fill="#F5EEDF"/>
-            </g>
-            <!-- outer -->
-            <g id="gOuter">
-              <rect x="54" y="82" width="18" height="84" rx="9" fill="#C6B4EE"/>
-              <rect x="128" y="82" width="18" height="84" rx="9" fill="#C6B4EE"/>
-              <path d="M66 82h68v16H66z" fill="#C6B4EE"/>
-              <path d="M70 96h8v58h-8z" fill="#C6B4EE" opacity=".92"/>
-              <path d="M122 96h8v58h-8z" fill="#C6B4EE" opacity=".92"/>
-            </g>
-            <!-- neck + head -->
-            <rect x="93" y="66" width="14" height="16" rx="6" fill="#EFC9B6"/>
-            <circle cx="100" cy="46" r="24" fill="#F3D6C6"/>
-            <path d="M76 42c2-14 11-22 24-22s22 8 24 22c-6-8-14-12-24-12s-18 4-24 12Z" fill="#4B3540" opacity=".95"/>
-            <circle cx="91" cy="48" r="2.4" fill="#4B3540"/>
-            <circle cx="109" cy="48" r="2.4" fill="#4B3540"/>
-            <path d="M95 56c3 2 7 2 10 0" stroke="#D08C86" stroke-width="2" stroke-linecap="round" fill="none"/>
-          </svg>
+    <!-- ================= 03 컬러 조합 스튜디오 ================= -->
+    <section class="panel studio" id="studio" aria-labelledby="hStudio">
+      <div class="sec-head">
+        <span class="sec-no" aria-hidden="true">03</span>
+        <div class="sec-titles">
+          <span class="sec-en">COLOR STUDIO</span>
+          <h2 id="hStudio">컬러 조합 스튜디오</h2>
         </div>
-
-        <div class="sim-right">
-          <div class="pal-row" data-slot="top">
-            <div class="pal-label">상의 <span id="nmTop">아이보리</span></div>
-            <div class="swatches" role="group" aria-label="상의 색"></div>
-          </div>
-          <div class="pal-row" data-slot="bottom">
-            <div class="pal-label">하의 <span id="nmBottom">스카이</span></div>
-            <div class="swatches" role="group" aria-label="하의 색"></div>
-          </div>
-          <div class="pal-row" data-slot="outer">
-            <div class="pal-label">아우터 <span id="nmOuter">라벤더</span></div>
-            <div class="swatches" role="group" aria-label="아우터 색"></div>
-          </div>
-          <div class="pal-row" data-slot="shoes">
-            <div class="pal-label">신발 <span id="nmShoes">화이트</span></div>
-            <div class="swatches" role="group" aria-label="신발 색"></div>
-          </div>
-        </div>
+        <span class="sec-cap">LIVE</span>
       </div>
 
-      <div class="preview" id="previewRow" aria-live="polite"></div>
-      <p class="harmony" id="harmony">—</p>
+      <div class="studio-grid">
+        <div class="lookbook" id="lookbook">
+          <div class="lookbook-top">
+            <span>LOOK</span>
+            <span id="lookMoodEn">NEUTRAL + POINT</span>
+          </div>
+          <div class="lookbook-stage">
+            <svg class="croquis" id="croquis" viewBox="0 0 240 280" role="img" aria-label="선택한 색으로 배색한 착장 실루엣">
+              <ellipse class="fig-floor" cx="120" cy="266" rx="52" ry="5"/>
+              <!-- hair back -->
+              <path class="fig-hair" d="M100 38C100 17 108 9 120 9s20 8 20 29l2 28c-8 6-36 6-44 0z"/>
+              <!-- shoes -->
+              <g id="gShoes">
+                <rect class="fig-shape fig-shoe" x="84" y="242" width="34" height="16" rx="6"/>
+                <rect class="fig-shape fig-shoe" x="122" y="242" width="34" height="16" rx="6"/>
+                <path class="fig-line" d="M88 254h26M126 254h26"/>
+              </g>
+              <!-- bottom : wide trousers -->
+              <g id="gBottom">
+                <path class="fig-shape" d="M100 140h18v106h-29z"/>
+                <path class="fig-shape" d="M122 140h18l11 106h-29z"/>
+                <path class="fig-line" d="M108 150l-8 94M132 150l8 94"/>
+              </g>
+              <!-- top -->
+              <g id="gTop">
+                <path class="fig-shape" d="M104 76q8-4 16-4t16 4l5 70h-42z"/>
+                <path class="fig-line" d="M112 76q8 8 16 0"/>
+              </g>
+              <!-- neck + head -->
+              <rect class="fig-skin" x="112" y="52" width="16" height="24"/>
+              <ellipse class="fig-skin" cx="120" cy="38" rx="17" ry="20"/>
+              <path class="fig-hair" d="M102 37c0-17 8-24 18-24s18 7 18 24c-5-8-11-12-18-12s-13 4-18 12z"/>
+              <!-- outer : open coat -->
+              <g id="gOuter">
+                <path class="fig-shape" d="M87 78l18-4v150H77c-3-44-2-100 10-146z"/>
+                <path class="fig-shape" d="M153 78l-18-4v150h28c3-44 2-100-10-146z"/>
+                <path class="fig-shape" d="M87 78c-13 4-18 20-19 40l-2 64c6 4 12 4 18 0l4-74z"/>
+                <path class="fig-shape" d="M153 78c13 4 18 20 19 40l2 64c-6 4-12 4-18 0l-4-74z"/>
+                <path class="fig-shape" d="M105 74h10l-10 32z"/>
+                <path class="fig-shape" d="M135 74h-10l10 32z"/>
+                <path class="fig-line" d="M105 74v150M135 74v150"/>
+                <path class="fig-line" d="M81 196h16M143 196h16M66 178h18M156 178h18"/>
+              </g>
+            </svg>
+          </div>
+          <div class="lookbar" aria-hidden="true">
+            <i data-bar="outer"></i><i data-bar="top"></i><i data-bar="bottom"></i><i data-bar="shoes"></i>
+          </div>
+          <div class="lookbar-labels" aria-hidden="true">
+            <span>아우터</span><span>상의</span><span>하의</span><span>신발</span>
+          </div>
+        </div>
 
-      <div class="sim-btns">
-        <button class="btn soft grow" type="button" id="simRandom">🎲 다른 조합</button>
-        <button class="btn primary grow" type="button" id="simSave">이 조합 저장</button>
+        <div class="studio-controls">
+
+          <div class="mood" aria-live="polite">
+            <p class="mood-k">STYLE MOOD</p>
+            <div class="mood-row">
+              <strong id="moodName">무채색 포인트</strong>
+              <span class="mood-en" id="moodEn">NEUTRAL + POINT</span>
+            </div>
+            <p class="mood-tip" id="harmony">색을 골라 보면 아래 실루엣과 무드 평가가 바로 바뀝니다.</p>
+            <p class="mood-ratio" id="moodRatio">무채색 3 · 컬러 1</p>
+          </div>
+
+          <div class="pickers">
+            <div class="picker" data-slot="outer">
+              <div class="picker-head"><span class="picker-slot">아우터</span><span class="picker-name" id="nmOuter">라이트그레이</span></div>
+              <div class="swatches" role="group" aria-label="아우터 색"></div>
+            </div>
+            <div class="picker" data-slot="top">
+              <div class="picker-head"><span class="picker-slot">상의</span><span class="picker-name" id="nmTop">아이보리</span></div>
+              <div class="swatches" role="group" aria-label="상의 색"></div>
+            </div>
+            <div class="picker" data-slot="bottom">
+              <div class="picker-head"><span class="picker-slot">하의</span><span class="picker-name" id="nmBottom">워싱데님</span></div>
+              <div class="swatches" role="group" aria-label="하의 색"></div>
+            </div>
+            <div class="picker" data-slot="shoes">
+              <div class="picker-head"><span class="picker-slot">신발</span><span class="picker-name" id="nmShoes">아이보리</span></div>
+              <div class="swatches" role="group" aria-label="신발 색"></div>
+            </div>
+          </div>
+
+          <div class="mood-pick">
+            <p class="block-label">무드별 추천 조합</p>
+            <div class="seg" role="group" aria-label="추천 무드 선택">
+              <button class="seg-btn" type="button" data-mood="daily" aria-pressed="true">데일리</button>
+              <button class="seg-btn" type="button" data-mood="offduty" aria-pressed="false">꾸안꾸</button>
+              <button class="seg-btn" type="button" data-mood="chic" aria-pressed="false">시크</button>
+              <button class="seg-btn" type="button" data-mood="preppy" aria-pressed="false">프레피</button>
+            </div>
+            <button class="btn btn-ghost btn-block" type="button" id="simRandom">데일리 추천 조합 적용</button>
+          </div>
+
+          <div class="sim-actions">
+            <button class="btn btn-block" type="button" id="simSave" aria-pressed="false">이 조합 찜하기</button>
+          </div>
+
+          <div class="liked" id="savedBox"></div>
+
+        </div>
       </div>
-
-      <div class="saved" id="savedBox"></div>
     </section>
 
-    <!-- ================= 팁 ================= -->
-    <section class="card">
-      <div class="card-head"><span class="ci" aria-hidden="true">📐</span><h3>옷 고르는 작은 규칙</h3></div>
-      <ul class="bullets">
-        <li><b>상체를 밝게</b> — 얼굴 가까운 색이 밝으면 얼굴이 화사해 보여요.</li>
-        <li><b>한 가지는 넓게</b> — 오버핏 상의엔 일자 하의, 슬림 상의엔 와이드 하의.</li>
-        <li><b>신발은 한 색</b> — 옷이 화려한 날엔 신발을 무채색으로 맞춰요.</li>
-        <li><b>레이어링</b> — 얇은 옷 2~3겹이 두꺼운 한 겹보다 따뜻하고 덜 부해요.</li>
-        <li><b>아침 체크</b> — 나가기 전에 창밖 기온을 한 번 더 확인해요. 하루 종일 달라요.</li>
-        <li>교복 위에 입는 겉옷은 학교 규정 색·기장을 먼저 확인해요.</li>
-      </ul>
+    <!-- ================= 04 규칙 ================= -->
+    <section class="panel" id="notes" aria-labelledby="hNotes">
+      <div class="sec-head">
+        <span class="sec-no" aria-hidden="true">04</span>
+        <div class="sec-titles">
+          <span class="sec-en">STYLE NOTES</span>
+          <h2 id="hNotes">옷 고르는 작은 규칙</h2>
+        </div>
+      </div>
+      <ol class="notes-list">
+        <li><span class="n" aria-hidden="true">01</span><span><b>상체를 밝게</b> — 얼굴과 가까운 색이 밝으면 인상이 한결 또렷해 보여요.</span></li>
+        <li><span class="n" aria-hidden="true">02</span><span><b>한 가지는 넓게</b> — 오버핏 상의에는 일자 하의, 슬림 상의에는 와이드 하의.</span></li>
+        <li><span class="n" aria-hidden="true">03</span><span><b>신발은 한 색</b> — 옷에 컬러가 많을수록 신발은 무채색으로 맞춰요.</span></li>
+        <li><span class="n" aria-hidden="true">04</span><span><b>레이어링</b> — 얇은 옷 2~3겹이 두꺼운 한 겹보다 따뜻하고 덜 부해요.</span></li>
+        <li><span class="n" aria-hidden="true">05</span><span><b>아침 체크</b> — 나가기 전에 창밖 기온을 한 번 더 확인해요. 하루 안에도 달라져요.</span></li>
+        <li><span class="n" aria-hidden="true">06</span><span><b>교복 아우터</b> — 교복 위에 입는 겉옷은 학교 규정 색과 기장을 먼저 확인해요.</span></li>
+      </ol>
     </section>
 
-    <p class="foot">편한 게 제일 예뻐요. 오늘 하루도 기분 좋게.</p>
+    <footer class="foot">
+      <span class="foot-note">편한 게 제일 예쁘다. 오늘 하루도.</span>
+    </footer>
   </main>
 </div>
 
@@ -591,7 +687,7 @@ svg{display:block}
     if (persist) { try { window.localStorage.setItem('sihyun_theme', theme); } catch (e) {} }
     if (btnTheme) { btnTheme.setAttribute('aria-label', theme === 'dark' ? '라이트 모드로 바꾸기' : '다크 모드로 바꾸기'); }
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) { meta.setAttribute('content', theme === 'dark' ? '#191520' : '#FBF1F3'); }
+    if (meta) { meta.setAttribute('content', theme === 'dark' ? '#101011' : '#FAFAF8'); }
   }
   if (btnTheme) {
     btnTheme.addEventListener('click', function () {
@@ -616,7 +712,7 @@ svg{display:block}
      ========================================================== */
   var TEMP_RULES = [
     {
-      min: 28, name: '한여름', emoji: '🏖️',
+      min: 28, name: '한여름',
       items: [
         ['상의', '민소매·반팔 티, 린넨 셔츠'],
         ['하의', '반바지·얇은 린넨 팬츠'],
@@ -626,7 +722,7 @@ svg{display:block}
       note: '모자·양산으로 햇빛을 가리고, 물을 자주 마셔요.'
     },
     {
-      min: 23, name: '더운 날', emoji: '☀️',
+      min: 23, name: '더운 날',
       items: [
         ['상의', '반팔 티, 반소매 셔츠'],
         ['하의', '면바지·얇은 청바지'],
@@ -636,7 +732,7 @@ svg{display:block}
       note: '땀 흡수가 잘 되는 면 소재가 편해요.'
     },
     {
-      min: 20, name: '선선한 낮', emoji: '🌤️',
+      min: 20, name: '선선한 낮',
       items: [
         ['상의', '긴팔 티·얇은 셔츠'],
         ['하의', '면바지·일자 청바지'],
@@ -646,7 +742,7 @@ svg{display:block}
       note: '아침저녁 기온 차가 커요. 얇은 겉옷을 꼭 챙겨요.'
     },
     {
-      min: 17, name: '가을 같은 날', emoji: '🍂',
+      min: 17, name: '가을 같은 날',
       items: [
         ['상의', '맨투맨·얇은 니트'],
         ['하의', '청바지·슬랙스'],
@@ -656,7 +752,7 @@ svg{display:block}
       note: '한 겹 더 입어도 부담 없는 날이에요.'
     },
     {
-      min: 12, name: '쌀쌀한 날', emoji: '🧥',
+      min: 12, name: '쌀쌀한 날',
       items: [
         ['상의', '니트·맨투맨'],
         ['하의', '기모 없는 청바지·슬랙스'],
@@ -666,7 +762,7 @@ svg{display:block}
       note: '목도리 대신 얇은 스카프를 챙기면 좋아요.'
     },
     {
-      min: 9, name: '초겨울', emoji: '🌬️',
+      min: 9, name: '초겨울',
       items: [
         ['상의', '히트텍 + 니트'],
         ['하의', '두꺼운 청바지·기모 슬랙스'],
@@ -676,7 +772,7 @@ svg{display:block}
       note: '손·귀가 시려요. 장갑과 목도리를 가방에 넣어요.'
     },
     {
-      min: 5, name: '추운 날', emoji: '❄️',
+      min: 5, name: '추운 날',
       items: [
         ['상의', '기모 맨투맨·두꺼운 니트'],
         ['하의', '기모 팬츠'],
@@ -686,7 +782,7 @@ svg{display:block}
       note: '겉옷 안쪽에 얇은 옷을 겹쳐 입으면 더 따뜻해요.'
     },
     {
-      min: -99, name: '한파', emoji: '🥶',
+      min: -99, name: '한파',
       items: [
         ['상의', '히트텍 + 기모 니트'],
         ['하의', '기모 팬츠 + 레깅스'],
@@ -712,7 +808,7 @@ svg{display:block}
     tempOut.hidden = false;
     $('tempEmpty').hidden = true;
     tempOut.innerHTML =
-      '<div class="tline"><span class="big">' + t + '°C</span><span class="tname">' + r.emoji + ' ' + r.name + ' 옷차림</span></div>' +
+      '<div class="tline"><span class="big">' + t + '°C</span><span class="tname">' + r.name + ' 옷차림</span></div>' +
       '<ul>' + r.items.map(function (x) {
         return '<li><b>' + x[0] + '</b><span>' + x[1] + '</span></li>';
       }).join('') + '</ul>' +
@@ -748,62 +844,62 @@ svg{display:block}
      ========================================================== */
   var LOOKS = [
     {
-      id: 'study', emoji: '🎧', name: '학원·독서실 편한 룩', cat: 'school', catName: '학원·학교',
+      id: 'study', name: '학원·독서실 편한 룩', cat: 'school', catName: '학원·학교',
       temp: '17~22°C', tip: '앉아 있는 시간이 길어요. 허리 밴딩과 신축성 있는 하의가 편해요.',
       items: [['상의', '맨투맨'], ['하의', '와이드 슬랙스'], ['겉옷', '후드집업'], ['신발', '스니커즈']]
     },
     {
-      id: 'uniform', emoji: '🎒', name: '교복 아우터 매치', cat: 'school', catName: '학원·학교',
+      id: 'uniform', name: '교복 아우터 매치', cat: 'school', catName: '학원·학교',
       temp: '10°C 이하', tip: '교복 위에는 어두운 색 숏패딩이나 긴 가디건이 가장 무난해요.',
       items: [['상의', '교복 셔츠·니트'], ['하의', '교복 하의'], ['겉옷', '숏패딩·가디건'], ['신발', '로퍼·부츠']]
     },
     {
-      id: 'p.e', emoji: '🏃‍♀️', name: '체육·활동 룩', cat: 'school', catName: '학원·학교',
+      id: 'p.e', name: '체육·활동 룩', cat: 'school', catName: '학원·학교',
       temp: '15~25°C', tip: '땀 흡수·속건 소재로. 겉옷은 벗어도 부담 없는 걸로 골라요.',
       items: [['상의', '기능성 반팔'], ['하의', '트레이닝 팬츠'], ['겉옷', '바람막이'], ['신발', '러닝화']]
     },
     {
-      id: 'weekend', emoji: '🛍️', name: '주말 외출 룩', cat: 'weekend', catName: '주말·외출',
+      id: 'weekend', name: '주말 외출 룩', cat: 'weekend', catName: '주말·외출',
       temp: '14~20°C', tip: '가디건 + 데님은 실패가 없어요. 크로스백으로 손을 비워요.',
       items: [['상의', '오버핏 가디건'], ['하의', '일자 데님'], ['겉옷', '얇은 재킷'], ['신발', '스니커즈']]
     },
     {
-      id: 'cafe', emoji: '☕', name: '카페·독서 룩', cat: 'weekend', catName: '주말·외출',
+      id: 'cafe', name: '카페·독서 룩', cat: 'weekend', catName: '주말·외출',
       temp: '18~24°C', tip: '셔츠를 겉옷처럼 열어 입으면 단정하고 편해요.',
       items: [['상의', '흰 티 + 오버셔츠'], ['하의', '슬랙스'], ['겉옷', '셔츠'], ['신발', '로퍼·스니커즈']]
     },
     {
-      id: 'picnic', emoji: '🧺', name: '소풍·나들이 룩', cat: 'weekend', catName: '주말·외출',
+      id: 'picnic', name: '소풍·나들이 룩', cat: 'weekend', catName: '주말·외출',
       temp: '20~26°C', tip: '돗자리에 앉아도 편한 조거팬츠. 미니 크로스백에 물티슈 필수.',
       items: [['상의', '반팔 + 후드집업'], ['하의', '조거팬츠'], ['겉옷', '후드집업'], ['신발', '운동화']]
     },
     {
-      id: 'rain', emoji: '🌧️', name: '비 오는 날 룩', cat: 'weather', catName: '날씨',
+      id: 'rain', name: '비 오는 날 룩', cat: 'weather', catName: '날씨',
       temp: '14~22°C', tip: '밝은 색은 빗물 자국이 보여요. 어두운 하의 + 방수 겉옷이 답.',
       items: [['상의', '긴팔 티'], ['하의', '어두운 팬츠'], ['겉옷', '방수 바람막이'], ['신발', '레인부츠']]
     },
     {
-      id: 'cold', emoji: '🥶', name: '한파 룩', cat: 'weather', catName: '날씨',
+      id: 'cold', name: '한파 룩', cat: 'weather', catName: '날씨',
       temp: '0°C 이하', tip: '히트텍 + 기모 + 패딩 3단. 목도리로 목을 꼭 감싸요.',
       items: [['상의', '기모 맨투맨'], ['하의', '기모 팬츠'], ['겉옷', '롱패딩'], ['신발', '방한 부츠']]
     },
     {
-      id: 'hot', emoji: '🌞', name: '더운 날 룩', cat: 'weather', catName: '날씨',
+      id: 'hot', name: '더운 날 룩', cat: 'weather', catName: '날씨',
       temp: '28°C 이상', tip: '린넨·면 소재로 통기성 있게. 교실 냉방용 얇은 겉옷은 챙겨요.',
       items: [['상의', '반팔 티'], ['하의', '린넨 반바지'], ['겉옷', '얇은 셔츠'], ['신발', '샌들']]
     },
     {
-      id: 'exam', emoji: '✏️', name: '시험 기간 룩', cat: 'special', catName: '특별한 날',
+      id: 'exam', name: '시험 기간 룩', cat: 'special', catName: '특별한 날',
       temp: '사계절', tip: '밴딩 팬츠 + 스웨트셔츠. 오래 앉아도 조이지 않는 게 제일.',
       items: [['상의', '스웨트셔츠'], ['하의', '밴딩 조거팬츠'], ['겉옷', '가벼운 집업'], ['신발', '슬립온']]
     },
     {
-      id: 'party', emoji: '🎂', name: '생일·파티 룩', cat: 'special', catName: '특별한 날',
+      id: 'party', name: '생일·파티 룩', cat: 'special', catName: '특별한 날',
       temp: '실내', tip: '니트 + 스커트에 포인트 액세서리 하나. 신발은 낮은 굽이 편해요.',
       items: [['상의', '니트·블라우스'], ['하의', 'A라인 스커트'], ['겉옷', '숏 자켓'], ['신발', '메리제인']]
     },
     {
-      id: 'photo', emoji: '📸', name: '사진 찍는 날 룩', cat: 'special', catName: '특별한 날',
+      id: 'photo', name: '사진 찍는 날 룩', cat: 'special', catName: '특별한 날',
       temp: '15~22°C', tip: '베스트를 입으면 상체 라인이 정돈돼요. 큰 무늬는 피해요.',
       items: [['상의', '셔츠 + 니트 베스트'], ['하의', '슬랙스·스커트'], ['겉옷', '가디건'], ['신발', '로퍼']]
     }
@@ -823,6 +919,7 @@ svg{display:block}
 
   var grid = $('lookGrid');
   var filter = 'all';
+  var bookmarkPath = 'M6.5 4.5h11a.5.5 0 0 1 .5.5v14.6l-6-3.9-6 3.9V5a.5.5 0 0 1 .5-.5z';
 
   function renderLooks() {
     grid.innerHTML = '';
@@ -834,10 +931,10 @@ svg{display:block}
 
     if (!list.length) {
       var em = document.createElement('div');
-      em.className = 'empty';
-      em.style.gridColumn = '1 / -1';
-      em.innerHTML = '아직 찜한 코디가 없어요.<br>마음에 드는 코디의 ⭐를 눌러 모아 봐요.';
+      em.className = 'look-empty';
+      em.innerHTML = '아직 찜한 코디가 없어요.<br>마음에 드는 코디의 북마크를 눌러 모아 보세요.';
       grid.appendChild(em);
+      $('lookCount').textContent = '0개';
       return;
     }
 
@@ -845,40 +942,36 @@ svg{display:block}
       var card = document.createElement('article');
       card.className = 'look';
       var on = isFav(l.id);
+      var no = LOOKS.indexOf(l) + 1;
       card.innerHTML =
         '<div class="look-top">' +
-          '<span class="look-emo" aria-hidden="true">' + l.emoji + '</span>' +
-          '<div style="min-width:0">' +
-            '<h4 class="look-name">' + l.name + '</h4>' +
-            '<div class="look-when">' +
-              '<span class="mt temp">🌡 ' + l.temp + '</span>' +
-              '<span class="mt occ">' + l.catName + '</span>' +
-            '</div>' +
-          '</div>' +
+          '<span class="look-no" aria-hidden="true">' + (no < 10 ? '0' + no : no) + '</span>' +
+          '<h4 class="look-name">' + l.name + '</h4>' +
         '</div>' +
-        '<div class="look-items">' + l.items.map(function (x) {
-          return '<span class="itm"><b>' + x[0] + '</b>' + x[1] + '</span>';
-        }).join('') + '</div>' +
+        '<p class="look-meta"><span>' + l.temp + '</span><span>' + l.catName + '</span></p>' +
+        '<dl class="look-spec">' + l.items.map(function (x) {
+          return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>';
+        }).join('') + '</dl>' +
         '<p class="look-tip">' + l.tip + '</p>';
 
-      var star = document.createElement('button');
-      star.type = 'button';
-      star.className = 'star';
-      star.setAttribute('aria-pressed', on ? 'true' : 'false');
-      star.setAttribute('aria-label', l.name + (on ? ' 찜 해제' : ' 찜하기'));
-      star.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.4l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.7-5 2.7.9-5.6-4-3.9 5.6-.8z"/></svg>';
-      star.addEventListener('click', function () {
+      var mark = document.createElement('button');
+      mark.type = 'button';
+      mark.className = 'mark-btn';
+      mark.setAttribute('aria-pressed', on ? 'true' : 'false');
+      mark.setAttribute('aria-label', l.name + (on ? ' 찜 해제' : ' 찜하기'));
+      mark.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + bookmarkPath + '"/></svg>';
+      mark.addEventListener('click', function () {
         var now = toggleFav(l.id);
-        star.setAttribute('aria-pressed', now ? 'true' : 'false');
-        star.setAttribute('aria-label', l.name + (now ? ' 찜 해제' : ' 찜하기'));
-        toast(now ? (l.name + ' 찜했어요 ⭐') : '찜을 풀었어요.');
+        mark.setAttribute('aria-pressed', now ? 'true' : 'false');
+        mark.setAttribute('aria-label', l.name + (now ? ' 찜 해제' : ' 찜하기'));
+        toast(now ? (l.name + ' 찜했어요.') : '찜을 풀었어요.');
         if (filter === 'fav') { renderLooks(); }
       });
-      card.appendChild(star);
+      card.appendChild(mark);
       grid.appendChild(card);
     });
 
-    $('lookCount').textContent = LOOKS.length + '개';
+    $('lookCount').textContent = list.length + '개';
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('.filters .chip'), function (c) {
@@ -894,107 +987,200 @@ svg{display:block}
   renderLooks();
 
   /* ==========================================================
-     컬러 조합 시뮬레이터
+     컬러 조합 스튜디오
      ========================================================== */
   var COLORS = [
-    { name: '화이트', hex: '#FDFDFB' },
-    { name: '아이보리', hex: '#F5EEDF' },
-    { name: '크림', hex: '#F2E3C6' },
-    { name: '버터', hex: '#F2D98B' },
-    { name: '핑크', hex: '#F4A9BC' },
-    { name: '로즈', hex: '#D98D9E' },
-    { name: '라벤더', hex: '#C6B4EE' },
-    { name: '라일락', hex: '#B7A6D9' },
-    { name: '스카이', hex: '#B7D3F2' },
-    { name: '민트', hex: '#A9D9C8' },
-    { name: '세이지', hex: '#B9C6A8' },
-    { name: '데님', hex: '#6E8FBF' },
-    { name: '네이비', hex: '#3E4E6B' },
-    { name: '브라운', hex: '#9C7B5E' },
-    { name: '차콜', hex: '#4B4650' },
-    { name: '블랙', hex: '#2A262E' }
+    { name: '아이보리', hex: '#F4EFE6' },
+    { name: '에크루', hex: '#E7DFD0' },
+    { name: '오트밀', hex: '#D2C9BC' },
+    { name: '라이트그레이', hex: '#C7C7C5' },
+    { name: '스카이블루', hex: '#B3CADD' },
+    { name: '세이지', hex: '#8C9E80' },
+    { name: '버터옐로우', hex: '#E5CF8A' },
+    { name: '더스티로즈', hex: '#C79FA3' },
+    { name: '워싱데님', hex: '#7590AC' },
+    { name: '카멜', hex: '#B08D68' },
+    { name: '모카', hex: '#8A6D57' },
+    { name: '올리브', hex: '#6A6A45' },
+    { name: '버건디', hex: '#6E2A36' },
+    { name: '네이비', hex: '#1E2A44' },
+    { name: '차콜', hex: '#3A3A3C' },
+    { name: '블랙', hex: '#181818' }
   ];
-  var NEUTRAL = ['화이트', '아이보리', '크림', '브라운', '차콜', '블랙', '네이비'];
+  var COLOR_BY_NAME = {};
+  COLORS.forEach(function (c) { COLOR_BY_NAME[c.name] = c; });
 
   var SLOTS = [
-    { key: 'top', gid: 'gTop', nm: 'nmTop', def: '아이보리' },
-    { key: 'bottom', gid: 'gBottom', nm: 'nmBottom', def: '스카이' },
-    { key: 'outer', gid: 'gOuter', nm: 'nmOuter', def: '라벤더' },
-    { key: 'shoes', gid: 'gShoes', nm: 'nmShoes', def: '화이트' }
+    { key: 'outer', gid: 'gOuter', nm: 'nmOuter', label: '아우터' },
+    { key: 'top', gid: 'gTop', nm: 'nmTop', label: '상의' },
+    { key: 'bottom', gid: 'gBottom', nm: 'nmBottom', label: '하의' },
+    { key: 'shoes', gid: 'gShoes', nm: 'nmShoes', label: '신발' }
   ];
+  var SLOT_KEYS = ['outer', 'top', 'bottom', 'shoes'];
 
   var current = {
-    top: '아이보리', bottom: '스카이', outer: '라벤더', shoes: '화이트'
+    outer: '라이트그레이', top: '아이보리', bottom: '워싱데님', shoes: '아이보리'
   };
 
   function colorOf(name) {
-    for (var i = 0; i < COLORS.length; i++) { if (COLORS[i].name === name) { return COLORS[i]; } }
-    return COLORS[1];
+    return COLOR_BY_NAME[name] || COLOR_BY_NAME['아이보리'];
   }
 
-  function paint() {
-    SLOTS.forEach(function (s) {
-      var c = colorOf(current[s.key]);
-      var g = $(s.gid);
-      if (g) {
-        Array.prototype.forEach.call(g.children, function (el) {
-          el.setAttribute('fill', c.hex);
-          if (s.key === 'shoes') {
-            el.setAttribute('stroke', c.name === '화이트' ? 'var(--line-strong)' : 'rgba(0,0,0,.14)');
-            el.setAttribute('stroke-width', '1');
-          }
-        });
-      }
-      $(s.nm).textContent = c.name;
-    });
-
-    // 선택 표시
-    SLOTS.forEach(function (s) {
-      var row = document.querySelector('.pal-row[data-slot="' + s.key + '"]');
-      if (!row) { return; }
-      Array.prototype.forEach.call(row.querySelectorAll('.sc'), function (b) {
-        b.setAttribute('aria-pressed', b.getAttribute('data-name') === current[s.key] ? 'true' : 'false');
-      });
-    });
-
-    renderPreview();
-  }
-
-  function renderPreview() {
-    var names = [current.top, current.bottom, current.outer, current.shoes];
-    var labels = ['상의', '하의', '아우터', '신발'];
-    $('previewRow').innerHTML = names.map(function (n, i) {
-      var c = colorOf(n);
-      return '<span class="pv">' +
-        '<span class="dot" style="background:' + c.hex + '" aria-hidden="true"></span>' +
-        '<span class="nm">' + labels[i] + ' ' + n + '</span>' +
-        '</span>';
-    }).join('');
-
-    var active = names.filter(function (n) { return NEUTRAL.indexOf(n) === -1; });
-    var uniq = {};
-    active.forEach(function (n) { uniq[n] = 1; });
-    var count = Object.keys(uniq).length;
-    var tip;
-
-    if (current.top === current.bottom && NEUTRAL.indexOf(current.top) === -1) {
-      tip = '한 색으로 맞춘 셋업 느낌이에요. 키가 커 보이고 깔끔해요.';
-    } else if (count >= 3) {
-      tip = '색이 ' + count + '가지예요. 하나를 무채색으로 바꾸면 훨씬 정돈돼 보여요.';
-    } else if (count === 0) {
-      tip = '무채색만 모은 조합. 어디에나 어울리는 안전한 선택이에요.';
-    } else if (NEUTRAL.indexOf(current.outer) !== -1) {
-      tip = '아우터를 무채색으로 두니 안쪽 색이 잘 살아나요. 좋은 조합이에요.';
-    } else if (current.top === '핑크' || current.top === '라벤더' || current.top === '스카이') {
-      tip = '파스텔 상의엔 화이트 하의가 가장 잘 어울려요.';
-    } else {
-      tip = '무난하고 예쁜 조합이에요. 신발 색 하나만 맞추면 완성!';
+  /* ---------- HSL & 무드 판정 ---------- */
+  function hexToHsl(hex) {
+    var r = parseInt(hex.substr(1, 2), 16) / 255;
+    var g = parseInt(hex.substr(3, 2), 16) / 255;
+    var b = parseInt(hex.substr(5, 2), 16) / 255;
+    var max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+    var h = 0, s = 0, l = (max + min) / 2;
+    if (d) {
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) { h = (g - b) / d + (g < b ? 6 : 0); }
+      else if (max === g) { h = (b - r) / d + 2; }
+      else { h = (r - g) / d + 4; }
+      h *= 60;
     }
-    $('harmony').textContent = tip;
+    return { h: h, s: s, l: l, c: d };
   }
 
+  function hueDiff(a, b) {
+    var d = Math.abs(a - b) % 360;
+    return d > 180 ? 360 - d : d;
+  }
+
+  function josa(name, afterVowel, afterConsonant) {
+    var code = name.charCodeAt(name.length - 1) - 0xAC00;
+    if (code < 0 || code > 11171) { return afterVowel; }
+    return (code % 28) ? afterConsonant : afterVowel;
+  }
+
+  function evaluate(sel) {
+    var items = SLOTS.map(function (s) {
+      var col = colorOf(sel[s.key]);
+      var hsl = hexToHsl(col.hex);
+      return {
+        key: s.key, label: s.label, name: col.name, hex: col.hex,
+        h: hsl.h, s: hsl.s, l: hsl.l, c: hsl.c,
+        neutral: (hsl.c < 0.10 || hsl.s < 0.10)
+      };
+    });
+    var chrom = items.filter(function (x) { return !x.neutral; });
+    var neut = items.filter(function (x) { return x.neutral; });
+    var ratio = '무채색 ' + neut.length + ' · 컬러 ' + chrom.length;
+    var i, j, a, b, hd, dl, ds;
+
+    if (!chrom.length) {
+      var same = items.every(function (x) { return x.name === items[0].name; });
+      return {
+        key: 'mono', name: '모노톤', en: 'MONOTONE',
+        tip: same
+          ? '한 가지 색으로 끝까지 통일한 조합입니다. 소재와 실루엣에 변화를 주면 밋밋하지 않게 완성돼요.'
+          : '무채색만으로 맞춘 조합입니다. 밝기 차이를 두고 소재를 섞으면 깊이가 살아나요.',
+        ratio: ratio
+      };
+    }
+
+    /* 1) 보색 주의 — 색상환 반대편이면서 채도가 둘 다 높은 쌍 */
+    var clash = null;
+    for (i = 0; i < chrom.length; i++) {
+      for (j = i + 1; j < chrom.length; j++) {
+        a = chrom[i]; b = chrom[j];
+        hd = hueDiff(a.h, b.h);
+        if (hd >= 140 && hd <= 180 && a.s >= 0.35 && b.s >= 0.35) {
+          var cscore = hd + (a.s + b.s) * 20;
+          if (!clash || cscore > clash.score) { clash = { a: a, b: b, score: cscore }; }
+        }
+      }
+    }
+    if (clash) {
+      return {
+        key: 'clash', name: '보색 주의', en: 'COLOR CLASH',
+        tip: clash.a.name + josa(clash.a.name, '와', '과') + ' ' + clash.b.name + josa(clash.b.name, '이', '가') +
+          ' 색상환에서 정반대에 놓여 있습니다. 한쪽 면적을 줄이거나 무채색 아이템으로 사이를 끊어 주면 훨씬 차분해져요.',
+        ratio: ratio
+      };
+    }
+
+    /* 2) 톤온톤 — 같은 색상 계열에서 명도 차를 둔 배색 */
+    var tone = null;
+    for (i = 0; i < chrom.length; i++) {
+      for (j = i + 1; j < chrom.length; j++) {
+        a = chrom[i]; b = chrom[j];
+        hd = hueDiff(a.h, b.h); dl = Math.abs(a.l - b.l);
+        if (hd <= 28 && dl >= 0.10) {
+          var tscore = (28 - hd) + dl * 40;
+          if (!tone || tscore > tone.score) { tone = { a: a, b: b, score: tscore }; }
+        }
+      }
+    }
+    if (tone) {
+      return {
+        key: 'tone-on-tone', name: '톤온톤', en: 'TONE ON TONE',
+        tip: tone.a.name + josa(tone.a.name, '와', '과') + ' ' + tone.b.name +
+          '처럼 같은 색 계열을 명도 차로 이었습니다. 가방이나 액세서리를 한쪽 색에 맞추면 완성도가 올라가요.',
+        ratio: ratio
+      };
+    }
+
+    /* 3) 무채색 포인트 — 컬러는 한 곳, 나머지는 무채색 */
+    if (chrom.length === 1) {
+      var p = chrom[0];
+      var tips = {
+        outer: '아우터에 컬러를 실은 조합입니다. 안쪽은 무채색으로 낮춰야 컬러가 깔끔하게 살아나요.',
+        top: '얼굴 가까이에 포인트 컬러를 둔 조합입니다. 하의와 신발이 무채색이라 시선이 위로 자연스럽게 모여요.',
+        bottom: '하의가 포인트인 조합입니다. 상의와 아우터를 무채색으로 정리해 가장 안정적인 배색이에요.',
+        shoes: '신발에 작은 포인트를 준 조합입니다. 면적이 작아 부담 없이 전체에 생기를 더해요.'
+      };
+      return { key: 'neutral-point', name: '무채색 포인트', en: 'NEUTRAL + POINT', tip: tips[p.key], ratio: ratio };
+    }
+
+    /* 4) 원톤 — 컬러를 한 가지 색으로 통일 */
+    var uniq = {};
+    chrom.forEach(function (x) { uniq[x.name] = 1; });
+    if (Object.keys(uniq).length === 1) {
+      return {
+        key: 'one-tone', name: '원톤', en: 'ONE TONE',
+        tip: chrom[0].name + ' 한 가지 컬러로 통일한 셋업 느낌입니다. 상·하의를 같은 색으로 맞추면 키가 커 보이고 깔끔해요.',
+        ratio: ratio
+      };
+    }
+
+    /* 5) 톤인톤 — 밝기·채도가 비슷한 서로 다른 색 */
+    var tin = null;
+    for (i = 0; i < chrom.length; i++) {
+      for (j = i + 1; j < chrom.length; j++) {
+        a = chrom[i]; b = chrom[j];
+        hd = hueDiff(a.h, b.h); dl = Math.abs(a.l - b.l); ds = Math.abs(a.s - b.s);
+        if (hd >= 28 && dl <= 0.16 && ds <= 0.22) {
+          var sscore = 1 - (dl * 3 + ds);
+          if (!tin || sscore > tin.score) { tin = { a: a, b: b, score: sscore }; }
+        }
+      }
+    }
+    if (tin) {
+      return {
+        key: 'tone-in-tone', name: '톤인톤', en: 'TONE IN TONE',
+        tip: tin.a.name + josa(tin.a.name, '와', '과') + ' ' + tin.b.name +
+          '처럼 밝기와 채도를 비슷하게 맞춘 뮤트 배색입니다. 서로 다른 색인데도 차분하게 이어져요.',
+        ratio: ratio
+      };
+    }
+
+    /* 6) 컬러 밸런스 — 위 규칙에 들지 않는 컬러 조합 */
+    var mixTip;
+    if (chrom.length === 2) {
+      mixTip = '컬러 두 가지가 만났습니다. 둘 중 하나를 포인트로 정해 면적을 줄이면 균형이 잡혀요.';
+    } else if (chrom.length === 3) {
+      mixTip = '컬러가 세 가지라 조금 분주할 수 있어요. 가장 마음에 드는 한 가지를 남기고 나머지는 무채색으로 낮춰 보세요.';
+    } else {
+      mixTip = '네 가지가 모두 컬러입니다. 두 가지를 무채색으로 바꾸면 훨씬 정돈돼 보여요.';
+    }
+    return { key: 'color-mix', name: '컬러 밸런스', en: 'COLOR MIX', tip: mixTip, ratio: ratio };
+  }
+
+  /* ---------- swatches ---------- */
   SLOTS.forEach(function (s) {
-    var row = document.querySelector('.pal-row[data-slot="' + s.key + '"]');
+    var row = document.querySelector('.picker[data-slot="' + s.key + '"]');
     if (!row) { return; }
     var wrap = row.querySelector('.swatches');
     COLORS.forEach(function (c) {
@@ -1004,7 +1190,7 @@ svg{display:block}
       b.style.background = c.hex;
       b.setAttribute('data-name', c.name);
       b.setAttribute('aria-pressed', current[s.key] === c.name ? 'true' : 'false');
-      b.setAttribute('aria-label', s.key + ' ' + c.name + '으로 바꾸기');
+      b.setAttribute('aria-label', s.label + ' 색 ' + c.name + '으로 바꾸기');
       b.addEventListener('click', function () {
         current[s.key] = c.name;
         paint();
@@ -1013,73 +1199,216 @@ svg{display:block}
     });
   });
 
-  paint();
+  /* ---------- paint ---------- */
+  function paint() {
+    SLOTS.forEach(function (s) {
+      var c = colorOf(current[s.key]);
+      var g = $(s.gid);
+      if (g) {
+        Array.prototype.forEach.call(g.querySelectorAll('.fig-shape'), function (el) {
+          el.setAttribute('fill', c.hex);
+        });
+      }
+      $(s.nm).textContent = c.name;
+      var bar = document.querySelector('.lookbar i[data-bar="' + s.key + '"]');
+      if (bar) { bar.style.background = c.hex; }
+      var row = document.querySelector('.picker[data-slot="' + s.key + '"]');
+      if (row) {
+        Array.prototype.forEach.call(row.querySelectorAll('.sc'), function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-name') === current[s.key] ? 'true' : 'false');
+        });
+      }
+    });
+
+    var ev = evaluate(current);
+    $('moodName').textContent = ev.name;
+    $('moodEn').textContent = ev.en;
+    $('lookMoodEn').textContent = ev.en;
+    $('harmony').textContent = ev.tip;
+    $('moodRatio').textContent = ev.ratio;
+    var svg = $('croquis');
+    if (svg) {
+      svg.setAttribute('aria-label', '아우터 ' + current.outer + ', 상의 ' + current.top + ', 하의 ' + current.bottom + ', 신발 ' + current.shoes + ' 배색 미리보기');
+    }
+    syncLikedBtn();
+  }
+
+  /* ---------- 무드별 추천 조합 ---------- */
+  var MOODS = {
+    daily: { label: '데일리' },
+    offduty: { label: '꾸안꾸' },
+    chic: { label: '시크' },
+    preppy: { label: '프레피' }
+  };
+  var MOOD_COMBOS = {
+    daily: [
+      { outer: '라이트그레이', top: '아이보리', bottom: '워싱데님', shoes: '아이보리' },
+      { outer: '오트밀', top: '아이보리', bottom: '차콜', shoes: '모카' },
+      { outer: '네이비', top: '아이보리', bottom: '워싱데님', shoes: '라이트그레이' },
+      { outer: '올리브', top: '아이보리', bottom: '에크루', shoes: '모카' }
+    ],
+    offduty: [
+      { outer: '카멜', top: '아이보리', bottom: '모카', shoes: '아이보리' },
+      { outer: '네이비', top: '스카이블루', bottom: '워싱데님', shoes: '아이보리' },
+      { outer: '세이지', top: '아이보리', bottom: '워싱데님', shoes: '에크루' },
+      { outer: '라이트그레이', top: '더스티로즈', bottom: '스카이블루', shoes: '에크루' }
+    ],
+    chic: [
+      { outer: '블랙', top: '차콜', bottom: '블랙', shoes: '블랙' },
+      { outer: '차콜', top: '블랙', bottom: '워싱데님', shoes: '블랙' },
+      { outer: '버건디', top: '블랙', bottom: '차콜', shoes: '블랙' },
+      { outer: '버건디', top: '블랙', bottom: '네이비', shoes: '블랙' },
+      { outer: '블랙', top: '아이보리', bottom: '블랙', shoes: '블랙' }
+    ],
+    preppy: [
+      { outer: '네이비', top: '아이보리', bottom: '카멜', shoes: '모카' },
+      { outer: '버건디', top: '아이보리', bottom: '네이비', shoes: '모카' },
+      { outer: '올리브', top: '아이보리', bottom: '카멜', shoes: '모카' },
+      { outer: '네이비', top: '스카이블루', bottom: '에크루', shoes: '카멜' },
+      { outer: '네이비', top: '아이보리', bottom: '올리브', shoes: '모카' }
+    ]
+  };
+
+  var pickedMood = 'daily';
+  var segBtns = document.querySelectorAll('.seg-btn');
+  function syncMoodBtn() {
+    Array.prototype.forEach.call(segBtns, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-mood') === pickedMood ? 'true' : 'false');
+    });
+    $('simRandom').textContent = MOODS[pickedMood].label + ' 추천 조합 적용';
+  }
+  Array.prototype.forEach.call(segBtns, function (b) {
+    b.addEventListener('click', function () {
+      var m = b.getAttribute('data-mood');
+      if (!MOODS[m]) { return; }
+      pickedMood = m;
+      syncMoodBtn();
+    });
+  });
+  syncMoodBtn();
+
+  function sameCombo(a, b) {
+    return SLOT_KEYS.every(function (k) { return a[k] === b[k]; });
+  }
+  function copyCombo(c) {
+    return { outer: c.outer, top: c.top, bottom: c.bottom, shoes: c.shoes };
+  }
 
   $('simRandom').addEventListener('click', function () {
-    SLOTS.forEach(function (s) {
-      var pick = COLORS[Math.floor(Math.random() * COLORS.length)];
-      current[s.key] = pick.name;
-    });
+    var list = MOOD_COMBOS[pickedMood] || MOOD_COMBOS.daily;
+    var cands = list.filter(function (c) { return !sameCombo(c, current); });
+    if (!cands.length) { cands = list; }
+    var pick = cands[Math.floor(Math.random() * cands.length)];
+    current = copyCombo(pick);
     paint();
-    toast('새 조합을 골랐어요.');
+    toast(MOODS[pickedMood].label + ' 무드 조합을 적용했어요.');
   });
 
-  /* ---------------- 저장한 조합 ---------------- */
+  /* ---------- 찜한 조합 (localStorage) ---------- */
   var COMBO_KEY = 'sihyun_coordi_combos';
-  var combos = store.get(COMBO_KEY, []);
-  if (!Array.isArray(combos)) { combos = []; }
+  var combosRaw = store.get(COMBO_KEY, []);
+  var combos = [];
+  if (Array.isArray(combosRaw)) {
+    combos = combosRaw.filter(function (c) {
+      return c && SLOT_KEYS.every(function (k) {
+        return typeof c[k] === 'string' && Object.prototype.hasOwnProperty.call(COLOR_BY_NAME, c[k]);
+      });
+    }).map(copyCombo);
+  }
+
+  function likedIndex(c) {
+    for (var i = 0; i < combos.length; i++) {
+      if (sameCombo(combos[i], c)) { return i; }
+    }
+    return -1;
+  }
+  function isLiked(c) { return likedIndex(c) !== -1; }
+
+  var likedBtn = $('simSave');
+  function syncLikedBtn() {
+    if (!likedBtn) { return; }
+    var on = isLiked(current);
+    likedBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    likedBtn.textContent = on ? '찜 해제' : '이 조합 찜하기';
+  }
 
   function renderCombos() {
     var box = $('savedBox');
-    box.innerHTML = '<div class="saved-head"><span class="ci" aria-hidden="true">📌</span><h3>저장한 조합</h3><span class="cap">' + combos.length + '개</span></div>';
+    box.innerHTML = '<div class="liked-head"><h3>찜한 조합</h3><span class="cap">' + combos.length + '개</span></div>';
 
     if (!combos.length) {
       var e = document.createElement('p');
-      e.className = 'empty';
-      e.textContent = '저장한 조합이 아직 없어요. 마음에 드는 색 조합을 저장해 두면 다음에 바로 꺼내 쓸 수 있어요.';
+      e.className = 'liked-empty';
+      e.textContent = '찜한 조합이 아직 없어요. 마음에 드는 색 조합을 찜해 두면 다음에 바로 불러올 수 있어요.';
       box.appendChild(e);
       return;
     }
 
+    var legend = document.createElement('p');
+    legend.className = 'liked-legend';
+    legend.textContent = '아우터 · 상의 · 하의 · 신발 순으로 표시';
+    box.appendChild(legend);
+
+    var ul = document.createElement('ul');
+    ul.className = 'liked-list';
     combos.forEach(function (c, idx) {
-      var row = document.createElement('div');
-      row.className = 'saved-item';
-      row.innerHTML =
-        '<span class="saved-dots" aria-hidden="true">' +
-          [c.top, c.bottom, c.outer, c.shoes].map(function (n) {
-            return '<i style="background:' + colorOf(n).hex + '"></i>';
-          }).join('') +
-        '</span>' +
-        '<span class="saved-nm">' + c.top + ' · ' + c.bottom + ' · ' + c.outer + ' · ' + c.shoes + '</span>';
-      var del = document.createElement('button');
-      del.type = 'button';
-      del.className = 'saved-del';
-      del.setAttribute('aria-label', (idx + 1) + '번째 저장 조합 지우기');
-      del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
+      var ev = evaluate(c);
+      var li = document.createElement('li');
+      li.className = 'liked-item';
+      li.innerHTML =
+        '<button class="liked-load" type="button">' +
+          '<span class="liked-bars" aria-hidden="true">' +
+            SLOT_KEYS.map(function (k) { return '<i style="background:' + colorOf(c[k]).hex + '"></i>'; }).join('') +
+          '</span>' +
+          '<span class="liked-info">' +
+            '<span class="liked-nm">' + c.outer + ' · ' + c.top + ' · ' + c.bottom + ' · ' + c.shoes + '</span>' +
+            '<span class="liked-sub">' + ev.name + '</span>' +
+          '</span>' +
+        '</button>' +
+        '<button class="liked-del" type="button">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>' +
+        '</button>';
+
+      var load = li.querySelector('.liked-load');
+      load.setAttribute('aria-label', '찜한 조합 불러오기: 아우터 ' + c.outer + ', 상의 ' + c.top + ', 하의 ' + c.bottom + ', 신발 ' + c.shoes);
+      load.addEventListener('click', function () {
+        current = copyCombo(c);
+        paint();
+        toast('찜한 조합을 불러왔어요.');
+      });
+
+      var del = li.querySelector('.liked-del');
+      del.setAttribute('aria-label', (idx + 1) + '번째 찜한 조합 삭제');
       del.addEventListener('click', function () {
         combos.splice(idx, 1);
         store.set(COMBO_KEY, combos);
         renderCombos();
-        toast('조합을 지웠어요.');
+        syncLikedBtn();
+        toast('찜한 조합을 삭제했어요.');
       });
-      row.appendChild(del);
-      box.appendChild(row);
+      ul.appendChild(li);
     });
+    box.appendChild(ul);
   }
 
-  $('simSave').addEventListener('click', function () {
-    var same = combos.some(function (c) {
-      return c.top === current.top && c.bottom === current.bottom && c.outer === current.outer && c.shoes === current.shoes;
-    });
-    if (same) { toast('이미 저장한 조합이에요.'); return; }
-    combos.unshift({ top: current.top, bottom: current.bottom, outer: current.outer, shoes: current.shoes });
-    if (combos.length > 30) { combos = combos.slice(0, 30); }
-    store.set(COMBO_KEY, combos);
+  likedBtn.addEventListener('click', function () {
+    var idx = likedIndex(current);
+    if (idx !== -1) {
+      combos.splice(idx, 1);
+      store.set(COMBO_KEY, combos);
+      toast('찜을 해제했어요.');
+    } else {
+      combos.unshift(copyCombo(current));
+      if (combos.length > 30) { combos = combos.slice(0, 30); }
+      store.set(COMBO_KEY, combos);
+      toast('조합을 찜했어요.');
+    }
     renderCombos();
-    toast('조합을 저장했어요 📌');
+    syncLikedBtn();
   });
 
   renderCombos();
+  paint();
 
   /* ---------------- init ---------------- */
   applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
