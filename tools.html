@@ -1021,6 +1021,144 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.08);border-color:r
   .memo-list{grid-template-columns:1fr 1fr;align-items:start}
   .sk-stage{height:440px}
 }
+<style id="tools-v2-style">
+/* =========================================================
+   tools v2 — 집중 타이머 · 메모 태그 · 스케치 갤러리
+   ========================================================= */
+
+/* ---------- 집중 타이머 ---------- */
+.ft-card{padding:16px}
+.ft-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.ft-preset{
+  min-height:46px;border-radius:12px;border:1px solid var(--line-2);background:var(--paper);
+  color:var(--ink-2);font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.01em;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:0 4px;
+  -webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,border-color .15s;
+}
+.ft-preset[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+[data-theme="dark"] .ft-preset[aria-pressed="true"]{color:#11151C}
+.ft-free{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.ft-free .field{margin:0}
+.ft-free label{display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:5px}
+.ft-free .input{font-size:15px;font-weight:700;border-width:1px;border-radius:12px;min-height:48px}
+.ft-dial{
+  display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 12px 14px;
+  border:1px solid var(--line);border-radius:16px;background:var(--card-2);margin-bottom:12px;
+}
+.ft-phase{
+  display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:3px 10px;border-radius:99px;
+  border:1px solid var(--line-2);background:var(--card);font-size:13px;font-weight:800;color:var(--ink-2);
+  line-height:1.4;
+}
+.ft-phase.break{background:var(--mint-soft);border-color:var(--mint);color:var(--mint-deep)}
+.ft-phase.focus{background:var(--pink-soft);border-color:var(--accent-line);color:var(--pink-deep)}
+.ft-clock{
+  font-family:var(--serif);font-size:52px;font-weight:800;line-height:1.05;letter-spacing:.01em;
+  color:var(--ink);font-variant-numeric:tabular-nums;
+}
+.ft-clock.break{color:var(--mint-deep)}
+.ft-sub{font-size:13px;color:var(--ink-3);font-weight:600;line-height:1.45;text-align:center}
+.ft-steps{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.ft-step{
+  display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:4px 6px;
+  border-radius:11px;border:1px solid var(--line);background:var(--card-2);
+  font-size:13px;font-weight:700;color:var(--ink-3);line-height:1.3;text-align:center;
+}
+.ft-step.on{border-color:var(--accent-line);background:var(--pink-soft);color:var(--pink-deep)}
+.ft-step.break.on{border-color:var(--mint);background:var(--mint-soft);color:var(--mint-deep)}
+.ft-actions{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px;margin-bottom:10px}
+.ft-act{
+  min-height:48px;border-radius:12px;border:1px solid var(--line-2);background:var(--paper);
+  color:var(--ink);font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.01em;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;padding:0 4px;
+  -webkit-tap-highlight-color:transparent;
+}
+.ft-act svg{width:17px;height:17px;flex:0 0 17px}
+.ft-act.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+[data-theme="dark"] .ft-act.primary{color:#11151C}
+.ft-act .ico-pause{display:none}
+.ft-act.running .ico-pause{display:block}
+.ft-act.running .ico-play{display:none}
+.ft-note{font-size:13px;color:var(--ink-3);line-height:1.55;margin:0 1px}
+
+.ft-today{margin-top:14px}
+.ft-today-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.ft-today-head b{font-size:15px;font-weight:800;color:var(--ink)}
+.ft-today-head span{font-size:13px;font-weight:700;color:var(--ink-3)}
+.ft-stats{display:grid;grid-template-columns:1.4fr 1fr;gap:6px;margin-bottom:9px}
+.ft-stat{background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:10px 10px;text-align:center}
+.ft-stat span{display:block;font-size:13px;font-weight:700;color:var(--ink-3);line-height:1.4}
+.ft-stat b{display:block;font-size:19px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:2px;letter-spacing:-.01em;line-height:1.3}
+.ft-week-head{display:flex;justify-content:space-between;gap:8px;margin:12px 1px 6px;font-size:13px;font-weight:800;color:var(--ink-2)}
+.ft-week-head span{font-weight:600;color:var(--ink-3)}
+.ft-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.ft-day{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;background:var(--card-2);border:1px solid var(--line);min-width:0}
+.ft-day.on{border-color:var(--accent-line);background:var(--pink-soft)}
+.ft-day span{font-size:13px;font-weight:700;color:var(--ink-3);line-height:1.25}
+.ft-day b{font-size:13px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.25}
+
+/* ---------- 메모 태그 ---------- */
+.memo-tagbar{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 0 4px;margin:2px 0 8px;scrollbar-width:none}
+.memo-tagbar::-webkit-scrollbar{display:none}
+.memo-tagbar .chip{flex:0 0 auto;min-height:44px;padding:0 13px;font-size:13px;border-width:1px}
+.memo-tagblock{margin-bottom:10px}
+.memo-taglabel{display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:5px}
+.memo-tagpick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.memo-tagpick .chip{min-height:44px;padding:0 4px;font-size:13px;border-width:1px}
+.memo-tagbar .chip[data-tag="study"].on,.memo-tagpick .chip[data-tag="study"].on{background:var(--lav-soft);border-color:var(--lav);color:var(--lav-deep)}
+.memo-tagbar .chip[data-tag="daily"].on,.memo-tagpick .chip[data-tag="daily"].on{background:var(--mint-soft);border-color:var(--mint);color:var(--mint-deep)}
+.memo-tagbar .chip[data-tag="idea"].on,.memo-tagpick .chip[data-tag="idea"].on{background:var(--cream-soft);border-color:var(--cream);color:var(--cream-deep)}
+.memo-tagbar .chip[data-tag="todo"].on,.memo-tagpick .chip[data-tag="todo"].on{background:var(--pink-soft);border-color:var(--pink);color:var(--pink-deep)}
+.memo-tagbadge{
+  flex:0 0 auto;display:inline-flex;align-items:center;min-height:22px;padding:1px 8px;border-radius:99px;
+  border:1px solid var(--line-2);font-size:13px;font-weight:700;line-height:1.3;
+}
+.memo-tagbadge.t-study{background:var(--lav-soft);border-color:var(--accent-line);color:var(--lav-deep)}
+.memo-tagbadge.t-daily{background:var(--mint-soft);border-color:var(--mint);color:var(--mint-deep)}
+.memo-tagbadge.t-idea{background:var(--cream-soft);border-color:var(--cream);color:var(--cream-deep)}
+.memo-tagbadge.t-todo{background:var(--pink-soft);border-color:var(--accent-line);color:var(--pink-deep)}
+
+/* ---------- 스케치 갤러리 ---------- */
+.sk-gsave{width:100%;margin-top:6px;min-height:48px}
+.sk-gal-card-wrap{margin-top:14px;padding:14px}
+.sk-gal-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sk-gal-title{min-width:0;flex:1}
+.sk-gal-title b{display:block;font-size:15px;font-weight:800;line-height:1.3;color:var(--ink)}
+.sk-gal-title small{display:block;font-size:13px;color:var(--ink-3);line-height:1.4;margin-top:1px}
+.sk-gal-count{flex:0 0 auto;font-size:13px;font-weight:800;color:var(--ink-2);padding:4px 10px;border-radius:99px;border:1px solid var(--line-2);background:var(--card-2);font-variant-numeric:tabular-nums}
+.sk-gal-list{display:grid;gap:8px}
+.sk-gal-item{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.sk-gal-row{display:flex;align-items:stretch;min-height:72px}
+.sk-gal-open{
+  flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;
+  border:0;background:transparent;padding:8px 6px 8px 8px;cursor:pointer;font-family:inherit;color:inherit;min-height:72px;
+  -webkit-tap-highlight-color:transparent;
+}
+.sk-gal-open:active{background:var(--card-2)}
+.sk-gal-thumb{
+  flex:0 0 72px;width:72px;height:56px;border-radius:10px;border:1px solid var(--line-2);
+  background:var(--sk-paper);display:block;overflow:hidden;
+}
+.sk-gal-thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.sk-gal-meta{min-width:0;flex:1}
+.sk-gal-meta b{display:block;font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk-gal-meta small{display:block;font-size:13px;color:var(--ink-3);line-height:1.45;margin-top:2px}
+.sk-gal-del{
+  flex:0 0 48px;width:48px;min-height:44px;border:0;border-left:1px solid var(--line);
+  background:transparent;color:var(--ink-3);display:grid;place-items:center;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.sk-gal-del svg{width:17px;height:17px}
+.sk-gal-del:active{background:var(--card-2)}
+.sk-gal-confirm{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:9px 10px;border-top:1px dashed var(--line-2);background:var(--card-2);
+}
+.sk-gal-confirm p{flex:1;min-width:130px;font-size:13px;font-weight:700;color:var(--ink);line-height:1.5}
+.sk-gal-confirm .row{display:flex;gap:6px;flex:0 0 auto}
+.sk-gal-confirm .btn{min-height:44px;font-size:13px;padding:0 13px;border-radius:11px}
+.sk-gal-empty{padding:20px 12px;text-align:center;border:1px dashed var(--line-2);border-radius:14px;font-size:13px;color:var(--ink-2);line-height:1.6;background:var(--card-2)}
+.sk-gal-empty b{display:block;font-size:14px;font-weight:800;color:var(--ink);margin-bottom:3px}
 </style>
 </head>
 <body>
@@ -1170,11 +1308,27 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.08);border-color:r
         </span>
         <div>
           <span class="eyebrow">Focus Sound</span>
-          <h2 class="view-title">오프라인 집중 백색소음</h2>
-          <p class="view-sub">인터넷 없이 바로 재생 · 이어폰으로 들어요</p>
+          <h2 class="view-title">집중 타이머 · 백색소음</h2>
+          <p class="view-sub">뽀모도로 타이머와 인터넷 없이 재생되는 백색소음</p>
         </div>
       </div>
 
+      <div class="seg" role="tablist" aria-label="집중 타이머와 백색소음 전환">
+        <button class="seg-btn" type="button" id="segTimer" role="tab" aria-selected="false" aria-controls="timerPane">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="13" r="7.6"/><path d="M12 9.2V13l2.6 1.7M9.4 2.8h5.2M12 2.8v2.4"/>
+          </svg>
+          타이머
+        </button>
+        <button class="seg-btn" type="button" id="segSound" role="tab" aria-selected="true" aria-controls="soundPane">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 14.2v-2a8 8 0 0 1 16 0v2"/><rect x="3.2" y="13.2" width="4" height="6.4" rx="1.8"/><rect x="16.8" y="13.2" width="4" height="6.4" rx="1.8"/>
+          </svg>
+          백색소음
+        </button>
+      </div>
+
+      <div id="soundPane" role="tabpanel" aria-labelledby="segSound">
       <div class="audio-warn" id="audioWarn" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.6v5.2M12 16.2v.1"/></svg>
         <span>이 브라우저에서는 소리를 만들 수 없어요. 다른 브라우저로 열어 주세요.</span>
@@ -1268,7 +1422,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.08);border-color:r
 
       <article class="card timer-card">
         <div class="timer-head">
-          <b>타이머</b>
+          <b>소리 끄기 타이머</b>
           <span class="timer-left idle" id="timerText">꺼짐</span>
         </div>
         <div class="timer-chips" id="timerChips">
@@ -1309,6 +1463,69 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.08);border-color:r
         </div>
         <audio class="bgm-audio" controls loop preload="metadata" src="songs/evening-lofi.mp3"></audio>
       </article>
+      </div><!-- /soundPane -->
+
+      <div id="timerPane" role="tabpanel" aria-labelledby="segTimer" hidden>
+        <article class="card ft-card">
+          <div class="ft-presets" id="ftPresets" role="group" aria-label="타이머 프리셋">
+            <button class="ft-preset" type="button" data-preset="p25" aria-pressed="true">25/5</button>
+            <button class="ft-preset" type="button" data-preset="p50" aria-pressed="false">50/10</button>
+            <button class="ft-preset" type="button" data-preset="free" aria-pressed="false">자유 타이머</button>
+          </div>
+          <div class="ft-free" id="ftFreeRow" hidden>
+            <div class="field">
+              <label for="ftFocusMin">집중 분</label>
+              <input class="input" id="ftFocusMin" type="number" inputmode="numeric" min="1" max="180" step="1" value="30">
+            </div>
+            <div class="field">
+              <label for="ftBreakMin">휴식 분</label>
+              <input class="input" id="ftBreakMin" type="number" inputmode="numeric" min="1" max="60" step="1" value="5">
+            </div>
+          </div>
+
+          <div class="ft-dial">
+            <span class="ft-phase focus" id="ftPhaseBadge">집중 시간</span>
+            <div class="ft-clock" id="ftClock">25:00</div>
+            <p class="ft-sub" id="ftSub">시작을 누르면 집중 시간이 세어져요</p>
+          </div>
+
+          <div class="ft-steps" aria-hidden="true">
+            <div class="ft-step on" id="ftStepFocus"><span>1</span> 집중 25분</div>
+            <div class="ft-step break" id="ftStepBreak"><span>2</span> 휴식 5분</div>
+          </div>
+
+          <div class="ft-actions">
+            <button class="ft-act primary" id="ftStart" type="button" aria-label="집중 타이머 시작">
+              <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>
+              <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.6" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.8" y="5" width="3.6" height="14" rx="1.2"/></svg>
+              <span id="ftStartLabel">시작</span>
+            </button>
+            <button class="ft-act" id="ftReset" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.2"/><path d="M4.4 4.8v4.4h4.4"/></svg>
+              리셋
+            </button>
+            <button class="ft-act" id="ftSkip" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.6 5.6v12.8l9.2-6.4z"/><path d="M17.8 5.6v12.8"/></svg>
+              건너뛰기
+            </button>
+          </div>
+          <p class="ft-note">집중이 끝나면 짧은 알림음이 울리고 휴식이 자동으로 시작돼요. 휴식이 끝나면 다음 집중은 ‘시작’을 누르면 돼요. 다른 탭을 보고 있어도 시간은 계속 세어져요.</p>
+        </article>
+
+        <article class="card ft-today">
+          <div class="ft-today-head">
+            <b>오늘 집중 기록</b>
+            <span id="ftTodayDate"></span>
+          </div>
+          <div class="ft-stats">
+            <div class="ft-stat"><span>오늘 누적 집중</span><b id="ftTodayTotal">0분 0초</b></div>
+            <div class="ft-stat"><span>완료한 집중</span><b id="ftTodaySessions">0회</b></div>
+          </div>
+          <p class="ft-note">자정이 지나면 오늘 기록은 0부터 다시 세고, 지난 날 기록은 날짜별로 이 기기에 남아요.</p>
+          <div class="ft-week-head">최근 7일 <span>단위: 분</span></div>
+          <div class="ft-week" id="ftWeek" aria-label="최근 7일 집중 시간"></div>
+        </article>
+      </div>
     </section>
 
     <!-- ================= 버스 ================= -->
@@ -1446,6 +1663,15 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.08);border-color:r
             <label for="memoTitle">제목</label>
             <input class="input" id="memoTitle" type="text" maxlength="60" placeholder="제목을 적어 주세요" autocomplete="off">
           </div>
+          <div class="memo-tagblock">
+            <p class="memo-taglabel" id="memoTagLabel">태그 <span style="font-weight:600;color:var(--ink-3)">(하나만 고르기 · 다시 누르면 해제)</span></p>
+            <div class="memo-tagpick" id="memoTagPick" role="group" aria-labelledby="memoTagLabel">
+              <button class="chip" type="button" data-tag="study" aria-pressed="false">공부</button>
+              <button class="chip" type="button" data-tag="daily" aria-pressed="false">일상</button>
+              <button class="chip" type="button" data-tag="idea" aria-pressed="false">아이디어</button>
+              <button class="chip" type="button" data-tag="todo" aria-pressed="false">할일</button>
+            </div>
+          </div>
           <div class="memo-field">
             <label for="memoBody">내용</label>
             <textarea class="textarea" id="memoBody" placeholder="떠오른 생각, 할 일, 기억하고 싶은 문장을 자유롭게 적어 보세요"></textarea>
@@ -1472,6 +1698,13 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.08);border-color:r
           </div>
         </article>
 
+        <div class="memo-tagbar" id="memoTagBar" role="group" aria-label="태그로 메모 거르기">
+          <button class="chip on" type="button" data-tag="all" aria-pressed="true">전체</button>
+          <button class="chip" type="button" data-tag="study" aria-pressed="false">공부</button>
+          <button class="chip" type="button" data-tag="daily" aria-pressed="false">일상</button>
+          <button class="chip" type="button" data-tag="idea" aria-pressed="false">아이디어</button>
+          <button class="chip" type="button" data-tag="todo" aria-pressed="false">할일</button>
+        </div>
         <div class="memo-list-head">
           <b>내 메모</b>
           <span id="memoListInfo">0개</span>
@@ -1544,6 +1777,30 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.08);border-color:r
               <button class="btn btn-ghost" id="skClearCancel" type="button">취소</button>
               <button class="btn btn-danger" id="skClearOk" type="button">지우기</button>
             </div>
+          </div>
+          <button class="sk-act primary sk-gsave" id="skGallerySave" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.4 3.8h11.2a1.6 1.6 0 0 1 1.6 1.6v14.8l-7.2-4.2-7.2 4.2V5.4a1.6 1.6 0 0 1 1.6-1.6z"/><path d="M12 8v5M9.5 10.5h5"/></svg>
+            갤러리에 저장
+          </button>
+        </article>
+
+        <article class="card sk-gal-card-wrap" id="skGalleryCard">
+          <div class="sk-gal-head">
+            <span class="card-ico lav" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3.2" y="4.6" width="17.6" height="14.8" rx="2.6"/><path d="M3.8 15.6l4.4-4.2 3.6 3.2 3.2-2.6 5.2 4.8"/><circle cx="8.6" cy="9.2" r="1.3"/>
+              </svg>
+            </span>
+            <div class="sk-gal-title">
+              <b>그림 갤러리</b>
+              <small>저장한 그림을 눌러 다시 꺼내요</small>
+            </div>
+            <span class="sk-gal-count" id="skGalleryCount">0장</span>
+          </div>
+          <div class="sk-gal-list" id="skGalleryList"></div>
+          <div class="sk-gal-empty" id="skGalleryEmpty">
+            <b>아직 저장한 그림이 없어요</b>
+            위의 ‘갤러리에 저장’을 누르면 여기에 한 장씩 모여요.
           </div>
         </article>
       </div>
@@ -1856,7 +2113,7 @@ $$('.tab').forEach(function(t){
 });
 
 /* 해시 진입: #memo/#sketch → 메모 탭(그림판 포함), 나머지 탭 해시도 매핑 */
-var HASH_VIEWS = { cal: 'cal', bucket: 'bucket', sound: 'sound', bus: 'bus', memo: 'memo', sketch: 'memo' };
+var HASH_VIEWS = { cal: 'cal', bucket: 'bucket', sound: 'sound', timer: 'sound', bus: 'bus', memo: 'memo', sketch: 'memo' };
 function applyHashView(){
   var key = String(location.hash || '').replace(/^#/, '').toLowerCase();
   if(!key || !HASH_VIEWS.hasOwnProperty(key)) return false;
@@ -1869,6 +2126,9 @@ function applyHashView(){
   if(target === 'memo'){
     if(was !== 'memo') onEnterMemoView();
     setMemoPane(key === 'sketch' ? 'sketch' : 'memo');
+  }
+  if(target === 'sound'){
+    setSoundPane(key === 'timer' ? 'timer' : 'sound');
   }
   return true;
 }
@@ -2914,6 +3174,417 @@ $$('#timerChips .tchip').forEach(function(b){
 paintTimer();
 
 /* =========================================================
+   5b. 집중 타이머 (뽀모도로)
+   ========================================================= */
+var FOCUS_KEY = 'sihyun_tools_focus_v1';
+var FT_PRESETS = {
+  p25: { focus: 25, brk: 5 },
+  p50: { focus: 50, brk: 10 }
+};
+var ftState = {
+  preset: 'p25',
+  freeFocus: 30,
+  freeBreak: 5,
+  phase: 'focus',
+  running: false,
+  phaseTotalMs: 25 * 60000,
+  remainingMs: 25 * 60000,
+  endAt: 0,
+  lastTick: 0,
+  interval: null
+};
+var ftStore = { days: {} };
+var ftDirty = false;
+var ftLastSave = 0;
+var ftSaveWarned = false;
+var ftTodayCache = '';
+
+function ftClampInt(v, lo, hi, fallback){
+  var n = parseInt(v, 10);
+  if(!isFinite(n)) return fallback;
+  if(n < lo) n = lo;
+  if(n > hi) n = hi;
+  return n;
+}
+function ftLoad(){
+  var raw = parseJSON(LS.get(FOCUS_KEY, ''), null);
+  if(raw && typeof raw === 'object'){
+    if(raw.preset === 'p25' || raw.preset === 'p50' || raw.preset === 'free') ftState.preset = raw.preset;
+    ftState.freeFocus = ftClampInt(raw.freeFocus, 1, 180, 30);
+    ftState.freeBreak = ftClampInt(raw.freeBreak, 1, 60, 5);
+    if(raw.days && typeof raw.days === 'object' && !Array.isArray(raw.days)){
+      Object.keys(raw.days).forEach(function(k){
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+        var e = raw.days[k];
+        if(!e || typeof e !== 'object') return;
+        var sec = Number(e.sec);
+        if(!isFinite(sec) || sec < 0) sec = 0;
+        var ses = Number(e.sessions);
+        if(!isFinite(ses) || ses < 0) ses = 0;
+        ftStore.days[k] = { sec: Math.round(sec * 100) / 100, sessions: Math.floor(ses) };
+      });
+    }
+  }
+}
+function ftSave(){
+  var payload = JSON.stringify({
+    v: 1,
+    preset: ftState.preset,
+    freeFocus: ftState.freeFocus,
+    freeBreak: ftState.freeBreak,
+    days: ftStore.days
+  });
+  var ok = LS.set(FOCUS_KEY, payload);
+  if(!ok && !ftSaveWarned){
+    ftSaveWarned = true;
+    toast('오늘 집중 기록을 저장하지 못했어요. 저장 공간을 확인해 주세요');
+  }
+  return ok;
+}
+function ftFlush(){
+  ftLastSave = Date.now();
+  ftDirty = false;
+  ftSave();
+}
+function ftGetDay(key){
+  var e = ftStore.days[key];
+  if(!e || typeof e !== 'object') return { sec: 0, sessions: 0 };
+  var sec = Number(e.sec);
+  if(!isFinite(sec) || sec < 0) sec = 0;
+  var ses = Number(e.sessions);
+  if(!isFinite(ses) || ses < 0) ses = 0;
+  return { sec: sec, sessions: Math.floor(ses) };
+}
+function ftEnsureDay(key){
+  var e = ftStore.days[key];
+  if(!e || typeof e !== 'object'){ e = { sec: 0, sessions: 0 }; ftStore.days[key] = e; }
+  return e;
+}
+function ftCreditRange(startMs, endMs){
+  if(!(endMs > startMs)) return;
+  var cur = startMs;
+  var guard = 0;
+  while(cur < endMs && guard < 5){
+    guard++;
+    var d = new Date(cur);
+    var nextMid = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime();
+    var segEnd = Math.min(endMs, nextMid);
+    var e = ftEnsureDay(ymd(d));
+    e.sec = Math.round((Number(e.sec || 0) + (segEnd - cur) / 1000) * 100) / 100;
+    cur = segEnd;
+  }
+  ftDirty = true;
+}
+function ftFocusMin(){
+  if(ftState.preset === 'free') return ftState.freeFocus;
+  return (FT_PRESETS[ftState.preset] || FT_PRESETS.p25).focus;
+}
+function ftBreakMin(){
+  if(ftState.preset === 'free') return ftState.freeBreak;
+  return (FT_PRESETS[ftState.preset] || FT_PRESETS.p25).brk;
+}
+function ftPhaseMs(phase){
+  return (phase === 'break' ? ftBreakMin() : ftFocusMin()) * 60000;
+}
+function ftFmtDur(sec){
+  var total = Math.max(0, Math.round(Number(sec) || 0));
+  var h = Math.floor(total / 3600);
+  var m = Math.floor((total % 3600) / 60);
+  var s = total % 60;
+  if(h > 0) return h + '시간 ' + m + '분 ' + s + '초';
+  return m + '분 ' + s + '초';
+}
+function ftStopInterval(){
+  if(ftState.interval){ clearInterval(ftState.interval); ftState.interval = null; }
+}
+function ftCreditRunning(){
+  if(!ftState.running) return;
+  var now = Date.now();
+  if(now < ftState.lastTick) ftState.lastTick = now;
+  if(ftState.phase === 'focus'){
+    var remainingBefore = Math.max(0, ftState.endAt - ftState.lastTick);
+    var elapsed = Math.max(0, now - ftState.lastTick);
+    ftCreditRange(ftState.lastTick, ftState.lastTick + Math.min(elapsed, remainingBefore));
+  }
+  ftState.lastTick = now;
+}
+function ftSetIdle(){
+  ftStopInterval();
+  ftState.running = false;
+  ftState.phase = 'focus';
+  ftState.phaseTotalMs = ftPhaseMs('focus');
+  ftState.remainingMs = ftState.phaseTotalMs;
+  ftState.endAt = 0;
+  ftState.lastTick = 0;
+}
+function ftPaintToday(){
+  var totalEl = $('ftTodayTotal');
+  if(!totalEl) return;
+  var now = new Date();
+  var key = ymd(now);
+  var e = ftGetDay(key);
+  var sig = key + '|' + Math.round(e.sec) + '|' + e.sessions;
+  if(sig === ftTodayCache) return;
+  ftTodayCache = sig;
+  totalEl.textContent = ftFmtDur(e.sec);
+  $('ftTodaySessions').textContent = e.sessions + '회';
+  $('ftTodayDate').textContent = (now.getMonth() + 1) + '월 ' + now.getDate() + '일 (' + WEEK[now.getDay()] + ')';
+  var cells = '';
+  for(var i = 6; i >= 0; i--){
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+    var k = ymd(d);
+    var de = ftGetDay(k);
+    var mins = Math.round(de.sec / 60);
+    var lbl = i === 0 ? '오늘' : WEEK[d.getDay()];
+    cells += '<div class="ft-day' + (i === 0 ? ' on' : '') + (de.sec >= 1 ? ' has' : '') + '"' +
+      ' aria-label="' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + mins + '분"' +
+      ' title="' + (d.getMonth() + 1) + '.' + d.getDate() + ' · ' + mins + '분">' +
+      '<span>' + lbl + '</span><b>' + mins + '</b></div>';
+  }
+  $('ftWeek').innerHTML = cells;
+}
+function ftPaint(){
+  var clock = $('ftClock');
+  if(!clock) return;
+  var totalMs = ftState.phaseTotalMs || ftPhaseMs(ftState.phase);
+  var left = ftState.running ? Math.max(0, ftState.endAt - Date.now()) : ftState.remainingMs;
+  if(left > totalMs) left = totalMs;
+  clock.textContent = fmtClock(left);
+  clock.classList.toggle('break', ftState.phase === 'break');
+  var badge = $('ftPhaseBadge');
+  badge.textContent = ftState.phase === 'break' ? '휴식 시간' : '집중 시간';
+  badge.className = 'ft-phase ' + (ftState.phase === 'break' ? 'break' : 'focus');
+  var startBtn = $('ftStart');
+  startBtn.classList.toggle('running', ftState.running);
+  $('ftStartLabel').textContent = ftState.running ? '일시정지' : '시작';
+  startBtn.setAttribute('aria-label', ftState.running ? '집중 타이머 일시정지' : '집중 타이머 시작');
+  var sub = '';
+  if(ftState.phase === 'break'){
+    sub = ftState.running ? '휴식 시간이에요 · 잠깐 쉬어 가요' : '휴식이 멈춰 있어요 · 시작을 누르면 이어서 세어져요';
+  }else if(ftState.running){
+    sub = '집중하고 있어요 · 끝나면 휴식이 자동으로 시작돼요';
+  }else if(ftState.remainingMs < ftPhaseMs('focus') - 500){
+    sub = '잠시 멈췄어요 · 시작을 누르면 이어서 세어져요';
+  }else{
+    sub = '시작을 누르면 집중 시간이 세어져요';
+  }
+  $('ftSub').textContent = sub;
+  var sf = '집중 ' + ftFocusMin() + '분';
+  var sb = '휴식 ' + ftBreakMin() + '분';
+  var stepF = $('ftStepFocus'), stepB = $('ftStepBreak');
+  if(stepF.getAttribute('data-label') !== sf){ stepF.setAttribute('data-label', sf); stepF.innerHTML = '<span>1</span> ' + sf; }
+  if(stepB.getAttribute('data-label') !== sb){ stepB.setAttribute('data-label', sb); stepB.innerHTML = '<span>2</span> ' + sb; }
+  stepF.classList.toggle('on', ftState.phase === 'focus');
+  stepB.classList.toggle('on', ftState.phase === 'break');
+  $$('#ftPresets .ft-preset').forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-preset') === ftState.preset ? 'true' : 'false');
+  });
+  $('ftFreeRow').hidden = ftState.preset !== 'free';
+  var ff = $('ftFocusMin'), fb = $('ftBreakMin');
+  if(document.activeElement !== ff) ff.value = String(ftState.freeFocus);
+  if(document.activeElement !== fb) fb.value = String(ftState.freeBreak);
+  ftPaintToday();
+}
+function ftPlayChime(kind){
+  try{
+    var ctx = ensureAudio();
+    if(!ctx) return;
+    var t0 = ctx.currentTime + 0.02;
+    var notes = kind === 'break' ? [659.25, 523.25] : [523.25, 659.25, 783.99];
+    notes.forEach(function(freq, i){
+      var osc = ctx.createOscillator();
+      var g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      var t = t0 + i * 0.19;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.22, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.48);
+    });
+  }catch(e){}
+}
+function ftRun(){
+  var now = Date.now();
+  if(ftState.remainingMs <= 0){
+    ftState.phaseTotalMs = ftPhaseMs(ftState.phase);
+    ftState.remainingMs = ftState.phaseTotalMs;
+  }
+  ftState.endAt = now + ftState.remainingMs;
+  ftState.lastTick = now;
+  ftState.running = true;
+  ftStopInterval();
+  ftState.interval = setInterval(ftTick, 250);
+  ftPaint();
+}
+function ftCompleteFocus(){
+  var endAt = ftState.endAt;
+  var key = ymd(new Date(endAt));
+  var e = ftEnsureDay(key);
+  e.sessions = Math.floor(Number(e.sessions || 0)) + 1;
+  ftDirty = true;
+  ftTodayCache = '';
+  ftPlayChime('focus');
+  toast('집중 ' + Math.round(ftState.phaseTotalMs / 60000) + '분 끝! ' + ftBreakMin() + '분 쉬어 가요');
+  ftState.phase = 'break';
+  ftState.phaseTotalMs = ftPhaseMs('break');
+  ftState.remainingMs = ftState.phaseTotalMs;
+  ftState.endAt = endAt + ftState.phaseTotalMs;
+  ftState.lastTick = Date.now();
+  ftState.running = true;
+}
+function ftCompleteBreak(){
+  ftPlayChime('break');
+  toast('휴식 끝! 준비됐으면 시작을 눌러 다음 집중을 시작해요');
+  ftStopInterval();
+  ftState.running = false;
+  ftState.phase = 'focus';
+  ftState.phaseTotalMs = ftPhaseMs('focus');
+  ftState.remainingMs = ftState.phaseTotalMs;
+  ftState.endAt = 0;
+  ftState.lastTick = 0;
+}
+function ftTick(){
+  if(!ftState.running) return;
+  var now = Date.now();
+  ftCreditRunning();
+  if(ftState.endAt - now > 0){
+    ftPaint();
+    if(ftDirty && now - ftLastSave > 1500) ftFlush();
+    return;
+  }
+  var guard = 0;
+  while(ftState.running && now >= ftState.endAt && guard < 6){
+    guard++;
+    if(ftState.phase === 'focus') ftCompleteFocus();
+    else ftCompleteBreak();
+  }
+  ftFlush();
+  ftPaint();
+}
+function ftOnStart(){
+  if(ftState.running){
+    ftCreditRunning();
+    ftState.remainingMs = Math.max(0, ftState.endAt - Date.now());
+    ftStopInterval();
+    ftState.running = false;
+    ftState.endAt = 0;
+    ftFlush();
+    ftPaint();
+    return;
+  }
+  ensureAudio();
+  ftRun();
+}
+function ftOnReset(){
+  ftCreditRunning();
+  ftSetIdle();
+  ftTodayCache = '';
+  ftFlush();
+  ftPaint();
+  toast('타이머를 처음으로 되돌렸어요');
+}
+function ftOnSkip(){
+  if(ftState.phase === 'focus'){
+    ftCreditRunning();
+    ftStopInterval();
+    ftState.running = false;
+    ftState.phase = 'break';
+    ftState.phaseTotalMs = ftPhaseMs('break');
+    ftState.remainingMs = ftState.phaseTotalMs;
+    ftState.endAt = 0;
+    ftState.lastTick = 0;
+    ftFlush();
+    ftPaint();
+    toast('휴식 시간으로 건너뛰었어요');
+  }else{
+    ftStopInterval();
+    ftState.running = false;
+    ftState.phase = 'focus';
+    ftState.phaseTotalMs = ftPhaseMs('focus');
+    ftState.remainingMs = ftState.phaseTotalMs;
+    ftState.endAt = 0;
+    ftState.lastTick = 0;
+    ftFlush();
+    ftPaint();
+    toast('다음 집중으로 건너뛰었어요');
+  }
+}
+function ftSetPreset(preset){
+  if(preset !== 'p25' && preset !== 'p50' && preset !== 'free') preset = 'p25';
+  ftCreditRunning();
+  ftState.preset = preset;
+  ftSetIdle();
+  ftTodayCache = '';
+  ftFlush();
+  ftPaint();
+}
+function ftOnFreeChange(){
+  var f = ftClampInt($('ftFocusMin').value, 1, 180, ftState.freeFocus);
+  var b = ftClampInt($('ftBreakMin').value, 1, 60, ftState.freeBreak);
+  var changed = (f !== ftState.freeFocus || b !== ftState.freeBreak);
+  ftState.freeFocus = f;
+  ftState.freeBreak = b;
+  $('ftFocusMin').value = String(f);
+  $('ftBreakMin').value = String(b);
+  if(changed && ftState.preset === 'free'){
+    ftCreditRunning();
+    ftSetIdle();
+    ftFlush();
+    ftPaint();
+  }
+}
+var soundPaneMode = 'sound';
+function setSoundPane(mode){
+  soundPaneMode = mode === 'timer' ? 'timer' : 'sound';
+  var isT = soundPaneMode === 'timer';
+  var sp = $('soundPane'), tp = $('timerPane');
+  if(sp) sp.hidden = isT;
+  if(tp) tp.hidden = !isT;
+  var a = $('segTimer'), b = $('segSound');
+  if(a) a.setAttribute('aria-selected', isT ? 'true' : 'false');
+  if(b) b.setAttribute('aria-selected', isT ? 'false' : 'true');
+  if(isT) ftPaint();
+}
+function initFocusTimer(){
+  ftLoad();
+  var t = new Date();
+  var cutoff = new Date(t.getFullYear(), t.getMonth(), t.getDate() - 60).getTime();
+  Object.keys(ftStore.days).forEach(function(k){
+    var d = parseYMD(k);
+    if(!d || d.getTime() < cutoff) delete ftStore.days[k];
+  });
+  ftState.phase = 'focus';
+  ftState.phaseTotalMs = ftPhaseMs('focus');
+  ftState.remainingMs = ftState.phaseTotalMs;
+  $('ftFocusMin').value = String(ftState.freeFocus);
+  $('ftBreakMin').value = String(ftState.freeBreak);
+  $$('#ftPresets .ft-preset').forEach(function(b){
+    b.addEventListener('click', function(){ ftSetPreset(b.getAttribute('data-preset')); });
+  });
+  $('ftStart').addEventListener('click', ftOnStart);
+  $('ftReset').addEventListener('click', ftOnReset);
+  $('ftSkip').addEventListener('click', ftOnSkip);
+  $('ftFocusMin').addEventListener('change', ftOnFreeChange);
+  $('ftBreakMin').addEventListener('change', ftOnFreeChange);
+  $('segTimer').addEventListener('click', function(){ setSoundPane('timer'); });
+  $('segSound').addEventListener('click', function(){ setSoundPane('sound'); });
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ ftFlush(); return; }
+    if(ftState.running) ftTick();
+    ftPaint();
+  });
+  window.addEventListener('pagehide', function(){
+    ftCreditRunning();
+    ftFlush();
+  });
+  ftPaint();
+}
+
+/* =========================================================
    6. 버스 시간표 (2026-12-07 확인)
    ========================================================= */
 var BUS = [
@@ -3124,6 +3795,21 @@ document.addEventListener('visibilitychange', function(){
 var MEMO_KEY = 'sihyun_tools_memos_v1';
 var MEMO_MAX_TITLE = 60;
 var MEMO_MAX_BODY = 5000;
+var MEMO_TAGS = {
+  study: { label: '공부' },
+  daily: { label: '일상' },
+  idea: { label: '아이디어' },
+  todo: { label: '할일' }
+};
+var MEMO_TAG_KEYS = ['study', 'daily', 'idea', 'todo'];
+function cleanMemoTag(raw){
+  var t = String(raw === null || raw === undefined ? '' : raw).trim();
+  if(MEMO_TAGS[t]) return t;
+  for(var i = 0; i < MEMO_TAG_KEYS.length; i++){
+    if(MEMO_TAGS[MEMO_TAG_KEYS[i]].label === t) return MEMO_TAG_KEYS[i];
+  }
+  return '';
+}
 
 function nowMs(){ return Date.now(); }
 function fmtStamp(ms){
@@ -3144,6 +3830,7 @@ function cleanMemo(raw){
     title: title,
     body: body,
     pinned: !!raw.pinned,
+    tag: cleanMemoTag(raw.tag),
     createdAt: created,
     updatedAt: updated
   };
@@ -3162,6 +3849,7 @@ var activeMemoId = null;
 var memoDraft = null;
 var memoSaveTimer = null;
 var memoFilter = '';
+var memoTagFilter = 'all';
 
 function saveMemos(){ return LS.set(MEMO_KEY, JSON.stringify(memos)); }
 function findMemo(id){
@@ -3224,6 +3912,7 @@ function paintMemoEditor(){
   paintMemoCount();
   paintMemoDates();
   paintMemoPinBtn();
+  paintMemoTagPick();
   $('memoDelConfirm').hidden = true;
 }
 function renderMemoList(){
@@ -3231,17 +3920,30 @@ function renderMemoList(){
   if(!list) return;
   var q = memoFilter.trim().toLowerCase();
   var all = sortedMemos();
-  var shown = q ? all.filter(function(m){
+  var tagOn = (memoTagFilter !== 'all' && MEMO_TAGS[memoTagFilter]) ? memoTagFilter : 'all';
+  var tagged = tagOn === 'all' ? all : all.filter(function(m){ return (m.tag || '') === tagOn; });
+  var shown = q ? tagged.filter(function(m){
     return m.title.toLowerCase().indexOf(q) >= 0 || m.body.toLowerCase().indexOf(q) >= 0;
-  }) : all;
+  }) : tagged;
   var pinnedCount = all.filter(function(m){ return m.pinned; }).length;
   var info = $('memoListInfo');
   if(info){
-    if(q) info.textContent = '검색 ' + shown.length + '개';
-    else info.textContent = all.length ? ('전체 ' + all.length + '개' + (pinnedCount ? ' · 고정 ' + pinnedCount + '개' : '')) : '0개';
+    if(tagOn === 'all' && !q){
+      info.textContent = all.length ? ('전체 ' + all.length + '개' + (pinnedCount ? ' · 고정 ' + pinnedCount + '개' : '')) : '0개';
+    }else{
+      var bits = [(tagOn === 'all' ? '전체' : MEMO_TAGS[tagOn].label) + ' ' + shown.length + '개'];
+      if(q) bits.push('검색');
+      info.textContent = bits.join(' · ');
+    }
   }
   $('memoEmpty').hidden = !(all.length === 0);
-  $('memoNoResult').hidden = !(all.length > 0 && q && shown.length === 0);
+  var noRes = all.length > 0 && shown.length === 0;
+  $('memoNoResult').hidden = !noRes;
+  if(noRes){
+    $('memoNoResult').innerHTML = q
+      ? '<b>검색 결과가 없어요</b>다른 낱말로 찾아보거나 검색어를 지워 보세요.'
+      : '<b>' + esc(tagOn === 'all' ? '' : MEMO_TAGS[tagOn].label) + ' 태그의 메모가 없어요</b>다른 태그를 골라 보거나 새 메모에 태그를 붙여 보세요.';
+  }
   if(!shown.length){ list.innerHTML = ''; return; }
   list.innerHTML = shown.map(function(m){
     var hasTitle = !!m.title.trim();
@@ -3249,10 +3951,12 @@ function renderMemoList(){
     var bodyFlat = m.body.replace(/\s+/g, ' ').trim();
     var snippet = bodyFlat ? esc(bodyFlat.length > 84 ? bodyFlat.slice(0, 84) + '…' : bodyFlat) : '<span style="color:var(--ink-3)">내용 없음</span>';
     var on = !!(memoDraft && memoDraft.id === m.id);
+    var tagHtml = (m.tag && MEMO_TAGS[m.tag]) ? '<span class="memo-tagbadge t-' + m.tag + '">' + MEMO_TAGS[m.tag].label + '</span>' : '';
     return '<article class="memo-card' + (on ? ' on' : '') + '" data-id="' + esc(m.id) + '">' +
       '<button class="memo-open" type="button" data-open="' + esc(m.id) + '" aria-label="' + esc(title) + ' 열어서 수정">' +
         '<span class="memo-row-top">' +
           (m.pinned ? '<span class="memo-badge"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M14.9 3.2l5.9 5.9-1.9 1.9-1.2-.4-3.3 3.3.4 3-1.4 1.4-3.4-3.4-4.4 4.4-.8-.8 4.4-4.4-3.4-3.4 1.4-1.4 3 .4 3.3-3.3-.4-1.2z"/></svg>고정</span>' : '') +
+          tagHtml +
           '<span class="memo-title">' + title + '</span>' +
         '</span>' +
         '<span class="memo-snippet">' + snippet + '</span>' +
@@ -3276,14 +3980,17 @@ function commitMemoDraft(manual){
     return false;
   }
   var stamp = nowMs();
+  var tag = cleanMemoTag(memoDraft.tag);
+  memoDraft.tag = tag;
   memoDraft.updatedAt = stamp;
   if(existing){
     existing.title = title;
     existing.body = body;
     existing.pinned = !!memoDraft.pinned;
+    existing.tag = tag;
     existing.updatedAt = stamp;
   }else{
-    memos.push({ id: memoDraft.id, title: title, body: body, pinned: !!memoDraft.pinned, createdAt: memoDraft.createdAt, updatedAt: stamp });
+    memos.push({ id: memoDraft.id, title: title, body: body, pinned: !!memoDraft.pinned, tag: tag, createdAt: memoDraft.createdAt, updatedAt: stamp });
   }
   var ok = saveMemos();
   paintMemoDates();
@@ -3317,7 +4024,7 @@ function openMemoEditor(id, scrollToEditor){
   var m = findMemo(id);
   if(!m) return;
   activeMemoId = id;
-  memoDraft = { id: m.id, title: m.title, body: m.body, pinned: m.pinned, createdAt: m.createdAt, updatedAt: m.updatedAt };
+  memoDraft = { id: m.id, title: m.title, body: m.body, pinned: m.pinned, tag: m.tag || '', createdAt: m.createdAt, updatedAt: m.updatedAt };
   paintMemoEditor();
   setMemoState('불러왔어요 · 적으면 바로 저장돼요');
   renderMemoList();
@@ -3327,7 +4034,7 @@ function startNewMemo(){
   flushMemoWork();
   var id = 'm' + nowMs() + Math.floor(Math.random() * 900 + 100);
   activeMemoId = id;
-  memoDraft = { id: id, title: '', body: '', pinned: false, createdAt: nowMs(), updatedAt: nowMs() };
+  memoDraft = { id: id, title: '', body: '', pinned: false, tag: '', createdAt: nowMs(), updatedAt: nowMs() };
   paintMemoEditor();
   setMemoState('내용을 적으면 바로 저장돼요');
   renderMemoList();
@@ -3423,6 +4130,43 @@ $('memoList').addEventListener('click', function(e){
   if(pinBtn){ toggleMemoPin(pinBtn.getAttribute('data-pin')); return; }
   var openBtn = t.closest('[data-open]');
   if(openBtn){ openMemoEditor(openBtn.getAttribute('data-open')); }
+});
+
+/* ---------- 메모 태그 ---------- */
+function paintMemoTagPick(){
+  var cur = memoDraft ? (memoDraft.tag || '') : '';
+  $$('#memoTagPick .chip').forEach(function(b){
+    var on = b.getAttribute('data-tag') === cur;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+$$('#memoTagPick .chip').forEach(function(b){
+  b.addEventListener('click', function(){
+    if(!memoDraft) return;
+    var t = b.getAttribute('data-tag');
+    if(!MEMO_TAGS[t]) return;
+    memoDraft.tag = (memoDraft.tag === t) ? '' : t;
+    paintMemoTagPick();
+    if(findMemo(memoDraft.id) || memoDraft.title.trim() || memoDraft.body.trim()){
+      if(memoSaveTimer){ clearTimeout(memoSaveTimer); memoSaveTimer = null; }
+      commitMemoDraft(false);
+    }else{
+      setMemoState(memoDraft.tag ? '태그를 골랐어요 · 내용을 적으면 함께 저장돼요' : '내용을 적으면 바로 저장돼요');
+    }
+  });
+});
+$$('#memoTagBar .chip').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = b.getAttribute('data-tag');
+    memoTagFilter = MEMO_TAGS[t] ? t : 'all';
+    $$('#memoTagBar .chip').forEach(function(x){
+      var on = x.getAttribute('data-tag') === memoTagFilter;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    renderMemoList();
+  });
 });
 
 /* =========================================================
@@ -3800,8 +4544,234 @@ function layoutSketch(){
     skRestore(saved, function(){
       skHasInk = true;
       if(stage) stage.classList.add('has-ink');
+      var savedEl = $('sketchSaved');
+      if(savedEl && savedEl.textContent.indexOf('아직') === 0){
+        savedEl.className = '';
+        savedEl.textContent = '이 기기에 저장된 그림을 불러왔어요';
+      }
     });
   }
+}
+
+/* =========================================================
+   8b. 스케치 갤러리 (여러 장 저장 · 불러오기 · 삭제)
+   ========================================================= */
+var SK_GAL_KEY = 'sihyun_tools_sketch_gallery_v1';
+var SK_GAL_MAX = 20;
+var skGallery = [];
+var skGalConfirm = null;
+
+function skGalClean(raw){
+  if(!raw || typeof raw !== 'object') return null;
+  var img = String(raw.img || '');
+  if(img.indexOf('data:image/') !== 0) return null;
+  var thumb = String(raw.thumb || '');
+  if(thumb.indexOf('data:image/') !== 0) thumb = img;
+  var created = Number(raw.createdAt);
+  if(!isFinite(created) || created <= 0) created = nowMs();
+  var updated = Number(raw.updatedAt);
+  if(!isFinite(updated) || updated <= 0) updated = created;
+  return {
+    id: String(raw.id || ('g' + created + Math.floor(Math.random() * 900 + 100))),
+    img: img,
+    thumb: thumb,
+    createdAt: created,
+    updatedAt: updated
+  };
+}
+function skGalFind(id){
+  for(var i = 0; i < skGallery.length; i++){ if(skGallery[i].id === id) return skGallery[i]; }
+  return null;
+}
+function skGalLoad(){
+  var arr = parseJSON(LS.get(SK_GAL_KEY, '[]'), []);
+  if(!Array.isArray(arr)) arr = [];
+  var out = [];
+  for(var i = 0; i < arr.length; i++){
+    var c = skGalClean(arr[i]);
+    if(c && !out.some(function(x){ return x.id === c.id; })) out.push(c);
+    if(out.length >= SK_GAL_MAX) break;
+  }
+  skGallery = out;
+}
+function skGalPersist(list){
+  return LS.set(SK_GAL_KEY, JSON.stringify(list));
+}
+function fmtGalStamp(ms){
+  var d = new Date(ms);
+  if(isNaN(d.getTime())) d = new Date();
+  return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+function renderSkGallery(){
+  var list = $('skGalleryList');
+  if(!list) return;
+  var cnt = $('skGalleryCount');
+  if(cnt) cnt.textContent = skGallery.length + '장';
+  var emp = $('skGalleryEmpty');
+  if(emp) emp.hidden = skGallery.length > 0;
+  if(!skGallery.length){ list.innerHTML = ''; return; }
+  list.innerHTML = skGallery.map(function(g, idx){
+    var num = skGallery.length - idx;
+    var main = fmtGalStamp(g.updatedAt) + (g.updatedAt !== g.createdAt ? ' 수정' : ' 저장');
+    var confirmHtml = '';
+    if(skGalConfirm && skGalConfirm.id === g.id){
+      if(skGalConfirm.type === 'delete'){
+        confirmHtml = '<div class="sk-gal-confirm" data-confirm="delete">' +
+          '<p>이 그림을 갤러리에서 지울까요?</p>' +
+          '<div class="row">' +
+            '<button class="btn btn-ghost" type="button" data-gal-act="cancel">취소</button>' +
+            '<button class="btn btn-danger" type="button" data-gal-act="del-ok">삭제</button>' +
+          '</div></div>';
+      }else{
+        confirmHtml = '<div class="sk-gal-confirm" data-confirm="load">' +
+          '<p>지금 캔버스에 그린 그림을 덮어써요. 불러올까요?</p>' +
+          '<div class="row">' +
+            '<button class="btn btn-ghost" type="button" data-gal-act="cancel">취소</button>' +
+            '<button class="btn btn-primary" type="button" data-gal-act="load-ok">불러오기</button>' +
+          '</div></div>';
+      }
+    }
+    return '<div class="sk-gal-item" data-gid="' + esc(g.id) + '">' +
+      '<div class="sk-gal-row">' +
+        '<button class="sk-gal-open" type="button" data-gal-open="' + esc(g.id) + '" aria-label="그림 ' + num + ', ' + esc(main) + ', 불러오기">' +
+          '<span class="sk-gal-thumb"><img src="' + esc(g.thumb) + '" alt="" loading="lazy"></span>' +
+          '<span class="sk-gal-meta"><b>' + esc(main) + '</b><small>탭해서 캔버스로 불러오기</small></span>' +
+        '</button>' +
+        '<button class="sk-gal-del" type="button" data-gal-del="' + esc(g.id) + '" aria-label="그림 ' + num + ' 갤러리에서 삭제">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2a1.6 1.6 0 0 0 1.6 1.5h6a1.6 1.6 0 0 0 1.6-1.5L17.5 7M10.2 10.8v6.2M13.8 10.8v6.2"/></svg>' +
+        '</button>' +
+      '</div>' + confirmHtml + '</div>';
+  }).join('');
+}
+function skGalEncode(maxSide, thumbW){
+  var src = skCanvas;
+  var scale = Math.min(1, maxSide / Math.max(src.width, src.height));
+  var out = document.createElement('canvas');
+  out.width = Math.max(1, Math.round(src.width * scale));
+  out.height = Math.max(1, Math.round(src.height * scale));
+  var octx = out.getContext('2d');
+  octx.clearRect(0, 0, out.width, out.height);
+  octx.drawImage(src, 0, 0, out.width, out.height);
+  var img = out.toDataURL('image/png');
+  var ts = Math.min(1, thumbW / out.width);
+  var tw = Math.max(1, Math.round(out.width * ts));
+  var th = Math.max(1, Math.round(out.height * ts));
+  var tc = document.createElement('canvas');
+  tc.width = tw; tc.height = th;
+  var tctx = tc.getContext('2d');
+  tctx.fillStyle = SK_PAPER;
+  tctx.fillRect(0, 0, tw, th);
+  tctx.drawImage(out, 0, 0, tw, th);
+  var thumb = tc.toDataURL('image/jpeg', 0.72);
+  return { img: img, thumb: thumb };
+}
+function skGallerySave(){
+  if(!skCanvas || !skSized) return;
+  if(!skHasInk){ toast('먼저 그림을 그려 주세요'); return; }
+  if(skGallery.length >= SK_GAL_MAX){
+    toast('갤러리가 가득 찼어요(' + SK_GAL_MAX + '장). 오래된 그림을 지우고 다시 저장해 주세요');
+    return;
+  }
+  var attempts = [
+    { maxSide: 900, thumbW: 180 },
+    { maxSide: 640, thumbW: 150 },
+    { maxSide: 440, thumbW: 120 }
+  ];
+  var stamp = nowMs();
+  var ok = false;
+  var failed = false;
+  for(var i = 0; i < attempts.length && !ok; i++){
+    var enc = null;
+    try{ enc = skGalEncode(attempts[i].maxSide, attempts[i].thumbW); }
+    catch(err){ enc = null; }
+    if(!enc) break;
+    var item = {
+      id: 'g' + stamp + Math.floor(Math.random() * 900 + 100),
+      img: enc.img,
+      thumb: enc.thumb,
+      createdAt: stamp,
+      updatedAt: stamp
+    };
+    var candidate = [item].concat(skGallery);
+    if(candidate.length > SK_GAL_MAX) candidate = candidate.slice(0, SK_GAL_MAX);
+    if(skGalPersist(candidate)){
+      skGallery = candidate;
+      ok = true;
+    }else{
+      failed = true;
+    }
+  }
+  if(!ok){
+    toast(failed ? '저장 공간이 부족해 갤러리에 저장하지 못했어요' : '그림을 갤러리에 담지 못했어요');
+    return;
+  }
+  skGalConfirm = null;
+  renderSkGallery();
+  toast('그림을 갤러리에 저장했어요 (' + skGallery.length + '장)');
+}
+function skGalLoadItem(id){
+  var g = skGalFind(id);
+  if(!g) return;
+  skGalConfirm = null;
+  if(!skCanvas || !skSized) layoutSketch();
+  if(!skCanvas || !skSized) return;
+  skPushHistory();
+  skRestore(g.img, function(){
+    skHasInk = true;
+    $('skStage').classList.add('has-ink');
+    skSave();
+    renderSkGallery();
+    toast('갤러리에서 불러왔어요 · 실행 취소로 되돌릴 수 있어요');
+  });
+}
+function skGalDelete(id){
+  var candidate = skGallery.filter(function(g){ return g.id !== id; });
+  if(!skGalPersist(candidate)){
+    toast('삭제 내용을 저장하지 못했어요. 저장 공간을 확인해 주세요');
+    return;
+  }
+  skGallery = candidate;
+  skGalConfirm = null;
+  renderSkGallery();
+  toast('그림을 갤러리에서 지웠어요');
+}
+function onSkGalleryListClick(e){
+  var t = e.target;
+  if(!t || !t.closest) return;
+  var actBtn = t.closest('[data-gal-act]');
+  if(actBtn){
+    var act = actBtn.getAttribute('data-gal-act');
+    var item = actBtn.closest('.sk-gal-item');
+    var gid = item ? item.getAttribute('data-gid') : '';
+    if(act === 'cancel'){ skGalConfirm = null; renderSkGallery(); return; }
+    if(act === 'del-ok'){ skGalDelete(gid); return; }
+    if(act === 'load-ok'){ skGalLoadItem(gid); return; }
+    return;
+  }
+  var delBtn = t.closest('[data-gal-del]');
+  if(delBtn){
+    skGalConfirm = { type: 'delete', id: delBtn.getAttribute('data-gal-del') };
+    renderSkGallery();
+    return;
+  }
+  var openBtn = t.closest('[data-gal-open]');
+  if(openBtn){
+    var oid = openBtn.getAttribute('data-gal-open');
+    if(skHasInk){
+      skGalConfirm = { type: 'load', id: oid };
+      renderSkGallery();
+    }else{
+      skGalLoadItem(oid);
+    }
+  }
+}
+function initSkGallery(){
+  skGalLoad();
+  renderSkGallery();
+  var saveBtn = $('skGallerySave');
+  if(saveBtn) saveBtn.addEventListener('click', skGallerySave);
+  var list = $('skGalleryList');
+  if(list) list.addEventListener('click', onSkGalleryListClick);
 }
 
 /* =========================================================
@@ -3816,6 +4786,8 @@ function init(){
   paintTimer();
   renderMemoList();
   skInitDom();
+  initFocusTimer();
+  initSkGallery();
   applyHashView();
 }
 

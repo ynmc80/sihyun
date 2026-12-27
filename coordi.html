@@ -338,6 +338,110 @@ svg{display:block}
 .liked-del:active{background:var(--sel);color:var(--tx)}
 .liked-del svg{width:14px;height:14px}
 
+/* ---------- 05 closet ---------- */
+.cl-label{display:block;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--tx-2)}
+.cl-req,.cl-opt{margin-left:4px;font-size:13px;font-weight:500;color:var(--tx-3)}
+.cl-label-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.cl-color-now{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--tx);white-space:nowrap}
+.cl-color-now i{display:block;width:14px;height:14px;border-radius:2px;box-shadow:inset 0 0 0 1px var(--sk1),0 0 0 1px var(--line-2)}
+.cl-form{padding:16px 14px;background:var(--paper);border:1px solid var(--line-2);border-radius:3px}
+.cl-field{margin-top:14px}
+.cl-field:first-child{margin-top:0}
+.cl-input{
+  display:block;width:100%;margin-top:7px;min-height:46px;padding:0 12px;
+  border:1px solid var(--line-2);border-radius:2px;background:var(--card);
+  color:var(--tx);font-size:15px;font-weight:600;letter-spacing:-.01em;
+}
+.cl-input::placeholder{color:var(--tx-3);font-weight:500;opacity:1}
+.cl-input:focus{outline:none;border-color:var(--tx);box-shadow:inset 0 0 0 1px var(--tx)}
+.cl-form .seg,.cl-form .swatches{margin-top:7px}
+.cl-form > .btn{margin-top:18px}
+.seg-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.cl-sep{margin:22px 0 0;padding:0;border:0;border-top:1px solid var(--tx)}
+.cl-sub{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:16px}
+.cl-sub h3{font-size:16px;font-weight:800;letter-spacing:-.03em;color:var(--tx)}
+.cl-sub .cap{font-size:13px;font-weight:600;color:var(--tx-3);white-space:nowrap}
+.cl-filter-k{display:block;margin-top:12px;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--tx-3)}
+.cl-chips{
+  display:flex;gap:6px;overflow-x:auto;margin:6px -18px 0;padding:2px 18px 4px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.cl-chips::-webkit-scrollbar{display:none}
+.cl-cchip{display:inline-flex;align-items:center;gap:6px}
+.cl-dot{display:inline-block;flex:0 0 auto;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(127,127,127,.45)}
+.cl-list{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:8px;margin-top:12px}
+.cl-item{display:flex;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.cl-bar{flex:0 0 8px;width:8px;box-shadow:inset -1px 0 0 rgba(127,127,127,.3),inset 0 0 0 1px rgba(127,127,127,.62)}
+.cl-body{flex:1;min-width:0;padding:12px 8px 12px 12px}
+.cl-top{display:flex;align-items:flex-start;gap:6px}
+.cl-name{flex:1;min-width:0;padding-top:4px;font-size:15px;font-weight:800;line-height:1.4;letter-spacing:-.02em;color:var(--tx);word-break:keep-all;overflow-wrap:anywhere}
+.cl-del{flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center;color:var(--tx-3);border-radius:2px;transition:color .15s,background .15s}
+.cl-del:active{background:var(--sel);color:var(--tx)}
+.cl-del svg{width:14px;height:14px}
+.cl-meta{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;font-weight:600;line-height:1.5;color:var(--tx-3);word-break:keep-all}
+.cl-meta .cl-dot{width:11px;height:11px}
+.cl-memo{margin-top:5px;font-size:13px;line-height:1.55;color:var(--tx-2);word-break:keep-all;overflow-wrap:anywhere}
+.cl-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.cl-apply{
+  min-height:40px;padding:0 12px;border:1px solid var(--line-3);border-radius:2px;
+  font-size:13px;font-weight:700;letter-spacing:-.01em;color:var(--tx);
+  transition:background .15s,transform .12s;
+}
+.cl-apply:active{transform:scale(.97);background:var(--sel)}
+.cl-note{font-size:13px;font-weight:500;line-height:1.5;color:var(--tx-3)}
+.cl-empty{
+  grid-column:1 / -1;padding:26px 12px;text-align:center;
+  font-size:14px;line-height:1.7;color:var(--tx-2);word-break:keep-all;
+  background:var(--card);border:1px dashed var(--line-2);border-radius:4px;
+}
+
+/* ---------- 06 look diary ---------- */
+.dy-range{font-size:14px;font-weight:800;letter-spacing:-.01em;color:var(--tx)}
+.dy-cap{margin-top:3px;font-size:13px;line-height:1.6;color:var(--tx-2);word-break:keep-all}
+.dy-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px}
+.dy-cell{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  min-height:94px;padding:8px 4px 7px;
+  border:1px solid var(--line-2);border-radius:3px;background:var(--paper);color:var(--tx);
+  transition:border-color .15s,box-shadow .15s,background .15s,transform .12s;
+}
+.dy-cell:active{transform:scale(.97)}
+.dy-cell[aria-pressed="true"]{border-color:var(--tx);background:var(--card);box-shadow:inset 0 0 0 1px var(--tx)}
+.dy-day{display:block;font-size:14px;font-weight:800;line-height:1.25;letter-spacing:.02em;color:var(--tx)}
+.dy-date{display:block;font-size:13px;font-weight:600;line-height:1.3;color:var(--tx-3)}
+.dy-today-tag{display:block;padding:0 3px;border-radius:2px;background:var(--fill);color:var(--on-fill);font-size:13px;font-weight:800;line-height:1.35;letter-spacing:-.06em;white-space:nowrap}
+.dy-bars{display:flex;flex-direction:column;gap:2px;width:100%;margin-top:2px}
+.dy-bars i{display:block;width:100%;height:6px;border-radius:1px;box-shadow:inset 0 0 0 1px var(--sk1)}
+.dy-blank{display:grid;place-items:center;width:100%;height:30px;margin-top:2px;border:1px dashed var(--line-3);border-radius:2px;font-size:13px;line-height:1;color:var(--tx-3)}
+.dy-detail{margin-top:12px;padding:14px;border:1px solid var(--line-2);border-top:2px solid var(--tx);border-radius:2px;background:var(--paper)}
+.dy-detail-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dy-detail-date{min-width:0;font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.35;letter-spacing:-.03em;color:var(--tx)}
+.dy-tag{flex:0 0 auto;display:inline-block;padding:2px 7px;border-radius:2px;background:var(--fill);color:var(--on-fill);font-size:13px;font-weight:800;line-height:1.35;letter-spacing:.02em;white-space:nowrap}
+.dy-tag-ghost{background:transparent;color:var(--tx-3);border:1px solid var(--line-3);font-weight:700}
+.dy-detail-bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:12px}
+.dy-detail-bars i{display:block;height:20px;border-radius:2px;box-shadow:inset 0 0 0 1px var(--sk1)}
+.dy-legend{margin-top:5px;font-size:13px;font-weight:500;color:var(--tx-3)}
+.dy-colors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;margin-top:8px;font-size:14px;font-weight:600;line-height:1.5;color:var(--tx)}
+.dy-colors span{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.dy-colors i{font-style:normal;font-size:13px;font-weight:500;color:var(--tx-3)}
+.dy-mood{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;margin-top:6px}
+.dy-mood strong{font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--tx)}
+.dy-mood span{font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--tx-3)}
+.dy-memo{margin-top:10px;padding-top:8px;border-top:1px solid var(--line-2);font-size:13px;line-height:1.6;color:var(--tx-2);word-break:keep-all;overflow-wrap:anywhere}
+.dy-memo b{margin-right:6px;font-weight:700;color:var(--tx-3)}
+.dy-none{margin-top:10px;font-size:13px;line-height:1.65;color:var(--tx-2);word-break:keep-all}
+.dy-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px}
+.dy-actions .btn{min-height:44px;padding:0 8px;font-size:14px}
+.dy-actions .btn-block{grid-column:1 / -1}
+.dy-record{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.dy-record .btn{margin-top:10px}
+.dy-history .liked-nm{font-size:14px}
+.dy-history .liked-legend{word-break:keep-all}
+.dy-hitem .liked-sub{word-break:keep-all}
+.dy-htag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:2px;background:var(--fill);color:var(--on-fill);font-size:13px;font-weight:800;line-height:1.35;vertical-align:baseline}
+.dy-hmemo{color:var(--tx-2)}
+.sim-actions .btn + .btn{margin-top:8px}
+
 /* ---------- notes ---------- */
 .notes-list li{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.65;color:var(--tx-2);word-break:keep-all}
 .notes-list li:first-child{border-top:0;padding-top:2px}
@@ -363,6 +467,7 @@ svg{display:block}
 
 @media (min-width:560px){
   .look-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cl-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (min-width:640px){
   .page{padding-left:24px;padding-right:24px}
@@ -382,6 +487,10 @@ svg{display:block}
   .sec-titles h2{font-size:18px}
   .sec-no{font-size:23px}
   .swatches{gap:5px}
+  .cl-chips{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}
+  .cl-form{padding:14px 12px}
+  .dy-cell{padding:7px 3px 6px}
+  .dy-actions .btn{font-size:13px;padding:0 4px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -467,7 +576,7 @@ svg{display:block}
         <span class="mast-issue">ISSUE 01</span>
       </div>
       <h2 id="mastTitle">오늘의 온도에 맞춰,<br>옷장을 엽니다.</h2>
-      <p class="mast-sub">기온별 옷차림부터 상황별 데일리 코디 12, 그리고 컬러 조합 스튜디오까지 한 화면에.</p>
+      <p class="mast-sub">기온별 옷차림부터 데일리 코디 12, 컬러 조합 스튜디오, 내 옷장과 이번 주 코디 기록까지 한 화면에.</p>
       <div class="mast-tags" aria-hidden="true">
         <span>LAYERING</span><span>OFF-DUTY</span><span>CHIC</span><span>PREPPY</span>
       </div>
@@ -626,6 +735,7 @@ svg{display:block}
 
           <div class="sim-actions">
             <button class="btn btn-block" type="button" id="simSave" aria-pressed="false">이 조합 찜하기</button>
+            <button class="btn btn-ghost btn-block" type="button" id="simDiary">오늘 코디로 기록</button>
           </div>
 
           <div class="liked" id="savedBox"></div>
@@ -651,6 +761,101 @@ svg{display:block}
         <li><span class="n" aria-hidden="true">05</span><span><b>아침 체크</b> — 나가기 전에 창밖 기온을 한 번 더 확인해요. 하루 안에도 달라져요.</span></li>
         <li><span class="n" aria-hidden="true">06</span><span><b>교복 아우터</b> — 교복 위에 입는 겉옷은 학교 규정 색과 기장을 먼저 확인해요.</span></li>
       </ol>
+    </section>
+
+    <!-- ================= 05 내 옷장 ================= -->
+    <section class="panel" id="closet" aria-labelledby="hCloset">
+      <div class="sec-head">
+        <span class="sec-no" aria-hidden="true">05</span>
+        <div class="sec-titles">
+          <span class="sec-en">MY CLOSET</span>
+          <h2 id="hCloset">내 옷장</h2>
+        </div>
+        <span class="sec-cap" id="closetCount">0벌</span>
+      </div>
+
+      <p class="block-label">옷 등록</p>
+      <form class="cl-form" id="clForm" novalidate>
+        <div class="cl-field">
+          <label class="cl-label" for="clName">옷 이름<span class="cl-req">필수</span></label>
+          <input class="cl-input" type="text" id="clName" name="clName" maxlength="30" autocomplete="off" placeholder="예) 회색 롱코트">
+        </div>
+        <div class="cl-field">
+          <span class="cl-label" id="lblClCat">카테고리</span>
+          <div class="seg seg-5" role="group" aria-labelledby="lblClCat">
+            <button class="seg-btn" type="button" data-cl-cat="outer" aria-pressed="false">아우터</button>
+            <button class="seg-btn" type="button" data-cl-cat="top" aria-pressed="true">상의</button>
+            <button class="seg-btn" type="button" data-cl-cat="bottom" aria-pressed="false">하의</button>
+            <button class="seg-btn" type="button" data-cl-cat="shoes" aria-pressed="false">신발</button>
+            <button class="seg-btn" type="button" data-cl-cat="bag" aria-pressed="false">가방</button>
+          </div>
+        </div>
+        <div class="cl-field">
+          <div class="cl-label-row">
+            <span class="cl-label" id="lblClColor">색상</span>
+            <span class="cl-color-now" id="clColorNow" aria-live="polite"></span>
+          </div>
+          <div class="swatches" id="clColorSwatches" role="group" aria-labelledby="lblClColor"></div>
+        </div>
+        <div class="cl-field">
+          <span class="cl-label" id="lblClSeason">계절</span>
+          <div class="seg" role="group" aria-labelledby="lblClSeason">
+            <button class="seg-btn" type="button" data-cl-season="all" aria-pressed="true">사계절</button>
+            <button class="seg-btn" type="button" data-cl-season="springfall" aria-pressed="false">봄·가을</button>
+            <button class="seg-btn" type="button" data-cl-season="summer" aria-pressed="false">여름</button>
+            <button class="seg-btn" type="button" data-cl-season="winter" aria-pressed="false">겨울</button>
+          </div>
+        </div>
+        <div class="cl-field">
+          <label class="cl-label" for="clMemo">메모<span class="cl-opt">선택 · 한 줄</span></label>
+          <input class="cl-input" type="text" id="clMemo" name="clMemo" maxlength="40" autocomplete="off" placeholder="예) 교복 위에 입기 좋아요">
+        </div>
+        <button class="btn btn-block" type="submit" id="clAdd">옷장에 추가</button>
+      </form>
+
+      <hr class="cl-sep">
+
+      <div class="cl-sub">
+        <h3>옷장 목록</h3>
+        <span class="cap" id="clShown">전체 0벌</span>
+      </div>
+      <p class="cl-filter-k">카테고리</p>
+      <div class="cl-chips" id="clCatFilters" role="group" aria-label="옷장 카테고리 필터">
+        <button class="chip" type="button" data-cl-cat-filter="all" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-cl-cat-filter="outer" aria-pressed="false">아우터</button>
+        <button class="chip" type="button" data-cl-cat-filter="top" aria-pressed="false">상의</button>
+        <button class="chip" type="button" data-cl-cat-filter="bottom" aria-pressed="false">하의</button>
+        <button class="chip" type="button" data-cl-cat-filter="shoes" aria-pressed="false">신발</button>
+        <button class="chip" type="button" data-cl-cat-filter="bag" aria-pressed="false">가방</button>
+      </div>
+      <p class="cl-filter-k">색상</p>
+      <div class="cl-chips" id="clColorFilters" role="group" aria-label="옷장 색상 필터"></div>
+      <div class="cl-list" id="closetList"></div>
+    </section>
+
+    <!-- ================= 06 이번 주 코디 기록 ================= -->
+    <section class="panel" id="diary" aria-labelledby="hDiary">
+      <div class="sec-head">
+        <span class="sec-no" aria-hidden="true">06</span>
+        <div class="sec-titles">
+          <span class="sec-en">LOOK DIARY</span>
+          <h2 id="hDiary">이번 주 코디 기록</h2>
+        </div>
+        <span class="sec-cap" id="diaryWeekCount">기록 0 / 7</span>
+      </div>
+
+      <p class="dy-range" id="diaryRange"></p>
+      <p class="dy-cap">요일을 누르면 그날의 기록을 확인하고 바꿀 수 있어요.</p>
+      <div class="dy-week" id="diaryWeek" role="group" aria-label="이번 주 요일별 코디 기록"></div>
+      <div class="dy-detail" id="diaryDetail" aria-live="polite"></div>
+
+      <div class="dy-record">
+        <label class="cl-label" for="diaryMemo">한 줄 메모<span class="cl-opt">선택</span></label>
+        <input class="cl-input" type="text" id="diaryMemo" maxlength="40" autocomplete="off" placeholder="예) 아침에 시원해서 코트 챙김">
+        <button class="btn btn-block" type="button" id="diarySaveToday">오늘 코디로 기록</button>
+      </div>
+
+      <div class="liked dy-history" id="diaryHistory"></div>
     </section>
 
     <footer class="foot">
@@ -1270,7 +1475,7 @@ svg{display:block}
   };
 
   var pickedMood = 'daily';
-  var segBtns = document.querySelectorAll('.seg-btn');
+  var segBtns = document.querySelectorAll('.mood-pick .seg-btn');
   function syncMoodBtn() {
     Array.prototype.forEach.call(segBtns, function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-mood') === pickedMood ? 'true' : 'false');
@@ -1409,6 +1614,634 @@ svg{display:block}
 
   renderCombos();
   paint();
+
+  /* ==========================================================
+     05 내 옷장 (CLOSET)
+     ========================================================== */
+  var CLOSET_KEY = 'sihyun_coordi_closet';
+  var CL_CATS = [
+    { key: 'outer', name: '아우터' },
+    { key: 'top', name: '상의' },
+    { key: 'bottom', name: '하의' },
+    { key: 'shoes', name: '신발' },
+    { key: 'bag', name: '가방' }
+  ];
+  var CL_CAT_BY = {};
+  CL_CATS.forEach(function (c) { CL_CAT_BY[c.key] = c; });
+  var CL_SEASONS = [
+    { key: 'all', name: '사계절' },
+    { key: 'springfall', name: '봄·가을' },
+    { key: 'summer', name: '여름' },
+    { key: 'winter', name: '겨울' }
+  ];
+  var CL_SEASON_BY = {};
+  CL_SEASONS.forEach(function (s) { CL_SEASON_BY[s.key] = s; });
+  var SLOT_BY_CAT = {};
+  SLOTS.forEach(function (s) { SLOT_BY_CAT[s.key] = s; });
+
+  function makeId(prefix) {
+    return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+  function escHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (ch) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+    });
+  }
+  function scrollToStudio() {
+    var studio = $('studio');
+    if (studio && studio.scrollIntoView) {
+      try { studio.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      catch (e) { studio.scrollIntoView(); }
+    }
+  }
+
+  function loadCloset() {
+    var raw = store.get(CLOSET_KEY, []);
+    if (!Array.isArray(raw)) { return []; }
+    var out = [];
+    raw.forEach(function (it) {
+      if (!it || typeof it !== 'object') { return; }
+      var name = typeof it.name === 'string' ? it.name.trim().slice(0, 30) : '';
+      if (!name) { return; }
+      if (!Object.prototype.hasOwnProperty.call(CL_CAT_BY, it.cat)) { return; }
+      if (typeof it.color !== 'string' || !Object.prototype.hasOwnProperty.call(COLOR_BY_NAME, it.color)) { return; }
+      var season = Object.prototype.hasOwnProperty.call(CL_SEASON_BY, it.season) ? it.season : 'all';
+      var memo = typeof it.memo === 'string' ? it.memo.trim().slice(0, 40) : '';
+      out.push({
+        id: (typeof it.id === 'string' && it.id) ? it.id : makeId('c'),
+        name: name,
+        cat: it.cat,
+        color: it.color,
+        season: season,
+        memo: memo,
+        ts: typeof it.ts === 'number' ? it.ts : 0
+      });
+    });
+    return out.slice(0, 200);
+  }
+
+  var closet = loadCloset();
+  var clCatFilter = 'all';
+  var clColorFilter = 'all';
+  var clFormCat = 'top';
+  var clFormColor = '아이보리';
+  var clFormSeason = 'all';
+
+  var clNameInput = $('clName');
+  var clMemoInput = $('clMemo');
+  var clSwWrap = $('clColorSwatches');
+  var clColorNow = $('clColorNow');
+  var clCatFilters = $('clCatFilters');
+  var clColorFilters = $('clColorFilters');
+  var closetList = $('closetList');
+
+  function syncClForm() {
+    Array.prototype.forEach.call(document.querySelectorAll('#clForm [data-cl-cat]'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-cl-cat') === clFormCat ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#clForm [data-cl-season]'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-cl-season') === clFormSeason ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(clSwWrap.querySelectorAll('.sc'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-color') === clFormColor ? 'true' : 'false');
+    });
+    var c = colorOf(clFormColor);
+    clColorNow.innerHTML = '<i style="background:' + c.hex + '" aria-hidden="true"></i>' + escHtml(c.name);
+  }
+
+  COLORS.forEach(function (c) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sc';
+    b.style.background = c.hex;
+    b.setAttribute('data-color', c.name);
+    b.setAttribute('aria-pressed', c.name === clFormColor ? 'true' : 'false');
+    b.setAttribute('aria-label', '옷 색상 ' + c.name + ' 선택');
+    b.addEventListener('click', function () {
+      clFormColor = c.name;
+      syncClForm();
+    });
+    clSwWrap.appendChild(b);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('#clForm [data-cl-cat]'), function (b) {
+    b.addEventListener('click', function () {
+      clFormCat = b.getAttribute('data-cl-cat');
+      syncClForm();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#clForm [data-cl-season]'), function (b) {
+    b.addEventListener('click', function () {
+      clFormSeason = b.getAttribute('data-cl-season');
+      syncClForm();
+    });
+  });
+
+  function buildClColorFilters() {
+    clColorFilters.innerHTML = '';
+    var allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.className = 'chip';
+    allBtn.setAttribute('data-cl-color-filter', 'all');
+    allBtn.setAttribute('aria-pressed', clColorFilter === 'all' ? 'true' : 'false');
+    allBtn.setAttribute('aria-label', '색상 필터 전체');
+    allBtn.textContent = '전체';
+    allBtn.addEventListener('click', function () { setClColorFilter('all'); });
+    clColorFilters.appendChild(allBtn);
+    COLORS.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip cl-cchip';
+      b.setAttribute('data-cl-color-filter', c.name);
+      b.setAttribute('aria-pressed', clColorFilter === c.name ? 'true' : 'false');
+      b.setAttribute('aria-label', '색상 필터 ' + c.name);
+      b.innerHTML = '<i class="cl-dot" style="background:' + c.hex + '" aria-hidden="true"></i>' + escHtml(c.name);
+      b.addEventListener('click', function () { setClColorFilter(c.name); });
+      clColorFilters.appendChild(b);
+    });
+  }
+
+  function setClCatFilter(v) {
+    clCatFilter = v;
+    Array.prototype.forEach.call(clCatFilters.querySelectorAll('.chip'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-cl-cat-filter') === v ? 'true' : 'false');
+    });
+    renderCloset();
+  }
+  function setClColorFilter(v) {
+    clColorFilter = v;
+    Array.prototype.forEach.call(clColorFilters.querySelectorAll('.chip'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-cl-color-filter') === v ? 'true' : 'false');
+    });
+    renderCloset();
+  }
+  function resetClFilters() {
+    clCatFilter = 'all';
+    clColorFilter = 'all';
+    Array.prototype.forEach.call(clCatFilters.querySelectorAll('.chip'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-cl-cat-filter') === 'all' ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(clColorFilters.querySelectorAll('.chip'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-cl-color-filter') === 'all' ? 'true' : 'false');
+    });
+  }
+  Array.prototype.forEach.call(clCatFilters.querySelectorAll('.chip'), function (b) {
+    b.addEventListener('click', function () { setClCatFilter(b.getAttribute('data-cl-cat-filter')); });
+  });
+
+  function applyClosetItem(it) {
+    var slot = SLOT_BY_CAT[it.cat];
+    if (!slot) { return; }
+    current[slot.key] = it.color;
+    paint();
+    toast(it.name + ' 색을 ' + slot.label + '에 적용했어요.');
+    scrollToStudio();
+  }
+
+  function removeClosetItem(id) {
+    var idx = -1;
+    for (var i = 0; i < closet.length; i++) {
+      if (closet[i].id === id) { idx = i; break; }
+    }
+    if (idx === -1) { return; }
+    closet.splice(idx, 1);
+    store.set(CLOSET_KEY, closet);
+    renderCloset();
+    toast('옷장에서 삭제했어요.');
+  }
+
+  function renderCloset() {
+    $('closetCount').textContent = closet.length + '벌';
+    var list = closet.filter(function (it) {
+      return (clCatFilter === 'all' || it.cat === clCatFilter) &&
+             (clColorFilter === 'all' || it.color === clColorFilter);
+    });
+    $('clShown').textContent = (clCatFilter === 'all' && clColorFilter === 'all')
+      ? ('전체 ' + closet.length + '벌')
+      : ('표시 ' + list.length + '벌 / 전체 ' + closet.length + '벌');
+
+    closetList.innerHTML = '';
+    if (!closet.length) {
+      var e0 = document.createElement('div');
+      e0.className = 'cl-empty';
+      e0.innerHTML = '옷장이 비어 있어요.<br>위에서 옷을 하나 등록하면 색과 계절로 정리해 둘게요.';
+      closetList.appendChild(e0);
+      return;
+    }
+    if (!list.length) {
+      var e1 = document.createElement('div');
+      e1.className = 'cl-empty';
+      e1.innerHTML = '고른 조건에 맞는 옷이 없어요.<br>카테고리나 색상 필터를 바꿔 보세요.';
+      closetList.appendChild(e1);
+      return;
+    }
+
+    list.forEach(function (it) {
+      var col = colorOf(it.color);
+      var cat = CL_CAT_BY[it.cat];
+      var season = CL_SEASON_BY[it.season];
+      var slot = SLOT_BY_CAT[it.cat];
+      var card = document.createElement('article');
+      card.className = 'cl-item';
+      card.setAttribute('data-cl-id', it.id);
+      card.innerHTML =
+        '<span class="cl-bar" style="background:' + col.hex + '" aria-hidden="true"></span>' +
+        '<div class="cl-body">' +
+          '<div class="cl-top">' +
+            '<h3 class="cl-name">' + escHtml(it.name) + '</h3>' +
+            '<button class="cl-del" type="button" aria-label="' + escHtml(it.name) + ' 삭제">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>' +
+            '</button>' +
+          '</div>' +
+          '<p class="cl-meta"><i class="cl-dot" style="background:' + col.hex + '" aria-hidden="true"></i>' +
+            escHtml(cat.name) + ' · ' + escHtml(season.name) + ' · ' + escHtml(col.name) + '</p>' +
+          (it.memo ? '<p class="cl-memo">' + escHtml(it.memo) + '</p>' : '') +
+          '<div class="cl-actions">' +
+            (slot
+              ? '<button class="cl-apply" type="button" data-cl-apply>시뮬레이터에 적용</button>'
+              : '<span class="cl-note">가방은 시뮬레이터 4슬롯 밖이에요.</span>') +
+          '</div>' +
+        '</div>';
+      card.querySelector('.cl-del').addEventListener('click', function () {
+        removeClosetItem(it.id);
+      });
+      var applyBtn = card.querySelector('[data-cl-apply]');
+      if (applyBtn && slot) {
+        applyBtn.setAttribute('aria-label', it.name + ' 색 ' + col.name + '을 시뮬레이터 ' + slot.label + '에 적용');
+        applyBtn.addEventListener('click', function () { applyClosetItem(it); });
+      }
+      closetList.appendChild(card);
+    });
+  }
+
+  $('clForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = clNameInput.value.trim().replace(/\s+/g, ' ');
+    if (!name) {
+      toast('옷 이름을 넣어 주세요.');
+      clNameInput.focus();
+      return;
+    }
+    var memo = clMemoInput.value.trim().replace(/\s+/g, ' ');
+    var item = {
+      id: makeId('c'),
+      name: name.slice(0, 30),
+      cat: clFormCat,
+      color: clFormColor,
+      season: clFormSeason,
+      memo: memo.slice(0, 40),
+      ts: Date.now()
+    };
+    closet.unshift(item);
+    store.set(CLOSET_KEY, closet);
+    clNameInput.value = '';
+    clMemoInput.value = '';
+    if ((clCatFilter !== 'all' && clCatFilter !== item.cat) ||
+        (clColorFilter !== 'all' && clColorFilter !== item.color)) {
+      resetClFilters();
+    }
+    renderCloset();
+    toast(item.name + ' 옷을 옷장에 추가했어요.');
+  });
+
+  /* ==========================================================
+     06 이번 주 코디 기록 (LOOK DIARY)
+     ========================================================== */
+  var DIARY_KEY = 'sihyun_coordi_diary';
+  var DAY_KO = ['월', '화', '수', '목', '금', '토', '일'];
+  var DAY_KO_FULL = ['월요일', '화요일', '수요일', '목요일', '금요일', '토요일', '일요일'];
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function ymdOf(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function parseYmd(s) {
+    var p = s.split('-');
+    return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+  }
+  function isValidYmd(s) {
+    if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) { return false; }
+    return ymdOf(parseYmd(s)) === s;
+  }
+  function dayIdxOf(d) { return (d.getDay() + 6) % 7; }
+  function fmtKoDate(d) { return (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; }
+
+  var nowDate = new Date();
+  var todayDate = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate());
+  var todayIdx = dayIdxOf(todayDate);
+  var todayStr = ymdOf(todayDate);
+  var weekMonday = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate.getDate() - todayIdx);
+  var weekDates = [];
+  for (var wi = 0; wi < 7; wi++) {
+    weekDates.push(new Date(weekMonday.getFullYear(), weekMonday.getMonth(), weekMonday.getDate() + wi));
+  }
+  var weekStrs = weekDates.map(ymdOf);
+
+  function diarySort(a, b) {
+    if (a.date !== b.date) { return a.date < b.date ? 1 : -1; }
+    return b.ts - a.ts;
+  }
+
+  function loadDiary() {
+    var raw = store.get(DIARY_KEY, []);
+    if (!Array.isArray(raw)) { return []; }
+    var byDate = {};
+    raw.forEach(function (e) {
+      if (!e || typeof e !== 'object') { return; }
+      if (!isValidYmd(e.date)) { return; }
+      if (!e.combo || typeof e.combo !== 'object') { return; }
+      var okCombo = SLOT_KEYS.every(function (k) {
+        return typeof e.combo[k] === 'string' && Object.prototype.hasOwnProperty.call(COLOR_BY_NAME, e.combo[k]);
+      });
+      if (!okCombo) { return; }
+      var d = parseYmd(e.date);
+      var ev = evaluate(e.combo);
+      var entry = {
+        id: (typeof e.id === 'string' && e.id) ? e.id : makeId('d'),
+        date: e.date,
+        day: dayIdxOf(d),
+        combo: copyCombo(e.combo),
+        mood: ev.name,
+        moodEn: ev.en,
+        memo: typeof e.memo === 'string' ? e.memo.trim().slice(0, 40) : '',
+        ts: typeof e.ts === 'number' ? e.ts : 0
+      };
+      if (!byDate[entry.date] || entry.ts >= byDate[entry.date].ts) {
+        byDate[entry.date] = entry;
+      }
+    });
+    var out = Object.keys(byDate).map(function (k) { return byDate[k]; });
+    out.sort(diarySort);
+    return out.slice(0, 30);
+  }
+
+  var diary = loadDiary();
+  var diarySelected = todayIdx;
+
+  function diaryByDate(dateStr) {
+    for (var i = 0; i < diary.length; i++) {
+      if (diary[i].date === dateStr) { return diary[i]; }
+    }
+    return null;
+  }
+  function weekIndexOf(dateStr) {
+    for (var i = 0; i < 7; i++) {
+      if (weekStrs[i] === dateStr) { return i; }
+    }
+    return -1;
+  }
+
+  function upsertDiary(dateStr, combo, memo) {
+    var d = parseYmd(dateStr);
+    var ev = evaluate(combo);
+    var cleanMemo = typeof memo === 'string' ? memo.trim().replace(/\s+/g, ' ').slice(0, 40) : '';
+    var existing = diaryByDate(dateStr);
+    var replaced = !!existing;
+    var entry;
+    if (existing) {
+      entry = existing;
+      entry.combo = copyCombo(combo);
+      entry.mood = ev.name;
+      entry.moodEn = ev.en;
+      entry.day = dayIdxOf(d);
+      if (cleanMemo) { entry.memo = cleanMemo; }
+      entry.ts = Date.now();
+    } else {
+      entry = {
+        id: makeId('d'),
+        date: dateStr,
+        day: dayIdxOf(d),
+        combo: copyCombo(combo),
+        mood: ev.name,
+        moodEn: ev.en,
+        memo: cleanMemo,
+        ts: Date.now()
+      };
+      diary.push(entry);
+    }
+    diary.sort(diarySort);
+    if (diary.length > 30) { diary = diary.slice(0, 30); }
+    store.set(DIARY_KEY, diary);
+    return { replaced: replaced, entry: entry };
+  }
+
+  var dyWeek = $('diaryWeek');
+  var dyDetail = $('diaryDetail');
+  var dyHistory = $('diaryHistory');
+  var dyMemoInput = $('diaryMemo');
+
+  function renderDiary() {
+    var weekCount = 0;
+    dyWeek.innerHTML = '';
+    weekDates.forEach(function (d, i) {
+      var ds = weekStrs[i];
+      var entry = diaryByDate(ds);
+      if (entry) { weekCount++; }
+      var cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = 'dy-cell';
+      cell.setAttribute('data-dy-day', String(i));
+      cell.setAttribute('aria-pressed', i === diarySelected ? 'true' : 'false');
+      if (i === todayIdx) { cell.setAttribute('aria-current', 'date'); }
+      var label = DAY_KO_FULL[i] + ' ' + fmtKoDate(d) + (i === todayIdx ? ', 오늘' : '') + ', ' +
+        (entry
+          ? ('무드 ' + entry.mood + ', 아우터 ' + entry.combo.outer + ', 상의 ' + entry.combo.top +
+             ', 하의 ' + entry.combo.bottom + ', 신발 ' + entry.combo.shoes)
+          : '기록 없음');
+      cell.setAttribute('aria-label', label);
+      cell.innerHTML =
+        '<span class="dy-day">' + DAY_KO[i] + '</span>' +
+        (i === todayIdx
+          ? '<span class="dy-today-tag">오늘</span>'
+          : '<span class="dy-date">' + d.getDate() + '</span>') +
+        (entry
+          ? '<span class="dy-bars" aria-hidden="true">' + SLOT_KEYS.map(function (k) {
+              return '<i style="background:' + colorOf(entry.combo[k]).hex + '"></i>';
+            }).join('') + '</span>'
+          : '<span class="dy-blank" aria-hidden="true">—</span>');
+      cell.addEventListener('click', function () {
+        diarySelected = i;
+        renderDiary();
+        var again = dyWeek.querySelector('.dy-cell[data-dy-day="' + i + '"]');
+        if (again && again.focus) {
+          try { again.focus({ preventScroll: true }); } catch (e2) { again.focus(); }
+        }
+      });
+      dyWeek.appendChild(cell);
+    });
+
+    $('diaryWeekCount').textContent = '기록 ' + weekCount + ' / 7';
+    $('diaryRange').textContent = fmtKoDate(weekMonday) + ' – ' + fmtKoDate(weekDates[6]);
+
+    /* 선택한 요일 상세 */
+    var selDate = weekDates[diarySelected];
+    var selStr = weekStrs[diarySelected];
+    var selEntry = diaryByDate(selStr);
+    var isTodaySel = diarySelected === todayIdx;
+    dyDetail.innerHTML = '';
+
+    var head = document.createElement('div');
+    head.className = 'dy-detail-head';
+    head.innerHTML = '<h3 class="dy-detail-date">' + fmtKoDate(selDate) + ' ' + DAY_KO_FULL[diarySelected] + '</h3>' +
+      (isTodaySel
+        ? '<span class="dy-tag">오늘</span>'
+        : (selEntry ? '' : '<span class="dy-tag dy-tag-ghost">기록 없음</span>'));
+    dyDetail.appendChild(head);
+
+    if (selEntry) {
+      var ev = evaluate(selEntry.combo);
+      var body = document.createElement('div');
+      body.innerHTML =
+        '<div class="dy-detail-bars" aria-hidden="true">' + SLOT_KEYS.map(function (k) {
+          return '<i style="background:' + colorOf(selEntry.combo[k]).hex + '"></i>';
+        }).join('') + '</div>' +
+        '<p class="dy-legend">아우터 · 상의 · 하의 · 신발 순</p>' +
+        '<p class="dy-colors">' + SLOTS.map(function (s) {
+          return '<span><i>' + s.label + '</i> ' + escHtml(selEntry.combo[s.key]) + '</span>';
+        }).join('') + '</p>' +
+        '<p class="dy-mood"><strong>' + escHtml(selEntry.mood) + '</strong><span>' + escHtml(ev.en) + '</span></p>' +
+        (selEntry.memo ? '<p class="dy-memo"><b>메모</b>' + escHtml(selEntry.memo) + '</p>' : '');
+      dyDetail.appendChild(body);
+
+      var acts = document.createElement('div');
+      acts.className = 'dy-actions';
+      var loadBtn = document.createElement('button');
+      loadBtn.type = 'button';
+      loadBtn.className = 'btn btn-block';
+      loadBtn.setAttribute('data-dy-act', 'load');
+      loadBtn.textContent = '시뮬레이터로 불러오기';
+      loadBtn.addEventListener('click', function () { loadDiaryEntry(selEntry); });
+      var reBtn = document.createElement('button');
+      reBtn.type = 'button';
+      reBtn.className = 'btn btn-ghost';
+      reBtn.setAttribute('data-dy-act', 'record');
+      reBtn.textContent = '현재 조합 기록';
+      reBtn.setAttribute('aria-label', fmtKoDate(selDate) + ' ' + DAY_KO_FULL[diarySelected] + ' 코디를 지금 시뮬레이터 조합으로 다시 기록');
+      reBtn.addEventListener('click', function () { recordForDate(selStr); });
+      var delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'btn btn-ghost';
+      delBtn.setAttribute('data-dy-act', 'delete');
+      delBtn.textContent = '삭제';
+      delBtn.setAttribute('aria-label', fmtKoDate(selDate) + ' ' + DAY_KO_FULL[diarySelected] + ' 코디 기록 삭제');
+      delBtn.addEventListener('click', function () { deleteDiaryEntry(selEntry.id); });
+      acts.appendChild(loadBtn);
+      acts.appendChild(reBtn);
+      acts.appendChild(delBtn);
+      dyDetail.appendChild(acts);
+    } else {
+      var none = document.createElement('p');
+      none.className = 'dy-none';
+      none.textContent = isTodaySel
+        ? '오늘은 아직 기록이 없어요. 지금 스튜디오 조합으로 바로 남겨 보세요.'
+        : '이 날은 아직 기록이 없어요. 지금 스튜디오 조합을 이 날짜로 남길 수 있어요.';
+      dyDetail.appendChild(none);
+      var acts0 = document.createElement('div');
+      acts0.className = 'dy-actions';
+      var recBtn = document.createElement('button');
+      recBtn.type = 'button';
+      recBtn.className = 'btn btn-block';
+      recBtn.setAttribute('data-dy-act', 'record');
+      recBtn.textContent = '지금 조합으로 이 날 기록';
+      recBtn.addEventListener('click', function () { recordForDate(selStr); });
+      acts0.appendChild(recBtn);
+      dyDetail.appendChild(acts0);
+    }
+
+    /* 최근 코디 히스토리 */
+    dyHistory.innerHTML = '<div class="liked-head"><h3>최근 코디 히스토리</h3><span class="cap">' + diary.length + '건</span></div>';
+    if (!diary.length) {
+      var he = document.createElement('p');
+      he.className = 'liked-empty';
+      he.textContent = '아직 기록한 코디가 없어요. 스튜디오에서 조합을 고른 뒤 오늘 코디로 기록을 눌러 보세요.';
+      dyHistory.appendChild(he);
+      return;
+    }
+    var legend = document.createElement('p');
+    legend.className = 'liked-legend';
+    legend.textContent = '최신순 · 최대 30건 보관';
+    dyHistory.appendChild(legend);
+
+    var ul = document.createElement('ul');
+    ul.className = 'liked-list';
+    diary.forEach(function (e) {
+      var d = parseYmd(e.date);
+      var di = dayIdxOf(d);
+      var li = document.createElement('li');
+      li.className = 'liked-item dy-hitem';
+      li.setAttribute('data-dy-id', e.id);
+      li.innerHTML =
+        '<button class="liked-load" type="button" data-dy-act="load">' +
+          '<span class="liked-bars" aria-hidden="true">' + SLOT_KEYS.map(function (k) {
+            return '<i style="background:' + colorOf(e.combo[k]).hex + '"></i>';
+          }).join('') + '</span>' +
+          '<span class="liked-info">' +
+            '<span class="liked-nm">' + fmtKoDate(d) + ' ' + DAY_KO_FULL[di] +
+              (e.date === todayStr ? '<span class="dy-htag">오늘</span>' : '') + '</span>' +
+            '<span class="liked-sub">' + escHtml(e.mood) + ' · ' +
+              SLOT_KEYS.map(function (k) { return escHtml(e.combo[k]); }).join(' · ') + '</span>' +
+            (e.memo ? '<span class="liked-sub dy-hmemo">메모 · ' + escHtml(e.memo) + '</span>' : '') +
+          '</span>' +
+        '</button>' +
+        '<button class="liked-del" type="button" data-dy-act="delete" aria-label="' + fmtKoDate(d) + ' ' + DAY_KO_FULL[di] + ' 코디 기록 삭제">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>' +
+        '</button>';
+      var load = li.querySelector('.liked-load');
+      load.setAttribute('aria-label', fmtKoDate(d) + ' ' + DAY_KO_FULL[di] + ' 코디를 시뮬레이터로 불러오기');
+      load.addEventListener('click', function () { loadDiaryEntry(e); });
+      li.querySelector('.liked-del').addEventListener('click', function () { deleteDiaryEntry(e.id); });
+      ul.appendChild(li);
+    });
+    dyHistory.appendChild(ul);
+  }
+
+  function recordForDate(dateStr) {
+    var memo = dyMemoInput ? dyMemoInput.value : '';
+    var res = upsertDiary(dateStr, current, memo);
+    if (dyMemoInput) { dyMemoInput.value = ''; }
+    var w = weekIndexOf(dateStr);
+    if (w !== -1) { diarySelected = w; }
+    renderDiary();
+    var d = parseYmd(dateStr);
+    var isToday = dateStr === todayStr;
+    if (res.replaced) {
+      toast(isToday ? '오늘 코디를 새 조합으로 다시 기록했어요.' : (fmtKoDate(d) + ' 코디를 새 조합으로 다시 기록했어요.'));
+    } else {
+      toast(isToday ? '오늘 코디를 기록했어요.' : (fmtKoDate(d) + ' 코디를 기록했어요.'));
+    }
+  }
+
+  function loadDiaryEntry(entry) {
+    current = copyCombo(entry.combo);
+    paint();
+    var w = weekIndexOf(entry.date);
+    if (w !== -1) {
+      diarySelected = w;
+      renderDiary();
+    }
+    toast(fmtKoDate(parseYmd(entry.date)) + ' 코디를 스튜디오에 불러왔어요.');
+    scrollToStudio();
+  }
+
+  function deleteDiaryEntry(id) {
+    var idx = -1;
+    for (var i = 0; i < diary.length; i++) {
+      if (diary[i].id === id) { idx = i; break; }
+    }
+    if (idx === -1) { return; }
+    diary.splice(idx, 1);
+    store.set(DIARY_KEY, diary);
+    renderDiary();
+    toast('코디 기록을 삭제했어요.');
+  }
+
+  $('diarySaveToday').addEventListener('click', function () { recordForDate(todayStr); });
+  $('simDiary').addEventListener('click', function () { recordForDate(todayStr); });
+
+  syncClForm();
+  buildClColorFilters();
+  renderCloset();
+  renderDiary();
 
   /* ---------------- init ---------------- */
   applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);

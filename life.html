@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>시현이 시크릿 다이어리</title>
+<title>시현이 라이프 노트</title>
 <script>
 try{
   var t = localStorage.getItem('sihyun_theme');
@@ -19,7 +19,7 @@ try{
 </script>
 <style>
 /* =========================================================
-   시현이 시크릿 다이어리 — pastel diary theme
+   시현이 라이프 노트 — minimal life theme
    ========================================================= */
 :root{
   --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
@@ -32,28 +32,29 @@ try{
   --glass:rgba(251,241,243,.86);
 
   --ink:#4B3540;
-  --ink-2:#806B77;
-  --ink-3:#B4A2AD;
+  --ink-2:#5E4C58;
+  --ink-3:#64525E;
 
   --line:#F3E6EA;
   --line-2:#EBD9DF;
   --line-strong:#E2C9D3;
 
   --pink:#F4A9BC;
-  --pink-deep:#D5677F;
+  --pink-deep:#AE4160;
   --pink-soft:#FCE7ED;
   --lav:#BBA8E4;
-  --lav-deep:#8A70C6;
+  --lav-deep:#6449AD;
   --lav-soft:#EFE9FB;
   --cream:#F8E7C9;
-  --cream-deep:#C29A45;
+  --cream-deep:#866020;
   --cream-soft:#FDF6E7;
   --mint:#A9D9C8;
-  --mint-deep:#4C9B81;
+  --mint-deep:#266B55;
   --mint-soft:#E7F6F0;
 
   --hero-1:rgba(244,169,188,.35);
   --hero-2:rgba(187,168,228,.28);
+  --hero-3:rgba(248,231,201,.55);
   --dot:rgba(196,150,170,.16);
   --shadow:0 2px 2px rgba(160,110,130,.05),0 14px 30px -18px rgba(160,110,130,.5);
   --shadow-soft:0 1px 1px rgba(160,110,130,.04),0 8px 18px -14px rgba(160,110,130,.4);
@@ -68,7 +69,7 @@ try{
 
   --ink:#F3E7EF;
   --ink-2:#C6B4C1;
-  --ink-3:#8C7B88;
+  --ink-3:#B9A8B5;
 
   --line:#342B3B;
   --line-2:#3F3347;
@@ -89,6 +90,7 @@ try{
 
   --hero-1:rgba(130,70,95,.30);
   --hero-2:rgba(90,70,140,.28);
+  --hero-3:rgba(200,150,160,.12);
   --dot:rgba(255,255,255,.05);
   --shadow:0 2px 2px rgba(0,0,0,.3),0 16px 32px -18px rgba(0,0,0,.85);
   --shadow-soft:0 1px 1px rgba(0,0,0,.25),0 10px 20px -16px rgba(0,0,0,.8);
@@ -104,7 +106,7 @@ body{
   background:
     radial-gradient(85vw 50vh at 50% -12%,var(--hero-1) 0%,transparent 62%),
     radial-gradient(70vw 45vh at 104% 102%,var(--hero-2) 0%,transparent 60%),
-    radial-gradient(60vw 40vh at -10% 60%,rgba(248,231,201,.55) 0%,transparent 65%),
+    radial-gradient(60vw 40vh at -10% 60%,var(--hero-3) 0%,transparent 65%),
     var(--bg);
   background-attachment:fixed;
   -webkit-tap-highlight-color:transparent;
@@ -149,7 +151,7 @@ svg{display:block}
   font-size:16.5px;font-weight:800;line-height:1.25;letter-spacing:-.02em;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.brand-sub{font-size:10.5px;color:var(--ink-3);letter-spacing:.02em;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:13px;color:var(--ink-3);letter-spacing:.02em;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .header-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 .icon-btn{
   width:44px;height:44px;border-radius:13px;border:1.5px solid var(--line-2);
@@ -172,11 +174,11 @@ svg{display:block}
 .view-head .head-ico{width:34px;height:34px;flex:0 0 34px;color:var(--pink-deep);margin-bottom:3px}
 .view-head .head-ico.lav{color:var(--lav-deep)}
 .eyebrow{
-  display:block;font-size:9.5px;font-weight:800;letter-spacing:.18em;
+  display:block;font-size:13px;font-weight:800;letter-spacing:.1em;
   color:var(--ink-3);text-transform:uppercase;margin-bottom:2px;
 }
 .view-title{font-family:var(--serif);font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
-.view-sub{font-size:12px;color:var(--ink-2);margin-top:3px;line-height:1.45}
+.view-sub{font-size:13px;color:var(--ink-2);margin-top:3px;line-height:1.45}
 
 /* ---------- card ---------- */
 .card{
@@ -198,7 +200,7 @@ svg{display:block}
 .card-ico.mint{background:var(--mint-soft);color:var(--mint-deep)}
 .card-ico svg{width:20px;height:20px}
 .card-title{font-size:15.5px;font-weight:800;line-height:1.3}
-.card-sub{font-size:11.5px;color:var(--ink-3);margin-top:1px}
+.card-sub{font-size:13px;color:var(--ink-3);margin-top:1px}
 .card-body{font-size:13.5px;color:var(--ink-2);line-height:1.6}
 
 /* ---------- buttons ---------- */
@@ -213,8 +215,8 @@ svg{display:block}
 .btn:active{transform:scale(.975)}
 .btn svg{width:18px;height:18px;flex:0 0 18px}
 .btn-primary{
-  background:linear-gradient(135deg,#F6B3C4 0%,#E38FA9 55%,#C9A6DF 100%);
-  color:#fff;box-shadow:0 10px 20px -12px rgba(213,103,127,.95), inset 0 1px 0 rgba(255,255,255,.35);
+  background:linear-gradient(135deg,#AD4E6A 0%,#A24864 55%,#7E5EB4 100%);
+  color:#fff;box-shadow:0 10px 20px -12px rgba(120,50,80,.85), inset 0 1px 0 rgba(255,255,255,.22);
 }
 .btn-soft{background:var(--pink-soft);color:var(--pink-deep);border-color:rgba(244,169,188,.35)}
 .btn-lav{background:var(--lav-soft);color:var(--lav-deep);border-color:rgba(187,168,228,.4)}
@@ -260,11 +262,14 @@ svg{display:block}
 [data-theme="dark"] .unlock-art{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .unlock-art svg{width:60px;height:60px}
 .unlock-card.is-open .unlock-art{color:var(--mint-deep);background:rgba(255,255,255,.7)}
+[data-theme="dark"] .unlock-card.is-open .unlock-art{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
 .unlock-body{min-width:0;flex:1}
-.unlock-kicker{font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--lav-deep);text-transform:uppercase}
+.unlock-kicker{font-size:13px;font-weight:800;letter-spacing:.1em;color:#553C9A;text-transform:uppercase}
+[data-theme="dark"] .unlock-kicker{color:var(--lav-deep)}
 .unlock-title{font-family:var(--serif);font-size:18px;font-weight:800;line-height:1.3;margin:3px 0 2px}
-.unlock-sub{font-size:12px;color:var(--ink-2);line-height:1.5}
-.unlock-sub b{color:var(--pink-deep)}
+.unlock-sub{font-size:13px;color:var(--ink-2);line-height:1.5}
+.unlock-sub b{color:#8E2F4B}
+[data-theme="dark"] .unlock-sub b{color:var(--pink-deep)}
 .unlock-slots{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}
 .slot{
   width:26px;height:26px;border-radius:9px;display:grid;place-items:center;
@@ -282,7 +287,7 @@ svg{display:block}
   display:inline-flex;align-items:center;justify-content:center;gap:5px;
   min-height:40px;padding:0 12px;border-radius:999px;
   border:1.5px dashed var(--line-strong);background:transparent;
-  color:var(--ink-3);font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.01em;
+  color:var(--ink-3);font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.01em;
   cursor:pointer;-webkit-user-select:none;user-select:none;
   transition:color .15s,border-color .15s,background .15s,transform .12s;
 }
@@ -293,24 +298,24 @@ svg{display:block}
   margin-top:10px;padding:13px;border-radius:18px;
   background:var(--card);border:1.5px solid var(--line-2);box-shadow:var(--shadow-soft);
 }
-.mom-panel .mom-label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--ink-3);margin-bottom:6px}
+.mom-panel .mom-label{display:block;font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--ink-3);margin-bottom:6px}
 .mom-row{display:flex;align-items:center;gap:8px}
 .mom-input{
   flex:1;min-width:0;text-align:center;letter-spacing:.4em;text-indent:.4em;
   font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;
 }
 .mom-row .btn{flex:0 0 auto;min-height:48px;padding:0 18px}
-.mom-msg{font-size:11.5px;font-weight:800;color:#C0503F;margin-top:8px;line-height:1.45}
+.mom-msg{font-size:13px;font-weight:800;color:#A33C2C;margin-top:8px;line-height:1.45}
 .mom-msg.ok{color:var(--mint-deep)}
-.mom-hint{font-size:10.5px;color:var(--ink-3);margin-top:8px;line-height:1.5}
+.mom-hint{font-size:13px;color:var(--ink-3);margin-top:8px;line-height:1.5}
 .mom-bar{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   margin-bottom:10px;padding:7px 7px 7px 13px;border-radius:15px;
   background:var(--lav-soft);border:1.5px solid rgba(187,168,228,.4);
 }
-.mom-bar-txt{font-size:11.5px;font-weight:800;color:var(--lav-deep);line-height:1.4}
+.mom-bar-txt{font-size:13px;font-weight:800;color:var(--lav-deep);line-height:1.4}
 .mom-bar .btn{
-  flex:0 0 auto;min-height:36px;padding:0 12px;font-size:12px;border-radius:12px;
+  flex:0 0 auto;min-height:36px;padding:0 12px;font-size:13px;border-radius:12px;
   background:#fff;border-color:rgba(187,168,228,.55);color:var(--lav-deep);
 }
 [data-theme="dark"] .mom-bar .btn{background:rgba(255,255,255,.08);color:#DCD2F5;border-color:rgba(187,168,228,.45)}
@@ -329,7 +334,7 @@ svg{display:block}
 .skin-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
 .skin-head b{font-size:13px;font-weight:800}
 .skin-head .skin-count{
-  font-size:11.5px;font-weight:800;color:var(--pink-deep);background:var(--pink-soft);
+  font-size:13px;font-weight:800;color:var(--pink-deep);background:var(--pink-soft);
   padding:3px 9px;border-radius:999px;font-variant-numeric:tabular-nums;
 }
 .skin-head .skin-count.done{color:var(--mint-deep);background:var(--mint-soft)}
@@ -351,7 +356,7 @@ svg{display:block}
 .check-label{font-size:13.5px;font-weight:600;line-height:1.35}
 .skin-week{display:flex;gap:4px;justify-content:space-between;margin-top:13px;padding-top:11px;border-top:1px dashed var(--line-2)}
 .skin-day{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1}
-.skin-day span{font-size:9.5px;color:var(--ink-3);font-weight:700}
+.skin-day span{font-size:13px;color:var(--ink-3);font-weight:700}
 .skin-dot{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line-2);background:transparent}
 .skin-dot.lv1{background:var(--pink-soft);border-color:var(--pink-soft)}
 .skin-dot.lv2{background:rgba(244,169,188,.55);border-color:transparent}
@@ -378,19 +383,19 @@ svg{display:block}
 .pc-result{display:grid;gap:12px}
 .tone-chip{
   display:inline-flex;align-items:center;gap:7px;align-self:flex-start;
-  padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:800;
+  padding:6px 13px;border-radius:999px;font-size:13px;font-weight:800;
   background:var(--cream-soft);color:var(--cream-deep);border:1px solid var(--cream);
 }
 .tone-chip.cool{background:var(--lav-soft);color:var(--lav-deep);border-color:rgba(187,168,228,.5)}
 .tone-chip.mid{background:var(--mint-soft);color:var(--mint-deep);border-color:rgba(169,217,200,.6)}
 .tone-title{font-family:var(--serif);font-size:20px;font-weight:800;line-height:1.25}
-.tone-desc{font-size:12.5px;color:var(--ink-2);line-height:1.55}
+.tone-desc{font-size:13px;color:var(--ink-2);line-height:1.55}
 .swatches{display:flex;gap:7px;flex-wrap:wrap}
-.swatch{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9.5px;color:var(--ink-3);font-weight:700}
+.swatch{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:var(--ink-3);font-weight:700}
 .swatch i{width:38px;height:38px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 6px rgba(120,80,100,.18);display:block}
 [data-theme="dark"] .swatch i{border-color:#3A3142}
 .tip-list{display:grid;gap:7px}
-.tip{display:flex;gap:8px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.tip{display:flex;gap:8px;font-size:13px;line-height:1.5;color:var(--ink-2)}
 .tip svg{width:15px;height:15px;flex:0 0 15px;margin-top:2px;color:var(--pink-deep)}
 .tip b{color:var(--ink)}
 
@@ -402,21 +407,21 @@ svg{display:block}
 }
 .step-num{
   width:28px;height:28px;flex:0 0 28px;border-radius:10px;display:grid;place-items:center;
-  background:#fff;color:var(--pink-deep);font-size:12px;font-weight:900;
+  background:#fff;color:var(--pink-deep);font-size:13px;font-weight:900;
   box-shadow:0 2px 5px rgba(160,110,130,.12);
 }
 [data-theme="dark"] .step-num{background:rgba(255,255,255,.08)}
 .step-t{font-size:13px;font-weight:800;line-height:1.35;margin-bottom:2px}
-.step-d{font-size:12px;color:var(--ink-2);line-height:1.5}
+.step-d{font-size:13px;color:var(--ink-2);line-height:1.5}
 .note-soft{
   display:flex;gap:8px;margin-top:11px;padding:10px 12px;border-radius:14px;
-  background:var(--cream-soft);color:var(--cream-deep);font-size:11.5px;font-weight:700;line-height:1.45;
+  background:var(--cream-soft);color:var(--cream-deep);font-size:13px;font-weight:700;line-height:1.45;
 }
 .note-soft svg{width:15px;height:15px;flex:0 0 15px;margin-top:1px}
 
 /* coordi */
 .coordi-group{margin-bottom:12px}
-.coordi-label{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--ink-3);margin-bottom:7px}
+.coordi-label{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--ink-3);margin-bottom:7px}
 .coordi-chips{display:flex;gap:7px;flex-wrap:wrap}
 .coordi-tips{display:grid;gap:7px;margin-top:12px}
 .formula{
@@ -424,7 +429,7 @@ svg{display:block}
   background:linear-gradient(135deg,var(--lav-soft),var(--pink-soft));
   font-size:13px;font-weight:800;line-height:1.5;color:var(--ink);
 }
-.formula small{display:block;font-size:9.5px;letter-spacing:.14em;color:var(--lav-deep);font-weight:900;margin-bottom:3px}
+.formula small{display:block;font-size:13px;letter-spacing:.14em;color:var(--lav-deep);font-weight:900;margin-bottom:3px}
 
 /* ---------- routine ---------- */
 .routine-progress{
@@ -432,7 +437,7 @@ svg{display:block}
 }
 .total-bar{height:9px;flex:1;border-radius:99px;background:var(--line-2);overflow:hidden}
 .total-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--lav));transition:width .4s ease}
-.total-num{font-size:11.5px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.total-num{font-size:13px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .ex-chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:2px 0 8px;margin:0}
 .ex-chip{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
@@ -440,8 +445,8 @@ svg{display:block}
   border:1.5px solid var(--line-2);background:var(--paper);cursor:pointer;
   color:var(--ink-2);transition:background .15s,border-color .15s,color .15s;
 }
-.ex-chip b{font-size:10px;font-weight:800;line-height:1.2;text-align:center;word-break:keep-all}
-.ex-chip .ex-n{font-size:9px;font-weight:800;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.ex-chip b{font-size:13px;font-weight:800;line-height:1.2;text-align:center;word-break:keep-all}
+.ex-chip .ex-n{font-size:13px;font-weight:800;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .ex-chip.on{border-color:var(--pink);background:var(--pink-soft);color:var(--pink-deep)}
 .ex-chip.on .ex-n{color:var(--pink-deep)}
 .ex-chip.done{border-color:rgba(169,217,200,.7);background:var(--mint-soft);color:var(--mint-deep)}
@@ -457,8 +462,8 @@ svg{display:block}
 .ex-art svg{width:100%;height:auto}
 .ex-meta{text-align:center;margin-top:2px}
 .ex-name{font-family:var(--serif);font-size:19px;font-weight:800;line-height:1.25}
-.ex-cue{font-size:12px;color:var(--pink-deep);font-weight:800;margin-top:2px}
-.ex-tip{font-size:11.5px;color:var(--ink-2);margin-top:4px;line-height:1.45;max-width:280px}
+.ex-cue{font-size:13px;color:var(--pink-deep);font-weight:800;margin-top:2px}
+.ex-tip{font-size:13px;color:var(--ink-2);margin-top:4px;line-height:1.45;max-width:280px}
 .dial-wrap{position:relative;width:186px;height:186px;margin:8px auto 2px}
 .dial{position:absolute;inset:0;transform:rotate(-90deg)}
 .dial circle{fill:none;stroke-linecap:round}
@@ -469,13 +474,13 @@ svg{display:block}
   gap:1px;
 }
 .dial-num{font-size:42px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
-.dial-unit{font-size:9.5px;font-weight:800;letter-spacing:.16em;color:var(--ink-3)}
-.dial-label{font-size:10.5px;font-weight:800;color:var(--pink-deep);margin-top:4px}
+.dial-unit{font-size:13px;font-weight:800;letter-spacing:.16em;color:var(--ink-3)}
+.dial-label{font-size:13px;font-weight:800;color:var(--pink-deep);margin-top:4px}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
 .controls .btn-primary{grid-column:1/-1}
 .next-up{
   display:flex;align-items:center;justify-content:center;gap:6px;margin-top:11px;
-  font-size:11.5px;color:var(--ink-3);font-weight:700;
+  font-size:13px;color:var(--ink-3);font-weight:700;
 }
 .next-up b{color:var(--ink-2)}
 .done-card{
@@ -490,10 +495,10 @@ svg{display:block}
 @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 .done-heart{width:56px;height:56px;margin:0 auto 8px;color:var(--pink-deep)}
 .done-title{font-family:var(--serif);font-size:20px;font-weight:800;line-height:1.3}
-.done-msg{font-size:12.5px;color:var(--ink-2);line-height:1.55;margin-top:5px}
+.done-msg{font-size:13px;color:var(--ink-2);line-height:1.55;margin-top:5px}
 .done-reward{
   display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 13px;border-radius:999px;
-  background:#fff;color:var(--cream-deep);font-size:12px;font-weight:800;
+  background:#fff;color:var(--cream-deep);font-size:13px;font-weight:800;
   box-shadow:0 3px 10px rgba(160,110,130,.14);
 }
 [data-theme="dark"] .done-reward{background:rgba(255,255,255,.08)}
@@ -510,7 +515,7 @@ svg{display:block}
 }
 .stamp-note{
   display:flex;align-items:center;justify-content:center;gap:5px;margin-top:10px;
-  font-size:11px;color:var(--ink-3);font-weight:700;
+  font-size:13px;color:var(--ink-3);font-weight:700;
 }
 .stamp-note svg{width:14px;height:14px;color:var(--cream-deep)}
 
@@ -522,8 +527,8 @@ svg{display:block}
 }
 [data-theme="dark"] .stamp-card{background:linear-gradient(135deg,#2E251A,#2C2230 55%,#272139);border-color:#443250}
 .stamp-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.stamp-label{font-size:11px;font-weight:900;letter-spacing:.14em;color:var(--cream-deep);text-transform:uppercase}
-.stamp-total{font-size:12px;font-weight:800;color:var(--ink-2)}
+.stamp-label{font-size:13px;font-weight:900;letter-spacing:.14em;color:var(--cream-deep);text-transform:uppercase}
+.stamp-total{font-size:13px;font-weight:800;color:var(--ink-2)}
 .stamp-total b{font-size:18px;color:var(--pink-deep);font-variant-numeric:tabular-nums}
 .stamp-slots{display:flex;gap:4px;flex-wrap:wrap;margin:2px 0 12px}
 .stamp-slot{
@@ -533,12 +538,12 @@ svg{display:block}
 .stamp-slot svg{width:15px;height:15px}
 .stamp-slot.full{border-style:solid;border-color:transparent;background:linear-gradient(140deg,#F7B6C7,#D9A2DC);color:#fff;box-shadow:0 2px 6px rgba(213,103,127,.25)}
 [data-theme="dark"] .stamp-slot{background:rgba(255,255,255,.05)}
-.next-coupon{font-size:11.5px;font-weight:700;color:var(--ink-2);margin-bottom:11px}
+.next-coupon{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:11px}
 .next-coupon b{color:var(--pink-deep)}
 .stamp-actions{display:flex;gap:8px;flex-wrap:wrap}
 .stamp-actions .btn{flex:1;min-width:132px}
 .coupon-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px}
-.toolbar-title{font-size:12px;font-weight:800;color:var(--ink-2)}
+.toolbar-title{font-size:13px;font-weight:800;color:var(--ink-2)}
 .coupon-list{display:grid;gap:14px}
 .coupon{
   position:relative;overflow:hidden;border-radius:24px;padding:14px 14px 12px;
@@ -549,7 +554,6 @@ svg{display:block}
   transition:opacity .2s;
 }
 [data-theme="dark"] .coupon{background:radial-gradient(150px 110px at 100% 0%,rgba(120,90,170,.28),transparent 70%),linear-gradient(150deg,#2A2331,#2B2333 55%,#282139);border-color:#40344A}
-.coupon.is-locked{opacity:.92}
 .coupon-ribbon{
   position:absolute;top:-6px;right:14px;width:56px;height:56px;
   color:var(--pink);opacity:.9;transform:rotate(6deg);
@@ -557,13 +561,13 @@ svg{display:block}
 .coupon-ribbon svg{width:100%;height:100%}
 .coupon-top{display:flex;align-items:flex-start;gap:10px;padding-right:56px}
 .coupon-name{font-family:var(--serif);font-size:18px;font-weight:800;line-height:1.3;letter-spacing:-.02em}
-.coupon-msg{font-size:12px;color:var(--ink-2);line-height:1.5;margin-top:3px}
+.coupon-msg{font-size:13px;color:var(--ink-2);line-height:1.5;margin-top:3px}
 .need-badge{
   display:inline-flex;align-items:center;gap:4px;margin-top:9px;padding:4px 10px;border-radius:999px;
-  background:var(--pink-soft);color:var(--pink-deep);font-size:11px;font-weight:900;
+  background:var(--pink-soft);color:var(--pink-deep);font-size:13px;font-weight:900;
 }
 .need-badge svg{width:12px;height:12px}
-.coupon-state{font-size:11.5px;font-weight:800;margin-top:9px;color:var(--ink-3)}
+.coupon-state{font-size:13px;font-weight:800;margin-top:9px;color:var(--ink-3)}
 .coupon.is-open .coupon-state{color:var(--mint-deep)}
 .coupon-progress{display:flex;align-items:center;gap:6px;margin-top:9px}
 .mini-dots{display:flex;gap:3px}
@@ -572,11 +576,11 @@ svg{display:block}
 .coupon-hint{
   display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
   margin-top:10px;padding:9px 11px;border-radius:13px;background:var(--lav-soft);
-  font-size:11.5px;font-weight:700;color:var(--lav-deep);line-height:1.4;
+  font-size:13px;font-weight:700;color:var(--lav-deep);line-height:1.4;
 }
 .coupon-hint button{
   min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid rgba(187,168,228,.6);
-  background:#fff;color:var(--lav-deep);font-size:11.5px;font-weight:800;cursor:pointer;
+  background:#fff;color:var(--lav-deep);font-size:13px;font-weight:800;cursor:pointer;
 }
 [data-theme="dark"] .coupon-hint button{background:rgba(255,255,255,.06)}
 .coupon-bottom{
@@ -584,7 +588,6 @@ svg{display:block}
   border-top:2px dashed var(--line-2);position:relative;
 }
 .barcode{width:96px;height:34px;flex:0 0 96px;color:var(--ink);opacity:.55}
-.barcode text{font-size:5px;letter-spacing:.6px;fill:currentColor;opacity:.9}
 .coupon-bottom .btn{flex:1;margin-left:auto}
 .stamp-used{
   position:absolute;right:16px;bottom:58px;transform:rotate(-11deg);
@@ -596,7 +599,7 @@ svg{display:block}
 }
 [data-theme="dark"] .stamp-used{background:rgba(25,21,32,.5)}
 .stamp-used b{font-size:15px;line-height:1.1}
-.stamp-used small{font-size:8.5px;font-weight:800;letter-spacing:.02em}
+.stamp-used small{font-size:13px;font-weight:800;letter-spacing:.02em}
 .coupon.is-used{filter:saturate(.75)}
 
 /* manage */
@@ -608,10 +611,10 @@ svg{display:block}
 .manage-row-top{display:flex;align-items:center;gap:8px}
 .manage-idx{
   width:24px;height:24px;flex:0 0 24px;border-radius:8px;background:var(--lav-soft);
-  color:var(--lav-deep);display:grid;place-items:center;font-size:10.5px;font-weight:900;
+  color:var(--lav-deep);display:grid;place-items:center;font-size:13px;font-weight:900;
 }
-.manage-row-top .tag{font-size:10px;font-weight:800;color:var(--ink-3)}
-.field label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--ink-3);margin-bottom:4px}
+.manage-row-top .tag{font-size:13px;font-weight:800;color:var(--ink-3)}
+.field label{display:block;font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--ink-3);margin-bottom:4px}
 .input,.textarea{
   width:100%;min-height:48px;border:1.5px solid var(--line-2);border-radius:13px;
   background:var(--paper);color:var(--ink);padding:11px 13px;font-size:14px;line-height:1.4;
@@ -620,7 +623,7 @@ svg{display:block}
 .input:focus,.textarea:focus{outline:2.5px solid var(--pink);outline-offset:1px;border-color:transparent}
 .manage-grid{display:grid;grid-template-columns:1fr 96px;gap:8px}
 .manage-actions{display:flex;gap:7px;flex-wrap:wrap}
-.manage-actions .btn{min-height:44px;padding:0 12px;font-size:12px}
+.manage-actions .btn{min-height:44px;padding:0 12px;font-size:13px}
 .manage-grid .btn{align-self:end}
 .btn[aria-disabled="true"]{opacity:.55}
 .fam-text{min-width:0}
@@ -629,12 +632,12 @@ svg{display:block}
 .timer-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 10px}
 .del-confirm{
   display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:9px 11px;border-radius:12px;
-  background:var(--pink-soft);font-size:11.5px;font-weight:700;color:var(--pink-deep);
+  background:var(--pink-soft);font-size:13px;font-weight:700;color:var(--pink-deep);
 }
 .add-coupon{margin-top:14px;padding-top:13px;border-top:2px dashed var(--line-2)}
 .add-coupon h4{font-size:13px;font-weight:800;margin-bottom:8px}
-.tiny{font-size:10.5px;color:var(--ink-3);line-height:1.5}
-.err{font-size:11.5px;font-weight:800;color:#C0503F;margin-top:8px}
+.tiny{font-size:13px;color:var(--ink-3);line-height:1.5}
+.err{font-size:13px;font-weight:800;color:#A33C2C;margin-top:8px}
 [data-theme="dark"] .err{color:#F0A08C}
 
 /* ---------- diary ---------- */
@@ -647,8 +650,8 @@ svg{display:block}
 .date-btn[disabled]{opacity:.35;pointer-events:none}
 .date-btn svg{width:18px;height:18px}
 .date-label{flex:1;text-align:center;font-family:var(--serif);font-size:18px;font-weight:800;line-height:1.2}
-.date-label small{display:block;font-family:var(--sans);font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--ink-3);margin-top:2px}
-.today-btn{min-height:44px;padding:0 12px;font-size:11.5px;border-radius:12px}
+.date-label small{display:block;font-family:var(--sans);font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--ink-3);margin-top:2px}
+.today-btn{min-height:44px;padding:0 12px;font-size:13px;border-radius:12px}
 .mood-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .mood{
   display:flex;flex-direction:column;align-items:center;gap:3px;min-height:70px;padding:7px 4px;
@@ -657,7 +660,7 @@ svg{display:block}
 }
 .mood:active{transform:scale(.97)}
 .mood svg{width:34px;height:34px}
-.mood b{font-size:10px;font-weight:800;color:var(--ink-2)}
+.mood b{font-size:13px;font-weight:800;color:var(--ink-2)}
 .mood.on{border-color:var(--pink);background:var(--pink-soft)}
 .mood.on b{color:var(--pink-deep)}
 .diary-input{
@@ -670,15 +673,15 @@ svg{display:block}
 .diary-input::placeholder{color:var(--ink-3)}
 .diary-input:focus{outline:2.5px solid var(--pink);outline-offset:1px;border-color:transparent}
 .input-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
-.counter{font-size:10.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
-.save-state{font-size:10.5px;font-weight:800;color:var(--mint-deep);min-height:16px}
+.counter{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.save-state{font-size:13px;font-weight:800;color:var(--mint-deep);min-height:16px}
 .save-state.idle{color:var(--ink-3);font-weight:700}
 .week-strip{display:flex;gap:4px;justify-content:space-between;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line-2)}
 .week-day{
   flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
   border:0;background:transparent;border-radius:12px;padding:5px 2px;cursor:pointer;color:var(--ink-2);
 }
-.week-day span{font-size:9px;font-weight:800;color:var(--ink-3)}
+.week-day span{font-size:13px;font-weight:800;color:var(--ink-3)}
 .week-day .wface{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--card-2);color:var(--ink-3)}
 .week-day .wface svg{width:20px;height:20px}
 .week-day.on{background:var(--lav-soft)}
@@ -693,22 +696,22 @@ svg{display:block}
 .fam-card.dad .fam-avatar{background:var(--lav-soft);color:var(--lav-deep)}
 .fam-avatar svg{width:20px;height:20px}
 .fam-name{font-size:14px;font-weight:800;line-height:1.2}
-.fam-num{font-size:11px;color:var(--ink-3);font-weight:700;font-variant-numeric:tabular-nums}
+.fam-num{font-size:13px;color:var(--ink-3);font-weight:700;font-variant-numeric:tabular-nums}
 .fam-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.fam-actions .btn{min-height:46px;font-size:12.5px}
+.fam-actions .btn{min-height:46px;font-size:13px}
 .quick-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
 .quick-chip{
   min-height:44px;padding:0 12px;border-radius:11px;border:1px solid var(--line-2);
-  background:var(--paper);color:var(--ink-2);font-size:11px;font-weight:700;cursor:pointer;
+  background:var(--paper);color:var(--ink-2);font-size:13px;font-weight:700;cursor:pointer;
 }
 .quick-chip:active{background:var(--pink-soft);color:var(--pink-deep)}
 .contact-cta{
   display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;
-  padding:10px 12px;border-radius:14px;background:var(--lav-soft);font-size:11px;font-weight:700;color:var(--lav-deep);
+  padding:10px 12px;border-radius:14px;background:var(--lav-soft);font-size:13px;font-weight:700;color:var(--lav-deep);
 }
 .contact-cta button{
   min-height:44px;padding:0 12px;border-radius:11px;border:1.5px solid rgba(187,168,228,.55);
-  background:#fff;color:var(--lav-deep);font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;
+  background:#fff;color:var(--lav-deep);font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;
 }
 [data-theme="dark"] .contact-cta button{background:rgba(255,255,255,.07)}
 
@@ -731,11 +734,11 @@ svg{display:block}
   background:var(--paper);display:grid;place-items:center;color:var(--ink-2);cursor:pointer;
 }
 .sheet-close svg{width:17px;height:17px}
-.sheet-note{font-size:11.5px;color:var(--ink-3);line-height:1.5;margin-bottom:14px}
+.sheet-note{font-size:13px;color:var(--ink-3);line-height:1.5;margin-bottom:14px}
 .sheet .field{margin-bottom:11px}
 .sheet-actions{display:flex;gap:8px;margin-top:6px}
 .sheet-actions .btn{flex:1}
-.progress-note{font-size:10.5px;color:var(--ink-3);margin-top:4px}
+.progress-note{font-size:13px;color:var(--ink-3);margin-top:4px}
 .progress-note b{color:var(--pink-deep)}
 
 /* ---------- tabbar ---------- */
@@ -754,14 +757,14 @@ svg{display:block}
   color:var(--ink-3);cursor:pointer;transition:color .15s,background .15s;
 }
 .tab svg{width:22px;height:22px}
-.tab span{font-size:9.5px;font-weight:800;letter-spacing:-.01em}
+.tab span{font-size:13px;font-weight:800;letter-spacing:-.01em}
 .tab[aria-pressed="true"]{color:var(--pink-deep);background:linear-gradient(180deg,rgba(244,169,188,.16),rgba(244,169,188,.04))}
 .tab[aria-pressed="true"]::after{
   content:"";position:absolute;bottom:3px;width:16px;height:3px;border-radius:99px;background:var(--pink-deep);
 }
 .tab-badge{
-  position:absolute;top:4px;left:calc(50% + 7px);min-width:18px;height:18px;padding:0 5px;
-  border-radius:9px;background:var(--pink-deep);color:#fff;font-size:10px;font-weight:900;
+  position:absolute;top:3px;left:calc(50% + 7px);min-width:22px;height:22px;padding:0 5px;
+  border-radius:11px;background:var(--pink-deep);color:#fff;font-size:13px;font-weight:900;
   display:flex;align-items:center;justify-content:center;line-height:1;
   box-shadow:0 1px 3px rgba(120,50,80,.25);
 }
@@ -778,7 +781,7 @@ svg{display:block}
   position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));z-index:90;
   transform:translate(-50%,14px);opacity:0;pointer-events:none;
   max-width:calc(100vw - 32px);padding:11px 16px;border-radius:999px;
-  background:rgba(58,38,50,.94);color:#FFF6FA;font-size:12.5px;font-weight:700;
+  background:rgba(58,38,50,.94);color:#FFF6FA;font-size:13px;font-weight:700;
   line-height:1.4;text-align:center;box-shadow:0 12px 26px -12px rgba(50,20,40,.7);
   transition:opacity .22s,transform .22s;
 }
@@ -792,17 +795,70 @@ svg{display:block}
   background:linear-gradient(135deg,#FBF7FF 0%,#FFF7FA 60%,#FFF9EE 100%);
 }
 [data-theme="dark"] .hobby-open{border-color:#4A3B54;background:linear-gradient(135deg,#2A2333 0%,#2C2230 60%,#2E2731 100%)}
-.hobby-open-title{font-size:12px;font-weight:900;color:var(--lav-deep);letter-spacing:-.01em;margin-bottom:9px}
+.hobby-open-title{font-size:13px;font-weight:900;color:var(--lav-deep);letter-spacing:-.01em;margin-bottom:9px}
 .hobby-open-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
 .hobby-open-link{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   min-height:62px;padding:8px 4px;border-radius:14px;text-decoration:none;
   background:#fff;border:1px solid var(--line);color:var(--ink-2);
-  font-size:11px;font-weight:800;letter-spacing:-.02em;text-align:center;word-break:keep-all;
+  font-size:13px;font-weight:800;letter-spacing:-.02em;text-align:center;word-break:keep-all;
 }
 .hobby-open-link:active{transform:scale(.97)}
-.hobby-open-link em{font-style:normal;font-size:19px;line-height:1}
+.hobby-open-link em{font-style:normal;line-height:1;display:grid;place-items:center;color:var(--pink-deep)}
+.hobby-open-link em svg{width:20px;height:20px}
 [data-theme="dark"] .hobby-open-link{background:rgba(255,255,255,.06);border-color:#4A3B54;color:#F3E7EF}
+
+/* ---------- diary tags & archive ---------- */
+.tag-block{margin:0 0 12px}
+.mini-label{font-size:13px;font-weight:800;color:var(--ink-2);margin-bottom:6px}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px}
+.tag-chip{
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 13px;
+  border-radius:999px;border:1.5px solid var(--line-2);background:var(--paper);
+  color:var(--ink-2);font-size:13px;font-weight:700;cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s,transform .12s;
+}
+.tag-chip:active{transform:scale(.97)}
+.tag-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.tag-dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:0 0 9px;background:var(--ink-3)}
+.tag-dot.calm{background:#3F9678}
+.tag-dot.joy{background:#C9567A}
+.tag-dot.focus{background:#5B72C7}
+.tag-dot.tired{background:#B8862F}
+.tag-dot.mixed{background:#8065C0}
+[data-theme="dark"] .tag-dot.calm{background:#6EC5A8}
+[data-theme="dark"] .tag-dot.joy{background:#EB8FAA}
+[data-theme="dark"] .tag-dot.focus{background:#90A4EA}
+[data-theme="dark"] .tag-dot.tired{background:#DDB16B}
+[data-theme="dark"] .tag-dot.mixed{background:#B49CE8}
+.tag-chip[aria-pressed="true"] .tag-dot{box-shadow:0 0 0 1.5px var(--card)}
+.archive-card{margin-top:14px}
+.diary-search{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.diary-search .input{flex:1;min-width:0}
+.diary-search .btn{flex:0 0 auto;min-height:48px;white-space:nowrap}
+.archive-month{margin-bottom:10px}
+.tag-filter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag-filter .chip{gap:5px}
+.archive-count{margin:2px 2px 10px;font-size:13px;font-weight:700;color:var(--ink-2);line-height:1.5}
+.archive-empty{margin:4px 2px;font-size:13px;color:var(--ink-2);line-height:1.6;word-break:keep-all}
+.archive-list{display:grid;gap:14px}
+.diary-month{display:grid;gap:8px}
+.month-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:6px;border-bottom:1.5px solid var(--line-2)}
+.month-title{font-family:var(--serif);font-size:17px;font-weight:800;line-height:1.3}
+.month-count{font-size:13px;font-weight:800;color:var(--pink-deep)}
+.month-summary{font-size:13px;font-weight:700;color:var(--ink-2);line-height:1.5;word-break:keep-all}
+.month-items{display:grid;gap:8px}
+.diary-item{padding:12px 13px;border-radius:16px;border:1.5px solid var(--line);background:var(--paper)}
+.diary-item-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-bottom:6px}
+.diary-item-date{font-size:13px;font-weight:800;color:var(--ink)}
+.diary-mood{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--ink-2)}
+.diary-mood svg{width:20px;height:20px}
+.tag-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:13px;font-weight:800;background:var(--card-2);color:var(--ink);line-height:1.4}
+.tag-pill.unset{background:transparent;border:1px dashed var(--line-strong);color:var(--ink-2);font-weight:700}
+.diary-item-text{font-size:14px;color:var(--ink);line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.diary-item-actions{display:flex;gap:7px;justify-content:flex-end;margin-top:10px}
+.diary-item-actions .btn{min-height:44px;padding:0 13px;font-size:13px}
+.diary-item .del-confirm{margin-top:8px}
 
 /* ---------- wide ---------- */
 @media (min-width:760px){
@@ -832,7 +888,7 @@ svg{display:block}
 
 <style>
 /* ── 홈으로 가는 작은 버튼 (통합) ── */
-.sh-home{display:inline-flex;align-items:center;gap:2px;padding:5px 11px 5px 8px;border-radius:999px;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:-.01em;line-height:1.15;white-space:nowrap;text-decoration:none;color:var(--ink-2,#7a6470);background:rgba(255,255,255,.70);border:1px solid rgba(150,120,135,.24);-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .2s ease}
+.sh-home{display:inline-flex;align-items:center;gap:2px;padding:5px 11px 5px 8px;border-radius:999px;font-family:inherit;font-size:13px;font-weight:600;letter-spacing:-.01em;line-height:1.15;white-space:nowrap;text-decoration:none;color:var(--ink-2,#7a6470);background:rgba(255,255,255,.70);border:1px solid rgba(150,120,135,.24);-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .2s ease}
 .sh-home:active{transform:scale(.95)}
 .sh-home .sh-home-ar{font-size:14px;line-height:1;margin-top:-1.5px;opacity:.75}
 .sh-home-row{display:flex;margin:0 0 9px}
@@ -843,34 +899,34 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
 
 <style>
 /* =========================================================
-   ✨ 요즘 뜨는 뷰티 신상 — 2026 올리브영 어워즈 & 화제템
+   요즘 뜨는 뷰티 신상 — 2026 올리브영 어워즈 & 화제템
    ========================================================= */
 .bt-corner{margin-top:20px;position:relative}
 .bt-head{display:flex;align-items:flex-start;gap:10px;margin:0 4px 11px}
 .bt-spark{
-  width:38px;height:38px;flex:0 0 38px;border-radius:13px;display:grid;place-items:center;font-size:19px;
+  width:38px;height:38px;flex:0 0 38px;border-radius:13px;display:grid;place-items:center;color:var(--pink-deep);
   background:linear-gradient(140deg,var(--pink-soft),var(--lav-soft));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 4px 10px -6px rgba(160,110,130,.5);
 }
 .bt-title{font-family:var(--serif);font-size:20px;font-weight:800;line-height:1.25;letter-spacing:-.02em}
-.bt-sub{font-size:12px;color:var(--ink-2);margin-top:2px;line-height:1.45;word-break:keep-all}
+.bt-sub{font-size:13px;color:var(--ink-2);margin-top:2px;line-height:1.45;word-break:keep-all}
 .bt-note{
   display:flex;gap:8px;align-items:flex-start;padding:11px 13px;border-radius:16px;
   background:var(--cream-soft);color:var(--cream-deep);
-  font-size:11.5px;font-weight:700;line-height:1.5;word-break:keep-all;
+  font-size:13px;font-weight:700;line-height:1.5;word-break:keep-all;
 }
-.bt-note span:first-child{flex:0 0 auto}
+.bt-note span{flex:1 1 auto;min-width:0}
 
 .bt-filters{display:flex;flex-wrap:wrap;gap:6px;padding:11px 2px 3px;margin:0 -2px}
 .bt-chip{
   flex:0 0 auto;min-height:38px;padding:0 12px;border-radius:999px;
   border:1.5px solid var(--line-2);background:var(--paper);color:var(--ink-2);
-  font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer;
+  font-size:13px;font-weight:800;white-space:nowrap;cursor:pointer;
   transition:background .15s,border-color .15s,color .15s,transform .12s;
 }
 .bt-chip:active{transform:scale(.97)}
 .bt-chip.on{background:var(--pink-soft);border-color:var(--pink);color:var(--pink-deep)}
-.bt-count{margin:7px 2px 0;font-size:10.5px;font-weight:700;color:var(--ink-3)}
+.bt-count{margin:7px 2px 0;font-size:13px;font-weight:700;color:var(--ink-3)}
 
 .bt-list{display:grid;gap:10px;margin-top:10px}
 .bt-card{
@@ -889,33 +945,34 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
 }
 .bt-card-head:active{background:var(--card-2)}
 .bt-thumb{
-  width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:23px;
+  width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:var(--pink-deep);
   background:linear-gradient(150deg,var(--pink-soft),var(--lav-soft));
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);
 }
 .bt-card[data-bt-cat="sun"] .bt-thumb{background:linear-gradient(150deg,var(--mint-soft),var(--cream-soft))}
 .bt-card[data-bt-cat="base"] .bt-thumb{background:linear-gradient(150deg,var(--lav-soft),var(--mint-soft))}
 .bt-card[data-bt-cat="cheek"] .bt-thumb{background:linear-gradient(150deg,var(--cream-soft),var(--pink-soft))}
+.bt-thumb svg{width:26px;height:26px}
 [data-theme="dark"] .bt-thumb{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
 .bt-card-info{display:flex;flex-direction:column;min-width:0;gap:2px}
 .bt-award{
   display:inline-flex;align-items:center;gap:3px;align-self:flex-start;max-width:100%;
-  padding:2px 7px;border-radius:999px;margin-bottom:3px;
+  padding:2px 8px;border-radius:999px;margin-bottom:3px;
   background:var(--cream-soft);border:1px solid var(--cream);color:var(--cream-deep);
-  font-size:9.5px;font-weight:900;letter-spacing:.01em;line-height:1.4;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-size:13px;font-weight:800;letter-spacing:.01em;line-height:1.4;
+  white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
 }
-.bt-brand{font-size:10px;font-weight:800;letter-spacing:.04em;color:var(--ink-3)}
+.bt-brand{font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--ink-3)}
 .bt-pname{
   font-family:var(--serif);font-size:15px;font-weight:800;line-height:1.28;letter-spacing:-.02em;
   color:var(--ink);word-break:keep-all;
 }
 .bt-tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}
 .bt-cat{
-  font-size:10px;font-weight:800;color:var(--lav-deep);background:var(--lav-soft);
+  font-size:13px;font-weight:800;color:var(--lav-deep);background:var(--lav-soft);
   padding:2px 7px;border-radius:6px;
 }
-.bt-price{font-size:10.5px;font-weight:800;color:var(--pink-deep);font-variant-numeric:tabular-nums}
+.bt-price{font-size:13px;font-weight:800;color:var(--pink-deep);font-variant-numeric:tabular-nums}
 .bt-toggle{
   width:24px;height:24px;border-radius:8px;display:grid;place-items:center;
   font-size:15px;font-weight:900;color:var(--ink-3);background:var(--card-2);
@@ -928,25 +985,25 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
 .bt-one{
   margin:0 0 9px;padding:9px 11px;border-radius:12px;
   background:var(--card-2);color:var(--ink);
-  font-size:12px;font-weight:800;line-height:1.5;
+  font-size:13px;font-weight:800;line-height:1.5;
 }
 .bt-facts{display:grid;gap:7px;margin:0}
-.bt-facts div{display:grid;grid-template-columns:60px minmax(0,1fr);gap:8px;align-items:start}
+.bt-facts div{display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px;align-items:start}
 .bt-facts dt{
-  font-size:10.5px;font-weight:900;letter-spacing:.01em;color:var(--pink-deep);
+  font-size:13px;font-weight:900;letter-spacing:.01em;color:var(--pink-deep);
   padding-top:2px;word-break:keep-all;
 }
-.bt-facts dd{margin:0;font-size:12px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+.bt-facts dd{margin:0;font-size:13px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
 .bt-facts dd b{color:var(--ink)}
 .bt-detail .bt-facts div:last-child dt{color:var(--cream-deep)}
 
 .bt-wish{margin-top:14px;padding:13px;border-radius:18px;background:var(--card-2);border:1px dashed var(--line-2)}
 .bt-wish-out{
-  margin-top:9px;font-size:12px;font-weight:700;line-height:1.5;color:var(--ink-2);text-align:center;
+  margin-top:9px;font-size:13px;font-weight:700;line-height:1.5;color:var(--ink-2);text-align:center;
   min-height:18px;word-break:keep-all;
 }
 .bt-wish-out b{color:var(--pink-deep)}
-.bt-foot{margin:12px 2px 0;font-size:10.5px;line-height:1.55;color:var(--ink-3)}
+.bt-foot{margin:12px 2px 0;font-size:13px;line-height:1.55;color:var(--ink-3)}
 
 @media (min-width:760px){
   .bt-list{grid-template-columns:1fr 1fr;align-items:start}
@@ -954,7 +1011,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
 @media (max-width:359px){
   .bt-card-head{grid-template-columns:46px minmax(0,1fr) 22px;gap:8px;padding:12px 10px}
   .bt-thumb{width:46px;height:46px;border-radius:14px;font-size:20px}
-  .bt-facts div{grid-template-columns:54px minmax(0,1fr)}
+  .bt-facts div{grid-template-columns:66px minmax(0,1fr)}
 }
 </style>
 </head>
@@ -974,8 +1031,8 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
           </svg>
         </span>
         <div class="brand-text">
-          <h1>시현이 시크릿 다이어리</h1>
-          <p class="brand-sub">나만 보는 작은 비밀 노트</p>
+          <h1>라이프 노트</h1>
+          <p class="brand-sub">스타일 · 루틴 · 쿠폰 · 일기</p>
         </div>
       </div>
       <div class="header-actions">
@@ -1001,7 +1058,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
   <main class="page">
 
     <!-- =========================================================
-         VIEW 1 · 시크릿 스타일 노트
+         VIEW 1 · 스타일 노트
          ========================================================= -->
     <section class="view" id="view-style">
       <div class="view-head">
@@ -1013,9 +1070,9 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
           </svg>
         </span>
         <div>
-          <span class="eyebrow">My Secret Note</span>
-          <h2 class="view-title">시크릿 스타일 노트</h2>
-          <p class="view-sub">도장을 모으면 열리는, 나만의 꾸밈 노트</p>
+          <span class="eyebrow">Style Note</span>
+          <h2 class="view-title">스타일 노트</h2>
+          <p class="view-sub">도장을 모으면 열리는 스타일 기록</p>
         </div>
       </div>
 
@@ -1025,22 +1082,20 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
             <path d="M22 30V22a10 10 0 0 1 20 0v8" opacity=".85"/>
             <rect x="15" y="29" width="34" height="26" rx="9" fill="currentColor" fill-opacity=".1"/>
             <path d="M32 38.2c1.9 0 3.4 1.5 3.4 3.4 0 1.3-.7 2.4-1.8 3v3.2h-3.2v-3.2c-1.1-.6-1.8-1.7-1.8-3 0-1.9 1.5-3.4 3.4-3.4z" fill="currentColor" stroke="none"/>
-            <path d="M15 20.5c-3.4-1.1-5.6-3.4-4.6-5.8 1-2.3 4.2-1.8 6.1.5"/>
-            <path d="M49 20.5c3.4-1.1 5.6-3.4 4.6-5.8-1-2.3-4.2-1.8-6.1.5"/>
           </svg>
         </div>
         <div class="unlock-body">
-          <p class="unlock-kicker" id="unlockKicker">Locked · 도장 4개</p>
-          <h2 class="unlock-title" id="unlockTitle">도장 4개를 모으면 열려요</h2>
-          <p class="unlock-sub" id="unlockSub">지금은 <b>0개</b> 모았어요. 5분 루틴을 마치거나 공부 도장을 찍어 보세요.</p>
+          <p class="unlock-kicker" id="unlockKicker">잠금 · 도장 4개</p>
+          <h2 class="unlock-title" id="unlockTitle">도장 4개를 모으면 열립니다</h2>
+          <p class="unlock-sub" id="unlockSub">지금은 <b>0개</b> 모았습니다. 5분 루틴을 끝내거나 공부 도장을 찍어 보세요.</p>
           <div class="unlock-slots" id="unlockSlots" aria-hidden="true"></div>
         </div>
       </div>
 
-      <!-- 🔑 엄마 모드 — 잠금 카드 아래 작은 비밀번호 버튼 -->
+      <!-- 엄마 모드 — 잠금 카드 아래 작은 비밀번호 버튼 -->
       <div class="mom-zone" id="momZone">
         <div class="mom-zone-head">
-          <button class="mom-btn" id="btnMomMode" type="button" aria-expanded="false" aria-controls="momPanel">🔑 엄마 모드</button>
+          <button class="mom-btn" id="btnMomMode" type="button" aria-expanded="false" aria-controls="momPanel">엄마 모드</button>
         </div>
         <div class="mom-panel" id="momPanel" hidden>
           <label class="mom-label" for="momPin">엄마 비밀번호 숫자 4자리</label>
@@ -1049,23 +1104,23 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
             <button class="btn btn-primary btn-sm" id="btnMomOpen" type="button">열기</button>
           </div>
           <p class="mom-msg" id="momPinMsg" role="status" aria-live="polite" hidden></p>
-          <p class="mom-hint">엄마만 아는 번호예요. 열어 본 뒤에는 새로고침하거나 ‘엄마 모드 끝내기’를 누르면 다시 잠겨요.</p>
+          <p class="mom-hint">엄마만 아는 번호입니다. 열어 본 뒤 새로고침하거나 ‘엄마 모드 끝내기’를 누르면 다시 잠깁니다.</p>
         </div>
       </div>
 
       <div id="styleContent" hidden>
         <div class="mom-bar" id="momBar" hidden>
-          <span class="mom-bar-txt">🔑 엄마 모드로 보고 있어요</span>
-          <button class="btn btn-sm" id="btnMomOut" type="button">🔒 엄마 모드 끝내기</button>
+          <span class="mom-bar-txt">엄마 모드로 보는 중</span>
+          <button class="btn btn-sm" id="btnMomOut" type="button">엄마 모드 끝내기</button>
         </div>
 
         <!-- 도장 4개를 모으면 함께 열리는 취미방 -->
         <div class="hobby-open" id="hobbyOpen">
-          <p class="hobby-open-title">🌷 도장 4개로 열린 취미방</p>
+          <p class="hobby-open-title">도장 4개로 열린 취미방</p>
           <div class="hobby-open-grid">
-            <a class="hobby-open-link" href="makeup.html"><em aria-hidden="true">💄</em><span>뷰티 파우치</span></a>
-            <a class="hobby-open-link" href="recipe.html"><em aria-hidden="true">🍳</em><span>5분 레시피</span></a>
-            <a class="hobby-open-link" href="coordi.html"><em aria-hidden="true">👗</em><span>데일리 코디</span></a>
+            <a class="hobby-open-link" href="makeup.html"><em aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.4c2.6-1.6 5-2.3 8.5-2.3s5.9.7 8.5 2.3c-1.6 3.2-4.4 5.1-8.5 5.1s-6.9-1.9-8.5-5.1z"/><path d="M3.5 12.4c2.8.6 5.6.9 8.5.9s5.7-.3 8.5-.9"/></svg></em><span>뷰티 파우치</span></a>
+            <a class="hobby-open-link" href="recipe.html"><em aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5h15a7.5 7.5 0 0 1-15 0z"/><path d="M9 9.2c0-1.3 1-1.8 1-3M13.4 9.2c0-1.3 1-1.8 1-3"/></svg></em><span>5분 레시피</span></a>
+            <a class="hobby-open-link" href="coordi.html"><em aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 3.4 12 5.2l2.4-1.8 4.2 1.4v3.4l-2.6-.7v9.1a1.6 1.6 0 0 1-1.6 1.6H8.2a1.6 1.6 0 0 1-1.6-1.6V7.5l-2.6.7V4.8z"/></svg></em><span>데일리 코디</span></a>
           </div>
         </div>
 
@@ -1112,7 +1167,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
               </span>
               <div>
                 <h3 class="card-title">퍼스널컬러 자가진단</h3>
-                <p class="card-sub">다섯 가지 질문이면 충분해요</p>
+                <p class="card-sub">다섯 가지 질문으로 진단</p>
               </div>
             </header>
             <div id="pcolorBody"></div>
@@ -1137,7 +1192,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
             <div class="step-list">
               <div class="step">
                 <span class="step-num">1</span>
-                <div><p class="step-t">선크림은 기본 중의 기본</p><p class="step-d">외출 30분 전, 얼굴과 목까지 손등 두 방울. 이거 하나만 챙겨도 반은 성공이에요.</p></div>
+                <div><p class="step-t">선크림은 기본 중의 기본</p><p class="step-d">외출 30분 전, 얼굴과 목까지 손등 두 방울. 이것만 챙겨도 절반은 됩니다.</p></div>
               </div>
               <div class="step">
                 <span class="step-num">2</span>
@@ -1149,18 +1204,18 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
               </div>
               <div class="step">
                 <span class="step-num">4</span>
-                <div><p class="step-t">립은 촉촉하게 한 번</p><p class="step-d">틴티드 립밤이나 로즈 틴트를 입술 가운데에 톡, 살짝 번지게.</p></div>
+                <div><p class="step-t">립은 촉촉하게 한 번</p><p class="step-d">틴티드 립밤이나 로즈 틴트를 입술 가운데에 살짝 얹고 번지게 발라요.</p></div>
               </div>
               <div class="step">
                 <span class="step-num">5</span>
-                <div><p class="step-t">마무리는 클렌징</p><p class="step-d">아무리 가볍게 발라도 저녁엔 꼭 지우기. 피부가 다음 날 편해져요.</p></div>
+                <div><p class="step-t">마무리는 클렌징</p><p class="step-d">가볍게 발라도 저녁에는 반드시 지워요. 다음 날 피부가 편합니다.</p></div>
               </div>
             </div>
             <div class="note-soft">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="9"/><path d="M12 7.6v.4M12 11v5.4"/>
               </svg>
-              <span>학교 규정과 선생님 안내를 먼저 확인하고, '안 한 것처럼' 자연스러운 게 포인트예요.</span>
+              <span>학교 규정과 선생님 안내를 먼저 확인하세요. '안 한 것처럼' 자연스러운 것이 포인트입니다.</span>
             </div>
           </article>
 
@@ -1191,39 +1246,38 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
 
         </div>
 
-        <!-- ✨ 요즘 뜨는 뷰티 신상 (2026 올리브영 어워즈 · 12월 말 화제템 8종) -->
+        <!-- 요즘 뜨는 뷰티 신상 (2026 올리브영 어워즈 · 12월 말 화제템 8종) -->
         <section class="bt-corner" id="btCorner" aria-labelledby="btTitle">
           <div class="bt-head">
-            <span class="bt-spark" aria-hidden="true">🌷</span>
+            <span class="bt-spark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/></svg></span>
             <div>
               <span class="eyebrow">Olive Young Picks · Dec 2026</span>
-              <h3 class="bt-title" id="btTitle">✨ 요즘 뜨는 뷰티 신상</h3>
+              <h3 class="bt-title" id="btTitle">요즘 뜨는 뷰티 신상</h3>
               <p class="bt-sub">2026 올리브영 어워즈 · 12월 말 화제템 8가지</p>
             </div>
           </div>
 
           <div class="bt-note">
-            <span aria-hidden="true">🎀</span>
-            <span>공부 하나 끝낸 날, 마음에 드는 걸 하나만 골라 보자. 사는 건 천천히, 구경은 지금부터.</span>
+            <span>공부를 마친 날, 마음에 드는 항목을 하나만 골라 보세요. 구매는 천천히, 구경은 지금부터.</span>
           </div>
 
           <div class="bt-filters" role="group" aria-label="카테고리별로 보기">
             <button class="bt-chip on" type="button" data-bt-filter="all" aria-pressed="true">전체 8</button>
-            <button class="bt-chip" type="button" data-bt-filter="lip" aria-pressed="false">💄 립 3</button>
-            <button class="bt-chip" type="button" data-bt-filter="eye" aria-pressed="false">🪄 아이 1</button>
-            <button class="bt-chip" type="button" data-bt-filter="cheek" aria-pressed="false">🌸 치크 1</button>
-            <button class="bt-chip" type="button" data-bt-filter="base" aria-pressed="false">🫧 베이스 1</button>
-            <button class="bt-chip" type="button" data-bt-filter="skin" aria-pressed="false">🌿 스킨 1</button>
-            <button class="bt-chip" type="button" data-bt-filter="hair" aria-pressed="false">💇 헤어 1</button>
+            <button class="bt-chip" type="button" data-bt-filter="lip" aria-pressed="false">립 3</button>
+            <button class="bt-chip" type="button" data-bt-filter="eye" aria-pressed="false">아이 1</button>
+            <button class="bt-chip" type="button" data-bt-filter="cheek" aria-pressed="false">치크 1</button>
+            <button class="bt-chip" type="button" data-bt-filter="base" aria-pressed="false">베이스 1</button>
+            <button class="bt-chip" type="button" data-bt-filter="skin" aria-pressed="false">스킨 1</button>
+            <button class="bt-chip" type="button" data-bt-filter="hair" aria-pressed="false">헤어 1</button>
           </div>
-          <p class="bt-count" id="btCount">8개 보여주는 중 · 카드를 누르면 자세히 펼쳐져요</p>
+          <p class="bt-count" id="btCount">8개 표시 · 카드를 누르면 자세히 펼쳐집니다</p>
 
           <div class="bt-list" id="btList">
 
             <!-- 1 -->
             <article class="bt-card" data-bt-cat="lip">
               <button class="bt-card-head" type="button" aria-expanded="false" aria-controls="btD1">
-                <span class="bt-thumb" aria-hidden="true">⛄</span>
+                <span class="bt-thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.4c2.6-1.6 5-2.3 8.5-2.3s5.9.7 8.5 2.3c-1.6 3.2-4.4 5.1-8.5 5.1s-6.9-1.9-8.5-5.1z"/><path d="M3.5 12.4c2.8.6 5.6.9 8.5.9s5.7-.3 8.5-.9"/></svg></span>
                 <span class="bt-card-info">
                   <span class="bt-award">NEW · 디즈니 겨울왕국 올라프 에디션</span>
                   <span class="bt-brand">딘토 Dinto</span>
@@ -1237,7 +1291,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
                 <dl class="bt-facts">
                   <div><dt>질감</dt><dd>입술에 가볍게 스며드는 촉촉한 글로이 제형. 끈적임이 적어 머리카락이 덜 붙고, 유리알 같은 광택이 은은하게 올라와요.</dd></div>
                   <div><dt>성분·표현</dt><dd>올라프 에디션 컬러는 <b>205 유스티티아·206 그라티아·207 피덴티아·218 메멘토 모리·219 아베 마리아·220 데오 볼렌테</b> 6가지예요. 맑게 물들고 착색이 남아요.</dd></div>
-                  <div><dt>장점</dt><dd>20,000원이 12,900원이고, 구매하면 무펄 하이라이터를 같이 줘요. 올리브영 리뷰가 3만 9천 개 넘게 쌓인 4.7점 제품이에요.</dd></div>
+                  <div><dt>장점</dt><dd>20,000원이 12,900원이고, 구매하면 무펄 하이라이터를 같이 제공해요. 올리브영 리뷰가 3만 9천 개 넘게 쌓인 4.7점 제품이에요.</dd></div>
                   <div><dt>이런 날</dt><dd>겨울방학 첫 나들이, 친구랑 사진 찍는 날. 올라프 패키지라 연말 선물로도 좋아요.</dd></div>
                   <div><dt>학생 팁</dt><dd>입술 안쪽에 콕 찍고 손끝으로 바깥을 두드리면 물먹 광택이 자연스러워요. 착색이 남는 편이라 덧바를 땐 안쪽에만 조금 더해요.</dd></div>
                 </dl>
@@ -1247,7 +1301,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
             <!-- 2 -->
             <article class="bt-card" data-bt-cat="lip">
               <button class="bt-card-head" type="button" aria-expanded="false" aria-controls="btD2">
-                <span class="bt-thumb" aria-hidden="true">🍑</span>
+                <span class="bt-thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.4c2.6-1.6 5-2.3 8.5-2.3s5.9.7 8.5 2.3c-1.6 3.2-4.4 5.1-8.5 5.1s-6.9-1.9-8.5-5.1z"/><path d="M3.5 12.4c2.8.6 5.6.9 8.5.9s5.7-.3 8.5-.9"/></svg></span>
                 <span class="bt-card-info">
                   <span class="bt-award">2026 어워즈 · 립메이크업 2위</span>
                   <span class="bt-brand">페리페라 peripera</span>
@@ -1271,7 +1325,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
             <!-- 3 -->
             <article class="bt-card" data-bt-cat="lip">
               <button class="bt-card-head" type="button" aria-expanded="false" aria-controls="btD3">
-                <span class="bt-thumb" aria-hidden="true">💗</span>
+                <span class="bt-thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.4c2.6-1.6 5-2.3 8.5-2.3s5.9.7 8.5 2.3c-1.6 3.2-4.4 5.1-8.5 5.1s-6.9-1.9-8.5-5.1z"/><path d="M3.5 12.4c2.8.6 5.6.9 8.5.9s5.7-.3 8.5-.9"/></svg></span>
                 <span class="bt-card-info">
                   <span class="bt-award">2026 어워즈 립케어 MD's Pick · 하트거울키링</span>
                   <span class="bt-brand">유리아쥬 Uriage</span>
@@ -1295,7 +1349,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
             <!-- 4 -->
             <article class="bt-card" data-bt-cat="eye">
               <button class="bt-card-head" type="button" aria-expanded="false" aria-controls="btD4">
-                <span class="bt-thumb" aria-hidden="true">🪄</span>
+                <span class="bt-thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 12s3.4-5.4 8.8-5.4S20.8 12 20.8 12s-3.4 5.4-8.8 5.4S3.2 12 3.2 12z"/><circle cx="12" cy="12" r="2.4"/></svg></span>
                 <span class="bt-card-info">
                   <span class="bt-award">12월 31일 출시 · 해리포터 에디션</span>
                   <span class="bt-brand">홀리카홀리카 Holika Holika</span>
@@ -1319,7 +1373,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
             <!-- 5 -->
             <article class="bt-card" data-bt-cat="cheek">
               <button class="bt-card-head" type="button" aria-expanded="false" aria-controls="btD5">
-                <span class="bt-thumb" aria-hidden="true">🌷</span>
+                <span class="bt-thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><circle cx="8.7" cy="12.4" r="1.7" fill="currentColor" stroke="none"/><circle cx="15.3" cy="12.4" r="1.7" fill="currentColor" stroke="none"/></svg></span>
                 <span class="bt-card-info">
                   <span class="bt-award">2026 어워즈 · 컨투어링 1위</span>
                   <span class="bt-brand">릴리바이레드 lilybyred</span>
@@ -1329,7 +1383,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
                 <span class="bt-toggle" aria-hidden="true">＋</span>
               </button>
               <div class="bt-detail" id="btD5" hidden>
-                <p class="bt-one">'청담샵 블러셔'로 불리는 1위 치크밤. 아직 정식 출시 전인 신규 컬러를 미니로 같이 줘요.</p>
+                <p class="bt-one">'청담샵 블러셔'로 불리는 1위 치크밤. 아직 정식 출시 전인 신규 컬러를 미니로 함께 제공해요.</p>
                 <dl class="bt-facts">
                   <div><dt>질감</dt><dd>가루 날림 없이 촉촉하게 밤처럼 녹아드는 크림 제형이에요. 끈적임을 줄이고 은은한 속광과 맑은 혈색을 내요.</dd></div>
                   <div><dt>성분·표현</dt><dd>어워즈 한정기획은 <b>02 순수빔+체리초코빔</b>, <b>06 복숭빔+딸기초코빔</b>, <b>15 너티빔+로즈초코빔</b> 3가지예요. 미니 컬러는 이번에 처음 나오는 신규 색이에요.</dd></div>
@@ -1343,7 +1397,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
             <!-- 6 -->
             <article class="bt-card" data-bt-cat="base">
               <button class="bt-card-head" type="button" aria-expanded="false" aria-controls="btD6">
-                <span class="bt-thumb" aria-hidden="true">🫧</span>
+                <span class="bt-thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7.6" y="8.4" width="8.8" height="11.8" rx="2.2"/><path d="M10.2 8.4V5.2h3.6v3.2M12 5.2V3.4M4.8 6.4h2.4M4.8 9.4h2.4"/></svg></span>
                 <span class="bt-card-info">
                   <span class="bt-award">2026 어워즈 · 베이스 1위</span>
                   <span class="bt-brand">쏘내추럴 So Natural</span>
@@ -1353,13 +1407,13 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
                 <span class="bt-toggle" aria-hidden="true">＋</span>
               </button>
               <div class="bt-detail" id="btD6" hidden>
-                <p class="bt-one">어워즈 베이스 1위 픽서. 고운 안개 분사로 화장을 뭉침 없이 잡아 줘요.</p>
+                <p class="bt-one">어워즈 베이스 1위 픽서. 고운 안개 분사로 화장을 뭉침 없이 잡아 줍니다.</p>
                 <dl class="bt-facts">
-                  <div><dt>질감</dt><dd>초미세 안개처럼 뿌려지는 수분 타입이에요. 쉽게 증발하거나 뭉치지 않고 피부를 쫀쫀하게 잡아 줘요.</dd></div>
-                  <div><dt>성분·표현</dt><dd>병풀추출물·복사나무꽃추출물·판테놀·소듐하이알루로네이트를 담았어요. 메이크업 전에 뿌리면 밀착력을, 후에 뿌리면 지속력을 높여 줘요.</dd></div>
+                  <div><dt>질감</dt><dd>초미세 안개처럼 뿌려지는 수분 타입이에요. 쉽게 증발하거나 뭉치지 않고 피부를 쫀쫀하게 잡아 줍니다.</dd></div>
+                  <div><dt>성분·표현</dt><dd>병풀추출물·복사나무꽃추출물·판테놀·소듐하이알루로네이트를 담았어요. 메이크업 전에 뿌리면 밀착력을, 후에 뿌리면 지속력을 높여 줍니다.</dd></div>
                   <div><dt>장점</dt><dd>2026 올리브영 어워즈 베이스 부문 1위 제품이에요. 120ml 단품은 24,000원이 18,000원, 어워즈 한정 <b>더블기획</b>은 42,000원이 31,500원이에요.</dd></div>
                   <div><dt>이런 날</dt><dd>아침에 바른 화장이 오후까지 버텨야 하는 날, 땀과 피지로 화장이 무너지는 게 신경 쓰이는 날.</dd></div>
-                  <div><dt>학생 팁</dt><dd>얼굴에서 20~30cm 떨어져 눈을 감고 가볍게 뿌린 뒤 손바닥으로 톡톡 눌러 줘요. 눈 주위에는 직접 뿌리지 마요.</dd></div>
+                  <div><dt>학생 팁</dt><dd>얼굴에서 20~30cm 떨어져 눈을 감고 가볍게 뿌린 뒤 손바닥으로 가볍게 눌러 줍니다. 눈 주위에는 직접 뿌리지 마세요.</dd></div>
                 </dl>
               </div>
             </article>
@@ -1367,7 +1421,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
             <!-- 7 -->
             <article class="bt-card" data-bt-cat="skin">
               <button class="bt-card-head" type="button" aria-expanded="false" aria-controls="btD7">
-                <span class="bt-thumb" aria-hidden="true">💦</span>
+                <span class="bt-thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6c3 4 5.4 6.9 5.4 10a5.4 5.4 0 0 1-10.8 0c0-3.1 2.4-6 5.4-10z"/><path d="M9.6 14.2c.3 1.5 1.2 2.4 2.6 2.6"/></svg></span>
                 <span class="bt-card-info">
                   <span class="bt-award">12월 화제 · 12/26 올리브영 판매 1위</span>
                   <span class="bt-brand">메이크프렘 Make P:rem</span>
@@ -1377,7 +1431,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
                 <span class="bt-toggle" aria-hidden="true">＋</span>
               </button>
               <div class="bt-detail" id="btD7" hidden>
-                <p class="bt-one">젤리 앰플 제형의 신상 미스트. 쫀득한 젤리가 고운 안개로 퍼져 속건조를 채워 줘요.</p>
+                <p class="bt-one">젤리 앰플 제형의 신상 미스트. 쫀득한 젤리가 고운 안개로 퍼져 속건조를 채워 줍니다.</p>
                 <dl class="bt-facts">
                   <div><dt>질감</dt><dd>쫀득한 젤리 앰플이지만 얼굴에 뿌리면 얇은 안개처럼 곱게 퍼져 착 밀착돼요. 끈적임이 적고 은은한 쿨링감이 있어요.</dd></div>
                   <div><dt>성분·표현</dt><dd>나이아신아마이드·병풀추출물·판테놀·히알루론산·아데노신을 담은 <b>미백·주름개선 이중 기능성</b> 화장품이에요.</dd></div>
@@ -1391,7 +1445,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
             <!-- 8 -->
             <article class="bt-card" data-bt-cat="hair">
               <button class="bt-card-head" type="button" aria-expanded="false" aria-controls="btD8">
-                <span class="bt-thumb" aria-hidden="true">💇</span>
+                <span class="bt-thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 8.4c1.5-3.2 4-4.8 6.6-4.8s5.1 1.6 6.6 4.8"/><path d="M7.6 9.2c0 4.2-1 6.8-2.4 9.2M12 8.8c0 4.6-.2 7.4-.6 10M16.4 9.2c0 4.2 1 6.8 2.4 9.2"/></svg></span>
                 <span class="bt-card-info">
                   <span class="bt-award">2026 어워즈 · 헤어케어 5년 연속 1위</span>
                   <span class="bt-brand">어노브 UNOVE</span>
@@ -1415,11 +1469,11 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
           </div>
 
           <div class="bt-wish">
-            <button class="btn btn-soft btn-block" id="btPick" type="button">🎀 오늘의 위시 뽑기</button>
-            <p class="bt-wish-out" id="btWishOut" aria-live="polite">오늘 마음 끌리는 건 뭐야? 버튼을 누르면 하나 골라 줄게.</p>
+            <button class="btn btn-soft btn-block" id="btPick" type="button">오늘의 위시 뽑기</button>
+            <p class="bt-wish-out" id="btWishOut" aria-live="polite">오늘 끌리는 항목 하나를 골라 드립니다.</p>
           </div>
 
-          <p class="bt-foot">2026년 12월 27일 올리브영 온라인몰 판매가 기준이에요. 2026 올리브영 어워즈 기획전은 12월 30일까지, 올리브영 × 해리포터 컬래버(약 230종)는 12월 31일부터 2027년 1월 31일까지 열려요. 기획·세일·매장 재고는 수시로 달라져요. 사기 전에 성분과 사용감을 한 번 더 확인해 주세요.</p>
+          <p class="bt-foot">2026년 12월 27일 올리브영 온라인몰 판매가 기준이에요. 2026 올리브영 어워즈 기획전은 12월 30일까지, 올리브영 × 해리포터 컬래버(약 230종)는 12월 31일부터 2027년 1월 31일까지 열려요. 기획·세일·매장 재고는 수시로 달라집니다. 구매 전에 성분과 사용감을 한 번 더 확인해 주세요.</p>
         </section>
       </div>
     </section>
@@ -1437,7 +1491,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
         <div>
           <span class="eyebrow">5 Minute Routine</span>
           <h2 class="view-title">하루 5분, 다리 가볍게</h2>
-          <p class="view-sub">붓기 빼는 하체 스트레칭 다섯 동작</p>
+          <p class="view-sub">다리 붓기를 푸는 하체 스트레칭 다섯 동작</p>
         </div>
       </div>
 
@@ -1538,9 +1592,9 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
           </div>
           <div class="ex-meta">
             <p class="tiny" id="exStep">1 / 5 동작</p>
-            <h3 class="ex-name" id="exName">하늘자전거</h3>
+            <h3 class="ex-name" id="exName">하늘 자전거</h3>
             <p class="ex-cue" id="exCue">천천히 60초</p>
-            <p class="ex-tip" id="exTip">허리는 바닥에 붙이고, 두 다리로 자전거를 타듯 천천히. 겨울 방학에 굳은 다리를 깨우는 첫 동작이에요.</p>
+            <p class="ex-tip" id="exTip">허리는 바닥에 붙이고, 두 다리로 자전거를 타듯 천천히. 겨울 방학 동안 굳은 다리를 풀어 주는 첫 동작입니다.</p>
           </div>
         </div>
 
@@ -1552,7 +1606,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
           <div class="dial-inner">
             <span class="dial-num" id="clock">01:00</span>
             <span class="dial-unit">남은 시간</span>
-            <span class="dial-label" id="dialLabel">준비됐나요?</span>
+            <span class="dial-label" id="dialLabel">시작 전</span>
           </div>
         </div>
 
@@ -1578,21 +1632,22 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
         <p class="next-up" id="nextUp">다음 동작 <b>나비 자세</b></p>
         <p class="stamp-note">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.4l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.7-5 2.7.9-5.6-4-3.9 5.6-.8z"/></svg>
-          5분을 채우면 도장 1개가 쏙 들어와요
+          5분을 채우면 도장 1개가 적립됩니다
         </p>
         <p class="sr-only" id="liveMsg" aria-live="polite"></p>
       </article>
 
       <div class="done-card" id="doneCard" hidden>
         <div class="confetti" id="confetti" aria-hidden="true"></div>
-        <svg class="done-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 21S3.4 15.3 3.4 9.6A4.9 4.9 0 0 1 12 6.2a4.9 4.9 0 0 1 8.6 3.4C20.6 15.3 12 21 12 21z"/>
+        <svg class="done-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.2"/>
+          <path d="M7.8 12.3l2.9 2.9 5.6-6"/>
         </svg>
-        <h3 class="done-title" id="doneTitle">5분 완주!</h3>
+        <h3 class="done-title" id="doneTitle">5분 완료</h3>
         <p class="done-msg" id="doneMsg">다리가 한결 가벼워졌을 거예요.</p>
         <span class="done-reward">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 3.4l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.7-5 2.7.9-5.6-4-3.9 5.6-.8z"/></svg>
-          도장 1개 받았어요
+          도장 1개 적립
         </span>
         <div class="btn-row">
           <button class="btn btn-soft btn-sm" id="btnAgain" type="button">한 번 더</button>
@@ -1613,9 +1668,9 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
           </svg>
         </span>
         <div>
-          <span class="eyebrow">Wish Coupon</span>
+          <span class="eyebrow">Wish Coupons</span>
           <h2 class="view-title">소원 쿠폰함</h2>
-          <p class="view-sub">도장을 모으면 엄마가 준비한 선물이 열려요</p>
+          <p class="view-sub">도장을 모으면 엄마가 준비한 보상이 열립니다</p>
         </div>
       </div>
 
@@ -1625,12 +1680,12 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
           <span class="stamp-total"><b id="stampTotal">0</b> / 10</span>
         </div>
         <div class="stamp-slots" id="stampSlots" aria-hidden="true"></div>
-        <p class="next-coupon" id="nextCoupon">첫 쿠폰까지 <b>5개</b> 남았어요</p>
+        <p class="next-coupon" id="nextCoupon">첫 쿠폰까지 <b>5개</b> 남았습니다</p>
         <div class="stamp-actions">
-          <button class="btn btn-soft btn-sm" id="btnStudyStamp" type="button">＋ 공부 완료 도장</button>
+          <button class="btn btn-soft btn-sm" id="btnStudyStamp" type="button">+ 공부 완료 도장</button>
           <button class="btn btn-ghost btn-sm" id="btnStampMinus" type="button">− 1 (테스트)</button>
         </div>
-        <p class="tiny mt8">운동 완주나 공부를 마치면 도장이 쌓여요. 도장은 이 기기에만 저장돼요.</p>
+        <p class="tiny mt8">운동을 마치거나 공부를 끝내면 도장이 쌓입니다. 도장은 이 기기에만 저장됩니다.</p>
       </div>
 
       <div class="coupon-toolbar">
@@ -1648,7 +1703,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
           </span>
           <div>
             <h3 class="card-title">쿠폰 손보기</h3>
-            <p class="card-sub">이름·메시지·필요 도장 수를 바꿀 수 있어요</p>
+            <p class="card-sub">이름·메시지·필요 도장 수를 바꿀 수 있습니다</p>
           </div>
         </header>
         <div id="manageList"></div>
@@ -1660,7 +1715,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
           </div>
           <div class="field">
             <label for="newMsg">엄마의 한마디</label>
-            <input class="input" id="newMsg" type="text" maxlength="60" placeholder="예: 저녁에 둘이 한 바퀴!">
+            <input class="input" id="newMsg" type="text" maxlength="60" placeholder="예: 저녁에 둘이 한 바퀴">
           </div>
           <div class="manage-grid">
             <div class="field">
@@ -1670,13 +1725,13 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
             <button class="btn btn-primary" id="btnAddCoupon" type="button">추가</button>
           </div>
           <p class="err" id="manageErr" hidden></p>
-          <p class="tiny mt8">사용 완료된 쿠폰은 '사용 전으로' 되돌릴 수 있어요. 쿠폰은 이 기기에만 저장돼요.</p>
+          <p class="tiny mt8">사용 완료된 쿠폰은 '사용 전으로' 되돌릴 수 있습니다. 쿠폰은 이 기기에만 저장됩니다.</p>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         VIEW 4 · 오늘 기분 & 1줄 일기
+         VIEW 4 · 데일리 무드 & 일기
          ========================================================= -->
     <section class="view" id="view-diary" hidden>
       <div class="view-head">
@@ -1687,36 +1742,74 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
           </svg>
         </span>
         <div>
-          <span class="eyebrow">Dear Diary</span>
-          <h2 class="view-title">오늘의 마음 일기</h2>
-          <p class="view-sub">기분을 고르고, 한 줄만 남겨요</p>
+          <span class="eyebrow">Daily Mood &amp; Diary</span>
+          <h2 class="view-title">데일리 무드 &amp; 일기</h2>
+          <p class="view-sub">오늘의 기분과 감정 태그를 고르고, 짧게 기록하세요</p>
         </div>
       </div>
 
       <div class="diary-grid">
-        <article class="card">
-          <div class="date-nav">
-            <button class="date-btn" id="prevDay" type="button" aria-label="이전 날">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
-            </button>
-            <div class="date-label" id="dateLabel"><span id="dateText">12월 7일 (월)</span><small id="dateSub">오늘</small></div>
-            <button class="date-btn" id="nextDay" type="button" aria-label="다음 날">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
-            </button>
-            <button class="btn btn-ghost btn-sm today-btn" id="btnToday" type="button">오늘</button>
-          </div>
+        <div>
+          <article class="card" id="diaryEditor">
+            <div class="date-nav">
+              <button class="date-btn" id="prevDay" type="button" aria-label="이전 날">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+              </button>
+              <div class="date-label" id="dateLabel"><span id="dateText">12월 7일 (월)</span><small id="dateSub">오늘</small></div>
+              <button class="date-btn" id="nextDay" type="button" aria-label="다음 날">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+              </button>
+              <button class="btn btn-ghost btn-sm today-btn" id="btnToday" type="button">오늘</button>
+            </div>
 
-          <div class="mood-grid" id="moodGrid" role="group" aria-label="오늘의 기분"></div>
+            <div class="mood-grid" id="moodGrid" role="group" aria-label="오늘의 기분"></div>
 
-          <label class="sr-only" for="diaryText">오늘의 한 줄 일기</label>
-          <textarea class="diary-input" id="diaryText" maxlength="80" placeholder="오늘 있었던 일, 한 줄만 적어 볼까요?"></textarea>
-          <div class="input-meta">
-            <span class="counter" id="diaryCount">0 / 80</span>
-            <span class="save-state idle" id="saveState">아직 저장 전</span>
-          </div>
-          <button class="btn btn-primary btn-block mt10" id="btnSaveDiary" type="button">일기 저장</button>
-          <div class="week-strip" id="diaryWeek" aria-label="최근 7일 기분"></div>
-        </article>
+            <div class="tag-block">
+              <p class="mini-label" id="diaryTagLabel">감정 태그</p>
+              <div class="tag-row" id="diaryTags" role="group" aria-labelledby="diaryTagLabel"></div>
+            </div>
+
+            <label class="sr-only" for="diaryText">오늘의 일기</label>
+            <textarea class="diary-input" id="diaryText" maxlength="200" placeholder="오늘 있었던 일을 짧게 적어 보세요"></textarea>
+            <div class="input-meta">
+              <span class="counter" id="diaryCount">0 / 200</span>
+              <span class="save-state idle" id="saveState">저장 전</span>
+            </div>
+            <button class="btn btn-primary btn-block mt10" id="btnSaveDiary" type="button">일기 저장</button>
+            <div class="week-strip" id="diaryWeek" aria-label="최근 7일 기분"></div>
+          </article>
+
+          <article class="card archive-card" id="diaryArchive">
+            <header class="card-head">
+              <span class="card-ico lav" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/>
+                  <circle cx="18.2" cy="17.5" r="1.6"/>
+                </svg>
+              </span>
+              <div>
+                <h3 class="card-title">기록 모아보기</h3>
+                <p class="card-sub">검색 · 감정 태그 필터 · 월별 보기</p>
+              </div>
+            </header>
+
+            <div class="diary-search">
+              <label class="sr-only" for="diarySearch">일기 검색</label>
+              <input class="input" id="diarySearch" type="search" placeholder="내용·날짜·감정 태그 검색" autocomplete="off" spellcheck="false">
+              <button class="btn btn-ghost btn-sm diary-search-clear" id="diarySearchClear" type="button">초기화</button>
+            </div>
+
+            <div class="field archive-month">
+              <label for="diaryMonth">월별 보기</label>
+              <select class="input" id="diaryMonth"></select>
+            </div>
+
+            <div class="tag-filter" id="diaryTagFilter" role="group" aria-label="감정 태그로 거르기"></div>
+            <p class="archive-count" id="diaryResultCount" aria-live="polite">전체 0건</p>
+            <div class="archive-list" id="diaryList"></div>
+            <p class="tiny mt8">기록은 이 기기에만 저장됩니다.</p>
+          </article>
+        </div>
 
         <div>
           <article class="card">
@@ -1787,7 +1880,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
               </div>
             </div>
             <div class="contact-cta">
-              <span>번호는 이 기기에만 저장돼요</span>
+              <span>번호는 이 기기에만 저장됩니다</span>
               <button id="btnContacts2" type="button">번호 설정</button>
             </div>
           </article>
@@ -1823,7 +1916,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 19.6 4.9 15 15.6 4.3a2.3 2.3 0 0 1 3.2 0l1 1a2.3 2.3 0 0 1 0 3.2L9 19.1z"/><path d="M13.6 6.3l4.2 4.2"/>
         </svg>
-        <span>일기</span>
+        <span>무드·일기</span>
       </button>
     </div>
   </nav>
@@ -1842,13 +1935,13 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
-    <p class="sheet-note">엄마·아빠 번호는 이 기기 안에만 저장되고 어디에도 보내지 않아요. 한 번 저장하면 전화·문자와 쿠폰 선물 쓰기 버튼이 바로 켜져요.</p>
+    <p class="sheet-note">엄마·아빠 번호는 이 기기 안에만 저장되며 어디에도 보내지 않습니다. 한 번 저장하면 전화·문자와 쿠폰 선물 쓰기 버튼이 바로 켜집니다.</p>
     <div class="field">
       <label for="momInput">엄마 번호</label>
       <input class="input" id="momInput" type="tel" inputmode="tel" autocomplete="off" placeholder="번호를 입력해 주세요">
     </div>
     <div class="field">
-      <label for="dadInput">아빠 번호 <span class="tiny">(비워도 괜찮아요)</span></label>
+      <label for="dadInput">아빠 번호 <span class="tiny">(선택)</span></label>
       <input class="input" id="dadInput" type="tel" inputmode="tel" autocomplete="off" placeholder="번호를 입력해 주세요">
     </div>
     <p class="err" id="contactErr" hidden></p>
@@ -1856,7 +1949,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
       <button class="btn btn-ghost" id="btnContactCancel" type="button">닫기</button>
       <button class="btn btn-primary" id="btnSaveContacts" type="button">저장하기</button>
     </div>
-    <p class="progress-note">저장하면 <b>쿠폰 선물 쓰기</b>와 <b>전화·문자</b> 버튼이 켜져요.</p>
+    <p class="progress-note">저장하면 <b>쿠폰 선물 쓰기</b>와 <b>전화·문자</b> 버튼이 켜집니다.</p>
   </div>
 </div>
 
@@ -1866,12 +1959,12 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pinGateTitle">
     <div class="sheet-handle" aria-hidden="true"></div>
     <div class="sheet-head">
-      <h3 class="sheet-title" id="pinGateTitle">🔒 엄마 비밀번호</h3>
+      <h3 class="sheet-title" id="pinGateTitle">엄마 비밀번호</h3>
       <button class="sheet-close" id="pinGateClose" type="button" aria-label="닫기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
-    <p class="sheet-note" id="pinGateNote">도장과 쿠폰은 엄마만 바꿀 수 있어요. 숫자 4자리를 입력해 주세요.</p>
+    <p class="sheet-note" id="pinGateNote">도장과 쿠폰은 엄마만 바꿀 수 있습니다. 숫자 4자리를 입력해 주세요.</p>
     <div class="field">
       <label class="sr-only" for="pinGateInput">엄마 비밀번호 숫자 4자리</label>
       <input class="input mom-input" id="pinGateInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="숫자 4자리" aria-describedby="pinGateMsg">
@@ -1881,7 +1974,7 @@ html[data-theme="dark"] .sh-home{background:rgba(255,255,255,.10);border-color:r
       <button class="btn btn-ghost" id="pinGateCancel" type="button">취소</button>
       <button class="btn btn-primary" id="pinGateOk" type="button">확인</button>
     </div>
-    <p class="progress-note">한 번 입력하면 앱을 닫을 때까지 열려 있어요.</p>
+    <p class="progress-note">한 번 입력하면 앱을 닫을 때까지 유지됩니다.</p>
   </div>
 </div>
 
@@ -1985,7 +2078,7 @@ $('btnTheme').addEventListener('click', function(){
   var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
   applyTheme(cur);
   chime('tap');
-  toast(cur === 'dark' ? '밤 다이어리로 바꿨어요' : '낮 다이어리로 바꿨어요');
+  toast(cur === 'dark' ? '다크 모드로 전환했습니다' : '라이트 모드로 전환했습니다');
 });
 
 window.addEventListener('scroll', function(){
@@ -2003,10 +2096,10 @@ var stamps = clampInt(LS.get('sihyun_stamps', '0'), 0, 99);
 var momOn = false;
 var MOM_PIN_FALLBACK = '1234';
 
-var HEART_PATH = 'M12 21S3.4 15.3 3.4 9.6A4.9 4.9 0 0 1 12 6.2a4.9 4.9 0 0 1 8.6 3.4C20.6 15.3 12 21 12 21z';
+var MARK_PATH = 'M12 3.4l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.7-5 2.7.9-5.6-4-3.9 5.6-.8z';
 
-function heartSVG(){
-  return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + HEART_PATH + '"/></svg>';
+function markSVG(){
+  return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + MARK_PATH + '"/></svg>';
 }
 
 function setStamps(n, quiet){
@@ -2019,7 +2112,7 @@ function setStamps(n, quiet){
   }
   if(before < UNLOCK_NEED && stamps >= UNLOCK_NEED){
     chime('finish');
-    toast('도장 ' + UNLOCK_NEED + '개 달성! 시크릿 스타일 노트가 열렸어요');
+    toast('도장 ' + UNLOCK_NEED + '개 달성 · 스타일 노트가 열렸습니다');
   }
 }
 
@@ -2041,23 +2134,23 @@ function renderUnlock(){
   card.classList.toggle('is-open', open);
 
   if(open){
-    $('unlockKicker').textContent = 'Unlocked · 도장 ' + UNLOCK_NEED + '개';
-    $('unlockTitle').textContent = '시크릿 노트가 열렸어요';
-    $('unlockSub').innerHTML = '도장 <b>' + stamps + '개</b>! 이제 스킨케어·퍼스널컬러·코디 팁을 마음껏 봐요.';
+    $('unlockKicker').textContent = '열림 · 도장 ' + UNLOCK_NEED + '개';
+    $('unlockTitle').textContent = '스타일 노트가 열렸습니다';
+    $('unlockSub').innerHTML = '도장 <b>' + stamps + '개</b>. 스킨케어·퍼스널컬러·코디 팁을 모두 볼 수 있습니다.';
   }else if(momOn){
-    $('unlockKicker').textContent = 'Mom mode · 엄마 모드';
-    $('unlockTitle').textContent = '엄마 모드로 보고 있어요';
-    $('unlockSub').innerHTML = '지금은 <b>' + stamps + '개</b> 모았어요. 도장 ' + UNLOCK_NEED + '개를 모으면 정식으로 열려요.';
+    $('unlockKicker').textContent = '엄마 모드';
+    $('unlockTitle').textContent = '엄마 모드로 보는 중';
+    $('unlockSub').innerHTML = '지금은 <b>' + stamps + '개</b> 모았습니다. 도장 ' + UNLOCK_NEED + '개를 모으면 정식으로 열립니다.';
   }else{
     var left = UNLOCK_NEED - stamps;
-    $('unlockKicker').textContent = 'Locked · 도장 ' + UNLOCK_NEED + '개';
-    $('unlockTitle').textContent = left + '개만 더 모으면 열려요';
-    $('unlockSub').innerHTML = '지금은 <b>' + stamps + '개</b> 모았어요. 공부방에서 오늘 미션을 마치면 도장이 하나씩 쌓여요. 도장 ' + UNLOCK_NEED + '개를 모으면 <b>뷰티·요리·코디 방</b>도 함께 열려요.';
+    $('unlockKicker').textContent = '잠금 · 도장 ' + UNLOCK_NEED + '개';
+    $('unlockTitle').textContent = left + '개만 더 모으면 열립니다';
+    $('unlockSub').innerHTML = '지금은 <b>' + stamps + '개</b> 모았습니다. 공부방에서 오늘 미션을 마치면 도장이 하나씩 쌓입니다. 도장 ' + UNLOCK_NEED + '개를 모으면 <b>뷰티·요리·코디 방</b>도 함께 열립니다.';
   }
 
   var slots = '';
   for(var i = 0; i < UNLOCK_NEED; i++){
-    slots += '<span class="slot' + (i < stamps ? ' full' : '') + '">' + heartSVG() + '</span>';
+    slots += '<span class="slot' + (i < stamps ? ' full' : '') + '">' + markSVG() + '</span>';
   }
   $('unlockSlots').innerHTML = slots;
 
@@ -2073,7 +2166,7 @@ function renderUnlock(){
   if(!show) setMomPanel(false);
 }
 
-/* --- 🔑 엄마 모드: 인라인 4자리 비밀번호로 잠금 미리보기 (세션 메모리에만 존재) --- */
+/* --- 엄마 모드: 인라인 4자리 비밀번호로 잠금 미리보기 (세션 메모리에만 존재) --- */
 function momPinValue(){
   var raw = '';
   try{ raw = String(localStorage.getItem('sihyun_tg_pin') || ''); }catch(e){ raw = ''; }
@@ -2110,7 +2203,7 @@ function enterMomMode(){
   setMomPanel(false);
   renderUnlock();
   chime('tap');
-  toast('엄마 모드로 열었어요');
+  toast('엄마 모드로 열었습니다');
   scrollInto($('momBar'));
 }
 
@@ -2119,7 +2212,7 @@ function exitMomMode(){
   setMomPanel(false);
   renderUnlock();
   chime('tap');
-  toast('다시 잠갔어요. 도장을 모으면 정식으로 열려요');
+  toast('다시 잠갔습니다. 도장을 모으면 정식으로 열립니다');
   scrollInto($('unlockCard'));
 }
 
@@ -2134,7 +2227,7 @@ function tryOpenMom(){
     return;
   }
   if(v !== momPinValue()){
-    momMsg('비밀번호가 맞지 않아요. 다시 입력해 주세요.');
+    momMsg('비밀번호가 맞지 않습니다. 다시 입력해 주세요.');
     inp.value = '';
     try{ inp.focus(); }catch(e){}
     return;
@@ -2174,7 +2267,7 @@ var momOutEl = $('btnMomOut');
 if(momOutEl) momOutEl.addEventListener('click', exitMomMode);
 
 /* =========================================================
-   🔒 엄마 비밀번호 잠금 판 (도장 찍기·빼기 / 쿠폰 만들기·관리)
+   엄마 비밀번호 잠금 판 (도장 찍기·빼기 / 쿠폰 만들기·관리)
    — 한 번 통과하면 앱을 닫을 때까지 열립니다.
    ========================================================= */
 var momGateOk = false;
@@ -2220,7 +2313,7 @@ function submitPinGate(){
     return false;
   }
   if(v !== momPinValue()){
-    pinGateMsg('비밀번호가 맞지 않아요. 다시 입력해 주세요.');
+    pinGateMsg('비밀번호가 맞지 않습니다. 다시 입력해 주세요.');
     inp.value = '';
     try{ inp.focus(); }catch(e){}
     return false;
@@ -2243,7 +2336,7 @@ function lockMomGate(){
   if(!momGateOk) return;
   momGateOk = false;
   closePinGate();
-  toast('다시 잠갔어요. 엄마 비밀번호가 필요해요');
+  toast('다시 잠갔습니다. 엄마 비밀번호가 필요합니다');
 }
 
 /* 앱을 5분 넘게 내려두었다가 다시 열면 자동으로 다시 잠깁니다 */
@@ -2366,7 +2459,7 @@ $('btnSound').addEventListener('click', function(){
   LS.set('sihyun_sound', soundOn ? '1' : '0');
   updateSoundBtn();
   if(soundOn) chime('tap');
-  toast(soundOn ? '차임과 안내 소리를 켰어요' : '소리를 껐어요');
+  toast(soundOn ? '알림 소리를 켰습니다' : '알림 소리를 껐습니다');
 });
 
 /* =========================================================
@@ -2446,7 +2539,7 @@ $('skinCard').addEventListener('click', function(e){
   renderSkinWeek();
   chime('tap');
   if(skinData.am.length === 4 && skinData.pm.length === 4){
-    toast('오늘 스킨케어 완료! 피부가 고마워할 거예요');
+    toast('오늘 스킨케어 완료');
   }
 });
 
@@ -2496,7 +2589,7 @@ var PC_INFO = {
     tips: [
       ['립', '코럴·피치·브릭처럼 노란 기가 도는 색이 잘 어울려요.'],
       ['코디', '크림·카멜·올리브·테라코타가 부드러워요. 순백보다 아이보리가 좋아요.'],
-      ['포인트', '금색 액세서리와 따뜻한 니트가 얼굴을 밝혀 줘요.']
+      ['포인트', '금색 액세서리와 따뜻한 니트가 얼굴을 밝혀 줍니다.']
     ]
   },
   cool: {
@@ -2572,7 +2665,7 @@ function renderPcolor(){
     }
     var tips = '';
     for(var t = 0; t < info.tips.length; t++){
-      tips += '<p class="tip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + HEART_PATH + '"/></svg>'
+      tips += '<p class="tip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + MARK_PATH + '"/></svg>'
         + '<span><b>' + info.tips[t][0] + '</b> ' + esc(info.tips[t][1]) + '</span></p>';
     }
     var dateNote = '';
@@ -2613,7 +2706,7 @@ function finishQuiz(){
   renderPcolor();
   renderCoordi();
   chime('step');
-  toast('진단 완료! ' + PC_INFO[tone].name + ' 팁을 코디 카드에도 담았어요');
+  toast('진단 완료 · ' + PC_INFO[tone].name + ' 팁을 코디 카드에 반영했습니다');
 }
 
 $('pcolorCard').addEventListener('click', function(e){
@@ -2643,7 +2736,7 @@ $('pcolorCard').addEventListener('click', function(e){
 var BODY_TYPES = [
   { id: 'petite', label: '키가 작은 편', tips: [
     '상의는 짧게, 하의는 허리선을 올려 다리 길이를 살려요. 겨울엔 짧은 크롭 니트가 딱이에요.',
-    '원피스는 무릎 위 기장에 허리끈으로 포인트를 줘요. 그 위에 짧은 패딩을 걸치면 키가 더 커 보여요.',
+    '원피스는 무릎 위 기장에 허리끈으로 포인트를 주고, 그 위에 짧은 패딩을 걸치면 키가 더 커 보여요.',
     '같은 색 상·하의로 세로 라인을 만들면 키가 커 보여요.'
   ], formula: '짧은 상의 + 하이웨이스트 + 같은 색 신발' },
   { id: 'lower', label: '하체가 고민', tips: [
@@ -2652,12 +2745,12 @@ var BODY_TYPES = [
     '살짝 긴 카디건으로 옆선을 정리해요.'
   ], formula: '밝은 상의 + A라인 하의 + 긴 아우터' },
   { id: 'upper', label: '상체가 고민', tips: [
-    'V넥·셔츠 깃으로 목선을 길게 보여 줘요.',
+    'V넥·셔츠 깃으로 목선을 길게 보여 줍니다.',
     '퍼프·카울넥처럼 어깨가 도드라지는 옷은 한 번 쉬어 가요. 목도리는 숏하게 두르면 어깨가 가벼워 보여요.',
     '하의에 밝은 색이나 패턴으로 시선을 아래로 보내요.'
   ], formula: 'V넥 상의 + 어두운 상의 + 밝은 하의' },
   { id: 'slim', label: '마른 편', tips: [
-    '딱 붙는 옷보다 살짝 여유 있는 핏으로 볼륨을 줘요.',
+    '딱 붙는 옷보다 살짝 여유 있는 핏으로 볼륨을 줍니다.',
     '니트·코듀로이처럼 도톰한 소재가 잘 어울려요. 방학엔 포근한 코듀로이 팬츠 한 벌이면 충분해요.',
     '셔츠+조끼 레이어드로 실루엣을 채워요.'
   ], formula: '도톰한 니트 + 레이어드 + 통 넓은 팬츠' }
@@ -2701,7 +2794,7 @@ function renderCoordi(){
   var cur = findBody(bodySel);
   var tips = '';
   for(var t = 0; t < cur.tips.length; t++){
-    tips += '<p class="tip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + HEART_PATH + '"/></svg><span>' + esc(cur.tips[t]) + '</span></p>';
+    tips += '<p class="tip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + MARK_PATH + '"/></svg><span>' + esc(cur.tips[t]) + '</span></p>';
   }
   $('coordiTips').innerHTML = tips;
 
@@ -2730,11 +2823,11 @@ $('coordiCard').addEventListener('click', function(e){
    7. 5분 하체 루틴 타이머
    ========================================================= */
 var EX = [
-  { name: '하늘자전거', cue: '천천히 60초', tip: '허리는 바닥에 붙이고, 두 다리로 자전거를 타듯 천천히. 겨울 방학에 굳은 다리를 깨우는 첫 동작이에요.' },
+  { name: '하늘 자전거', cue: '천천히 60초', tip: '허리는 바닥에 붙이고, 두 다리로 자전거를 타듯 천천히. 겨울 방학 동안 굳은 다리를 풀어 주는 첫 동작입니다.' },
   { name: '나비 자세', cue: '호흡하며 60초', tip: '발바닥을 마주 대고 앉아 무릎을 가볍게 눌러요. 몸이 굳은 겨울엔 숨을 천천히 내쉬며 허리를 길게 펴 주세요.' },
-  { name: '와이드 스쿼트', cue: '천천히 60초', tip: '발을 어깨보다 넓게 벌리고, 무릎이 발끝을 넘지 않게 앉았다 일어나요. 앉아 있던 하루의 답답함을 풀어 줘요.' },
-  { name: '브릿지', cue: '올렸다 내리며 60초', tip: '엉덩이를 들어 허리와 허벅지가 일직선이 되게. 배에 힘을 주세요. 이불 속에서 막 나온 몸을 데우는 동작이에요.' },
-  { name: '벽 L자 다리', cue: '가만히 60초', tip: '벽에 다리를 붙이고 눕기. 발끝을 위로 세우면 더 시원해요. 방학 하루 끝에 다리를 잠깐 쉬게 해 줘요.' }
+  { name: '와이드 스쿼트', cue: '천천히 60초', tip: '발을 어깨보다 넓게 벌리고, 무릎이 발끝을 넘지 않게 앉았다 일어나요. 오래 앉아 있던 하루의 답답함을 풀어 줍니다.' },
+  { name: '브릿지', cue: '올렸다 내리며 60초', tip: '엉덩이를 들어 허리와 허벅지가 일직선이 되게. 배에 힘을 주세요. 잠에서 막 깬 몸을 데우는 동작입니다.' },
+  { name: '벽 L자 다리', cue: '가만히 60초', tip: '벽에 다리를 붙이고 눕기. 발끝을 위로 세우면 더 시원합니다. 하루 끝에 다리를 잠깐 쉬게 해 주세요.' }
 ];
 
 var R = {
@@ -2780,10 +2873,10 @@ function updateClock(){
 
   var label = $('dialLabel');
   if(label){
-    if(R.finished) label.textContent = '완주!';
+    if(R.finished) label.textContent = '완료';
     else if(R.running) label.textContent = '운동 중';
     else if(R.remain < 60 && R.remain > 0) label.textContent = '잠깐 쉬는 중';
-    else label.textContent = '준비됐나요?';
+    else label.textContent = '시작 전';
   }
 
   var startLabel = $('startLabel');
@@ -2804,7 +2897,7 @@ function renderRoutine(){
   $('exTip').textContent = e.tip;
   $('nextUp').innerHTML = R.idx < EX.length - 1
     ? '다음 동작 <b>' + EX[R.idx + 1].name + '</b>'
-    : '마지막 동작이에요. 조금만 더!';
+    : '마지막 동작입니다';
 
   var arts = document.querySelectorAll('#exArt svg');
   for(var i = 0; i < arts.length; i++){
@@ -2842,7 +2935,7 @@ function pauseTimer(){
   if(R.timer) clearInterval(R.timer);
   R.timer = null;
   updateClock();
-  toast('잠깐 쉬어 가요. 다시 누르면 이어져요');
+  toast('일시정지했습니다. 다시 누르면 이어집니다');
 }
 
 function tick(){
@@ -2884,14 +2977,14 @@ function finishRoutine(){
   }
   showDone();
   chime('finish');
-  announce('5분 완주! 정말 잘했어요.');
+  announce('5분 완료. 수고했습니다.');
 }
 
 var PRAISE = [
-  '다리 붓기가 쏙 빠졌을 것 같아요. 오늘의 나, 정말 멋져요!',
-  '5분을 채운 끈기가 반짝여요. 내일도 가볍게 만나요!',
-  '거울 속 다리가 한결 가벼워 보여요. 스스로를 칭찬해 주세요!',
-  '짧아도 매일이 제일 좋아요. 오늘도 해냈어요!'
+  '다리 붓기가 한결 가벼워졌을 거예요.',
+  '5분을 채웠습니다. 내일도 가볍게 이어가세요.',
+  '스스로를 칭찬해 주세요. 오늘 할 일을 마쳤습니다.',
+  '짧아도 매일이 가장 좋습니다. 오늘 몫을 마쳤습니다.'
 ];
 
 function makeConfetti(){
@@ -2929,7 +3022,7 @@ function resetRoutine(silent){
   R.done = [false, false, false, false, false];
   $('doneCard').hidden = true;
   renderRoutine();
-  if(!silent) toast('처음부터 다시 할 준비가 됐어요');
+  if(!silent) toast('처음부터 다시 시작할 수 있습니다');
 }
 
 $('btnStart').addEventListener('click', startTimer);
@@ -2966,7 +3059,7 @@ $('exChips').addEventListener('click', function(e){
 var DEFAULT_COUPONS = [
   { id: 'c1', name: '엄마랑 카페 데이트', msg: '따뜻한 라떼 한 잔, 같이 마셔요.', need: 5 },
   { id: 'c2', name: '주말 영화 한 편', msg: '보고 싶은 영화 골라서 같이 봐요.', need: 5 },
-  { id: 'c3', name: '치킨 먹는 날', msg: '오늘은 시키는 대로! 엄마가 쏴요.', need: 10 },
+  { id: 'c3', name: '치킨 먹는 날', msg: '오늘은 먹고 싶은 메뉴로. 엄마가 쏩니다.', need: 10 },
   { id: 'c4', name: '친구랑 하루 놀기', msg: '주말에 친구랑 마음껏 놀아도 되는 하루.', need: 10 }
 ];
 
@@ -3061,8 +3154,7 @@ function barcodeSVG(seed){
     x += w + 1 + (code % 2);
   }
   return '<svg class="barcode" viewBox="0 0 ' + Math.max(x, 70) + ' 34" aria-hidden="true" fill="currentColor">'
-    + '<g>' + bars + '</g>'
-    + '<text x="0" y="32">WISH COUPON</text></svg>';
+    + '<g>' + bars + '</g></svg>';
 }
 
 function ribbonSVG(){
@@ -3084,8 +3176,8 @@ function couponCardHTML(c){
     dots += '<i class="mini-dot' + (i < stamps ? ' on' : '') + '"></i>';
   }
   var stateText = st === 'used'
-    ? '사용 완료 · 고마워요!'
-    : (st === 'open' ? '지금 쓸 수 있어요!' : '도장 ' + left + '개 더 모으면 열려요');
+    ? '사용 완료'
+    : (st === 'open' ? '지금 사용할 수 있습니다' : '도장 ' + left + '개 더 모으면 열립니다');
 
   var btn = '';
   if(st === 'used'){
@@ -3106,7 +3198,7 @@ function couponCardHTML(c){
     + '<div class="coupon-top"><div>'
     + '<h3 class="coupon-name">' + esc(c.name) + '</h3>'
     + '<p class="coupon-msg">' + esc(c.msg) + '</p>'
-    + '<span class="need-badge">' + heartSVG() + '도장 ' + c.need + '개</span>'
+    + '<span class="need-badge">' + markSVG() + '도장 ' + c.need + '개</span>'
     + '</div></div>'
     + '<p class="coupon-state">' + stateText + '</p>'
     + '<div class="coupon-progress"><div class="mini-dots">' + dots + '</div></div>'
@@ -3123,7 +3215,7 @@ function renderCoupons(){
   if(count) count.textContent = coupons.length;
 
   if(!coupons.length){
-    list.innerHTML = '<div class="card"><p class="card-body">아직 쿠폰이 없어요. <b>쿠폰 만들기 / 관리</b>에서 첫 쿠폰을 만들어 보세요.</p></div>';
+    list.innerHTML = '<div class="card"><p class="card-body">아직 쿠폰이 없습니다. <b>쿠폰 만들기 / 관리</b>에서 첫 쿠폰을 만들어 보세요.</p></div>';
     return;
   }
 
@@ -3145,7 +3237,7 @@ function renderStampCard(){
 
   var slots = '';
   for(var i = 0; i < 10; i++){
-    slots += '<span class="stamp-slot' + (i < stamps ? ' full' : '') + '">' + heartSVG() + '</span>';
+    slots += '<span class="stamp-slot' + (i < stamps ? ' full' : '') + '">' + markSVG() + '</span>';
   }
   $('stampSlots').innerHTML = slots;
 
@@ -3163,11 +3255,11 @@ function renderStampCard(){
   var box = $('nextCoupon');
   if(!box) return;
   if(next){
-    box.innerHTML = '<b>' + (next.need - stamps) + '개</b> 더 모으면 <b>' + esc(next.name) + '</b> 쿠폰이 열려요';
+    box.innerHTML = '<b>' + (next.need - stamps) + '개</b> 더 모으면 <b>' + esc(next.name) + '</b> 쿠폰이 열립니다';
   }else if(anyLeft){
-    box.innerHTML = '지금 열 수 있는 쿠폰을 모두 모았어요!';
+    box.innerHTML = '지금 열 수 있는 쿠폰을 모두 모았습니다';
   }else if(coupons.length){
-    box.innerHTML = '쿠폰을 모두 사용했어요. 새 쿠폰을 만들어 보세요!';
+    box.innerHTML = '쿠폰을 모두 사용했습니다. 새 쿠폰을 만들어 보세요';
   }else{
     box.innerHTML = '쿠폰을 만들면 도장을 모아 열 수 있어요';
   }
@@ -3191,7 +3283,7 @@ function giftCoupon(id){
   var c = findCoupon(id);
   if(!c || c.used) return;
   if(stamps < c.need){
-    toast('도장이 ' + (c.need - stamps) + '개 더 필요해요');
+    toast('도장이 ' + (c.need - stamps) + '개 더 필요합니다');
     return;
   }
   if(!contacts.mom){
@@ -3207,14 +3299,14 @@ function giftCoupon(id){
   saveCoupons();
   renderCoupons();
   chime('step');
-  toast('사용 완료 도장을 찍었어요. 문자 앱으로 이동할게요');
+  toast('사용 완료로 처리했습니다. 문자 앱으로 이동합니다');
 
   var body = '엄마, "' + c.name + '" 쿠폰 쓸게요! ' + (c.msg || '');
   var num = contacts.mom.replace(/[^0-9+]/g, '');
   try{
     window.location.href = 'sms:' + num + '?body=' + encodeURIComponent(body);
   }catch(e){
-    toast('문자 앱을 열지 못했어요. 엄마 번호를 확인해 주세요');
+    toast('문자 앱을 열지 못했습니다. 엄마 번호를 확인해 주세요');
   }
 }
 
@@ -3230,7 +3322,7 @@ function renderManageList(){
   var box = $('manageList');
   if(!box) return;
   if(!coupons.length){
-    box.innerHTML = '<p class="tiny">아직 쿠폰이 없어요. 아래에서 첫 쿠폰을 만들어 보세요.</p>';
+    box.innerHTML = '<p class="tiny">아직 쿠폰이 없습니다. 아래에서 첫 쿠폰을 만들어 보세요.</p>';
     return;
   }
   var html = '';
@@ -3296,7 +3388,7 @@ function saveManageRow(id){
   renderCoupons();
   renderManageList();
   chime('tap');
-  toast('쿠폰을 저장했어요');
+  toast('쿠폰을 저장했습니다');
 }
 
 function deleteCoupon(id){
@@ -3309,7 +3401,7 @@ function deleteCoupon(id){
   renderCoupons();
   renderManageList();
   renderStampCard();
-  toast('쿠폰을 지웠어요');
+  toast('쿠폰을 삭제했습니다');
 }
 
 function toggleCouponUsed(id){
@@ -3320,7 +3412,7 @@ function toggleCouponUsed(id){
   saveCoupons();
   renderCoupons();
   renderManageList();
-  toast(c.used ? '사용 완료로 바꿨어요' : '사용 전으로 되돌렸어요');
+  toast(c.used ? '사용 완료로 바꿨습니다' : '사용 전으로 되돌렸습니다');
 }
 
 $('couponList').addEventListener('click', function(e){
@@ -3365,14 +3457,14 @@ function addStudyStamp(){
   var before = stamps;
   setStamps(stamps + 1, true);
   if(!(before < UNLOCK_NEED && stamps >= UNLOCK_NEED)){
-    toast('공부 완료 도장 +1! 오늘도 잘했어요');
+    toast('공부 완료 도장 +1');
   }
 }
 
 function removeStudyStamp(){
-  if(stamps <= 0){ toast('도장이 이미 0개예요'); return; }
+  if(stamps <= 0){ toast('도장이 이미 0개입니다'); return; }
   setStamps(stamps - 1, true);
-  toast('도장을 하나 뺐어요');
+  toast('도장을 1개 뺐습니다');
 }
 
 function toggleManage(open){
@@ -3391,18 +3483,18 @@ function toggleManage(open){
 }
 
 $('btnStudyStamp').addEventListener('click', function(){
-  requireMomPin('공부 완료 도장을 찍으려면 엄마 비밀번호가 필요해요.', addStudyStamp);
+  requireMomPin('공부 완료 도장을 찍으려면 엄마 비밀번호가 필요합니다.', addStudyStamp);
 });
 
 $('btnStampMinus').addEventListener('click', function(){
-  requireMomPin('도장을 빼려면 엄마 비밀번호가 필요해요.', removeStudyStamp);
+  requireMomPin('도장을 빼려면 엄마 비밀번호가 필요합니다.', removeStudyStamp);
 });
 
 $('btnManage').addEventListener('click', function(){
   var panel = $('managePanel');
   if(!panel) return;
   if(!panel.hidden){ toggleManage(false); return; }
-  requireMomPin('쿠폰 만들기·관리는 엄마 비밀번호가 필요해요.', function(){ toggleManage(true); });
+  requireMomPin('쿠폰 만들기·관리는 엄마 비밀번호가 필요합니다.', function(){ toggleManage(true); });
 });
 
 $('btnAddCoupon').addEventListener('click', function(){
@@ -3429,7 +3521,7 @@ $('btnAddCoupon').addEventListener('click', function(){
   renderCoupons();
   renderManageList();
   chime('step');
-  toast('새 쿠폰을 만들었어요');
+  toast('새 쿠폰을 만들었습니다');
 });
 
 /* =========================================================
@@ -3506,7 +3598,7 @@ $('familyGrid').addEventListener('click', function(e){
   try{
     window.location.href = 'sms:' + num + '?body=' + encodeURIComponent(msg);
   }catch(err){
-    toast('문자 앱을 열지 못했어요');
+    toast('문자 앱을 열지 못했습니다');
   }
 });
 
@@ -3566,11 +3658,11 @@ $('btnSaveContacts').addEventListener('click', function(){
   var m = normalizePhone($('momInput').value);
   var d = normalizePhone($('dadInput').value);
   if(m === null){
-    showContactErr('엄마 번호를 다시 확인해 주세요. 숫자 7자리 이상이어야 해요.');
+    showContactErr('엄마 번호를 다시 확인해 주세요. 숫자 7자리 이상이어야 합니다.');
     return;
   }
   if(d === null){
-    showContactErr('아빠 번호를 다시 확인해 주세요. 숫자 7자리 이상이어야 해요.');
+    showContactErr('아빠 번호를 다시 확인해 주세요. 숫자 7자리 이상이어야 합니다.');
     return;
   }
   contacts.mom = m;
@@ -3580,7 +3672,7 @@ $('btnSaveContacts').addEventListener('click', function(){
   var pending = pendingGiftId;
   closeSheet();
   chime('step');
-  toast('연락처를 저장했어요');
+  toast('연락처를 저장했습니다');
 
   if(pending && contacts.mom){
     setTimeout(function(){ giftCoupon(pending); }, 140);
@@ -3592,8 +3684,9 @@ document.addEventListener('keydown', function(e){
 });
 
 /* =========================================================
-   10. 오늘 기분 & 1줄 일기
+   10. 데일리 무드 & 일기
    ========================================================= */
+var DIARY_MAX = 200;
 var MOODS = [
   { id: 'happy', label: '신나요', bg: '#FFE2AE' },
   { id: 'flutter', label: '설레요', bg: '#FBD3E0' },
@@ -3654,20 +3747,178 @@ function renderMoods(){
   box.innerHTML = html;
 }
 
+var TAGS = [
+  { id: 'calm', label: '평온' },
+  { id: 'joy', label: '기쁨' },
+  { id: 'focus', label: '집중' },
+  { id: 'tired', label: '피곤' },
+  { id: 'mixed', label: '복잡' }
+];
+
+function findTag(id){
+  for(var i = 0; i < TAGS.length; i++){
+    if(TAGS[i].id === id) return TAGS[i];
+  }
+  return null;
+}
+
+function normalizeTag(id){
+  return findTag(id) ? id : '';
+}
+
+function tagLabelOf(id){
+  var t = findTag(id);
+  return t ? t.label : '';
+}
+
+function moodLabelOf(id){
+  var m = findMood(id);
+  return m ? m.label : '';
+}
+
+function renderTagButtons(){
+  var box = $('diaryTags');
+  if(!box) return;
+  var html = '';
+  for(var i = 0; i < TAGS.length; i++){
+    var t = TAGS[i];
+    html += '<button class="tag-chip" type="button" data-tag="' + t.id + '" aria-pressed="false">'
+      + '<i class="tag-dot ' + t.id + '" aria-hidden="true"></i><span>' + esc(t.label) + '</span></button>';
+  }
+  box.innerHTML = html;
+  updateTagButtons();
+}
+
+function updateTagButtons(){
+  var btns = document.querySelectorAll('#diaryTags .tag-chip');
+  for(var i = 0; i < btns.length; i++){
+    var on = btns[i].getAttribute('data-tag') === diaryDraftTag;
+    btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    btns[i].classList.toggle('on', on);
+  }
+}
+
+function renderTagFilter(){
+  var box = $('diaryTagFilter');
+  if(!box) return;
+  var html = '<button class="chip tag-filter' + (diaryFilters.tag === 'all' ? ' on' : '') + '" type="button" data-ftag="all" aria-pressed="' + (diaryFilters.tag === 'all' ? 'true' : 'false') + '">전체</button>';
+  for(var i = 0; i < TAGS.length; i++){
+    var t = TAGS[i];
+    var on = diaryFilters.tag === t.id;
+    html += '<button class="chip tag-filter' + (on ? ' on' : '') + '" type="button" data-ftag="' + t.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
+      + '<i class="tag-dot ' + t.id + '" aria-hidden="true"></i>' + esc(t.label) + '</button>';
+  }
+  var un = diaryFilters.tag === 'none';
+  html += '<button class="chip tag-filter' + (un ? ' on' : '') + '" type="button" data-ftag="none" aria-pressed="' + (un ? 'true' : 'false') + '">미지정</button>';
+  box.innerHTML = html;
+}
+
+function updateTagFilterUI(){
+  var btns = document.querySelectorAll('#diaryTagFilter .chip');
+  for(var i = 0; i < btns.length; i++){
+    var on = btns[i].getAttribute('data-ftag') === diaryFilters.tag;
+    btns[i].classList.toggle('on', on);
+    btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+}
+
 var diaryDate = todayDate();
 var diaryDraftMood = '';
+var diaryDraftTag = '';
 var diarySaveTimer = null;
+var diaryFilters = { q: '', month: 'all', tag: 'all' };
 
 function diaryKeyFor(d){ return 'sihyun_diary_' + ymd(d); }
 
+function diaryDateFromYmd(sv){
+  var p = String(sv || '').split('-');
+  if(p.length !== 3) return null;
+  if(!/^\d{4}$/.test(p[0]) || !/^\d{2}$/.test(p[1]) || !/^\d{2}$/.test(p[2])) return null;
+  var d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+  if(isNaN(d.getTime())) return null;
+  if(ymd(d) !== sv) return null;
+  return startOfDay(d);
+}
+
+function dateFromYmd(sv){
+  var d = diaryDateFromYmd(sv);
+  return d ? d : new Date();
+}
+
+/* 기존 localStorage 값(현재 JSON 스키마 · 구 객체 스키마 · 맨 문자열)을 모두 읽는다 */
+function parseDiaryRaw(raw){
+  var none = { mood: '', tag: '', text: '', at: '', has: false };
+  if(raw === null || raw === undefined) return none;
+  var sv = String(raw);
+  var trimmed = sv.replace(/^\s+|\s+$/g, '');
+  if(trimmed.charAt(0) === '{'){
+    try{
+      var o = JSON.parse(trimmed);
+      if(o && typeof o === 'object' && !Array.isArray(o)){
+        var mood = typeof o.mood === 'string' ? o.mood : (typeof o.face === 'string' ? o.face : '');
+        var tag = normalizeTag(typeof o.tag === 'string' ? o.tag : '');
+        var text = '';
+        if(typeof o.text === 'string') text = o.text;
+        else if(typeof o.content === 'string') text = o.content;
+        else if(typeof o.line === 'string') text = o.line;
+        var at = '';
+        if(typeof o.at === 'string') at = o.at;
+        else if(typeof o.createdAt === 'string') at = o.createdAt;
+        return { mood: mood, tag: tag, text: text, at: at, has: !!(mood || tag || text) };
+      }
+    }catch(e){}
+  }
+  if(trimmed.charAt(0) === '"'){
+    try{
+      var q = JSON.parse(trimmed);
+      if(typeof q === 'string') return { mood: '', tag: '', text: q, at: '', has: !!q };
+    }catch(e){}
+  }
+  return { mood: '', tag: '', text: sv, at: '', has: !!sv };
+}
+
 function loadDiaryFor(d){
+  return parseDiaryRaw(LS.get(diaryKeyFor(d), null));
+}
+
+/* 저장 시 기존 객체의 다른 필드가 있으면 함께 보존한다 */
+function rawDiaryObject(d){
   var raw = LS.get(diaryKeyFor(d), null);
-  var o = parseJSON(raw, {});
-  return {
-    mood: typeof o.mood === 'string' ? o.mood : '',
-    text: typeof o.text === 'string' ? o.text : '',
-    at: typeof o.at === 'string' ? o.at : ''
-  };
+  if(raw === null || raw === undefined) return {};
+  try{
+    var o = JSON.parse(String(raw));
+    if(o && typeof o === 'object' && !Array.isArray(o)) return o;
+  }catch(e){}
+  return {};
+}
+
+function collectDiaryRecords(){
+  var out = [];
+  var keys = [];
+  try{
+    for(var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if(k) keys.push(k);
+    }
+  }catch(e){ keys = []; }
+  for(var j = 0; j < keys.length; j++){
+    var m = /^sihyun_diary_(\d{4}-\d{2}-\d{2})$/.exec(keys[j]);
+    if(!m) continue;
+    var date = m[1];
+    if(!diaryDateFromYmd(date)) continue;
+    var rec = parseDiaryRaw(LS.get(keys[j], null));
+    if(!rec.has) continue;
+    rec.date = date;
+    out.push(rec);
+  }
+  out.sort(function(a, b){ return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
+  return out;
+}
+
+function monthLabelOf(ym){
+  var p = String(ym || '').split('-');
+  if(p.length < 2) return String(ym || '');
+  return p[0] + '년 ' + parseInt(p[1], 10) + '월';
 }
 
 function updateMoodButtons(){
@@ -3690,17 +3941,22 @@ function renderDiary(){
   $('btnToday').disabled = isSameDay(d, t);
 
   diaryDraftMood = data.mood;
+  diaryDraftTag = data.tag;
   $('diaryText').value = data.text;
-  $('diaryCount').textContent = data.text.length + ' / 80';
+  $('diaryCount').textContent = data.text.length + ' / ' + DIARY_MAX;
   updateMoodButtons();
+  updateTagButtons();
+
+  var saveBtn = $('btnSaveDiary');
+  if(saveBtn) saveBtn.textContent = data.has ? '수정 저장' : '일기 저장';
 
   var state = $('saveState');
-  if(data.text || data.mood){
+  if(data.has){
     var at = data.at ? new Date(data.at) : null;
     state.textContent = '저장됨' + (at && !isNaN(at.getTime()) ? ' · ' + hhmm(at) : '');
     state.classList.remove('idle');
   }else{
-    state.textContent = '아직 저장 전';
+    state.textContent = '저장 전';
     state.classList.add('idle');
   }
 
@@ -3725,18 +3981,27 @@ function renderDiaryWeek(){
 }
 
 function saveDiary(silent){
-  var text = $('diaryText').value.slice(0, 80);
-  if(!text && !diaryDraftMood){
-    if(!silent) toast('기분을 고르거나 한 줄을 적어 주세요');
-    return;
+  var text = $('diaryText').value.slice(0, DIARY_MAX);
+  if(!text && !diaryDraftMood && !diaryDraftTag){
+    if(!silent) toast('기분·감정 태그를 고르거나 내용을 적어 주세요');
+    return false;
   }
   var at = new Date().toISOString();
-  LS.set(diaryKeyFor(diaryDate), JSON.stringify({ mood: diaryDraftMood, text: text, at: at }));
+  var rec = rawDiaryObject(diaryDate);
+  rec.mood = diaryDraftMood;
+  rec.tag = diaryDraftTag;
+  rec.text = text;
+  rec.at = at;
+  LS.set(diaryKeyFor(diaryDate), JSON.stringify(rec));
   var state = $('saveState');
   state.textContent = '저장됨 · ' + hhmm(new Date());
   state.classList.remove('idle');
+  var saveBtn = $('btnSaveDiary');
+  if(saveBtn) saveBtn.textContent = '수정 저장';
   renderDiaryWeek();
-  if(!silent) toast('오늘의 일기를 저장했어요');
+  renderArchive();
+  if(!silent) toast('일기를 저장했습니다');
+  return true;
 }
 
 function shiftDiary(delta){
@@ -3766,13 +4031,22 @@ $('moodGrid').addEventListener('click', function(e){
   diaryDraftMood = b.getAttribute('data-mood');
   updateMoodButtons();
   chime('tap');
-  saveDiary(true);
-  $('saveState').textContent = '저장됨 · ' + hhmm(new Date());
+  if(saveDiary(true)) $('saveState').textContent = '저장됨 · ' + hhmm(new Date());
+});
+
+$('diaryTags').addEventListener('click', function(e){
+  var b = e.target.closest('[data-tag]');
+  if(!b) return;
+  var id = b.getAttribute('data-tag');
+  diaryDraftTag = (diaryDraftTag === id) ? '' : id;
+  updateTagButtons();
+  chime('tap');
+  if(saveDiary(true)) $('saveState').textContent = '저장됨 · ' + hhmm(new Date());
 });
 
 $('diaryText').addEventListener('input', function(){
   var len = this.value.length;
-  $('diaryCount').textContent = len + ' / 80';
+  $('diaryCount').textContent = len + ' / ' + DIARY_MAX;
   var state = $('saveState');
   state.textContent = '저장 중…';
   state.classList.add('idle');
@@ -3789,16 +4063,223 @@ $('diaryWeek').addEventListener('click', function(e){
   var b = e.target.closest('[data-day]');
   if(!b) return;
   var key = b.getAttribute('data-day');
-  var parts = key.split('-');
-  if(parts.length !== 3) return;
-  var d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
-  if(isNaN(d.getTime())) return;
+  var d = diaryDateFromYmd(key);
+  if(!d) return;
   if(d.getTime() > todayDate().getTime()) return;
   if(diarySaveTimer) clearTimeout(diarySaveTimer);
   saveDiary(true);
   diaryDate = startOfDay(d);
   renderDiary();
   chime('tap');
+});
+
+/* --- 기록 모아보기: 검색 · 감정 태그 필터 · 월별 그룹 --- */
+function diaryMatchesFilters(rec, q){
+  if(diaryFilters.month !== 'all' && rec.date.slice(0, 7) !== diaryFilters.month) return false;
+  if(diaryFilters.tag !== 'all'){
+    if(diaryFilters.tag === 'none'){ if(rec.tag) return false; }
+    else if(rec.tag !== diaryFilters.tag) return false;
+  }
+  if(!q) return true;
+  var d = dateFromYmd(rec.date);
+  var hay = [
+    rec.text,
+    rec.date,
+    fmtLong(d),
+    monthLabelOf(rec.date.slice(0, 7)),
+    tagLabelOf(rec.tag) || '미지정',
+    moodLabelOf(rec.mood)
+  ].join(' ').toLowerCase();
+  return hay.indexOf(q) >= 0;
+}
+
+function syncMonthSelect(all){
+  var sel = $('diaryMonth');
+  if(!sel) return;
+  var counts = {};
+  for(var i = 0; i < all.length; i++){
+    var m = all[i].date.slice(0, 7);
+    counts[m] = (counts[m] || 0) + 1;
+  }
+  if(diaryFilters.month !== 'all' && !counts[diaryFilters.month]) diaryFilters.month = 'all';
+  var html = '<option value="all">전체 월 · ' + all.length + '건</option>';
+  var seen = {};
+  for(var j = 0; j < all.length; j++){
+    var mm = all[j].date.slice(0, 7);
+    if(seen[mm]) continue;
+    seen[mm] = true;
+    html += '<option value="' + mm + '">' + esc(monthLabelOf(mm)) + ' · ' + counts[mm] + '건</option>';
+  }
+  sel.innerHTML = html;
+  sel.value = diaryFilters.month;
+}
+
+function monthSummaryText(recs){
+  var parts = [];
+  for(var i = 0; i < TAGS.length; i++){
+    var n = 0;
+    for(var j = 0; j < recs.length; j++){ if(recs[j].tag === TAGS[i].id) n++; }
+    if(n) parts.push(TAGS[i].label + ' ' + n);
+  }
+  var none = 0;
+  for(var k = 0; k < recs.length; k++){ if(!recs[k].tag) none++; }
+  if(none) parts.push('미지정 ' + none);
+  return parts.join(' · ');
+}
+
+function diaryItemHTML(rec){
+  var d = dateFromYmd(rec.date);
+  var mood = rec.mood ? findMood(rec.mood) : null;
+  var tag = rec.tag ? findTag(rec.tag) : null;
+  var pills = '';
+  if(mood) pills += '<span class="diary-mood">' + moodSVG(mood) + '<span>' + esc(mood.label) + '</span></span>';
+  if(tag) pills += '<span class="tag-pill"><i class="tag-dot ' + tag.id + '" aria-hidden="true"></i>' + esc(tag.label) + '</span>';
+  else pills += '<span class="tag-pill unset">미지정</span>';
+  var body = rec.text ? '<p class="diary-item-text">' + esc(rec.text) + '</p>' : '';
+  var id = esc(rec.date);
+  return '<article class="diary-item" data-date="' + id + '">'
+    + '<header class="diary-item-head"><span class="diary-item-date">' + esc(fmtLong(d)) + '</span>' + pills + '</header>'
+    + body
+    + '<div class="diary-item-actions">'
+    + '<button class="btn btn-ghost btn-sm" type="button" data-edit="' + id + '">수정</button>'
+    + '<button class="btn btn-ghost btn-sm" type="button" data-del="' + id + '">삭제</button>'
+    + '</div>'
+    + '<div class="del-confirm" data-confirm="' + id + '" hidden><span>이 기록을 삭제할까요?</span>'
+    + '<button class="btn btn-sm" type="button" data-del-yes="' + id + '">삭제</button>'
+    + '<button class="btn btn-ghost btn-sm" type="button" data-del-no="' + id + '">취소</button></div>'
+    + '</article>';
+}
+
+function renderArchive(){
+  var list = $('diaryList');
+  var countEl = $('diaryResultCount');
+  if(!list) return;
+  var all = collectDiaryRecords();
+  syncMonthSelect(all);
+  var q = String(diaryFilters.q || '').replace(/^\s+|\s+$/g, '').toLowerCase();
+  var rows = [];
+  for(var i = 0; i < all.length; i++){
+    if(diaryMatchesFilters(all[i], q)) rows.push(all[i]);
+  }
+  if(countEl){
+    var filtered = !!(q || diaryFilters.month !== 'all' || diaryFilters.tag !== 'all');
+    countEl.textContent = filtered ? ('검색 결과 ' + rows.length + '건 · 전체 ' + all.length + '건') : ('전체 ' + all.length + '건');
+  }
+  if(!all.length){
+    list.innerHTML = '<p class="archive-empty">아직 저장한 기록이 없습니다. 위에서 오늘의 기분과 감정 태그를 골라 남겨 보세요.</p>';
+    return;
+  }
+  if(!rows.length){
+    list.innerHTML = '<p class="archive-empty">조건에 맞는 기록이 없습니다. 검색어나 필터를 바꿔 보세요.</p>';
+    return;
+  }
+  var html = '';
+  var curMonth = '';
+  var bucket = [];
+  function flush(){
+    if(!bucket.length) return;
+    var summary = monthSummaryText(bucket);
+    var items = '';
+    for(var b = 0; b < bucket.length; b++) items += diaryItemHTML(bucket[b]);
+    html += '<section class="diary-month" data-month="' + esc(curMonth) + '">'
+      + '<header class="month-head"><h4 class="month-title">' + esc(monthLabelOf(curMonth)) + '</h4>'
+      + '<span class="month-count">' + bucket.length + '건</span></header>'
+      + (summary ? '<p class="month-summary">' + esc(summary) + '</p>' : '')
+      + '<div class="month-items">' + items + '</div></section>';
+    bucket = [];
+  }
+  for(var r = 0; r < rows.length; r++){
+    var mm = rows[r].date.slice(0, 7);
+    if(mm !== curMonth){ flush(); curMonth = mm; }
+    bucket.push(rows[r]);
+  }
+  flush();
+  list.innerHTML = html;
+}
+
+function editDiaryRecord(dateStr){
+  var d = diaryDateFromYmd(dateStr);
+  if(!d) return;
+  if(diarySaveTimer) clearTimeout(diarySaveTimer);
+  saveDiary(true);
+  diaryDate = d;
+  renderDiary();
+  var ed = $('diaryEditor');
+  if(ed) scrollInto(ed);
+  var ta = $('diaryText');
+  if(ta){
+    setTimeout(function(){
+      try{ ta.focus({ preventScroll: true }); }
+      catch(e){ try{ ta.focus(); }catch(e2){} }
+    }, 120);
+  }
+  toast('수정할 기록을 불러왔습니다');
+}
+
+function deleteDiaryRecord(dateStr){
+  if(!diaryDateFromYmd(dateStr)) return;
+  try{ localStorage.removeItem('sihyun_diary_' + dateStr); }catch(e){}
+  if(ymd(diaryDate) === dateStr){
+    diaryDraftMood = '';
+    diaryDraftTag = '';
+    var ta = $('diaryText');
+    if(ta) ta.value = '';
+    renderDiary();
+  }
+  renderDiaryWeek();
+  renderArchive();
+  toast('기록을 삭제했습니다');
+}
+
+$('diarySearch').addEventListener('input', function(){
+  diaryFilters.q = this.value || '';
+  renderArchive();
+});
+
+$('diarySearchClear').addEventListener('click', function(){
+  var inp = $('diarySearch');
+  if(inp){
+    inp.value = '';
+    try{ inp.focus(); }catch(e){}
+  }
+  diaryFilters.q = '';
+  renderArchive();
+  chime('tap');
+});
+
+$('diaryMonth').addEventListener('change', function(){
+  diaryFilters.month = this.value || 'all';
+  renderArchive();
+  chime('tap');
+});
+
+$('diaryTagFilter').addEventListener('click', function(e){
+  var b = e.target.closest('[data-ftag]');
+  if(!b) return;
+  diaryFilters.tag = b.getAttribute('data-ftag') || 'all';
+  updateTagFilterUI();
+  renderArchive();
+  chime('tap');
+});
+
+$('diaryList').addEventListener('click', function(e){
+  var ed = e.target.closest('[data-edit]');
+  if(ed){ editDiaryRecord(ed.getAttribute('data-edit')); return; }
+  var del = e.target.closest('[data-del]');
+  if(del){
+    var item = del.closest('.diary-item');
+    var box = item ? item.querySelector('[data-confirm]') : null;
+    if(box) box.hidden = false;
+    return;
+  }
+  var no = e.target.closest('[data-del-no]');
+  if(no){
+    var cbox = no.closest('[data-confirm]');
+    if(cbox) cbox.hidden = true;
+    return;
+  }
+  var yes = e.target.closest('[data-del-yes]');
+  if(yes){ deleteDiaryRecord(yes.getAttribute('data-del-yes')); return; }
 });
 
 /* =========================================================
@@ -3830,7 +4311,11 @@ function switchView(name){
   }
 
   if(name === 'coupon') renderCoupons();
-  if(name === 'diary') renderContacts();
+  if(name === 'diary'){
+    renderContacts();
+    renderDiary();
+    renderArchive();
+  }
   scrollToTop();
 }
 
@@ -3863,7 +4348,10 @@ function init(){
   renderCoordi();
 
   renderMoods();
+  renderTagButtons();
+  renderTagFilter();
   renderDiary();
+  renderArchive();
   renderContacts();
 
   renderRoutine();
@@ -3872,7 +4360,7 @@ function init(){
   // 처음 한 번만: 잠금 상태 안내
   if(stamps < UNLOCK_NEED){
     setTimeout(function(){
-      if(stamps < UNLOCK_NEED) toast('도장을 모으면 시크릿 노트가 열려요');
+      if(stamps < UNLOCK_NEED) toast('도장을 모으면 스타일 노트가 열립니다');
     }, 1200);
   }
 }
@@ -3892,7 +4380,7 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <script>
-/* ✨ 요즘 뜨는 뷰티 신상 — 필터 · 카드 펼치기 · 위시 뽑기 */
+/* 요즘 뜨는 뷰티 신상 — 필터 · 카드 펼치기 · 위시 뽑기 */
 (function(){
 'use strict';
 
@@ -3911,7 +4399,7 @@ function visibleCards(){
 }
 
 function refreshCount(){
-  countEl.textContent = visibleCards().length + '개 보여주는 중 · 카드를 누르면 자세히 펼쳐져요';
+  countEl.textContent = visibleCards().length + '개 표시 · 카드를 누르면 자세히 펼쳐집니다';
 }
 
 function closeCard(card){
@@ -3956,7 +4444,7 @@ chips.forEach(function(chip){
       if(!show) closeCard(card);
     });
     refreshCount();
-    wishOut.textContent = '오늘 마음 끌리는 건 뭐야? 버튼을 누르면 하나 골라 줄게.';
+    wishOut.textContent = '오늘 끌리는 항목 하나를 골라 드립니다.';
   });
 });
 
@@ -3971,8 +4459,8 @@ if(pickBtn){
     card.classList.add('is-picked');
     var name = card.querySelector('.bt-pname');
     var brand = card.querySelector('.bt-brand');
-    wishOut.textContent = '오늘의 위시는 ' + (name ? name.textContent : '') + '! ' +
-      (brand ? brand.textContent : '') + ' · 공부 하나 끝내고 마음만 저장해 두자 🎀';
+    wishOut.textContent = '오늘의 위시 · ' + (name ? name.textContent : '') +
+      (brand ? ' / ' + brand.textContent : '') + ' · 공부 하나 끝내고 마음만 저장해 두세요.';
     try{ card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
     catch(err){ try{ card.scrollIntoView(); }catch(e2){} }
   });
