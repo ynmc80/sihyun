@@ -26,6 +26,7 @@
   --gold-soft:#FBF2DE;
   --gold-line:#EEDCB6;
   --cream-deep:#F4EEE4;
+  --qj-h:calc(58px + env(safe-area-inset-top, 0px));
 }
 *{box-sizing:border-box;}
 html{
@@ -269,7 +270,7 @@ h1{
 /* ---------- 탭 ---------- */
 .tabs{
   position:sticky;
-  top:0;
+  top:var(--qj-h, 0px);
   z-index:9;
   display:grid;
   grid-template-columns:repeat(5,minmax(0,1fr));
@@ -1383,9 +1384,9 @@ h3{
 .sp .sp-chips .jump:hover{border-color:var(--gold);background:var(--gold-soft);}
 .sp .sp-chips .jump:active{transform:scale(.97);background:var(--cream-deep);}
 .sp .sp-chips .jump:focus-visible{outline:3px solid var(--coral);outline-offset:2px;}
-.sp details.sacc{scroll-margin-top:150px;}
+.sp details.sacc{scroll-margin-top:calc(150px + var(--qj-h, 0px));}
 @media (min-width:700px){
-  .sp details.sacc{scroll-margin-top:96px;}
+  .sp details.sacc{scroll-margin-top:calc(96px + var(--qj-h, 0px));}
 }
 .sp details.sacc{margin:8px 0 0;border-radius:14px;}
 .sp details.sacc summary{padding:10px 12px;}
@@ -1580,8 +1581,8 @@ h3{
 .ye-more:active{transform:scale(.99);}
 .ye-more:focus-visible{outline:3px solid var(--coral);outline-offset:2px;}
 
-.ye-sec{scroll-margin-top:150px;}
-@media (min-width:700px){.ye-sec{scroll-margin-top:100px;}}
+.ye-sec{scroll-margin-top:calc(150px + var(--qj-h, 0px));}
+@media (min-width:700px){.ye-sec{scroll-margin-top:calc(100px + var(--qj-h, 0px));}}
 .ye-sec h3{font-size:19px;line-height:1.35;}
 .ye-sh{margin:12px 2px 6px;font-size:15px;font-weight:800;color:var(--navy);line-height:1.4;}
 .ye-box{margin:9px 0 0;padding:11px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0;}
@@ -1632,8 +1633,8 @@ h3{
 .sp158-search{flex:1 1 auto;min-width:0;min-height:42px;padding:8px 0;border:0;background:transparent;color:var(--navy);font-family:inherit;font-size:14px;font-weight:600;line-height:1.4;outline:none;-webkit-appearance:none;appearance:none;}
 .sp158-search::placeholder{color:#8A93A3;font-weight:500;}
 .sp158-search::-webkit-search-cancel-button,.sp158-search::-webkit-search-decoration{-webkit-appearance:none;display:none;}
-.sp158{scroll-margin-top:150px;}
-@media (min-width:700px){.sp158{scroll-margin-top:100px;}}
+.sp158{scroll-margin-top:calc(150px + var(--qj-h, 0px));}
+@media (min-width:700px){.sp158{scroll-margin-top:calc(100px + var(--qj-h, 0px));}}
 .sp158-clear{flex:0 0 auto;width:30px;height:30px;border:0;border-radius:50%;background:var(--cream-deep);color:var(--sub);font-size:14px;font-weight:800;cursor:pointer;line-height:1;}
 .sp158-clear:focus-visible{outline:3px solid var(--coral);outline-offset:1px;}
 .sp158-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;min-width:0;}
@@ -1730,9 +1731,92 @@ h3{
   .df-step{padding-left:42px;}
   .fli-tm{font-size:20px;}
 }
+
+/* ---------- 2026-12-31 추가: 상단 빠른 이동 바 ---------- */
+.qj{
+  position:sticky;
+  top:0;
+  z-index:20;
+  width:100%;
+  padding:calc(5px + env(safe-area-inset-top, 0px)) 14px 5px;
+  background:rgba(250,247,242,.92);
+  border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+}
+.qj-in{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:4px;
+  width:100%;
+  max-width:512px;
+  margin:0 auto;
+  padding:3px;
+  background:rgba(255,255,255,.9);
+  border:1px solid var(--line);
+  border-radius:14px;
+  box-shadow:0 5px 14px rgba(30,41,59,.08);
+  min-width:0;
+}
+.qj-btn{
+  appearance:none;
+  -webkit-appearance:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  min-width:0;
+  min-height:40px;
+  padding:4px 2px;
+  border:0;
+  border-radius:11px;
+  background:transparent;
+  color:var(--navy);
+  font-family:inherit;
+  font-size:14px;
+  font-weight:800;
+  line-height:1.2;
+  letter-spacing:-.01em;
+  white-space:nowrap;
+  cursor:pointer;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .15s,color .15s,transform .1s;
+}
+.qj-btn:hover{background:var(--cream-deep);}
+.qj-btn:active{transform:scale(.97);}
+.qj-btn:focus-visible{outline:3px solid var(--coral);outline-offset:1px;}
+.qj-btn.today{
+  background:var(--coral-ink);
+  color:#fff;
+  box-shadow:0 3px 10px rgba(181,71,31,.3);
+}
+.qj-btn.today:hover{background:var(--coral-ink);}
+.qj-today{
+  display:inline-block;
+  padding:1px 5px 2px;
+  border-radius:999px;
+  background:rgba(255,255,255,.26);
+  font-size:10px;
+  font-weight:800;
+  line-height:1.2;
+  letter-spacing:0;
+}
+@media (max-width:359px){
+  .qj-btn{font-size:13px;gap:2px;}
+  .qj-today{font-size:9px;padding:1px 4px 2px;}
+}
 </style>
 </head>
 <body>
+<nav class="qj" id="quickJump" aria-label="빠른 이동">
+  <div class="qj-in">
+    <button type="button" class="qj-btn" data-goto-tab="panel-d1" data-goto-id="panel-d1">12/30</button>
+    <button type="button" class="qj-btn today" data-goto-tab="panel-d2" data-goto-id="panel-d2" aria-current="date">12/31<span class="qj-today">오늘</span></button>
+    <button type="button" class="qj-btn" data-goto-tab="panel-d3" data-goto-id="panel-d3">1/1</button>
+    <button type="button" class="qj-btn" data-goto-tab="panel-pedia" data-goto-id="dutyfree-guide">쇼핑 꿀팁</button>
+  </div>
+</nav>
 <div class="app">
 
   <header class="pass">
@@ -10910,7 +10994,8 @@ h3{
         sync();
         /* 스티키 탭바 높이를 실측해 그만큼 띄우고 이동 */
         var tabs = document.querySelector('.tabs');
-        var gap = tabs ? Math.ceil(tabs.getBoundingClientRect().height) + 14 : 96;
+        var qj = document.querySelector('.qj');
+        var gap = (qj ? Math.ceil(qj.getBoundingClientRect().height) : 0) + (tabs ? Math.ceil(tabs.getBoundingClientRect().height) + 14 : 96);
         target.style.scrollMarginTop = gap + 'px';
         try {
           target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
@@ -11102,7 +11187,8 @@ h3{
       if (!target) { return; }
       window.setTimeout(function () {
         var tabs = document.querySelector('.tabs');
-        var gap = tabs ? Math.ceil(tabs.getBoundingClientRect().height) + 14 : 96;
+        var qj = document.querySelector('.qj');
+        var gap = (qj ? Math.ceil(qj.getBoundingClientRect().height) : 0) + (tabs ? Math.ceil(tabs.getBoundingClientRect().height) + 14 : 96);
         target.style.scrollMarginTop = gap + 'px';
         try {
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -11133,7 +11219,8 @@ h3{
     if (!target) { return; }
     window.setTimeout(function () {
       var tabs = document.querySelector('.tabs');
-      var gap = tabs ? Math.ceil(tabs.getBoundingClientRect().height) + 14 : 96;
+      var qj = document.querySelector('.qj');
+      var gap = (qj ? Math.ceil(qj.getBoundingClientRect().height) : 0) + (tabs ? Math.ceil(tabs.getBoundingClientRect().height) + 14 : 96);
       target.style.scrollMarginTop = gap + 'px';
       try {
         target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
